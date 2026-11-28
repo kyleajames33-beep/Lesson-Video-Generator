@@ -16,8 +16,8 @@ import {Lead} from '../../physics/electromagnetism/plates';
 import {FlowDots} from '../../physics/electromagnetism/induction';
 import {EndOnCoil, FnGraph, HobbyMotor, Scope, endOnGeom, fnMap, modelGeom} from '../../physics/electromagnetism/motor';
 import type {FnBox, MCam} from '../../physics/electromagnetism/motor';
-import {HandoffBoard, V17_END} from '../phys-y12-m6-v17/s3';
-import {M6V17FinalFrame} from '../phys-y12-m6-v17/s3';
+import {HandoffBoard, V17A_END} from '../phys-y12-m6-v17a/s3';
+import {M6V17aFinalFrame} from '../phys-y12-m6-v17a/s3';
 import {HEAD, HEAD_SIZE, cap, cue, emfOf, holdIf, phiOf, slipOut, splitOut} from './common';
 import {AMBER, CardRect, FLUX, FluxLoop, Gen, GenLeads, GREY, Lamp, Lbl, MiniTrace, NAVY, ORANGE, ROSE, Ring, Strip, fx, lampPts, scopeIns} from './parts';
 
@@ -51,7 +51,7 @@ export const S01: React.FC = () => {
 	const f = useCurrentFrame();
 	const simplest = cue(id, "Here's the simplest version"), zero = cue(id, 'but it never goes below zero'), dc = cue(id, "so it's a DC generator"), swap = cue(id, 'Now swap just one part'), down = cue(id, 'then down, then up again'), ac = cue(id, 'so this is an AC generator'), pred = cue(id, 'Make your prediction'), conn = cap(id, cue(id, "It's the connection"));
 	const h = holdIf(id);
-	if (f < 1) return <M6V17FinalFrame />;
+	if (f < 1) return <M6V17aFinalFrame />;
 	const fade = prog(f, simplest, 24);
 	const t0 = simplest + 20;
 	const alpha = 3 * Math.max(0, f - t0);
@@ -65,7 +65,7 @@ export const S01: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
-			<div style={{position: 'absolute', inset: 0, opacity: 1 - fade}}><HandoffBoard f={V17_END.f + f} final chip={false} heading={false} /></div>
+			<div style={{position: 'absolute', inset: 0, opacity: 1 - fade}}><HandoffBoard f={V17A_END.f + f} final chip={false} heading={false} /></div>
 			<FrameSvg>
 				<g opacity={prog(f, simplest + 10, 20)}>
 					<Stage alpha={alpha} split={split} t={f} trace={showWave ? slipOut : splitOut} grow={showWave ? wave : humps} dots={1} dir={showWave ? sgn : 1} />
