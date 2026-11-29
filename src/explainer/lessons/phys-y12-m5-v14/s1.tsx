@@ -254,12 +254,12 @@ export const S03: React.FC = () => {
 					<Ring cx={A0[0] - A / 2} cy={A0[1]} rx={A / 2 + 30} ry={32} at={pend - 40} color={ACC.stroke} />
 				</g>
 			</FrameSvg>
-			{f >= accel ? <Lbl x={sA[0] - (A / 2) * CAM.s} y={sA[1] + 44} at={accel} color={ACC.ink} anchor="middle" size={36}>a</Lbl> : null}
-			<Lbl x={sTip[0] + 24} y={sTip[1] - 10} color={AMBER.ink} size={TYPE.current}>N</Lbl>
+			{f >= accel ? <Lbl x={sA[0] - A * CAM.s - 22} y={sA[1] + 12} at={accel} color={ACC.ink} anchor="end" size={36}>a</Lbl> : null}
+			<Lbl x={sTip[0] - 18} y={sTip[1] - 8} color={AMBER.ink} anchor="end" size={TYPE.current}>N</Lbl>
 			<Lbl x={sCom[0] + 30} y={sCom[1] + 250} color={AMBER.ink} size={TYPE.current}>mg</Lbl>
 			<HandTag x={sA[0] - 250} y={sA[1] + 210} text="simpler: a lies along one axis" at={split + 14} out={only} size={TYPE.handSmall} color={INK} />
 			<HandTag x={sA[0] + 60} y={sA[1] + 120} text="also valid, but a splits into two parts" at={rather + 20} out={only} size={30} color={NAVY.ink} />
-			<HandTag x={sTip[0] + 60} y={sTip[1] + 40} text="only 2 forces" at={only + 10} size={TYPE.handSmall} color={AMBER.ink} />
+			<HandTag x={sTip[0] + 90} y={sTip[1] - 60} text="only 2 forces" at={only + 10} size={TYPE.handSmall} color={AMBER.ink} />
 			<Chip x={1270} y={186} at={accel} size={32} w={554} border={ACC.stroke} color={ACC.ink}>a: horizontal, towards the centre</Chip>
 			<Chip x={1270} y={262} at={split} size={32} w={554} border={INK}>split horizontally and vertically ✓</Chip>
 			<CrossedChip x={1270} y={338} at={rather + 10} crossAt={rather + 30} size={30} caption="a is not zero here">along the slope: a = 0</CrossedChip>
@@ -338,7 +338,7 @@ export const S04: React.FC = () => {
 };
 
 // ---------- 5. worked example: the design speed ----------
-const SM: Stage = {cx: 380, cy: 860, half: 280, w: 230};
+const SM: Stage = {cx: 370, cy: 900, half: 305, w: 290};
 export const S05: React.FC = () => {
 	const id = 'worked-design-speed';
 	const lets = cue(id, "Let's find it"), eighty = cue(id, 'eighty times nine'), about = cue(id, 'square root of about'), sec = cue(id, 'metres per second'), hour = cue(id, 'kilometres per hour'), yes = cue(id, 'So yes'), speed = cue(id, 'about that speed');

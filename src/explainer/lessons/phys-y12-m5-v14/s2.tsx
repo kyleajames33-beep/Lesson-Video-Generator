@@ -1,8 +1,10 @@
 // Scenes 6 to 11: how much friction the bank saves (flat and banked sections side by side at the design speed),
 // slower and faster than the design speed (the three steady-trip panels: slip arrows, inward-force bars, friction
 // from the model), separate steady trips (panels, then a clear change to the friction-magnitude graph with a
-// stepping dot and readouts), the ramp mistake (coded ramp with the wooden block plate beside the banked car)
-// and the memory aid (slip arrows flip into friction arrows).
+// stepping dot and readouts), the ramp mistake (coded ramp with the box plate as the block, beside the banked car)
+// and the memory aid (slip arrows flip into friction arrows). Scene 6 underlines the lesson question in the
+// heading as the answer chip lands (polish 30 Nov: v13 already shows this heading, so the design's heading
+// change on "nothing" had no visible effect).
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Enter, FONT_HAND, prog} from '../../kit';
@@ -10,7 +12,7 @@ import {FrameSvg, HandTag, MarkSpan, SceneHeading} from '../../math/studio';
 import {INK, INK_SOFT, TYPE} from '../../shared/tokens';
 import {AidCard, AnswerBox, Chip, CrossedChip, DISPLAY, MS, Readouts, Row, VecArrow} from '../../physics/projectile/board';
 import {BANK, FLAT, HEAD, HEAD_SIZE, MASS, MG, TRIPS, V_CROSS, WE, cue, rad} from './common';
-import {ACC, AMBER, BankRoad, CarForces, FrictionGraph, GR, IN, Lbl, NAVY, PANEL, RAMP, Ramp, RoadRightAngle, Ring, SLATE, SLIP, Title, TripLabels, TripPanel, UP, bankGeo, card, fx, gx, gy, panelCom, pulse, rampGeo, sci} from './parts';
+import {ACC, AMBER, BankRoad, CarForces, F_DRAW, FScaleNote, FrictionGraph, GR, HeadingMark, IN, Lbl, NAVY, PANEL, RAMP, Ramp, RoadRightAngle, Ring, SLATE, SLIP, Title, TripLabels, TripPanel, UP, bankGeo, card, fx, gx, gy, panelCom, pulse, rampGeo, sci} from './parts';
 import type {Stage} from './parts';
 
 // ---------- 6. how much friction it saves ----------
@@ -22,12 +24,14 @@ export const S06: React.FC = () => {
 	const f = useCurrentFrame();
 	const compare = cue(id, 'compare a flat road'), take = cue(id, 'Take the same'), supply = cue(id, 'would have to supply'), newtons = cue(id, 'two thousand five hundred'), nothing = cue(id, 'supplies nothing'), cuts = cue(id, "That's how banking");
 	const gF = bankGeo(FL, 0), gB = bankGeo(BK, BANK);
-	const fLen = FLAT.f * K6;
+	const fLen = FLAT.f * K6 * F_DRAW;
 	const nB = WE.Ndesign * K6;
 	const tipB: [number, number] = [gB.com[0] - Math.sin(rad(BANK)) * nB, gB.com[1] - Math.cos(rad(BANK)) * nB];
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
+			<FScaleNote at={supply} />
+			<HeadingMark text={HEAD} mark="reduce reliance on friction" size={HEAD_SIZE} at={cuts} color={AMBER.stroke} />
 			<FrameSvg>
 				<BankRoad s={FL} tilt={0} into={false} pointerY={FL.cy - 260} />
 				<BankRoad s={BK} tilt={BANK} into={false} pointerY={BK.cy - 260} />
@@ -39,7 +43,7 @@ export const S06: React.FC = () => {
 			<Lbl x={BK.cx - BK.half + 10} y={BK.cy - 290} color={NAVY.ink} size={26}>centre</Lbl>
 			<Lbl x={gF.com[0] + 22} y={gF.com[1] - MG * K6 + 10} color={AMBER.ink} size={34}>N</Lbl>
 			<Lbl x={gF.com[0] + 22} y={gF.com[1] + MG * K6 - 14} color={AMBER.ink} size={34}>mg</Lbl>
-			<Lbl x={gF.com[0] - fLen - 14} y={gF.com[1] - 4} at={supply} color={AMBER.ink} anchor="end" size={36}>f</Lbl>
+			<Lbl x={gF.com[0] - fLen - 50} y={gF.com[1] - 4} at={supply} color={AMBER.ink} anchor="end" size={36}>f</Lbl>
 			<Lbl x={tipB[0] + 22} y={tipB[1] - 6} color={AMBER.ink} size={34}>N</Lbl>
 			<Lbl x={gB.com[0] + 22} y={gB.com[1] + MG * K6 - 14} color={AMBER.ink} size={34}>mg</Lbl>
 			<Lbl x={tipB[0] - 10} y={tipB[1] - 40} at={nothing + 8} color={IN.ink} anchor="end" size={32}>N sin θ</Lbl>
@@ -77,6 +81,7 @@ export const S07: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
+			<FScaleNote at={up} />
 			<FrameSvg>
 				<TripPanel i={0} lit={slower} forcesAt={slower + 10} barsAt={less} slipAt={inside} slipOut={up + 30} fAt={up} ringSlip={inside + 14} />
 				<TripPanel i={1} lit={9999} />
@@ -101,6 +106,7 @@ export const S08: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
+			<FScaleNote at={down} />
 			<FrameSvg>
 				<TripPanel i={0} forcesAt={-30} barsAt={-30} fAt={-30} />
 				<TripPanel i={1} lit={9999} />
@@ -134,6 +140,7 @@ export const S09: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
+			<FScaleNote at={0} />
 			{panelsO > 0.001 ? <div style={{position: 'absolute', inset: 0, opacity: panelsO, transform: `translateY(${-lift}px)`}}>
 				<FrameSvg>
 					<TripPanel i={0} forcesAt={-30} barsAt={-30} fAt={-30} />
@@ -195,7 +202,7 @@ export const S10: React.FC = () => {
 	const f = useCurrentFrame();
 	const slip = cue(id, 'A common slip'), block = cue(id, 'block resting on a ramp'), less = cue(id, 'less than its weight'), other = cue(id, 'other way round'), fromN = cue(id, 'From N cosine'), more = cue(id, 'more than the weight'), horiz = cue(id, 'horizontal acceleration'), time = cue(id, 'same time');
 	const r = rampGeo();
-	const W = 190; // block weight, px (symbolic)
+	const W = 250; // block weight, px (symbolic); friction at true scale here, since f = mg sin θ exactly for a block at rest
 	const nR = W * Math.cos(r.a), fR = W * Math.sin(r.a);
 	const [bx, by] = r.com;
 	const gC = bankGeo(CAR10, BANK);

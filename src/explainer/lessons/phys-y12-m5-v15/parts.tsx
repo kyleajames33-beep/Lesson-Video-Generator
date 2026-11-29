@@ -1,18 +1,16 @@
 // Lesson parts for phys-y12-m5-v15: the top view of last time's banked bend (grey ring shaded darker towards its
 // inner edge, the painted top-view car going round on the field-motion run), the energy bars (K orange, U violet,
-// E navy), the vertical circle (field motion engine with a string), small exam pictures, and the local redraw of
-// v14's final frame (`V14FinalFrame`, built here because v14 is not built yet; v14's builder can export the same
-// frame from `BendBoard` with the arguments used below). Colour key: forces amber, velocity and displacement
+// E navy), the vertical circle (field motion engine with a string) and small exam pictures. v14's final frame
+// (`V14FinalFrame`) is imported from `phys-y12-m5-v14/s3`, which draws it with these bend parts. Colour key: forces amber, velocity and displacement
 // steps teal, acceleration violet, K orange, U violet, E navy, givens navy, mistakes slate.
 import React from 'react';
 import {staticFile, useCurrentFrame} from 'remotion';
 import {Enter, prog} from '../../kit';
-import {FrameSvg, SceneHeading} from '../../math/studio';
 import {CARD, CARD_SHADOW, INK, INK_SOFT, TONES, TYPE} from '../../shared/tokens';
-import {BallSvg, Chip, DISPLAY, ROLE, Readouts, Sub, Sup, VecArrow} from '../../physics/projectile/board';
+import {BallSvg, DISPLAY, ROLE, Readouts, Sub, Sup, VecArrow} from '../../physics/projectile/board';
 import {Lbl} from '../phys-y12-m5-v02/parts';
 import {Ring} from '../phys-y12-m5-v03/parts';
-import {CAR, HEAD_SIZE, HEAD_V14, LAP_FRAMES, carState, vcState} from './common';
+import {CAR, LAP_FRAMES, carState, vcState} from './common';
 
 export {Lbl, Ring};
 export const AMBER = ROLE.w, VEL = ROLE.x, ACC = ROLE.a, NAVY = ROLE.given;
@@ -108,25 +106,6 @@ export const FLabel: React.FC<{g?: BendGeo; k: number; at?: number; out?: number
 	const mx = g.cx + (c.x - g.cx) * 0.28, my = g.cy + (c.y - g.cy) * 0.28;
 	return <Lbl x={mx} y={my - 34} at={at} out={out} color={AMBER.ink} anchor="middle" size={34 + 6 * pz}>F<Sub>net</Sub> = {sci(CAR.F)} N</Lbl>;
 };
-
-/**
- * The top view of last time's bend as v14's design leaves it: the car stopped at 3 o'clock, nose up the page,
- * teal velocity arrow, amber inward arrow "F_net = 2.50 × 10³ N", a right-angle mark, the lap counter and speed
- * readout, a "W = ?" chip and the "Next" chip, under v14's heading.
- */
-export const V14FinalFrame: React.FC = () => (
-	<>
-		<SceneHeading text={HEAD_V14} at={-200} size={HEAD_SIZE} />
-		<FrameSvg>
-			<BendRing />
-			<BendCar k={0} vAt={-60} fAt={-60} right={1} />
-		</FrameSvg>
-		<FLabel k={0} />
-		<LapCard laps={LAP0} />
-		<Chip x={950} y={420} at={-60} size={36} border={INK}>W = ?</Chip>
-		<Chip x={1290} y={470} at={-60} size={36} w={534} color={INK} border={INK}>Next: does the inward force do work in uniform circular motion?</Chip>
-	</>
-);
 
 // ---------------------------------------------------------------- energy bars
 export type Bar = {label: React.ReactNode; value: number; color: string; text?: string};

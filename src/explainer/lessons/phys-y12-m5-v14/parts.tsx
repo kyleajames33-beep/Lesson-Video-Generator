@@ -2,14 +2,16 @@
 // coded road tilted about the tyre-contact midpoint, at last time's final-frame geometry), the force set on the
 // car on one scale (N at right angles to the road, mg, the blue up part and teal inward part head to tail, and
 // friction along the road), the three steady-trip panels with "would slip" arrows and inward-force bars, the
-// friction-magnitude graph, the coded ramp with the wooden block plate, and the answer-free exam picture.
+// friction-magnitude graph, the coded ramp with the painted box plate as the block, and the answer-free exam
+// picture. Friction arrows are drawn F_DRAW times the N and mg scale (polish 30 Nov) so they read at 70 px or more.
 // The top view of the handoff reuses next time's bend parts (phys-y12-m5-v15 parts.tsx), so v14's final frame
 // and v15's opening frame are drawn by the same code.
 // Colour key (v11 to v13): forces amber (N, mg, f), vertical parts blue, inward parts teal, acceleration violet,
 // givens navy, "would slip" arrows red dashed (a subject colour here, not a mistake mark), mistakes slate.
 import React from 'react';
 import {staticFile, useCurrentFrame} from 'remotion';
-import {prog} from '../../kit';
+import {FONT_HAND, prog} from '../../kit';
+import {MARGIN, MarkSpan} from '../../math/studio';
 import {CARD, CARD_SHADOW, INK, INK_SOFT, TONES, TYPE} from '../../shared/tokens';
 import {DISPLAY, ROLE, VecArrow} from '../../physics/projectile/board';
 import {IntoScreen, RearCar, RoadSection, rearCarGeom} from '../../physics/circular/road-cone';
@@ -22,12 +24,36 @@ export {Lbl, Ring, fx, sci};
 export const AMBER = ROLE.w, UP = ROLE.y, IN = ROLE.x, ACC = ROLE.a, NAVY = ROLE.given, SLATE = ROLE.slate;
 export const SLIP = TONES.red;
 export const ICE = '#bfe0f5';
-export const BLOCK_SRC = 'assets/physics/phys-y11-wooden-block-v1.png';
+/** The block on the ramp: the painted box plate (side view, alpha box 984 x 450 in a 1200 x 1000 canvas). The old
+ * wooden-block plate is a 9:1 beam and read as a plank. */
+export const BOX_SRC = 'assets/physics/phys-y11-box-v1.png';
+/** Friction arrows are drawn at this multiple of the N and mg scale, so the small friction forces (1506 to 2500 N
+ * beside 11 760 N weights) read on screen. Their ratios to each other stay true. */
+export const F_DRAW = 2.6;
 
 export const card: React.CSSProperties = {background: CARD, borderRadius: 18, boxShadow: CARD_SHADOW, padding: '12px 24px 16px'};
 export const Title: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = INK_SOFT}) => <div style={{...DISPLAY(TYPE.label, color, 800), textTransform: 'uppercase', letterSpacing: 1.5}}>{children}</div>;
 /** Pulse 0..1..0 over 24 frames from `at` (0 when `at` is undefined). */
 export const pulse = (f: number, at?: number) => (at === undefined ? 0 : Math.sin(Math.PI * Math.max(0, Math.min(1, (f - at) / 24))));
+
+/**
+ * A hand underline under one phrase of the scene heading, drawn on at `at`. It lays out an invisible copy of the
+ * heading in the SceneHeading font and position, so the mark sits exactly under `mark` (no text is redrawn).
+ */
+export const HeadingMark: React.FC<{text: string; mark: string; size: number; at: number; color?: string}> = ({text, mark, size, at, color = INK}) => {
+	const i = text.indexOf(mark);
+	if (i < 0) throw new Error('HeadingMark: phrase not in heading: ' + mark);
+	const hide: React.CSSProperties = {visibility: 'hidden'};
+	return (
+		<div style={{position: 'absolute', left: MARGIN, top: 92, pointerEvents: 'none'}}>
+			<span style={{display: 'inline-block', fontFamily: FONT_HAND, fontWeight: 700, fontSize: size, lineHeight: 1.05, whiteSpace: 'pre', paddingRight: '0.12em'}}>
+				<span style={hide}>{text.slice(0, i)}</span>
+				<MarkSpan kind="underline" at={at} color={color} width={5}><span style={hide}>{mark}</span></MarkSpan>
+				<span style={hide}>{text.slice(i + mark.length)}</span>
+			</span>
+		</div>
+	);
+};
 
 // ---------------------------------------------------------------- the banked cross-section
 /** Last time's final-frame stage: road centre, half length, car width, bank angle. Force scale: mg = 254 px. */
@@ -75,7 +101,7 @@ export const CarForces: React.FC<{s?: Stage; tilt: number; nTilt?: number; k?: n
 			{showW ? <VecArrow x={x} y={y} dx={0} dy={MG * k} color={AMBER.stroke} width={width + 4 * pulse(fr, pW)} head={head} at={wAt} /> : null}
 			{upAt !== undefined ? <VecArrow x={x} y={y} dx={0} dy={ny} color={UP.stroke} width={width - 1 + 5 * pulse(fr, pUp)} head={head - 4} dash="14 8" at={upAt} out={partsOut} /> : null}
 			{inAt !== undefined ? <VecArrow x={x} y={y + ny} dx={nx} dy={0} color={IN.stroke} width={width - 1 + 5 * pulse(fr, pIn)} head={head - 4} dash="14 8" at={inAt} out={partsOut} /> : null}
-			{fAt !== undefined && Math.abs(f) > 1 ? <VecArrow x={x} y={y} dx={g.down[0] * f * k} dy={g.down[1] * f * k} color={AMBER.stroke} width={width} head={Math.min(head, Math.abs(f * k) * 0.6)} at={fAt} out={fOut} /> : null}
+			{fAt !== undefined && Math.abs(f) > 1 ? <VecArrow x={x} y={y} dx={g.down[0] * f * k * F_DRAW} dy={g.down[1] * f * k * F_DRAW} color={AMBER.stroke} width={width} head={Math.min(head, Math.abs(f * k * F_DRAW) * 0.6)} at={fAt} out={fOut} /> : null}
 		</g>
 	);
 };
@@ -151,7 +177,7 @@ export const TripLabels: React.FC<{i: 0 | 1 | 2; forcesAt?: number; barsAt?: num
 	const g = bankGeo(s, BANK);
 	const st = TRIPS[i];
 	const [x, y] = g.com;
-	const fEnd: [number, number] = [x + g.down[0] * st.f * K_PANEL, y + g.down[1] * st.f * K_PANEL];
+	const fEnd: [number, number] = [x + g.down[0] * st.f * K_PANEL * F_DRAW, y + g.down[1] * st.f * K_PANEL * F_DRAW];
 	const nTip: [number, number] = [x - Math.sin(g.a) * st.N * K_PANEL, y - Math.cos(g.a) * st.N * K_PANEL];
 	return (
 		<>
@@ -222,15 +248,15 @@ export const FrictionGraph: React.FC<{at?: number; flatAt?: number; shadeAt?: nu
 };
 
 // ---------------------------------------------------------------- the ramp (Year 11 recall)
-/** A coded ramp (right-angled wedge) rising to the right at `deg`, with the wooden block plate at rest on it. */
-export const RAMP = {x0: 130, y0: 820, len: 640, deg: BANK, blockW: 260};
+/** A coded ramp (right-angled wedge) rising to the right at `deg`, with the box plate (the block) at rest on it. */
+export const RAMP = {x0: 130, y0: 820, len: 640, deg: BANK, blockW: 210};
 export const rampGeo = () => {
 	const a = rad(RAMP.deg);
 	const up: [number, number] = [Math.cos(a), -Math.sin(a)];
 	const norm: [number, number] = [-Math.sin(a), -Math.cos(a)];
 	const d = RAMP.len * 0.55; // block centre along the slope
-	const s = RAMP.blockW / 1311; // plate alpha box 1311 x 148
-	const hgt = 148 * s;
+	const s = RAMP.blockW / 984; // box plate alpha box 984 x 450 (x 108 to 1092, y 275 to 725)
+	const hgt = 450 * s;
 	const base: [number, number] = [RAMP.x0 + up[0] * d, RAMP.y0 + up[1] * d];
 	const com: [number, number] = [base[0] + norm[0] * hgt / 2, base[1] + norm[1] * hgt / 2];
 	return {a, up, norm, base, com, s, hgt};
@@ -242,7 +268,7 @@ export const Ramp: React.FC = () => {
 		<g>
 			<path d={`M${RAMP.x0},${RAMP.y0} L${top[0]},${top[1]} L${top[0]},${RAMP.y0} Z`} fill="#e7dfcf" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
 			<g transform={`rotate(${-RAMP.deg} ${r.base[0]} ${r.base[1]})`}>
-				<image href={staticFile(BLOCK_SRC)} x={r.base[0] - 800 * r.s} y={r.base[1] - 575 * r.s} width={1600 * r.s} height={1000 * r.s} preserveAspectRatio="none" />
+				<image href={staticFile(BOX_SRC)} x={r.base[0] - 600 * r.s} y={r.base[1] - 725 * r.s} width={1200 * r.s} height={1000 * r.s} />
 			</g>
 			<Arc px={RAMP.x0} py={RAMP.y0} r={110} a0={0} a1={RAMP.deg} color={NAVY.stroke} />
 		</g>
@@ -269,3 +295,6 @@ export const ExamBank: React.FC<{deg: number; label: string}> = ({deg, label}) =
 		</svg>
 	);
 };
+
+/** Caption for scenes whose friction arrows use F_DRAW, so the enlargement is stated rather than hidden. */
+export const FScaleNote: React.FC<{at: number}> = ({at}) => <Lbl x={96} y={1046} at={at} color={INK_SOFT} size={24}>friction arrows drawn 2.6 times larger than scale</Lbl>;

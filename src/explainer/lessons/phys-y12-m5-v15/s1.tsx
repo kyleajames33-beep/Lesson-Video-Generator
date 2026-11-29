@@ -9,6 +9,7 @@ import {FrameSvg, HandTag, MarkSpan, SceneHeading, kf} from '../../math/studio';
 import {INK, TYPE} from '../../shared/tokens';
 import {AnswerBox, Chip, CrossedChip, DISPLAY, ROLE, Readouts, Row, Sub, Sup, VecArrow} from '../../physics/projectile/board';
 import {polar} from '../../physics/projectile/turning';
+import {V14FinalFrame} from '../phys-y12-m5-v14/s3';
 import {BLOCK, CAR, HEAD, HEAD_SIZE, HEAD_V14, LAP_FRAMES, cue, hold, mono, stepWork} from './common';
 import {AMBER, ACC, BEND, BLOCK_SRC, BendCar, BendRing, EnergyBars, FLabel, KC, LAP0, LapCard, Lbl, NAVY, RightMark, Ring, VEL, card, carOn, fx, sci, Title} from './parts';
 
@@ -24,6 +25,7 @@ export const S01: React.FC = () => {
 	const f = useCurrentFrame();
 	const newtons = cue(id, 'two and a half thousand'), oneLap = cue(id, 'one lap is about'), million = cue(id, 'one point two six million'), work = cue(id, 'that much work'), predict = cue(id, 'prediction');
 	const h = hold(id);
+	if (f < 1) return <V14FinalFrame />;
 	const k = kEase(f);
 	const old = 1 - prog(f, 0, 18);
 	const drawLap = prog(f, oneLap, 50);
