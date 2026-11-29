@@ -367,3 +367,11 @@ Counts: 5,630 characters, unchanged; about 503 s (it was about 508 s; the notes 
 Speech changes needed: none.
 
 Calls for root: (1) The polar-view Earth in scenes 2 and 6 stays a plain disc with a ground marker (a diagram); no polar-view Earth plate exists and none is requested.
+
+## Revision (30 November 2026, root, brief 286): voicing rewording
+
+Each change avoids a recogniser trap that held the scene in brief 284. Meaning and teaching are unchanged. Where a cue phrase changes, root updates the source cue in the same commit.
+
+- `near-earth`: "for a crewed station" becomes "for a space station with astronauts on board"
+- `memory-aid`: "Here's a way to remember the geostationary conditions:" becomes "Here's a way to remember what a geostationary orbit needs:"
+- `feedback-2`: "A fixed dish would lose it." becomes "A dish that can't move would lose it."

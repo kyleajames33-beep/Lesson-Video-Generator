@@ -367,3 +367,9 @@ law-3: "square the other" was dropped in one take and "cube" misheard in the oth
 - New: "Cube one point five two four, square one point eight eight one, and both"
 
 The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): voicing rewording
+
+Each change avoids a recogniser trap that held the scene in brief 284. Meaning and teaching are unchanged. Where a cue phrase changes, root updates the source cue in the same commit.
+
+- `worked-halley`: "That matches the comet's real return." becomes "That matches how often Halley really comes back."

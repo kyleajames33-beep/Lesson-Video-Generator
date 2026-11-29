@@ -358,3 +358,9 @@ Counts: 6,119 characters, unchanged; about 536 s (it was about 551 s; the notes 
 Speech changes needed: none.
 
 Calls for root: (1) The cathode ray tube plate (`y12p-crt-tube-v1.png`) is still held after brief 189, and its permitted fallback is a coded outline. That fallback is a coded drawing of a real object, so it is flagged for root rather than changed here.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `exit-velocity` (function name: tan -> ten (a number)): "the inverse tan of v y over v x" becomes "the inverse tangent of v y over v x"

@@ -391,3 +391,10 @@ Speech changes needed: none.
 Calls for root: (1) The two-pan "mass comparison (diagram)" balance is a coded drawing of a real object. It is kept because the join frame between the half-life video and the mass-defect video shows it and a final frame must not change, and because Revision 2 chose it on purpose (a painted balance would suggest that nuclei are weighed on scales). Root may accept it as a labelled diagram, or ask for mass bars in both videos in a later pass that changes the join on both sides together.
 
 Root fix (21 Nov 2026, from the Claude recording-readiness check): the two carried Revision 2 findings are resolved. (1) Memory aid section: the assumption now reads "in the fusion, fission and formation comparisons used here (no beta processes), the total Z and N are the same on both sides", since beta processes change Z and N. (2) Assets "Coded:" list: "the binding curve and its ghost" became "the binding curve", so the removed ghost curve is not rebuilt. Optional one-line fix applied: the key-notes memory card is now "beside the notes", as Revision 3 sets. Narration unchanged: 5,744 characters.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `c12-mass-defect` (ends on "u" (u -> you, plus the risk of an added word at the end)): "zero point zero nine eight nine three seven u." becomes "zero point zero nine eight nine three seven u, the mass released as energy when the nucleus formed."
+- `curve-values` (scene ends on a bare number): "drops back to seven point six." becomes "drops back to seven point six, all in MeV per nucleon."

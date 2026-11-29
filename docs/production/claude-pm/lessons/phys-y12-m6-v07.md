@@ -361,3 +361,9 @@ From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S2. Scene 5 gains one 
 ## Revision note (root, 25 November 2026): opening frame heading
 
 The built m6-v06 final frame (this video opens on it) carries this lesson's learner question as its heading: "Why does a current-carrying wire feel a magnetic force?". No narration change. This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `palm-rule` (too -> two ("so the two" follows)): "but their charge is negative too, so the two flips cancel." becomes "but their charge is also negative, so the two flips cancel."

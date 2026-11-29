@@ -377,3 +377,12 @@ torque-not-force: Google inserted a word after the final "turn" in both takes, a
 - New: "yet the seesaw starts to turn on its pivot."
 
 The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): voicing rewording
+
+Each change avoids a recogniser trap that held the scene in brief 284. Meaning and teaching are unchanged. Where a cue phrase changes, root updates the source cue in the same commit.
+
+- `feedback-1`: "The rule's own weight acts at the pivot" becomes "The ruler's own weight acts at the pivot"
+- `feedback-1`: "the position on the rule." becomes "the position on the ruler."
+- `attempt-2`: "one point zero metre to the right" becomes "one point zero metres to the right"
+- `feedback-2`: "For the forces to balance too," becomes "For the forces to balance as well,"

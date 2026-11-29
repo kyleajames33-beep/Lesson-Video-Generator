@@ -392,3 +392,9 @@ Counts: 6,213 characters, unchanged; about 536 s, unchanged (the notes hold was 
 Speech changes needed: none.
 
 Calls for root: (1) The "heavy bag" in scene 8 is a plain disc with a hand tag, because no bag plate exists and the 26 s analogy does not justify a new one; say if a painted bag is wanted.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `hadron-charges` (too -> two (could be heard as "minus one two")): "which makes minus one too." becomes "which makes minus one as well."

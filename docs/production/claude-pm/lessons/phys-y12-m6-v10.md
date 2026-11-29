@@ -337,3 +337,9 @@ Counts: 6,187 characters, unchanged; about 541 s (it was about 556 s; the notes 
 Speech changes needed: none.
 
 Calls for root: none.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-2` (unit singular/plural): "one point zero square metre." becomes "one point zero square metres."

@@ -394,3 +394,9 @@ Speech changes needed: none.
 Calls for root: none.
 
 Root fix (21 Nov 2026, from the Claude recording-readiness check): (1) "Visual upgrade (Revision 3)", Simulation engines: the scene 6 generation tree is now exact and lesson-coded (1, 2, 4, 8, ..., 1024 at Gen 11, matching the narration and the counter); only scene 11's tree is a seeded `coins` run of the chance engine with average k = 2, tagged "model". (2) Decisions, "Cause chain taught", point (8) now keeps the repaired scene 11 conditions: k well above 1, nothing absorbing, fast neutrons in an unmoderated lump, generations in far less than a microsecond; a reactor briefly above 1 only raises its power. Optional one-line fix applied: the key-notes memory card is now "beside the notes", as Revision 3 sets. Narration unchanged: 6,435 characters.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `memory-aid` (ends on "k at one" (a symbol then a number)): "keep k at one." becomes "keep k at one, so the chain stays critical."

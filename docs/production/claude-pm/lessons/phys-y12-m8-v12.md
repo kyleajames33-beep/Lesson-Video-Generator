@@ -385,3 +385,9 @@ Root label edit (21 Nov 2026): narration "In Module seven, light diffracted like
 Root label edit (21 Nov 2026, Claude recording-readiness check): "relativistic momentum from Module seven." became "relativistic momentum, which you met earlier."; ""light: diffraction → wave (Module 7)"" became ""light: diffraction → wave""; ""no mass, but momentum (Module 7)"" became ""no mass, but momentum""; ""faster: relativistic momentum (Module 7)"" became ""faster: relativistic momentum""; ""strong diffraction when gap ≈ λ (Module 7)"" became ""strong diffraction when gap ≈ λ""; ""grating + waves → peaks at set angles (Module 7)"" became ""grating + waves → peaks at set angles"". No module numbers in narration or on-screen chips, so one take serves the 2017 and 2025 courses. Narration now 6,265 characters (headline was 6,260; scene sum before this edit 6,260); bold cues keep their order.
 
 Root edit (21 Nov 2026, Claude recording-readiness check): scene 9 chip now reads "11 to 14% of c: λ = h/mv within 0.3% of the relativistic value" (the old chip claimed p = mv within 0.3%, but at 11 to 14% of c the relativistic momentum is 0.6 to 1.0% above mv) and the last module label removed from the scene 2 chip. Narration unchanged. Narration 6,265 characters.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `light-turned-around` (ends on "over p"): "lambda equals h over p." becomes "lambda equals h over p, the de Broglie wavelength."

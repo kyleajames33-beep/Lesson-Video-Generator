@@ -380,3 +380,11 @@ steady-trips: the recogniser heard "round" as "around" in both takes.
 - New: "three separate trips around the bend"
 
 The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): voicing rewording
+
+Each change avoids a recogniser trap that held the scene in brief 284. Meaning and teaching are unchanged. Where a cue phrase changes, root updates the source cue in the same commit.
+
+- `feedback-1`: "At the design speed, tan theta equals" becomes "At the design speed, the tangent of theta equals"
+- `feedback-1`: "times nine point eight times tan five." becomes "times nine point eight times the tangent of five degrees."
+- `feedback-1`: "Tan of five radians is negative, and you can't take its square root." becomes "The tangent of five radians is negative, and you can't take the square root of a negative number."

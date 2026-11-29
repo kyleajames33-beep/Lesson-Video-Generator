@@ -374,3 +374,10 @@ Speech changes needed: none.
 Calls for root: none.
 
 Root label edit (21 Nov 2026): narration "From Module six, a charged particle" became "Remember, a charged particle" so one take serves the 2017 and 2025 courses (module numbers do not exist in 2025). Narration now 6,010 characters (was 6,017); bold cues and their order are unchanged.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `p-v-graph` (scene ends on a symbol): "It never touches the line where v equals c." becomes "It never touches the line where v equals c, however much momentum it gains."
+- `feedback-1` (scene ends on a symbol): "The slip is stopping at m v." becomes "The slip is stopping at m v, the classical momentum."

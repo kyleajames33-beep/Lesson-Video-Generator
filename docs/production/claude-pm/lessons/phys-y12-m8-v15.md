@@ -391,3 +391,9 @@ Speech changes needed: none.
 Calls for root: (1) The two-pan "mass comparison (diagram)" balance is a coded drawing of a real object. It is kept because the join frame between the half-life video and the mass-defect video shows it and a final frame must not change, and because Revision 2 chose it on purpose (a painted balance would suggest that nuclei are weighed on scales). Root may accept it as a labelled diagram, or ask for mass bars in both videos in a later pass that changes the join on both sides together. (2) The tray's seeded run must reproduce the design's 200, 103, 49, 27, or those four readouts change to match the seed chosen (a visual number, not speech: check the narration does not say them).
 
 Root fix (21 Nov 2026, from the Claude recording-readiness check): the three carried Revision 2 findings are resolved. (1) Scene 3's navy hand tag (and the Revision 3 tag list) now reads "about half, not always exactly half", since exactly half can remain by chance. (2) Decisions, "The law from the cause": the bracket now reads "(because each of N nuclei decays at the same fixed rate λ: in a short time Δt each has a chance of about λΔt)". (3) Decisions, "Handoff": "(millions of electron volts)" removed, matching the repaired scene 17 and final frame. Optional one-line fix applied: the key-notes memory card is now "beside the notes", as Revision 3 sets. Narration unchanged: 5,636 characters.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `exponential-law` (scene ends on a symbol ("decay constant" is introduced earlier, in no-memory)): "e to the minus lambda t." becomes "e to the minus lambda t, where lambda is the decay constant."

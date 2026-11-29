@@ -353,3 +353,9 @@ Counts: 6,308 characters, unchanged; about 549 s (it was about 564 s; the notes 
 Speech changes needed: none.
 
 Calls for root: (1) The aluminium foil strips stay coded lines (they must bow as they attract and repel); say if a pair of painted strip plates in three poses is wanted instead.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-2` (ends on "over r" (P5 heard "over r" then an added "eight")): "For long wires, it's one over r." becomes "For long wires, it's one over r, so doubling the distance just halves the force."

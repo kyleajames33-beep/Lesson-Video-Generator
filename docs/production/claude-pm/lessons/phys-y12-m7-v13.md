@@ -380,3 +380,9 @@ Calls for root: none.
 ## Revision note (root, 25 November 2026): which clock runs slow
 
 Scene 8 had Earth's clock lagging. Timed from Earth, the moving ship's clock runs slow, so the build shows the ship's clock as the slow one. This is a screen change only. It agrees with the narration ("as measured from Earth") and the readout "1 ship tick = γ ticks". This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `clock-at-rest` (ends on "over c" (same pattern as "over r" plus "eight")): "t zero equals two d over c." becomes "t zero equals two d over c, as timed on board the spacecraft."

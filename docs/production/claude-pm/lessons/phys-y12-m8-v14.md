@@ -397,3 +397,9 @@ Root fix (21 Nov 2026, from the Claude recording-readiness check): the three car
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S3: nuclear notation is relabelled from "Year 11" to the m7-v16 gloss (Stage 5 Science) in the entry lines and the review note. Narration unchanged.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `antineutrino` (scene ends on a symbol): "so it doesn't change A or Z." becomes "so it doesn't change A or Z, the mass number or the atomic number."

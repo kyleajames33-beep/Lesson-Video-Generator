@@ -340,3 +340,9 @@ Speech changes needed: none.
 Calls for root: none.
 
 Root label edit (21 Nov 2026, Claude recording-readiness check): "And in Module eight, you'll see Thomson" became "And in a later video, you'll see Thomson"; "a grey-ink chip "Module 8: Thomson's charge-to-mass experiment"" became "a grey-ink chip "later: Thomson's charge-to-mass experiment"". No module numbers in narration or on-screen chips, so one take serves the 2017 and 2025 courses. Narration now 5,604 characters (headline was 5,603; scene sum before this edit 5,603); bold cues keep their order.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-2` (scene ends on a bare symbol): "That only works at E over B." becomes "That only works at E over B, the selected speed."

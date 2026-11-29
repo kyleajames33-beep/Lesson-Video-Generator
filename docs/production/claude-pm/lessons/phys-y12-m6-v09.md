@@ -343,3 +343,9 @@ Root label edit (21 Nov 2026, Claude recording-readiness check): records root's 
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S2. Scene 4's flux sentence becomes "Cos is close. The part that goes through sits next to theta, along the normal, so it's B cos theta, and the flux is B A cos theta." with a small recall chip on screen. Total 5,652 characters (was 5,594). The prepared inputs in `p-y12-m6-v09/` predate this edit and must be regenerated before voicing.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-1` (scene ends on a function name): "so it's cos." becomes "so it's cos sixty, which halves the flux."

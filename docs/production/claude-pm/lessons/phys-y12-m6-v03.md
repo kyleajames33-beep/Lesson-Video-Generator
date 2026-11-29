@@ -345,3 +345,9 @@ Speech changes needed: none.
 Calls for root: (1) The cathode ray tube plate (`y12p-crt-tube-v1.png`) is still held after brief 189, and its permitted fallback is a coded outline. That fallback is a coded drawing of a real object, so it is flagged for root rather than changed here.
 
 Root label edit (21 Nov 2026, Claude recording-readiness check): "which is a story for Module **seven**." became "which is a story for a later **video**."; "On "seven" a grey-ink chip "v ≈ 0.14c: classical model starting to strain (Module 7)"" became "On "video" a grey-ink chip "v ≈ 0.14c: classical model starting to strain"". No module numbers in narration or on-screen chips, so one take serves the 2017 and 2025 courses. Narration now 6,014 characters (headline was 6,013; scene sum before this edit 6,013); bold cues keep their order.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `doubling` (scene ends on a bare symbol): "and speed goes with the square root of V." becomes "and speed goes with the square root of V, so it climbs more slowly."

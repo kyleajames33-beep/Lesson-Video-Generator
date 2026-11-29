@@ -399,3 +399,11 @@ Counts: 6,518 characters, unchanged; about 559 s, unchanged (the notes hold was 
 Speech changes needed: none.
 
 Calls for root: none.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-1` (too -> two (number nearby); short ending): "a distance a thousand times too big." becomes "a distance a thousand times as big as the real distance."
+- `redshift` (scene ends on a symbol): "is about c times z." becomes "is about c times z, the speed of light times the redshift."
+- `limits` (scene ends on a number): "Some galaxies have z above ten." becomes "Some galaxies have z above ten, far beyond where the simple law works."

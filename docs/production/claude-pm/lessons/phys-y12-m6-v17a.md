@@ -484,3 +484,9 @@ Memory aid (framed card beside the notes, hand lettering, amber and navy as in s
 ## Revision 2a (root, 26 November 2026): brief 277 should fix
 
 Scene 11 visual: the motor ammeter readings (running and held-still starting currents) carry the screen tag "illustrative values", in the same style as the cradle sample data. No narration change. This section overrides earlier text.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-1` (too -> two (number nearby); short ending): "gives forty-eight tesla, far too big." becomes "gives forty-eight tesla, a thousand times as big as the real field."

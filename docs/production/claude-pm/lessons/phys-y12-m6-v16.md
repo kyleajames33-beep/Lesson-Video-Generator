@@ -370,3 +370,9 @@ Root edit (21 Nov 2026, Claude recording-readiness check): earlier videos are no
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S2. Scene 4 gains one clause before the torque result: "Cos is close, so the turning part of each force, opposite theta, takes sine." On screen the force on the enlarged side resolves into F cos θ (along the face, through the axle) and F sin θ (the turning part), with a recall chip. Physics: the angle between each force and its lever arm equals θ, the angle between B and the area normal (author note a), so the turning part is F sin θ. Total 6,527 characters (was 6,450). The prepared inputs in `p-y12-m6-v16/` predate this edit and must be regenerated before voicing.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `feedback-1` (scene ends on a bare number): "which gives three point nine times ten to the minus two." becomes "which gives three point nine times ten to the minus two newton metres."

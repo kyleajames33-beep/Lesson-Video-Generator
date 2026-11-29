@@ -369,3 +369,9 @@ Root edit (21 Nov 2026, Claude recording-readiness check): simulation note corre
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S6: the H1 and the learner-question line now read "Planck's constant" (was "Planck constant"), matching this design's on-screen heading and v10's chip, which turns into that heading. The route entry was changed to match. Narration unchanged.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `stopping-voltage` (scene ends on a symbol): "so e times V stop equals K max." becomes "so e times V stop equals K max, the largest kinetic energy."

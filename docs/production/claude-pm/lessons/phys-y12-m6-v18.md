@@ -351,3 +351,9 @@ Calls for root: none.
 ## Route insertion (24 Nov 2026)
 
 The investigation video `phys-y12-m6-v17a` now sits between v17 and this video (coherence audit U-S1, owner approved 24 Nov). Its final frame is v17's final stage with its own heading, so only the opening references changed: the summary line, the Boundary line, scene 1's Visual ("opens on v17a's final frame") and "Opening frame" (heading now "How can we test the motor effect and a DC motor at the bench?"). Narration unchanged: scene 1's "Here's our motor, turned by an outside drive, so it works as a generator." matches v17a's final frame. Other mentions of v17's frame in Revision notes (Decisions "Anchor", the Revision 2 "Joins" note) are history and were left as written. The prepared inputs in `p-y12-m6-v18/` must be regenerated before the build.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `split-ring` (too -> two (the next word is "two")): "the connections flip too. The two flips cancel" becomes "the connections flip as well. The two flips cancel"

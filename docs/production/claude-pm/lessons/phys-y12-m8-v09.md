@@ -391,3 +391,9 @@ Calls for root: none.
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S3: nuclear notation is relabelled from "Year 11" to the m7-v16 gloss in the entry lines, the completed-nucleus note and the double-teaching note. Elastic collisions stay Year 11. Narration unchanged.
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `two-targets` (scene ends on a pair of symbols): "over m n plus m p." becomes "over m n plus m p, and that can be solved for the neutron's mass."

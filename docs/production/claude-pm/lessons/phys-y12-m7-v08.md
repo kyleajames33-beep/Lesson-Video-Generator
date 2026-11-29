@@ -346,3 +346,9 @@ Calls for root: none.
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S2: a screen-only "Cos is close" recall chip at the E cos θ split in scene 4 (the m5-v02 aid), before cos² is built. Narration unchanged (6,283 characters).
+
+## Revision (30 November 2026, root, brief 286): pre-voicing rewording
+
+Each change avoids a recogniser trap seen in Physics P5 voicing (work/trap-scan/physics-p6-p8-2026-11-30.md). Every cue phrase is kept at the same occurrence. Meaning and teaching are unchanged or clearer.
+
+- `investigation` (scene ends on a symbol): "and its gradient is I max." becomes "and its gradient is I max, the reading when the axes are parallel."
