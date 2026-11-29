@@ -62,9 +62,9 @@ export const S01: React.FC = () => {
 };
 
 // ---------- 2. what work means: the sliding block and the angle control ----------
-const FLOOR = 720, BW = 520; // floor top, block plate width (alpha box)
+const FLOOR = 720, BW = 300; // floor top, block plate width (alpha box of the painted box plate, 984 x 450 in 1200 x 1000)
 const blockGeom = (f: number) => {
-	const s = BW / 1311, h = 148 * s;
+	const s = BW / 984, h = 450 * s;
 	const x = 150 + 0.55 * f; // slides steadily to the right
 	return {s, h, x, cx: x + BW / 2, cy: FLOOR - h / 2, top: FLOOR - h};
 };
@@ -86,7 +86,7 @@ export const S02: React.FC = () => {
 			<FrameSvg>
 				<line x1={96} x2={1180} y1={FLOOR} y2={FLOOR} stroke={INK} strokeWidth={6} />
 				{Array.from({length: 36}, (_, i) => <line key={i} x1={110 + i * 30} y1={FLOOR + 4} x2={95 + i * 30} y2={FLOOR + 22} stroke={INK} strokeWidth={2.5} />)}
-				<image href={staticFile(BLOCK_SRC)} x={b.x - 145 * b.s} y={b.top - 426 * b.s} width={1600 * b.s} height={1000 * b.s} />
+				<image href={staticFile(BLOCK_SRC)} x={b.x - 108 * b.s} y={b.top - 275 * b.s} width={1200 * b.s} height={1000 * b.s} />
 				<VecArrow x={b.x} y={FLOOR + 70} dx={300} dy={0} color={VEL.stroke} width={8} head={24} at={pushes} />
 				{showF > 0 ? <g opacity={showF}>
 					<line x1={tail[0]} y1={tail[1]} x2={tail[0] + 150} y2={tail[1]} stroke={INK} strokeWidth={2.5} strokeDasharray="8 7" />

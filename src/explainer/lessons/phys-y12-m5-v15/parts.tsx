@@ -17,7 +17,7 @@ export const AMBER = ROLE.w, VEL = ROLE.x, ACC = ROLE.a, NAVY = ROLE.given;
 /** Kinetic energy orange, potential energy violet, total navy (colour key, Revision 2). */
 export const KC = ROLE.v, UC = TONES.violet, EC = ROLE.given;
 export const CAR_TOP_SRC = 'assets/physics/phys-y11-car-top-v1.png';
-export const BLOCK_SRC = 'assets/physics/phys-y11-wooden-block-v1.png';
+export const BLOCK_SRC = 'assets/physics/phys-y11-box-v1.png'; // painted box, native aspect (the wooden-block plate is a 9:1 beam and read as a plank)
 
 export const card: React.CSSProperties = {background: CARD, borderRadius: 18, boxShadow: CARD_SHADOW, padding: '12px 24px 16px'};
 export const Title: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = INK_SOFT}) => <div style={{...DISPLAY(TYPE.label, color, 800), textTransform: 'uppercase', letterSpacing: 1.5}}>{children}</div>;
