@@ -108,7 +108,7 @@ Visual: clear change to full-width signed-sum working (new set-up); the seesaw s
 Visual: on "g cancels" the two g's in the equation strike through together; "30 × 1.2 = 25r". On "metres" "r = 36 ÷ 25 = 1.44 m" (framed); the seesaw returns large and becomes a live control (simulation; see Decisions): the right weight arrow slides from 0.6 m out to 1.5 m and back to 1.44 m while the readout panel updates every frame (52 px): "r", "anticlockwise τ", "clockwise τ", "net τ", and the orange bar on the balance scale grows to equal the blue bar; the bracket fills "1.44 m" and the scale reads "net torque = 0". An ink scribble ring circles "net τ = 0". On "Check" a bracket along the right half "1.50 m" with a tick "1.44 m < 1.50 m". On "distance" a chip "30 kg × 1.2 m = 36 = 25 kg × 1.44 m", with an ink hand tag "less force, more distance" and an ink pen arrow from the 25 kg arrow out to the seat.
 
 ### 7. torque balance is not force balance
-> But balanced torques aren't the whole story. The torque equation says nothing about the support. For the seesaw not to fall, the upward support must also equal the total weight: both children, plus the seesaw itself. We weren't told the seesaw's mass, so we can't find that force from these **numbers**. And the two conditions really are separate. Push up on one end and down on the other with equal forces. The net force is zero, yet the seesaw starts to **turn**. Complete balance needs zero net force and zero net **torque**.
+> But balanced torques aren't the whole story. The torque equation says nothing about the support. For the seesaw not to fall, the upward support must also equal the total weight: both children, plus the seesaw itself. We aren't given the seesaw's mass, so we can't find that force from these **numbers**. And the two conditions really are separate. Push up on one end and down on the other with equal forces. The net force is zero, yet the seesaw starts to **turn** on its pivot. Complete balance needs zero net force and zero net **torque**.
 
 Visual: clear change to a two-conditions stage (new set-up): the seesaw large on the left, two empty boxes "ΣF = ?" and "Στ = ?" on the right. On "the support" the teal support arrow returns at the pivot with "?"; on "total weight" three amber arrows (both children and the seesaw) collect beside it with a chip "support = 30g + 25g + seesaw's weight". On "numbers" "seesaw's mass: not given" and the "?" stays (tag "can't calculate"). On "Push up on one end" the weights fade and two equal amber arrows appear: up at the left end, down at the right end; a chip "ΣF = 0"; on "turn" both get orange curved arrows (clockwise) and a large orange turning-tendency arrow draws over the pivot (the plate tilts only if the two-layer seesaw has arrived; Decisions, Seesaw tilts), chip "Στ ≠ 0" and a screen-only tag "a couple"; a red hand tag "ΣF = 0, still turns". On "torque" two boxed conditions write: "ΣF = 0 (no change in motion along a line)" and "Στ = 0 (no change in rotation)", under the title "complete (static) equilibrium", framed, with a teal hand tag "two separate checks".
 
@@ -366,3 +366,14 @@ In four Google takes the voice repeated "uniform" at the end of the second-to-la
 - New: "...and the seesaw's own weight. The seesaw is uniform, so its weight acts at its centre."
 
 The science is unchanged, and so are the build's cue phrases ("own weight", "Both lines", "torque"). This section overrides earlier text.
+
+## Revision (29 November 2026, root, brief 284): voicing rewording
+
+torque-not-force: Google inserted a word after the final "turn" in both takes, and the recogniser heard "weren't" as "won't".
+
+- Old: "We weren't told the seesaw's mass"
+- New: "We aren't given the seesaw's mass"
+- Old: "yet the seesaw starts to turn."
+- New: "yet the seesaw starts to turn on its pivot."
+
+The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.

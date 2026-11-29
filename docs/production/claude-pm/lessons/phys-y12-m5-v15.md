@@ -152,7 +152,7 @@ Visual: `QuestionCard` arrives with its full text and diagram in one move (quest
 Upgrade (Revision 3): The vertical-circle diagram is the card's picture and is on screen from the first frame. The stone is a plain exam-style dot tagged "stone"; it is drawn only at the top, with no speed at the bottom.
 
 ### 14. feedback 2 (brief)
-> From the top to the bottom, the stone drops two radii, one point zero metre. So v squared at the bottom is nine, plus two times nine point eight times one point zero, which is twenty-eight point six, and v is about five point three five metres per **second**. Gravity has a part along the path, so it does work and the speed changes. That's why the motion isn't **uniform**. The slip is saying the speed stays at three point zero, because the tension does no work. Gravity still **does**.
+> From the top to the bottom, the stone drops two radii, one point zero metres. So v squared at the bottom is nine, plus two times nine point eight times one point zero, which is twenty-eight point six, and v is about five point three five metres per **second**. Gravity has a part along the path, so it does work and the speed changes. That's why the motion isn't **uniform**. The slip is saying the speed stays at three point zero, because the tension does no work. Gravity still **does**.
 
 Visual: card shrinks to the top; "vertical circle", "at the top" and "Air resistance is negligible" underline. On "second" "h = 2r = 1.0 m; v² = 3.0² + 2 × 9.8 × 1.0 = 28.6; v = 5.35 m s⁻¹". On "uniform" "(b) the weight has a component along the path (except at the top and bottom), so gravity does work and the speed changes". On "does" a chip "v = 3.0 m s⁻¹ (tension does no work)" fades in and is crossed (caption "gravity does work"). "v = 5.35 m s⁻¹" sits in a dark-ink framed box (52 px). Hold about 1 second.
 
@@ -364,3 +364,12 @@ Counts: 5,683 characters, unchanged; about 505 s (it was about 510 s; the notes 
 Speech changes needed: none.
 
 Calls for root: none.
+
+## Revision (29 November 2026, root, brief 284): voicing rewording
+
+feedback-2: the recogniser heard "metre" as "metres" in both takes; "one point zero metres" is the usual spoken form.
+
+- Old: "two radii, one point zero metre."
+- New: "two radii, one point zero metres."
+
+The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.

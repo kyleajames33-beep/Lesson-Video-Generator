@@ -1,5 +1,7 @@
 # International reuse plan: IB, A-level and AP sciences (28 November 2026)
 
+> **Update, 29 November 2026:** the owner listened to the Kokoro pilot (brief 281) and rejected it. Every "Kokoro" voice reference below is now open: the international voice route needs a new owner decision.
+
 Status: planning only. Nothing here is approved for build, voice or render. HSC stays the priority.
 
 Author: Claude (planning agent). Inputs read: the lesson designs in `docs/production/claude-pm/lessons/`, the built lessons in `src/explainer/lessons/`, `src/explainer/sims/README.md`, `docs/production/bunny/ledger.csv`, `docs/production/claude-pm/coverage-ledger.md` and `C:\Users\kygs\IB-Science\CLAUDE.md`.

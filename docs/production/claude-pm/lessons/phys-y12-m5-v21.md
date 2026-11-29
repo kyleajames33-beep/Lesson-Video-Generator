@@ -106,7 +106,7 @@ Visual: clear change to the work-area builder (kit gap 6): the vertical axis (32
 Visual: camera pull back along the r axis to 10R and beyond (the axis compresses). The live end-radius control starts (see "Simulation"): the right edge of the area drags outwards with readouts (52 px) navy "r_end", amber "work so far" and "fraction of GMm/R", while an area-fraction bar at the right fills; on "total" "2R: ½ (3.14 × 10¹⁰ J)", then "3R: ⅔ (4.19 × 10¹⁰ J)", "10R: 9/10 (5.65 × 10¹⁰ J)", each with a marker on the r axis, against a dashed line "total = GMm/R". On "from" the dashed line labels "GMm/R = 6.28 × 10¹⁰ J (1000 kg from the surface)" in a dark-ink frame (52 px), and the bar creeps towards it without passing it; the r axis runs off to "∞". Hand tags: navy "keeps going", amber "never passes the line", and an amber pen ring round the dashed total line.
 
 ### 5. zero at infinity, negative everywhere else
-> That's why we put the zero of gravitational potential energy at infinity. Out there, two masses no longer pull on each other, and that's true for every pair of masses in the universe. Now run the climb backwards. As an object falls in from infinity, gravity does work on it, so its potential energy drops below zero. At distance r, it has dropped by big G M m over r. So U equals minus big G M m over **r**.
+> That's why we put the zero of gravitational potential energy at infinity. Out there, two masses no longer pull on each other, and that's true for every pair of masses in the universe. Now run the climb backwards. As an object falls in from infinity, gravity does work on it, so its potential energy drops below zero. At distance r, the energy has dropped by big G M m over r. So U equals minus big G M m over **r**, which is below zero at every distance.
 
 Visual: clear change to the energy well graph (kit gap 6): a horizontal zero line at the top labelled "U = 0 at infinity (no interaction)" (36 px), the r axis along it running to "∞" at the right. A satellite marker starts at the far right on the zero line. As "falls in" is spoken it slides left along a curve that drops below the zero line, a violet bar beneath it growing downward, with live readouts (52 px) navy "r" and violet "U" (10R: −6.28 × 10⁹ J; geostationary radius: −9.46 × 10⁹ J; 2R: −3.14 × 10¹⁰ J; R: −6.28 × 10¹⁰ J) and the tag "drop = GMm/r". On "r" the curve completes from R outwards and the equation strip writes "U = −GMm/r" in a violet dark-ink frame (60 px); a tag "r from Earth's centre; outside Earth". Hand tags: grey "no pull out here", violet "drops below zero", and a violet pen ring round the minus sign.
 
@@ -362,3 +362,12 @@ Counts: 5,783 characters, unchanged; about 513 s (it was about 518 s; the notes 
 Speech changes needed: none.
 
 Calls for root: none.
+
+## Revision (29 November 2026, root, brief 284): voicing rewording
+
+zero-at-infinity: "it has" was heard as "it is", and Google added a word after the final "r". The scene now ends on a word, not a single letter.
+
+- Old: "At distance r, it has dropped by big G M m over r. So U equals minus big G M m over r."
+- New: "At distance r, the energy has dropped by big G M m over r. So U equals minus big G M m over r, which is below zero at every distance."
+
+The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.

@@ -115,7 +115,7 @@ Visual: camera push to a close-up of the inward leg (a new set-up: the planet la
 Visual: camera push to the two ends of the ellipse. A thin triangle at perihelion (base v t along the path, height r) and one at aphelion, both shaded pale amber, labelled "area ≈ ½ r v t" (36 px). On "points" `AlignedAlgebra` (52 px): "½ r_p v_p t = ½ r_a v_a t", "r_p v_p = r_a v_a", "v_p / v_a = r_a / r_p" in a dark-ink frame. Then a clear change to a near-circular Earth orbit (e = 0.017, true shape) with the Earth plate: "January: 147.1 × 10⁶ km", "July: 152.1 × 10⁶ km". On "faster" "v_p / v_a = 152.1 / 147.1 = 1.034" in a dark-ink frame (52 px); a grey source chip "NASA: 30.29 and 29.29 km s⁻¹ (ratio 1.034)". Hand tags: navy "short r, long base", teal "about 3 % faster", and a navy pen ring round "r_p v_p = r_a v_a".
 
 ### 7. law 3: size and period
-> Kepler's third law links the size of an orbit to its period. T squared is proportional to a cubed. For circles, we've already derived it from gravity: r cubed over T squared equals big G M over four pi squared. Newton showed the same holds for an ellipse, with the semi-major axis a in place of **r**. Measure a in astronomical units, Earth's average distance from the Sun, and T in years. Earth gives one and one. Mars has an a of one point five two four, and a period of one point eight eight one years. Cube one, square the other, and both come to three point five **four**.
+> Kepler's third law links the size of an orbit to its period. T squared is proportional to a cubed. For circles, we've already derived it from gravity: r cubed over T squared equals big G M over four pi squared. Newton showed the same holds for an ellipse, with the semi-major axis a in place of **r**. Measure a in astronomical units, Earth's average distance from the Sun, and T in years. Earth gives one and one. Mars has an a of one point five two four, and a period of one point eight eight one years. Cube one point five two four, square one point eight eight one, and both come to three point five **four**.
 
 Visual: clear change to a two-orbit diagram (the Earth and Mars plates on their near-circular orbits around the Sun plate, true shapes), each planet with a live lap counter (Earth about 1.88 laps for each Mars lap). The right column (44 px): "r³/T² = GM/4π² (circles, from gravity)"; on "r" the r is replaced by a: "a³/T² = GM/4π²", tag "same constant for everything orbiting the Sun". A table writes (36 px): "Earth: a = 1 AU, T = 1 yr: a³ = 1, T² = 1"; "Mars: a = 1.524 AU, T = 1.881 yr"; on "four" "a³ = 3.54, T² = 3.54" in a dark-ink frame (52 px); source chip "NASA Mars Fact Sheet". The "Law 3" slot fills: "size: T² ∝ a³, one constant per central body". Hand tags: navy "a in place of r", grey "AU and years", and a navy pen ring round the two matching 3.54s.
 
@@ -358,3 +358,12 @@ Counts: 5,664 characters, unchanged; about 504 s (it was about 509 s; the notes 
 Speech changes needed: none.
 
 Calls for root: none.
+
+## Revision (29 November 2026, root, brief 284): voicing rewording
+
+law-3: "square the other" was dropped in one take and "cube" misheard in the other. Naming the two Mars values is also clearer for students.
+
+- Old: "Cube one, square the other, and both"
+- New: "Cube one point five two four, square one point eight eight one, and both"
+
+The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.

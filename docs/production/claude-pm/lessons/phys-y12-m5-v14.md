@@ -124,7 +124,7 @@ Visual: clear change to the three-state panels (reconfigured `m5-banked-friction
 Visual: the right panel lights ("faster: 18 m s⁻¹"). On "more inward force than the bank alone gives" the dashed "mv²/r needed" outline is longer than the teal part. On "slide up the slope" a red dashed arrow up the slope, "would slip up (outwards)". On "slope" an amber arrow "f" down the slope; on "Its horizontal part points inwards" a dashed teal component of f towards the centre; on "round" the two teal parts (from N and f) join end to end and match the "mv²/r needed" outline. Hand tags: teal "bank gives too little", amber "f down", and a teal pen ring round the joined parts.
 
 ### 9. separate steady trips
-> These are three separate trips round the bend, each at its own steady speed. They're not one car speeding up. And close to the design speed, the friction needed is small, which is the whole point of banking. The angle is chosen so that most traffic needs only a little **grip**. Too steep, and slow traffic would tend to slide down. Too gentle, and fast traffic would lean on friction again.
+> These are three separate trips around the bend, each at its own steady speed. They're not one car speeding up. And close to the design speed, the friction needed is small, which is the whole point of banking. The angle is chosen so that most traffic needs only a little **grip**. Too steep, and slow traffic would tend to slide down. Too gentle, and fast traffic would lean on friction again.
 
 Visual: all three panels lit, each tagged "steady speed" with its own value; the middle one "f = 0". On "not one car speeding up" a faint arrow linking the panels left to right is crossed (caption "three separate steady states"). On "close to the design speed" clear change to the graph stage (Revision 2; the panels shrink to a strip at the top): the size of the friction needed (magnitude, never negative) against speed from 6 to 20 m s⁻¹. The banked-road curve (amber) falls to zero at 12.9 m s⁻¹ and rises again, with direction labels on its two branches, "up the slope" (left) and "down the slope" (right); a navy dashed curve shows a flat road's mv²/r. The two curves cross at 9.1 m s⁻¹; only to the right of that crossing does the bank need less grip than a flat road, and that region is lightly shaded. A tracking dot jumps between the three panel speeds with readouts (see "Simulation": 8 m s⁻¹, 1506 N up, flat 960 N; 12.9 m s⁻¹, 0, flat 2500 N; 18 m s⁻¹, 2309 N down, flat 4860 N), each stop tagged "separate steady trip". On "grip" the region near 12.9 m s⁻¹ glows with the tag "little friction needed". On "slow traffic would tend to slide down" the hand tag red "very slow: the bank can need more" points at the left end.
 
@@ -371,3 +371,12 @@ Calls for root: (1) The slip arrows stay red as a subject colour; R1's slate is 
 ## Coherence audit fix (24 Nov 2026)
 
 From `../checks/phys-y12-coherence-audit-2026-11-23.md` U-S2: a screen-only "Cos is close" recall chip at the N cos θ / N sin θ split in scene 2 (the m5-v02 aid). Narration unchanged (5,609 characters).
+
+## Revision (29 November 2026, root, brief 284): voicing rewording
+
+steady-trips: the recogniser heard "round" as "around" in both takes.
+
+- Old: "three separate trips round the bend"
+- New: "three separate trips around the bend"
+
+The science is unchanged. Every build cue phrase is kept. This section overrides earlier text.
