@@ -93,7 +93,7 @@ Visual: on "top of the mast" a navy pivot dot pulses at the mast top. On "thirty
 Visual: camera push to the balance scale (new set-up; the crane shrinks to a thumbnail), with the steady-turning inset large beside it. On "rotational equilibrium" a chip "rotational equilibrium: net torque = 0, rotation unchanged". On "stays still" the crane holds still; on "steadily" a small inset shows the crane in top view turning at a steady rate (a clock readout and equal angle steps). On "give them signs" a sign key writes: blue curved arrow "anticlockwise: +", orange curved arrow "clockwise: −". On "zero" an equation strip "Στ = 0" (boxed). On "torques" a second line "Σ clockwise τ = Σ anticlockwise τ" and the balance scale's two bars pulse; ink hand tag "still stays still, steady stays steady" by the inset.
 
 ### 4. a seesaw: choose the pivot
-> Let's use that on a seesaw. A uniform seesaw, three metres long, is pivoted at its centre. A thirty kilogram child sits one point two metres to the left of the pivot. Where must a twenty-five kilogram child sit on the right to balance **it**? First, choose the point to take torques about: the pivot. Two forces act right at that point: the support pushing up, and the seesaw's own weight, which acts at its centre because it's uniform. Both lines of action pass through the pivot, so neither makes any **torque**.
+> Let's use that on a seesaw. A uniform seesaw, three metres long, is pivoted at its centre. A thirty kilogram child sits one point two metres to the left of the pivot. Where must a twenty-five kilogram child sit on the right to balance **it**? First, choose the point to take torques about: the pivot. Two forces act right at that point: the support pushing up, and the seesaw's own weight. The seesaw is uniform, so its weight acts at its centre. Both lines of action pass through the pivot, so neither makes any **torque**.
 
 Visual: board changes (camera change) to the seesaw plate (`y12p-seesaw-v1.png`, delivered in brief 187; about 1,100 px wide, uniform scale, so 1 m is about 367 px) level on its central pivot, empty. Task strip: "Where must the 25 kg child sit to balance it?" Givens in navy: "uniform seesaw, 3.0 m, pivot at centre", "30 kg child, 1.2 m left of pivot", "25 kg child, distance r right of pivot". On "thirty kilogram child" an amber arrow draws down from the left seat point, tag "30 kg child: W = 30g", and a navy bracket "1.2 m" from the pivot; on "twenty-five kilogram child" an amber arrow "25 kg child: W = 25g" on the right with a bracket "r = ?". On "it" the sign key from scene 3 sits small at the top right. On "support pushing up" a teal arrow up at the pivot "support"; on "own weight" an amber arrow down at the centre "seesaw's weight (uniform: acts at the centre)". On "torque" both arrows' dashed lines of action pass through the pivot dot and tags write "τ = 0 about the pivot" on each, with a navy pen ring round the pivot dot and an ink hand tag "through the pivot: no torque".
 
@@ -356,3 +356,13 @@ Counts: 5,657 characters, unchanged; about 500 s (it was about 505 s; the notes 
 Speech changes needed: none.
 
 Calls for root: none.
+
+
+## Revision 3b (root, 29 November 2026): seesaw-pivot wording for voicing
+
+In four Google takes the voice repeated "uniform" at the end of the second-to-last sentence. That sentence is reworded so "uniform" is no longer the last word before "Both lines":
+
+- Old: "...and the seesaw's own weight, which acts at its centre because it's uniform."
+- New: "...and the seesaw's own weight. The seesaw is uniform, so its weight acts at its centre."
+
+The science is unchanged, and so are the build's cue phrases ("own weight", "Both lines", "torque"). This section overrides earlier text.
