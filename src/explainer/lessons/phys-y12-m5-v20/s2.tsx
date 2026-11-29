@@ -169,7 +169,7 @@ const HalleyTop: React.FC<{axisAt: number; halfAt: number; pulse?: number}> = ({
 };
 export const S08: React.FC = () => {
 	const id = 'worked-halley';
-	const now = cue(id, 'Now Halley'), closest = cue(id, 'closest distance'), furthest = cue(id, 'furthest is'), axis = cue(id, 'long axis runs'), halfS = cue(id, 'half their sum'), seventeen = cue(id, 'about seventeen'), withT = cue(id, 'With T squared'), seventy = cue(id, 'seventy-six years'), matches = cue(id, 'That matches'), real = cue(id, 'real return'), notice = cue(id, 'Notice we');
+	const now = cue(id, 'Now Halley'), closest = cue(id, 'closest distance'), furthest = cue(id, 'furthest is'), axis = cue(id, 'long axis runs'), halfS = cue(id, 'half their sum'), seventeen = cue(id, 'about seventeen'), withT = cue(id, 'With T squared'), seventy = cue(id, 'seventy-six years'), matches = cue(id, 'That matches'), real = cue(id, 'really comes back'), notice = cue(id, 'Notice we');
 	const per = toV(HW, HALLEY.rp, 0), aph = toV(HW, -HALLEY.ra, 0);
 	return (
 		<>

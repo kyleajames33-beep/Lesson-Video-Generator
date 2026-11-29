@@ -78,7 +78,7 @@ export const S12: React.FC = () => {
 export const S14: React.FC = () => {
 	const id = 'feedback-2';
 	const f = useCurrentFrame();
-	const matches = cue(id, 'Its period matches'), but = cue(id, 'But its'), swings = cue(id, 'swings north'), lose = cue(id, 'fixed dish would'), slip = cue(id, 'The slip'), enough = cue(id, 'is enough'), missing = cue(id, 'equatorial plane is');
+	const matches = cue(id, 'Its period matches'), but = cue(id, 'But its'), swings = cue(id, 'swings north'), lose = cue(id, "can't move would"), slip = cue(id, 'The slip'), enough = cue(id, 'is enough'), missing = cue(id, 'equatorial plane is');
 	const u = 0.9 + (2 * Math.PI * Math.max(0, f - but)) / 300;
 	return (
 		<>

@@ -34,7 +34,7 @@ const Shrunk: React.FC<{children: React.ReactNode; givens: React.ReactNode; gy: 
 // ---------- 13. feedback 1 ----------
 export const S13: React.FC = () => {
 	const id = 'feedback-1';
-	const start = cue(id, 'At the design speed'), five = cue(id, 'tan five'), sec = cue(id, 'eleven point three four'), hour = cue(id, 'forty point eight'), radians = cue(id, 'calculator in radians'), root = cue(id, 'take its square root');
+	const start = cue(id, 'At the design speed'), five = cue(id, 'tangent of five degrees'), sec = cue(id, 'eleven point three four'), hour = cue(id, 'forty point eight'), radians = cue(id, 'calculator in radians'), root = cue(id, 'square root of a negative');
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
