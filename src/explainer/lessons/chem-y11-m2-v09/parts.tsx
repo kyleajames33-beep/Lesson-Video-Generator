@@ -8,7 +8,7 @@
 // - the results table (time, mass, mass lost; rows written as readings tick, the live row lit);
 // - the comparison bars (predicted gold dashed, measured teal, the amber gap);
 // - the time scrubber, the small mass-time graph, a mini beam icon and a blinking cursor.
-import React from 'react';
+import React, {useId} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Boundary, Wisps} from '../chem-y11-m2-v01/parts';
 import {CAxes, CPts, CSeg, gx, gy} from '../chem-m8-c04/parts';
@@ -60,6 +60,64 @@ export const RigView: React.FC<{r: Rig; text: string; s: FS; o?: number; flaskO?
 		<FlaskStates fx={r.fx} fy={r.fy} fh={r.fh} s={s} o={flaskO} />
 	</g>
 ));
+// ---------- the plug taken out (open neck) ----------
+/** Glass colour across the painted neck (native x 443 to 656), sampled from the plates' row y 562 to 568, so the coded
+ *  neck joins the painted flask without a seam. */
+const NECK_GRAD: [number, string][] = [[443, '#776e5e'], [449, '#f3f0e9'], [455, '#968774'], [461, '#c7bcb2'], [467, '#cdd0d5'], [473, '#ced1d4'], [479, '#dddee1'], [485, '#f8f2ed'], [491, '#f5efe8'], [497, '#f5f1ec'], [503, '#e7e7e7'], [509, '#e2e3e6'], [521, '#dee0e3'], [539, '#e4e5e7'], [557, '#e0e2e5'], [575, '#dee0e3'], [593, '#dadbdd'], [599, '#f6f0ea'], [605, '#f7f2ec'], [611, '#efe8e1'], [617, '#d4d7db'], [623, '#c8cbcf'], [629, '#d4d6d9'], [635, '#bfc3c5'], [641, '#7b7872'], [647, '#605443'], [653, '#715e50']];
+/** Native neck geometry: glass from x 443 to 656, lip at y 374, plates clipped below y 560 (the plug ends at 545). */
+const NK = {x0: 443, x1: 656, lip: 374, cut: 560};
+/** Cotton wool plug blobs in native units about (0, 0): a puff above the rim and a narrower part that sits in the neck. */
+const PLUG_BLOBS: [number, number, number][] = (() => {
+	const b: [number, number, number][] = [];
+	for (let i = 0; i < 18; i++) b.push([((((i * 37) % 23) / 22) - 0.5) * 200, -150 + (((i * 53) % 19) / 18) * 100, 30 + ((i * 7) % 11)]);
+	for (let i = 0; i < 20; i++) b.push([((((i * 41) % 21) / 20) - 0.5) * 120, -40 + (((i * 29) % 17) / 16) * 150, 26 + ((i * 5) % 9)]);
+	return b;
+})();
+/** A coded cotton wool plug, native units, centred at (cx, cy) (the plate's plug sits at about (553, 400)). */
+export const PlugBlob: React.FC<{cx: number; cy: number; rot?: number}> = ({cx, cy, rot = 0}) => (
+	<g transform={`translate(${cx},${cy}) rotate(${rot})`}>
+		{PLUG_BLOBS.map(([bx, by, br], i) => <circle key={'o' + i} cx={bx} cy={by} r={br + 4} fill="#a49e92" />)}
+		{PLUG_BLOBS.map(([bx, by, br], i) => <circle key={i} cx={bx} cy={by} r={br} fill="#fbfaf6" />)}
+		{PLUG_BLOBS.map(([bx, by, br], i) => <path key={'s' + i} d={`M${bx - br * 0.6},${by} q${br * 0.6},${-br * 0.5} ${br * 1.2},0`} fill="none" stroke="#d9d4c9" strokeWidth={3} />)}
+	</g>
+);
+/** Plug position for out = 0 (in the neck) to 1 (lifted clear and held aside, up and to one side: dir -1 left, 1 right). */
+export const plugPos = (out: number, dir = -1, dist = 330, rest?: [number, number]): [number, number, number] => {
+	const u = smooth(clamp01(out));
+	const up = clamp01(u / 0.55), side = clamp01((u - 0.45) / 0.55);
+	// with a rest point (native units), the plug lifts clear of the neck, then is set down there (e.g. beside the flask)
+	if (rest) return [lerp(553, rest[0], smooth(side)), lerp(400 - 330 * smooth(up), rest[1], smooth(side)), 0];
+	return [553 + dir * dist * smooth(side), 400 - 330 * smooth(up) + 90 * smooth(side), dir * 18 * smooth(side)];
+};
+/** The plugged flask with its plug taken out by code: while `out` > 0 the painted plug is clipped away (plates kept
+ *  at uniform scale, only cropped above native y 560), a coded open neck and lip are drawn in its place, and a coded
+ *  plug lifts out and is held aside (out 1); `out` back to 0 puts it back in the neck. */
+export const OpenFlask: React.FC<{fx: number; fy: number; fh: number; s: FS; out: number; o?: number; dir?: number; dist?: number; rest?: [number, number]}> = ({fx, fy, fh, s, out, o = 1, dir = -1, dist = 330, rest}) => {
+	const id = 'nk' + useId().replace(/[^a-zA-Z0-9]/g, '');
+	if (o <= 0.005) return null;
+	if (out <= 0.002) return <FlaskStates fx={fx} fy={fy} fh={fh} s={s} o={o} />;
+	const kf = fh / FL_START.box[3];
+	const [px, py, pr] = plugPos(out, dir, dist, rest);
+	const T = `translate(${fx},${fy}) scale(${kf}) translate(${-FL_START.box[0]},${-FL_START.box[1]})`;
+	return (
+		<g opacity={o}>
+			<defs>
+				<clipPath id={id + 'c'}><rect x={fx - 400} y={fy + (NK.cut - FL_START.box[1]) * kf} width={fh * 2} height={fh * 2} /></clipPath>
+				<linearGradient id={id + 'g'} gradientUnits="userSpaceOnUse" x1={NK.x0} x2={NK.x1} y1={0} y2={0}>
+					{NECK_GRAD.map(([x, c]) => <stop key={x} offset={(x - NK.x0) / (NK.x1 - NK.x0)} stopColor={c} />)}
+				</linearGradient>
+			</defs>
+			<g clipPath={`url(#${id}c)`}><FlaskStates fx={fx} fy={fy} fh={fh} s={s} /></g>
+			<g transform={T}>
+				{/* the open neck: glass from the lip down to the painted shoulder */}
+				<rect x={NK.x0} y={NK.lip} width={NK.x1 - NK.x0} height={NK.cut - NK.lip + 2} fill={`url(#${id}g)`} />
+				<ellipse cx={(NK.x0 + NK.x1) / 2} cy={NK.lip} rx={127} ry={17} fill="#ece6dc" stroke="#5b5248" strokeWidth={5} />
+				<ellipse cx={(NK.x0 + NK.x1) / 2} cy={NK.lip - 2} rx={98} ry={10} fill="#c9cdd2" stroke="#7b7872" strokeWidth={3} />
+				<PlugBlob cx={px} cy={py} rot={pr} />
+			</g>
+		</g>
+	);
+};
 /** Screen box round the flask (and its pan foot), padded; for the system boundary. */
 export const flaskBox = (r: {F: (u: number, v: number) => [number, number]}, pad = 26) => {
 	const [x0, y0] = r.F(FL_START.box[0], FL_START.box[1]);
@@ -143,14 +201,17 @@ export const ResultsTable: React.FC<{x: number; y: number; rows: TRow[]; colW?: 
 	const W = colW[0] + colW[1] + colW[2];
 	const hh = head ? rh + 6 : 0;
 	const cx = [x + colW[0] / 2, x + colW[0] + colW[1] / 2, x + colW[0] + colW[1] + colW[2] / 2];
+	// header size: 32 px unless a heading would overrun its column, then shrunk to fit (never below 22 px)
+	const HEADS = ['time (s)', 'mass (g)', 'mass lost (g)'];
+	const hs = Math.max(22, Math.min(32, ...HEADS.map((t, i) => Math.floor(((colW[i] - 14) / textW(t, 32)) * 32))));
 	return (
 		<g opacity={v}>
 			<rect x={x} y={y} width={W} height={hh + rh * rows.length + 8} rx={14} fill={PAPER} stroke={INK} strokeWidth={3.5} />
 			{head ? <>
 				<rect x={x} y={y} width={W} height={hh} rx={14} fill="#eef2fa" />
-				<Sx x={cx[0]} y={y + rh * 0.7} text="time (s)" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
-				<Sx x={cx[1]} y={y + rh * 0.7} text="mass (g)" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
-				<Sx x={cx[2]} y={y + rh * 0.7} text="mass lost (g)" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+				<Sx x={cx[0]} y={y + rh * 0.7} text="time (s)" size={hs} color={INK} anchor="middle" weight={800} at={-1000} />
+				<Sx x={cx[1]} y={y + rh * 0.7} text="mass (g)" size={hs} color={INK} anchor="middle" weight={800} at={-1000} />
+				<Sx x={cx[2]} y={y + rh * 0.7} text="mass lost (g)" size={hs} color={INK} anchor="middle" weight={800} at={-1000} />
 				<line x1={x} x2={x + W} y1={y + hh} y2={y + hh} stroke={INK} strokeWidth={3} />
 			</> : null}
 			<line x1={x + colW[0]} x2={x + colW[0]} y1={y + 6} y2={y + hh + rh * rows.length} stroke={INK} strokeWidth={2} />

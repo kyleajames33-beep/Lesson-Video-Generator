@@ -46,9 +46,11 @@ export const SceneFeedback1: React.FC = () => (
 	<SVG>
 		<Write x={96} y={150} text="Your turn" at={-1000} size={60} color={INK} />
 		<Givens segs={[{t: '3.70 g CaCl_2   |   made up to 250.0 mL   |   Ca = 40.08, Cl = 35.45'}]} />
-		<PB p={VFLASK} cx={1620} bottom={720} h={420} />
-		<Sx x={1620} y={770} text="made up to 250.0 mL" size={32} color={VOL_T} anchor="middle" weight={800} at={-1000} />
-		<PB p={CACL2} cx={1620} bottom={900} h={110} />
+		{/* the sample and the flask it is made up in, larger, each labelled with its given */}
+		<PB p={VFLASK} cx={1650} bottom={800} h={520} />
+		<Sx x={1650} y={850} text="made up to 250.0 mL" size={32} color={VOL_T} anchor="middle" weight={800} at={-1000} />
+		<PB p={CACL2} cx={1300} bottom={770} h={150} />
+		<Sx x={1300} y={820} text="3.70 g CaCl_2" size={32} color={AMB_T} anchor="middle" weight={800} at={-1000} />
 		<EqStrip x={1140} y={470} segs={C_EQ} size={56} anchor="middle" />
 		<Rich x={96} y={350} segs={[{t: 'MM(CaCl_2) = 40.08 + 2(35.45) = 110.98 g mol^{−1}'}]} size={44} at={K11.mm} />
 		<Rich x={96} y={440} segs={[{t: 'n = 3.70 ÷ 110.98 = '}, {t: '0.03334 mol', c: MOL_T}]} size={44} at={K11.thats} />

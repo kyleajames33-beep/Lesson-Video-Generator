@@ -11,8 +11,8 @@ import {R09} from '../chem-y11-m2-v09/final';
 import {BEAKER, BK_CLEAR, FLASK, K, SAMPLE, WIN, dur, hold, pw} from './common';
 import {CHIPS10, WS7Rest} from './opening';
 import {
-	AMB_T, C_EQ, CONC_S, CONC_T, Chip, Countdown, EqStrip, Fade, FlaskStates, Framed, GAS_T, GivensCard, INK, LitreBar, Line, MOL_T, PAPER, PB, PenArrow, PenRing, Pipette,
-	RED_T, Readout, Rich, RigView, Sx, SVG, TEAL_S, Tag, TickMark, Unit, VOL_T, Window, Write, clamp01, flaskGeo, kf, lerp, prog, smooth,
+	AMB_T, C_EQ, CONC_S, CONC_T, Chip, Countdown, EqStrip, Fade, FlaskStates, Framed, GAS_T, GivensCard, INK, LitreBar, Line, MOL_T, OpenFlask, PAPER, PIP_MARK, PB, PenArrow, PenRing, Pipette,
+	RED_T, Readout, Rich, RigView, Sx, SVG, TEAL_S, Tag, TickMark, Unit, VOL_T, Window, Write, clamp01, flaskGeo, kf, textW, lerp, prog, smooth,
 } from './parts';
 import type {Seg} from './parts';
 
@@ -187,10 +187,11 @@ export const SceneLitres: React.FC = () => {
 			<rect x={96} y={326} width={1728} height={64} rx={14} fill={PAPER} stroke="rgba(60,45,20,0.3)" strokeWidth={3} />
 			<Rich x={120} y={370} segs={[{t: 'Task: ', c: AMB_T}, {t: 'Find the concentration of CaCl_2 in each container'}]} size={36} />
 			<GivensCard x={96} y={420} w={590} lines={[[{t: 'flask: n = 0.0200 mol, V = 50.0 mL'}], [{t: 'beaker: n = 0.100 mol, V = 500 mL'}]]} size={32} lh={52} />
-			<Line x={740} y={480} t="V = 50.0 mL ÷ 1000 = 0.0500 L" at={K4.thousand} size={46} color={VOL_T} />
+			<Line x={740} y={480} t="V = 50.0 mL ÷ 1000" at={K4.thousand} size={46} color={VOL_T} />
+			<Line x={740 + textW('V = 50.0 mL ÷ 1000', 46)} y={480} t=" = 0.0500 L" at={K4.fifty} size={46} color={VOL_T} />
 			<Sx x={740} y={530} text="taking the volume as 50.0 mL" size={30} color={INK} weight={700} at={K4.thousand + 20} />
-			<PenRing cx={1360} cy={465} rx={110} ry={38} at={K4.fifty + 6} color={VOL_T} />
-			<Tag x={1500} y={480} t="litres!" at={K4.fifty + 10} color={VOL_T} size={46} />
+			<PenRing cx={740 + textW('V = 50.0 mL ÷ 1000 = ', 46) + textW('0.0500 L', 46) / 2 + 6} cy={465} rx={textW('0.0500 L', 46) / 2 + 18} ry={38} at={K4.fifty + 16} color={VOL_T} />
+			<Tag x={740 + textW('V = 50.0 mL ÷ 1000 = 0.0500 L', 46) + 50} y={480} t="litres!" at={K4.fifty + 20} color={VOL_T} size={46} />
 			<Line x={740} y={630} t="c(flask) = 0.0200 ÷ 0.0500" at={K4.flask} size={46} out={K4.perL} />
 			<Framed x={730} y={630} segs={[{t: 'c(flask) = 0.0200 ÷ 0.0500 = '}, {t: '0.400 mol L^{−1}', c: CONC_T}]} at={K4.perL} size={46} />
 			<Line x={740} y={740} t="c(beaker) = 0.100 ÷ 0.500" at={K4.beaker} size={46} out={K4.two} />
@@ -226,15 +227,17 @@ export const pipPose = (f: number, at: number) => {
 	const [, ly] = FG5.F(553, 1120);
 	const x = kf(f, [[at - 30, PIP.x], [at - 20, nx], [at + 60, nx], [at + 80, PIP.x]]);
 	const ty = kf(f, [[at - 30, PIP.tipY], [at - 20, 300], [at, ly - 30], [at + 40, ly - 30], [at + 60, 300], [at + 80, PIP.tipY]]);
-	const fill = kf(f, [[at + 12, 0], [at + 40, 0.56]]);
+	const fill = kf(f, [[at + 12, 0], [at + 40, PIP_MARK]]);
 	const o = 1;
 	return {x, ty, fill, o};
 };
 export const SceneSample: React.FC = () => {
 	const f = useCurrentFrame();
 	const p = pipPose(f, K5.pip + 10);
-	// the sample slider: 10.0 -> 25.0 -> 50.0 -> 25.0 mL
-	const vml = kf(f, [[K5.taking, 10], [K5.taking + 26, 25], [K5.taking + 56, 50], [K5.conc + 4, 25]]);
+	// the cotton wool plug comes out before the pipette enters the neck and goes back once it has left
+	const plugOut = kf(f, [[K5.pip - 48, 0], [K5.pip - 24, 1], [K5.pip + 92, 1], [K5.pip + 110, 0]]);
+	// the sample slider rests at 25.0 mL (the pipetted sample), then sweeps 25 -> 10 -> 25 -> 50 -> 25 mL
+	const vml = f < K5.taking ? 25 : kf(f, [[K5.taking, 25], [K5.taking + 20, 10], [K5.taking + 46, 25], [K5.taking + 76, 50], [K5.conc + 4, 25]]);
 	const sliding = f >= K5.taking;
 	const shown = f >= K5.which;
 	const pulse = sliding ? 1 + 0.06 * Math.max(0, Math.sin(((f - K5.taking) / 28) * Math.PI)) : 1;
@@ -245,7 +248,7 @@ export const SceneSample: React.FC = () => {
 			<Write x={96} y={150} text="Moles in a sample" at={0} size={60} color={INK} cps={40} />
 			<EqStrip x={1460} y={270} segs={N_EQ} size={64} anchor="middle" />
 			<Pipette tx={p.x} ty={p.ty} len={PIP.len} fill={p.fill} o={p.o} />
-			<FlaskStates fx={FG5.fx} fy={FG5.fy} fh={FG5.fh} s={{spent: 1}} />
+			<OpenFlask fx={FG5.fx} fy={FG5.fy} fh={FG5.fh} s={{spent: 1}} out={plugOut} rest={[975, 1120]} />
 			<Sx x={FG5.fx + 20} y={FG5.fy + FG5.fh + 46} text="0.400 mol L^{−1}" size={36} color={CONC_T} weight={800} at={-1000} />
 			<Chip x={PIP.x + 40} y={760} segs={[{t: '25.0 mL'}]} at={K5.twenty + 10} size={38} color={VOL_T} fill="#e7ecf6" />
 			{/* windows: the flask's from the start, the pipette's from "still" */}

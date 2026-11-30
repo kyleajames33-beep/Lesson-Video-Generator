@@ -10,8 +10,8 @@
   {
    "id": "which-concentrated",
    "title": "which is more concentrated? (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's our flask from last time, with about zero point zero two zero zero moles of calcium chloride in about fifty millilitres of solution. Now compare a big beaker, with zero point one zero zero moles of calcium chloride in five hundred millilitres. The beaker holds five times as many moles. So which solution is more concentrated?",
     "audioFile": null,
@@ -419,7 +419,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 680
+   "durationInFrames": 770,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 680,
+    "endFrame": 770
+   }
   },
   {
    "id": "amount-not-concentration",

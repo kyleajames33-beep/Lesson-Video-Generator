@@ -48,3 +48,16 @@ All `K(...)` phrases resolve against the provisional lesson.json (loaded by `npx
 - Scene 14 to 15 cross-fade back to `V09Final`.
 
 Grade: PASS, 0 failures, 1 warning (lesson.json hold). Builder's grade: A, pending root.
+
+## Review 2 fixes (1 Dec 2026, work/visual-review-2026-11-30/chem-m2-review-2.md)
+- V09-1: scene 7 mini beam now tips to the CO2 (left) pan on "a little more" (tilt -0.22).
+- V09-2: scene 4 plug out for the pour. New `OpenFlask` in parts.tsx: while the plug is out the flask plates are cropped above native y 560 (uniform scale, no stretch), a coded open neck (glass gradient sampled from the plates' own neck row) and lip are drawn, and a coded cotton wool plug lifts out and is held aside to the left. Sequence: flask to the pan on "Then", plug out, watch glass over the open neck, chips fall in, plug back in on "replace the plug", then the reading. Display blank while the plug is off the pan.
+- V09-3: the post-tip readout starts at t = 4 s (first value 150.58 g, the crossed reading), never 150.62 g.
+- V09-4: hold moved in `work/chem-prebuild/c-y11-m2-v09/lesson.json` (prediction 0 s visual, 1234 frames; runs-prediction 3 s countdown, 912 frames, responseHold 822 to 912). Scene 6 ring moved to (1730, 830) clear of the mean box. Codex still to apply the same to docs/production/claude-pm/lessons/c-y11-m2-v09/lesson.json.
+- V09-5: key note 4 "Too small: CO_2 likely kept inside."
+- V09-6: results table headers shrink to fit their columns; scene 5 table colW [116, 140, 190] at x 1384.
+- Opening: the stand-in is replaced by chem-y11-m2-v08's real final frame (`FinalBoard8`, `HF8` imported read-only; opening.tsx now wraps them). Scene 1 frame 0 is v08's last frame; bridge icon, Next chip and info lines fade; v08's balance and flask hand over to this lesson's rig at the same geometry (fk = 330/400), then the rig grows; the equation, chips and gas chip stay where v08 left them. The falling readout, "mass destroyed?" and the crucible moved down to fit.
+- Grade after fixes (1 run): `PASS: 0 failures, 0 warnings`. Sheet checked by eye; stills checked for the plug lift, pour and return, the v08 hand-over and the beam.
+- Check at playback: the plug lift and return in scene 4 (timing between "tip in the chips" and "replace the plug" is about 1.3 s, so the plug returns just after the phrase).
+
+Grade: PASS, 0 failures, 0 warnings. Builder's grade: A, pending root.

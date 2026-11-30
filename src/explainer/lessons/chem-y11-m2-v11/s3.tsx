@@ -8,7 +8,7 @@ import {Freeze, useCurrentFrame} from 'remotion';
 import {BK_CLEAR, BOTTLE, GLASS, K, dur, hold} from './common';
 import {V11Final} from './final';
 import {
-	AMB_T, Card, Chip, CONC_T, Fade, Framed, GOLD_T, GUIDE_T, Givens, INK, LadderCard, Line, Link, PB, PCT_T, PauseHoldR, QTag, RED_T, Rich, RungBox, Sx, SVG, Tag, Write, prog,
+	AMB_T, Card, Chip, CONC_T, Fade, Framed, GOLD_T, GUIDE_T, Givens, INK, LabelCard, LadderCard, Line, Link, PB, PCT_T, PauseHoldR, QTag, RED_T, Rich, RungBox, Sx, SVG, Tag, Write, prog,
 	richW,
 } from './parts';
 import type {Rung, Seg} from './parts';
@@ -34,6 +34,8 @@ export const SceneAttempt1: React.FC = () => (
 			'(H = 1.008, O = 16.00)   (3 marks)',
 		]} y0={320} lh={84} max={44} />
 		<PB p={BOTTLE} cx={1600} bottom={600} h={360} />
+		{/* the bottle's label, as the question quotes it */}
+		<LabelCard x={1380} y={630} w={440} lines={[[{t: 'antiseptic', c: INK}], [{t: '3.0% (w/v) H_2O_2', c: PCT_T}]]} size={40} />
 		<PauseHoldR h={hold('attempt-1')} at={K9.pause} x={140} y={870} cx={1000} cy={740} />
 		{void K9.turn}
 	</SVG>
@@ -86,6 +88,17 @@ export const SceneFeedback2: React.FC = () => (
 		<Givens segs={[{t: 'copper(II) 3.2 mg L^{−1}   |   guideline 2 mg L^{−1}   |   Cu = 63.55'}]} y={186} />
 		<LadderCard y={290} x={1180} lit="k" />
 		<PB p={GLASS} cx={1540} bottom={880} h={360} />
+		{/* the two givens side by side: the sample's copper against the guideline value (both in mg L^-1) */}
+		<Fade at={K12.dilute}>
+			<line x1={1690} x2={1880} y1={880} y2={880} stroke={INK} strokeWidth={4} />
+			<rect x={1704} y={880 - 3.2 * 100} width={64} height={3.2 * 100} rx={6} fill="#bfe3df" stroke="#0b625d" strokeWidth={4} />
+			<rect x={1800} y={880 - 2 * 100} width={64} height={2 * 100} rx={6} fill="#fbf3d9" stroke={GUIDE_T} strokeWidth={4} strokeDasharray="12 8" />
+			<Sx x={1736} y={880 - 3.2 * 100 - 14} text="3.2" size={32} color="#0b625d" anchor="middle" weight={800} at={-1000} />
+			<Sx x={1832} y={880 - 2 * 100 - 14} text="2" size={32} color={GUIDE_T} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1736} y={918} text="sample" size={28} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1832} y={918} text="limit" size={28} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1784} y={956} text="mg per litre" size={28} color={INK} anchor="middle" weight={800} at={-1000} />
+		</Fade>
 		<Rich x={96} y={360} segs={[{t: '3.2 mg L^{−1} ≈ '}, {t: '3.2 ppm', c: GOLD_T}, {t: ' (dilute, density ≈ 1 g mL^{−1})'}]} size={40} at={K12.dilute} />
 		<Rich x={96} y={450} segs={[{t: '3.2 mg L^{−1} ÷ 1000 = '}, {t: '3.2 × 10^{−3} g L^{−1}', c: AMB_T}]} size={42} at={K12.as} />
 		<Framed x={86} y={560} segs={[{t: 'c = 3.2 × 10^{−3} ÷ 63.55 = '}, {t: '5.0 × 10^{−5} mol L^{−1}', c: CONC_T}]} at={K12.its} size={42} />

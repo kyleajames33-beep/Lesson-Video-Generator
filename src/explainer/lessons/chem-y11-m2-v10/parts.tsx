@@ -6,10 +6,10 @@
 // - the volumetric flask with a coded liquid line that rises to its etched mark;
 // - the litre bar (1000 mL = 1 L, with an optional lit segment), label cards and the equation strip with one letter
 //   in amber (the solved-for letter).
-import React from 'react';
+import React, {useId} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {PIPETTE, PIP_N, VFLASK, VF_N} from './common';
-import {AMB_T, INK, NAVY_T, PAPER, Plate, Rich, Sx, TEAL_T, VIO_S, VIO_T, clamp01, lerp, prog, vis} from '../chem-y11-m2-v09/parts';
+import {AMB_T, INK, NAVY_T, PAPER, Plate, Rich, Sx, TEAL_T, VIO_S, VIO_T, clamp01, lerp, prog, smooth, vis} from '../chem-y11-m2-v09/parts';
 import type {Seg} from '../chem-y11-m2-v09/parts';
 
 export * from '../chem-y11-m2-v09/parts';
@@ -46,8 +46,11 @@ export const Window: React.FC<{x: number; y: number; s: number; n: 4 | 8; label?
 };
 
 // ---------- the pipette, upright ----------
+/** Height (fraction of the pipette length from the tip) of the coded calibration ring on the upper stem; a full
+ *  25.0 mL pipette is filled to this ring. */
+export const PIP_MARK = 0.68;
 /** The bulb pipette rotated upright about its tip; its tip at (tx, ty), length len (tip to filler top). `fill` 0..1
- *  is the height of the coded liquid column along the stem (0.56 is the bulb top, about the 25 mL mark), `tilt`
+ *  is the height of the coded liquid column along the stem (PIP_MARK, on the upper stem, is the 25.0 mL ring), `tilt`
  *  extra degrees (positive leans the top right). */
 export const Pipette: React.FC<{tx: number; ty: number; len: number; fill?: number; tilt?: number; o?: number}> = ({tx, ty, len, fill = 0, tilt = 0, o = 1}) => {
 	if (o <= 0.005) return null;
@@ -67,6 +70,8 @@ export const Pipette: React.FC<{tx: number; ty: number; len: number; fill?: numb
 			<g transform={`rotate(${-PIP_N.ang},${tx},${ty})`}>
 				<Plate p={PIPETTE} x={x} y={y} h={h} o={0.92} />
 			</g>
+			{/* the calibration ring on the upper stem */}
+			<line x1={tx - len * 0.026} x2={tx + len * 0.026} y1={ty - len * PIP_MARK} y2={ty - len * PIP_MARK} stroke={INK} strokeWidth={Math.max(3, len * 0.006)} strokeLinecap="round" />
 		</g>
 	);
 };
@@ -77,7 +82,29 @@ export const vfMap = (x: number, y: number, h: number) => {
 	return {k, X: (u: number) => x + (u - VFLASK.box[0]) * k, Y: (v: number) => y + (v - VFLASK.box[1]) * k, w: VFLASK.box[2] * k};
 };
 /** The volumetric flask; `level` 0..1 moves a navy liquid line from the bulb's shoulder up to the etched mark. */
-export const VFlask: React.FC<{x: number; y: number; h: number; level?: number; o?: number}> = ({x, y, h, level = 0, o = 1}) => {
+/** Native stopper parts (the plate's stopper sits above y 462: ball, flange, ground taper) and the neck's open lip. */
+const VF_TOP = {cut: 462, lipRx: 78, cx: 1024};
+/** A coded glass stopper in native units with the bottom of its taper at (cx, by). */
+export const VStopper: React.FC<{cx: number; by: number; rot?: number}> = ({cx, by, rot = 0}) => (
+	<g transform={`rotate(${rot},${cx},${by - 120})`}>
+		<path d={`M${cx - 70},${by - 96} L${cx - 62},${by} L${cx + 62},${by} L${cx + 70},${by - 96} Z`} fill="#e9eef1" stroke="#7d776d" strokeWidth={5} />
+		<rect x={cx - 96} y={by - 136} width={192} height={40} rx={14} fill="#eef3f5" stroke="#7d776d" strokeWidth={5} />
+		<rect x={cx - 22} y={by - 176} width={44} height={42} fill="#eef3f5" stroke="#7d776d" strokeWidth={5} />
+		<circle cx={cx} cy={by - 236} r={70} fill="#eef3f5" stroke="#7d776d" strokeWidth={5} />
+		<path d={`M${cx - 36},${by - 262} q16,-26 46,-24`} fill="none" stroke="#ffffff" strokeWidth={10} strokeLinecap="round" />
+	</g>
+);
+/** The stopper's native position for out 0 (in the neck) to 1 (lifted and held to the right of the neck). */
+const stopPos = (out: number): [number, number, number] => {
+	const u = smooth(clamp01(out));
+	const up = clamp01(u / 0.55), side = clamp01((u - 0.45) / 0.55);
+	return [VF_TOP.cx + 300 * smooth(side), 462 - 320 * smooth(up) + 200 * smooth(side), 14 * smooth(side)];
+};
+/** The volumetric flask; `level` 0..1 moves a navy liquid line from the bulb's shoulder up to the etched mark. While
+ *  `open` > 0 the painted stopper is cropped off (uniform scale, crop only above native y 462), the open lip is coded and
+ *  a coded stopper is lifted and held aside; `pour` > 0 draws a thin stream of water falling into the open neck. */
+export const VFlask: React.FC<{x: number; y: number; h: number; level?: number; o?: number; open?: number; pour?: number}> = ({x, y, h, level = 0, o = 1, open = 0, pour = 0}) => {
+	const id = 'vf' + useId().replace(/[^a-zA-Z0-9]/g, '');
 	if (o <= 0.005) return null;
 	const m = vfMap(x, y, h);
 	const v = lerp(VF_N.bulbTop + 60, VF_N.mark, clamp01(level));
@@ -85,10 +112,19 @@ export const VFlask: React.FC<{x: number; y: number; h: number; level?: number; 
 	const half = v >= VF_N.bulbTop ? lerp(66, 300, clamp01((v - VF_N.bulbTop) / 320)) : 66;
 	return (
 		<g opacity={o}>
-			<Plate p={VFLASK} x={x} y={y} h={h} />
+			{open > 0.002 ? <>
+				<defs><clipPath id={id}><rect x={x - 200} y={m.Y(VF_TOP.cut)} width={h * 2} height={h * 2} /></clipPath></defs>
+				<g clipPath={`url(#${id})`}><Plate p={VFLASK} x={x} y={y} h={h} /></g>
+			</> : <Plate p={VFLASK} x={x} y={y} h={h} />}
 			{level > 0.005 ? <g>
 				<rect x={m.X(VF_N.cx - half)} y={m.Y(v)} width={half * 2 * m.k} height={Math.max(0, m.Y(VF_N.base - 40) - m.Y(v))} fill="#bfe0f6" opacity={0.42} />
 				<line x1={m.X(VF_N.cx - half)} x2={m.X(VF_N.cx + half)} y1={m.Y(v)} y2={m.Y(v)} stroke={NAVY_T} strokeWidth={5} strokeLinecap="round" />
+			</g> : null}
+			{pour > 0.005 && open > 0.98 ? <line x1={m.X(VF_TOP.cx + 10)} x2={m.X(VF_TOP.cx + 10)} y1={m.Y(VF_TOP.cut - 150)} y2={m.Y(v) - 2} stroke="#8ec3ea" strokeWidth={Math.max(4, 14 * m.k)} strokeLinecap="round" opacity={pour} /> : null}
+			{open > 0.002 ? <g transform={`translate(${m.X(0)},${m.Y(0)}) scale(${m.k})`}>
+				<ellipse cx={VF_TOP.cx} cy={VF_TOP.cut + 4} rx={VF_TOP.lipRx} ry={12} fill="#eef1f2" stroke="#6f6a60" strokeWidth={5} />
+				<ellipse cx={VF_TOP.cx} cy={VF_TOP.cut + 2} rx={VF_TOP.lipRx - 18} ry={7} fill="#c9cdd2" stroke="#7b7872" strokeWidth={3} />
+				{(() => { const [sx, sy, sr] = stopPos(open); return <VStopper cx={sx} by={sy} rot={sr} />; })()}
 			</g> : null}
 		</g>
 	);

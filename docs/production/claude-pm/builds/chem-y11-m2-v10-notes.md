@@ -44,3 +44,16 @@ All `K(...)` phrases resolve against the provisional lesson.json (`npx tsx` load
 
 ## Final grade
 Grade run 4 (last allowed): `PASS WITH WARNINGS: 0 failures, 2 warnings` (sparse: scene 9 opening 52%, feedback 1 opening 52%). Report: `out/explainer/Explainer-chem-y11-m2-v10/grade/`. Builder's honest grade: A- (not yet a clean A): those two frames open with a lot of bare paper for 2 to 3 s before their first cue; one more fill pass (e.g. bring the first feedback row and the scene 9 chips in from the first frame) would clear them.
+
+## Review 2 fixes (1 Dec 2026, work/visual-review-2026-11-30/chem-m2-review-2.md)
+- V10-1: scene 5 cotton wool plug out before the pipette enters. Uses chem-y11-m2-v09's `OpenFlask` (plates cropped above native y 560, uniform scale; coded open neck and lip; coded plug). The plug lifts out on "times V. Say" (about 1.6 s before "we pipette"), is set down beside the flask (native rest point 975, 1120), and goes back once the pipette has left. Scene 6 starts plugged, as before.
+- V10-2: `work/chem-prebuild/c-y11-m2-v10/lesson.json` scene `which-concentrated` now 3 s countdown (770 frames, responseHold 680 to 770); the existing scene 1 ring draws it. Codex still to apply the same to docs/production/claude-pm/lessons/c-y11-m2-v10/lesson.json.
+- V10-3: slider handle rests at 25 mL until "Taking a sample", then sweeps 25, 10, 25, 50, 25 mL (readout and handle agree throughout).
+- V10-4: scene 9 volumetric flask: `VFlask` gains `open` and `pour`. The painted stopper is cropped (above native y 462 only, no stretch), a coded lip and a coded glass stopper lifted aside are drawn; the stopper comes out before "you dissolve the salt", a thin water stream falls into the open neck from "add water" to "volumetric flask", and the stopper goes back once the line is reached.
+- V10-5: pipette filled to `PIP_MARK` 0.68 (upper stem) with a coded calibration ring drawn there; scene 6 empties from the same value.
+- V10-6: "V = 50.0 mL ÷ 1000" writes on "divide by a thousand"; " = 0.0500 L" completes on "Fifty millilitres is"; the ring and "litres!" follow it.
+- Sparse frames cleared with content that teaches: scene 9 opens with the 5.85 g NaCl watch glass, which is tipped into the open neck on "dissolve the salt"; feedback 1 shows the 3.70 g CaCl2 sample beside the larger 250.0 mL volumetric flask, each labelled with its given.
+- Grade after fixes (2 runs; run 1 left the two sparse warnings): `PASS: 0 failures, 0 warnings`. Sheet checked by eye; stills checked for the plug lift and rest, the slider, the stopper, stream and salt.
+- Check at playback: plug path down to its rest point crosses the flask body briefly; scene 5 pipette still rises above the header strip when it leaves the flask (pre-existing).
+
+Grade: PASS, 0 failures, 0 warnings. Builder's grade: A, pending root.

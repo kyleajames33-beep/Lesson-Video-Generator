@@ -61,7 +61,7 @@ export const SceneRuns: React.FC = () => {
 			<RigView r={R6} text="" s={{spent: 1}} />
 			<Sx x={420} y={760} text="So where's the difference?" size={44} color={INK} weight={800} at={K6.where} />
 			<OptChips y={790} at={[K6.vanish, K6.stay, K6.extra]} />
-			{hasHold ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={660} r={64} /> : null}
+			{hasHold ? <Countdown start={h.startFrame} end={h.endFrame} x={1730} y={830} r={64} /> : null}
 		</SVG>
 	);
 };
@@ -79,7 +79,7 @@ export const SceneGasInside: React.FC = () => {
 	const B = flaskBox(FG7, 24);
 	const liqO = prog(f, K7.dissolves, 16);
 	const airCO2 = prog(f, K7.place, 18);
-	const tilt = kf(f, [[K7.more, 0], [K7.more + 16, 0.22]]);
+	const tilt = kf(f, [[K7.more, 0], [K7.more + 16, -0.22]]);
 	const B7: BarG = {x: 1300, w: 500, max: 1.0};
 	const push = smooth(prog(f, K7.making, 20));
 	const wob = (i: number) => [Math.sin(f / 23 + i) * 6, Math.cos(f / 29 + i * 2) * 5];

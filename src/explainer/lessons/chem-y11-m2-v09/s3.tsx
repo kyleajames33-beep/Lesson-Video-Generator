@@ -154,7 +154,7 @@ export const NOTES: Seg[][] = [
 	[c('System:', TEAL_T), {t: ' everything on the balance. Gas escaping lowers the reading.'}],
 	[{t: 'Predict from the limiting reagent: 2.00 g CaCO_3 → 0.0200 mol → '}, c('0.88 g CO_2', GOLD_T)],
 	[{t: 'Start = separate weighings added. Weigh to '}, c('constant mass', TEAL_T), {t: '.'}],
-	[{t: 'Too small: CO_2 kept inside. Too big: spray out (plug it). Both '}, c('systematic', '#b8322a'), {t: '.'}],
+	[{t: 'Too small: CO_2 likely kept inside. Too big: spray out (plug it). Both '}, c('systematic', '#b8322a'), {t: '.'}],
 	[{t: 'A loss matching the predicted gas '}, c('supports', TEAL_T), {t: ' conservation of mass.'}],
 ];
 export const SceneNotes: React.FC = () => {

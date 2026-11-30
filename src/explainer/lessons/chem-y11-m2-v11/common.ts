@@ -14,13 +14,13 @@ import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {mkp} from '../chem-y11-m1-v01/common';
 import type {PDef} from '../chem-y11-m1-v01/common';
-import {GLASS} from '../chem-y11-m1-v01/common';
+import {GLASS, SALT} from '../chem-y11-m1-v01/common';
 import {BASIN_E} from '../chem-y11-m1-v06/common';
 import {BAL, BK_CLEAR} from '../chem-y11-m2-v01/common';
 import {BOTTLE, PIPETTE, VFLASK} from '../chem-y11-m2-v10/common';
 
 export type {PDef};
-export {BAL, BK_CLEAR, BOTTLE, PIPETTE, VFLASK, GLASS, BASIN_E};
+export {BAL, BK_CLEAR, BOTTLE, PIPETTE, VFLASK, GLASS, BASIN_E, SALT};
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
 export const PROVISIONAL = true;
 
@@ -51,7 +51,7 @@ const C = 'assets/chemistry/';
 export const BASIN_HOT = mkp(C + 'y11c-evaporating-basin-hotplate-v1.png', [1402, 1122], [268, 58, 1103, 1046]);
 export const BASIN_XTL = mkp(C + 'y11c-evaporating-basin-crystals-v1.png', [1402, 1122], [293, 370, 1063, 769]);
 export const BASIN_DRY = mkp(C + 'y11c-evaporating-basin-dry-salt-v1.png', [1402, 1122], [293, 369, 1064, 770]);
-export const PLATES: PDef[] = [BAL, BK_CLEAR, BOTTLE, PIPETTE, VFLASK, GLASS, BASIN_E, BASIN_HOT, BASIN_XTL, BASIN_DRY];
+export const PLATES: PDef[] = [BAL, BK_CLEAR, BOTTLE, PIPETTE, VFLASK, GLASS, BASIN_E, BASIN_HOT, BASIN_XTL, BASIN_DRY, SALT];
 export const pw = (p: PDef, h: number) => (h / p.box[3]) * p.box[2];
 
 // ---------- the data table ----------

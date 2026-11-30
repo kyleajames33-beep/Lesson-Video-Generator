@@ -10,8 +10,8 @@
   {
    "id": "three-labels",
    "title": "three labels (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here are the two labels from last time: saline at zero point nine percent sodium chloride, and a sodium chloride solution at zero point one five four moles per litre. Let's add a third, a sodium chloride solution at nine point zero grams per litre. Three different numbers, in three different units. Which solution is the most concentrated?",
     "audioFile": null,
@@ -426,7 +426,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 705
+   "durationInFrames": 795,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 705,
+    "endFrame": 795
+   }
   },
   {
    "id": "same-solution",

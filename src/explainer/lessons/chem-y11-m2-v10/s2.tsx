@@ -7,8 +7,8 @@ import {useCurrentFrame} from 'remotion';
 import {BK_CLEAR, BK_EMPTY, BOTTLE, K, SALT, VFLASK, VF_N} from './common';
 import {FG5, N_EQ, PIP} from './s1';
 import {
-	AMB_S, AMB_T, CONC_S, CONC_T, Chip, EqStrip, Fade, FlaskStates, Framed, GAS_T, GivensCard, INK, LitreBar, Line, MOL_T, PAPER, PB, PenArrow, PenRing, Pipette, RED_T,
-	Rich, Sx, SVG, TEAL_S, Tag, TickMark, VFlask, VOL_T, Write, kf, prog, vfMap,
+	AMB_S, AMB_T, CONC_S, CONC_T, Chip, EqStrip, Fade, FlaskStates, Framed, GAS_T, GivensCard, INK, LitreBar, Line, MOL_T, PAPER, PB, PenArrow, PenRing, PIP_MARK, Pipette, RED_T,
+	Rich, Sx, SVG, TEAL_S, Tag, TickMark, VFlask, VOL_T, Write, kf, lerp, prog, smooth, vfMap,
 } from './parts';
 import type {Seg} from './parts';
 
@@ -28,7 +28,7 @@ export const SceneWhy: React.FC = () => {
 	const tx = PIP.x + (RB.cx - 30 - PIP.x) * go;
 	const ty = PIP.tipY + (RB.bottom - RB.h - 10 - PIP.tipY) * go;
 	const tilt = kf(f, [[K6.pip + 40, 0], [K6.pip + 54, 18]]);
-	const fill = kf(f, [[K6.pip + 54, 0.56], [K6.pip + 100, 0]]);
+	const fill = kf(f, [[K6.pip + 54, PIP_MARK], [K6.pip + 100, 0]]);
 	const filled = prog(f, K6.pip + 60, 40);
 	return (
 		<SVG>
@@ -109,9 +109,16 @@ export const SceneMass: React.FC = () => (
 // ---------- 9. the volume of the solution ----------
 const K9 = K('solution-volume', {v: 'Notice the words', made: 'made up to', whole: 'the whole solution', notw: 'not the water', dissolve: 'you dissolve the salt', add: 'then add water', flask: 'volumetric flask', diss: 'Dissolving the salt', slightly: 'slightly more than', lower: 'a little lower', later: 'A later video'});
 const VF = {x: 160, y: 240, h: 660};
+/** Native y of the volumetric flask's open lip (the stopper sits above it). */
+const VF_TOPY = 462;
 export const SceneSolutionVolume: React.FC = () => {
 	const f = useCurrentFrame();
 	const lvl = kf(f, [[K9.dissolve, 0.05], [K9.add, 0.2], [K9.flask, 1]]);
+	// the stopper is out while the salt dissolves and water is added (a stream falls into the open neck), back in at the mark
+	const open = kf(f, [[K9.dissolve - 30, 0], [K9.dissolve - 8, 1], [K9.flask + 16, 1], [K9.flask + 34, 0]]);
+	// the salt glass shrinks towards the open neck (uniform scale) as it is tipped in
+	const saltT = (u: number) => `translate(${lerp(760, m.X(VF_N.cx) - 70, u)},${lerp(800, m.Y(VF_TOPY) - 20, u)}) scale(${lerp(1, 0.35, u)}) translate(-760,-800)`;
+	const pour = kf(f, [[K9.add, 0], [K9.add + 6, 1], [K9.flask - 4, 1], [K9.flask + 2, 0]]);
 	const m = vfMap(VF.x, VF.y, VF.h);
 	const markY = m.Y(VF_N.mark);
 	return (
@@ -120,7 +127,12 @@ export const SceneSolutionVolume: React.FC = () => {
 			<rect x={540} y={186} width={1284} height={64} rx={14} fill={PAPER} stroke="rgba(60,45,20,0.3)" strokeWidth={3} />
 			<Rich x={564} y={230} segs={[{t: '5.85 g NaCl dissolved and '}, {t: 'made up to', c: AMB_T}, {t: ' 500 mL'}]} size={36} />
 			<path d="M1022,242 q90,8 190,0" fill="none" stroke={AMB_S} strokeWidth={6} strokeLinecap="round" opacity={prog(f, K9.made, 10)} />
-			<VFlask x={VF.x} y={VF.y} h={VF.h} level={lvl} />
+			<VFlask x={VF.x} y={VF.y} h={VF.h} level={lvl} open={open} pour={pour} />
+			{/* the 5.85 g of salt waits on its watch glass, then is tipped into the open neck on "dissolve the salt" */}
+			<g opacity={1 - prog(f, K9.dissolve + 10, 14)} transform={saltT(smooth(prog(f, K9.dissolve - 4, 18)))}>
+				<PB p={SALT} cx={760} bottom={880} h={170} />
+				<Sx x={760} y={930} text="5.85 g NaCl" size={34} color={AMB_T} anchor="middle" weight={800} at={-1000} />
+			</g>
 			<PenRing cx={m.X(VF_N.cx)} cy={markY} rx={70} ry={26} at={K9.flask + 6} color={VOL_T} />
 			<PenArrow a={[470, 400]} b={[m.X(VF_N.neckR) + 18, markY - 6]} at={K9.flask + 10} color={VOL_T} bend={0.25} />
 			<Tag x={440} y={340} t="500 mL" at={K9.flask + 14} color={VOL_T} size={42} />

@@ -8,65 +8,64 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {CRU_G, FL_N, GLASSES, GLASS_R, K, M, MR, RUN1, dur, g2, massAt} from './common';
-import {CHIP08, EQ08, EQ08_SIZE, EQ08_X, EQ08_Y, R08, V08Top} from './opening';
+import {EQ8, V08Board, V08R} from './opening';
 import {
-	AMB_S, AMB_T, Boundary, CAxes, CPts, CSeg, Chip, ChipBit, DROP_T, Droplets, Fade, FlaskStates, Framed, GAS, GAS_T, GOLD_S, GOLD_T, GivensCard, Illus, INK, Line, NAVY_T,
+	AMB_S, AMB_T, Boundary, CAxes, CPts, CSeg, Chip, ChipBit, DROP_T, Droplets, Fade, Framed, GAS, GAS_T, GOLD_S, GOLD_T, GivensCard, Illus, INK, Line, NAVY_T, OpenFlask,
 	NeckView, PAPER, PB, PenArrow, PenRing, Plate, RED_T, Readout, ResultsTable, Rich, RigView, RunCurve, Scrubber, Sx, SVG, TEAL_S, TEAL_T, Tag, TickMark, Wisps, Write,
-	balGeo, chipW, clamp01, flaskBox, graphG, gx, gy, kf, lerp, neckPts, prog, richW, rigGeo, run1Rows, smooth, smoothMass,
+	balGeo, clamp01, flaskBox, graphG, gx, gy, kf, lerp, neckPts, prog, richW, rigGeo, run1Rows, smooth, smoothMass,
 } from './parts';
 import type {Rig, Seg} from './parts';
 
 const HEAD = 'Keeping track of escaping gas';
-/** Interpolate two rig geometries (balance x, top and height) by u. */
-const rigLerp = (a: [number, number, number], b: [number, number, number], u: number): Rig => rigGeo(lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u));
+/** Screen point of the top of the plug. */
 const plugTop = (r: Rig) => r.F(FL_N.cx, FL_N.plugTop);
 /** Readout text with two decimals and the unit. */
 const rd = (v: number) => g2(Math.round(v * 100) / 100);
 
 // ---------- 1. the reading falls ----------
 const K1 = K('reading-falls', {fifty: 'fifty millilitres', reading: 'watch the reading', falls: 'It falls', mass: "Mass isn't being", destroyed: 'being destroyed', leaving: 'is leaving the flask', copper: 'copper carbonate', left: 'how much gas left', plan: "Let's plan"});
-const R1: [number, number, number] = [96, 520, 390];
+const R1: [number, number, number, number] = [96, 520, 390, 0.92];
+const rigLerp4 = (a: [number, number, number, number], b: [number, number, number, number], u: number): Rig => rigGeo(lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u));
 export const SceneReadingFalls: React.FC = () => {
 	const f = useCurrentFrame();
-	const u = smooth(prog(f, 4, 30));
-	const r = rigLerp([96, 550, 360], R1, u);
+	// frame 0 is chem-y11-m2-v08's final frame; its balance and flask hand over to this lesson's rig at the same
+	// geometry (frames 2 to 14), then the rig grows into place
+	const u = smooth(prog(f, 12, 30));
+	const r = rigLerp4(V08R, R1, u);
+	const rigO = prog(f, 2, 12);
 	// the reading ticks down in compressed time from "reading": 2 s of run time per 6 frames, to 60 s (150.10 g)
 	const t = clamp01((f - K1.reading) / 180) * 60;
 	const reading = f < K1.reading ? M.start : massAt(Math.floor(t / 2) * 2);
 	const [px, py] = plugTop(r);
 	const D = r.g.disp;
-	const limW = chipW(CHIP08.lim, 40, false);
 	return (
 		<SVG>
-			{/* chem-y11-m2-v08's final frame: the heading, bridge and Next chip fade; the apparatus grows in place */}
-			<V08Top outs={{heading: 0, bridge: 0, next: 0}} />
+			{/* chem-y11-m2-v08's final frame: bridge icon, Next chip and info lines fade; equation and chips stay */}
+			<V08Board fade={{bal: 2, info: 0, next: 0, bridge: 0}} />
 			<Write x={96} y={150} text={HEAD} at={K1.left} size={60} color={INK} cps={40} />
-			<RigView r={r} text={rd(reading)} s={{fizz: 1}} />
-			<Wisps a={[px, py + 10]} b={[px + 40, py - 150]} at={-1000} n={3} spread={30} color={GAS} />
-			<Sx x={px + 66} y={py + 30} text="CO_2(g)" size={40} color={GAS_T} weight={800} at={-1000} />
+			<RigView r={r} text={rd(reading)} s={{fizz: 1}} o={rigO} />
+			<g opacity={rigO}>
+				<Wisps a={[px, py + 10]} b={[px + 40, py - 150]} at={-1000} n={3} spread={30} color={GAS} />
+				<Sx x={px + 66} y={py + 30} text="CO_2(g)" size={40} color={GAS_T} weight={800} at={-1000} />
+			</g>
 			<Write x={px + 226} y={py + 34} text="?" at={K1.left} size={64} color={GAS_T} />
-			<Rich x={EQ08_X} y={EQ08_Y} segs={EQ08} size={EQ08_SIZE} />
-			<Chip x={EQ08_X} y={CHIP08.y} segs={CHIP08.lim} at={-1000} size={40} color={TEAL_T} fill="#d6eeee" />
-			<Chip x={EQ08_X + limW + 30} y={CHIP08.y} segs={CHIP08.exc} at={-1000} size={40} color={AMB_T} fill="#fbefd9" />
-			<Chip x={EQ08_X} y={CHIP08.askY} segs={CHIP08.ask} at={-1000} size={44} color={AMB_T} fill="#fbefd9" />
-			<Sx x={EQ08_X + limW + 30} y={CHIP08.y + 108} text="50 mL dilute HCl (excess)" size={36} color={GAS_T} weight={800} at={K1.fifty} />
+			<Sx x={EQ8.excX} y={EQ8.chipsY + 112} text="50 mL dilute HCl (excess)" size={36} color={GAS_T} weight={800} at={K1.fifty} />
 			{/* the falling reading: a large live readout beside the apparatus, ringed on the plate's display */}
-			<Readout x={EQ08_X} y={756} w={330} text={rd(reading)} color={AMB_T} frame={AMB_S} at={K1.reading} size={56} />
-			<Illus x={EQ08_X + 350} y={828} at={K1.reading} />
+			<Readout x={EQ8.x} y={796} w={330} text={rd(reading)} color={AMB_T} frame={AMB_S} at={K1.reading} size={56} />
+			<Illus x={EQ8.x + 350} y={868} at={K1.reading} />
 			<PenRing cx={D[0]} cy={D[1] + 4} rx={r.g.w * 0.3} ry={52 * r.g.k * 1.6} at={K1.reading + 6} color={AMB_S} />
-			<Tag x={EQ08_X + 350} y={786} t="falling!" at={K1.falls} color={AMB_T} size={44} />
-			<Chip x={EQ08_X} y={866} segs={[{t: 'mass destroyed?'}]} at={K1.mass} size={40} color={RED_T} strike={K1.destroyed + 8} />
-			<Tag x={EQ08_X + 400} y={912} t="no" at={K1.destroyed + 16} color={RED_T} size={48} />
+			<Tag x={EQ8.x + 350} y={826} t="falling!" at={K1.falls} color={AMB_T} size={44} />
+			<Chip x={EQ8.x} y={916} segs={[{t: 'mass destroyed?'}]} at={K1.mass} size={40} color={RED_T} strike={K1.destroyed + 8} />
+			<Tag x={EQ8.x + 400} y={962} t="no" at={K1.destroyed + 16} color={RED_T} size={48} />
 			{/* the earlier gas-loss case: copper carbonate heated in a crucible */}
 			<Fade at={K1.copper}>
-				<PB p={CRU_G} cx={1660} bottom={880} h={250} />
-				<Sx x={1660} y={926} text="gas out: mass falls" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+				<PB p={CRU_G} cx={1660} bottom={900} h={230} />
+				<Sx x={1660} y={946} text="gas out: mass falls" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
 			</Fade>
 			{void K1.leaving}{void K1.plan}
 		</SVG>
 	);
 };
-void R08;
 
 // ---------- 2. defining the system ----------
 const K2 = K('system', {define: 'define the system', everything: 'everything on the balance', flask: 'the flask', acid: 'the acid', chips: 'the chips', wool: 'cotton wool', matters: 'The plug matters', passes: 'passes through it', droplets: 'tiny droplets', system: ['system', 2], open: 'open only to', any: 'any mass the balance', else: 'nothing else'});
@@ -180,37 +179,46 @@ const R4 = rigGeo(60, 530, 380);
 const BENCH = {fx: 610, y: 905};
 export const SceneMethod: React.FC = () => {
 	const f = useCurrentFrame();
-	// flask position: bench -> pan (weigh) -> bench (chips weighed) -> pan (tip in)
-	const onPan = kf(f, [[K4.weigh, 0], [K4.weigh + 20, 1], [K4.chips, 1], [K4.chips + 20, 0], [K4.tip, 0], [K4.tip + 20, 1]]);
+	// The chips go in with the plug out: the flask goes onto the pan, the plug is lifted out and held aside, the chips are
+	// tipped into the open neck, the plug goes back, and only then is the (already falling) reading recorded.
+	const tip = K4.tip;
+	const chipsEnd = tip + 56;
+	const back0 = Math.max(K4.plug + 8, chipsEnd + 2), back1 = back0 + 16;
+	// flask position: bench -> pan (weigh) -> bench (chips weighed) -> pan (chips added)
+	const onPan = kf(f, [[K4.weigh, 0], [K4.weigh + 20, 1], [K4.chips, 1], [K4.chips + 20, 0], [tip - 14, 0], [tip + 6, 1]]);
 	const fx = lerp(BENCH.fx, R4.fx, onPan), fy = lerp(BENCH.y - R4.fh, R4.fy, onPan);
 	const lift = Math.sin(Math.PI * onPan) * 60;
-	// watch glass of chips: slides in onto the pan, then rises over the flask mouth, tilts and empties
+	// the plug: lifted out and held aside once the flask is on the pan, back in on "replace the plug"
+	const plugOut = kf(f, [[tip + 6, 0], [tip + 24, 1], [back0, 1], [back1, 0]]);
+	// watch glass of chips: slides in onto the pan, then rises over the open neck, tilts and empties
 	const gK = 240 / (GLASS_R - GLASSES.box[0]);
 	const gh = GLASSES.box[3] * gK, gw = 240;
 	const gIn = kf(f, [[K4.chips + 14, 0], [K4.chips + 34, 1]]);
-	const gPour = kf(f, [[K4.tip + 20, 0], [K4.tip + 36, 1]]);
-	const [mx, my] = R4.F(FL_N.cx, FL_N.plugTop);
+	const gPour = kf(f, [[tip + 18, 0], [tip + 34, 1]]);
+	const [mx, my] = R4.F(FL_N.cx, FL_N.rim);
 	const pan = R4.g.pan;
 	let gxp = lerp(pan[0] + 260, pan[0] - gw / 2, gIn), gyp = pan[1] + 10 - gh;
-	gxp = lerp(gxp, mx + 34, gPour); gyp = lerp(gyp, my - gh + 34, gPour);
-	const tilt = kf(f, [[K4.tip + 34, 0], [K4.tip + 50, -38]]);
-	const glassO = prog(f, K4.chips + 10, 10) * (1 - prog(f, K4.plug + 10, 14));
-	const chipsIn = prog(f, K4.tip + 46, 22);
-	const fizz = prog(f, K4.tip + 62, 14);
-	// the display: empty, the flask, the chips, then the flask with chips (falling from the calculated start)
-	const tRun = Math.max(0, (f - (K4.tip + 66)) / ((K4.headings - (K4.tip + 66)) / 30));
-	const disp = f < K4.weigh + 16 ? 0 : f < K4.chips + 8 ? M.flask : f < K4.chips + 30 ? 0 : f < K4.tip + 4 ? M.chips : f < K4.tip + 60 ? M.flask : massAt(Math.min(30, Math.floor(tRun / 2) * 2));
+	gxp = lerp(gxp, mx + 34, gPour); gyp = lerp(gyp, my - gh + 4, gPour);
+	const tilt = kf(f, [[tip + 30, 0], [tip + 42, -30]]);
+	const glassO = prog(f, K4.chips + 10, 10) * (1 - prog(f, tip + 48, 12));
+	const chipsIn = prog(f, tip + 38, 18);
+	const fizz = prog(f, tip + 52, 14);
+	// the display: empty, the flask, empty, the chips; blank while the plug is out (the plug is off the pan); then the
+	// plugged flask with chips, whose reading has already fallen (first value 150.58 g at 4 s, the crossed reading)
+	const tRun = Math.max(0, (f - back1) / ((K4.headings - back1) / 30));
+	const blank = f >= tip + 4 && f < back1;
+	const disp = f < K4.weigh + 16 ? 0 : f < K4.chips + 8 ? M.flask : f < K4.chips + 30 ? 0 : f < tip + 4 ? M.chips : massAt(Math.min(30, 4 + Math.floor(tRun / 2) * 2));
 	const rowsAt = (i: number) => (i === 0 ? K4.headings + 10 : K4.headings + 24);
 	const PX = 860;
 	const WY = 540;
 	return (
 		<SVG>
 			<Write x={96} y={150} text="The method" at={0} size={60} color={INK} cps={40} />
-			<RigView r={R4} text={rd(disp)} s={{}} />
-			<line x1={590} x2={850} y1={BENCH.y} y2={BENCH.y} stroke={INK} strokeWidth={4} strokeLinecap="round" opacity={1 - prog(f, K4.tip + 20, 12)} />
-			<g transform={`translate(0,${-lift})`}><FlaskStates fx={fx} fy={fy} fh={R4.fh} s={{spent: 1 - fizz, fizz}} /></g>
+			<RigView r={R4} text={blank ? '' : rd(disp)} s={{}} />
+			<line x1={590} x2={850} y1={BENCH.y} y2={BENCH.y} stroke={INK} strokeWidth={4} strokeLinecap="round" opacity={1 - prog(f, tip + 6, 12)} />
+			<g transform={`translate(0,${-lift})`}><OpenFlask fx={fx} fy={fy} fh={R4.fh} s={{spent: 1 - fizz, fizz}} out={plugOut} /></g>
 			{/* the chips falling into the flask, by code */}
-			{chipsIn > 0.01 && chipsIn < 0.99 ? [0, 1, 2, 3, 4].map(i => <ChipBit key={i} x={lerp(mx - 40 + i * 8, mx - 20 + i * 10, chipsIn)} y={lerp(my - 30, R4.F(FL_N.cx, 1150)[1], Math.min(1, chipsIn * (1 + i * 0.12)))} s={1} rot={i * 50 + f * 3} />) : null}
+			{chipsIn > 0.01 && chipsIn < 0.99 ? [0, 1, 2, 3, 4].map(i => <ChipBit key={i} x={lerp(mx - 22 + i * 7, mx - 20 + i * 10, chipsIn)} y={lerp(my - 10, R4.F(FL_N.cx, 1150)[1], Math.min(1, chipsIn * (1 + i * 0.12)))} s={1} rot={i * 50 + f * 3} />) : null}
 			<g opacity={glassO}>
 				<defs><clipPath id="v09g4"><rect x={gxp - 4} y={gyp - 20} width={gw + 8} height={gh + 30} /></clipPath></defs>
 				<g transform={`rotate(${tilt},${gxp},${gyp + gh / 2})`}>
@@ -296,7 +304,7 @@ export const SceneGraph: React.FC = () => {
 			<Sx x={G5.x + G5.w + 40} y={782} text={`${Math.round(t)} s`} size={36} color={INK} weight={800} at={-1000} />
 			<Illus x={G5.x + G5.w} y={232} anchor="end" />
 			{/* the table, its live row lit */}
-			<ResultsTable x={1400} y={190} rows={run1Rows(ptAt)} colW={[110, 150, 164]} size={30} rh={46} lit={f >= t0 && f < t1 + 30 ? step : -1} />
+			<ResultsTable x={1384} y={190} rows={run1Rows(ptAt)} colW={[116, 140, 190]} size={30} rh={46} lit={f >= t0 && f < t1 + 30 ? step : -1} />
 			{/* mass lost */}
 			<Line x={600} y={900} t="mass lost = 150.62 − 149.80" at={K5.lost} size={46} color={TEAL_T} out={K5.which} />
 			<Framed x={580} y={900} segs={[{t: 'mass lost = 150.62 − 149.80 = 0.82 g', c: TEAL_T}]} at={K5.which} size={46} />

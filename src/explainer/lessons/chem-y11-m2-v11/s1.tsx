@@ -7,7 +7,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {ASK10, BEAK10, CARD1, CARD2, NextChip10, V10Final, V10_HEAD} from '../chem-y11-m2-v10/final';
-import {BAL, BK_CLEAR, K, NACL, hold, pw} from './common';
+import {BAL, BK_CLEAR, K, NACL, SALT, hold, pw} from './common';
 import {
 	AMB_S, AMB_T, Chip, CONC_T, Countdown, Fade, Framed, GOLD_T, GUIDE_T, INK, Ion, LabelCard, MOL_T, PAPER, PB, PCT_S, PCT_T, PenArrow, PenRing, Plate, RED_T, Rich, Sx,
 	SVG, TEAL_S, Tag, TickMark, UnitsRow, VOL_T, Write, lerp, prog, richW, smooth,
@@ -63,7 +63,7 @@ export const SceneThreeLabels: React.FC = () => {
 			<Chip x={1380} y={460} segs={[{t: '0.154 mol L^{−1}', c: MOL_T}]} at={K1.conc + 4} size={44} />
 			<Chip x={1380} y={660} segs={[{t: '9.0 g L^{−1}', c: AMB_T}]} at={K1.conc + 8} size={44} />
 			<Tag x={1380} y={820} t="which is strongest?" at={K1.conc + 12} color={INK} size={44} />
-			{h.endFrame - h.startFrame > 6 ? <Countdown start={h.startFrame} end={h.endFrame} x={1180} y={860} r={56} /> : null}
+			{h.endFrame - h.startFrame > 6 ? <Countdown start={h.startFrame} end={h.endFrame} x={1520} y={900} r={56} /> : null}
 			{void K1.third}{void V10Final}
 		</SVG>
 	);
@@ -135,6 +135,11 @@ export const SceneGramsToMoles: React.FC = () => {
 			<Sx x={120} y={488} text="1 L" size={38} color={VOL_T} weight={800} at={-1000} />
 			{IONS.map(([x, y, k], i) => <Ion key={i} x={x + Math.sin(f / 30 + i) * 4} y={y + Math.cos(f / 34 + i) * 4} kind={k} r={22} />)}
 			<Sx x={110} y={930} text="0.154 mol of NaCl = 0.154 mol of each ion" size={28} color={INK} weight={700} at={-1000} />
+			{/* the 9.0 g of sodium chloride each litre holds */}
+			<Fade at={K3.nine}>
+				<PB p={SALT} cx={1660} bottom={520} h={130} />
+				<Sx x={1660} y={556} text="9.0 g NaCl per litre" size={30} color={AMB_T} anchor="middle" weight={800} at={-1000} />
+			</Fade>
 			<Chip x={600} y={196} segs={[{t: 'mass concentration', c: AMB_T}, {t: ': grams of solute per litre of solution'}]} at={K3.mass} size={36} color={INK} />
 			{/* the gate */}
 			<Chip x={600} y={300} segs={[{t: '9.0 g NaCl in 1 L'}]} at={K3.nine} size={40} color={AMB_T} fill="#fbefd9" out={K3.is + 10} />
@@ -223,9 +228,15 @@ export const ScenePpm: React.FC = () => {
 			<Tag x={cx + 44} y={cy + 16} t="1 mg" at={K5.million + 16} color={AMB_T} size={44} />
 			<Sx x={G5.x + G5.w + 30} y={G5.y + 80} text="about 1000 g" size={40} color={AMB_T} weight={800} at={K5.kg} />
 			<Sx x={G5.x + G5.w + 30} y={G5.y + 136} text="= 1 000 000 mg" size={40} color={AMB_T} weight={800} at={K5.million} />
+			<Sx x={G5.x + G5.w / 2} y={G5.y + G5.h + 40} text="not to scale: a real grid would need 1 000 000 cells" size={28} color={INK} anchor="middle" weight={700} at={K5.million + 20} />
 			<PB p={BK_CLEAR} cx={1560} bottom={900} h={300} />
 			<Sx x={1560} y={940} text="dilute, mostly water" size={30} color={VOL_T} anchor="middle" weight={800} at={-1000} />
 			<Chip x={96} y={240} segs={[{t: '1 g = 1000 mg'}]} at={-1000} size={44} color={AMB_T} fill="#fbefd9" />
+			{/* a gram of salt, to picture a milligram as a thousandth of it (leaves before the ppm rows) */}
+			<Fade at={K5.mg} out={K5.ppm - 6}>
+				<PB p={SALT} cx={290} bottom={600} h={140} />
+				<Sx x={290} y={640} text="1 g of salt = 1000 mg" size={32} color={AMB_T} anchor="middle" weight={800} at={-1000} />
+			</Fade>
 			<Chip x={96} y={340} segs={[{t: 'mg L^{−1} ÷ 1000 = g L^{−1}'}]} at={K5.litre} size={38} color={INK} fill="#fffaf0" />
 			<Rich x={96} y={480} segs={[{t: 'ppm', c: GOLD_T}, {t: ' (by mass): g of solute'}]} size={38} at={K5.ppm} />
 			<Rich x={96} y={528} segs={[{t: 'per 1 000 000 g of solution'}]} size={38} at={K5.ppm + 10} />

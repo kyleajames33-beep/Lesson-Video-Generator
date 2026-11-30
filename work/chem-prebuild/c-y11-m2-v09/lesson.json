@@ -1223,8 +1223,8 @@
   {
    "id": "prediction",
    "title": "a prediction from the equation",
-   "holdSeconds": 3.0,
-   "holdKind": "countdown",
+   "holdSeconds": 0.0,
+   "holdKind": "visual",
    "voiceover": {
     "text": "Next, a prediction from stoichiometry. C a C O three plus two H C l makes C a C l two, plus H two O, plus C O two. The acid is in excess, so the chips are the limiting reagent. Two point zero zero grams over one hundred point zero nine is zero point zero two zero zero moles of calcium carbonate. The ratio is one to one, so we get zero point zero two zero zero moles of carbon dioxide. Times forty-four point zero one, that's zero point eight eight grams. So our hypothesis is this. If all the carbon dioxide escapes, and nothing else leaves, the reading will fall by zero point eight eight grams.",
     "audioFile": null,
@@ -2059,14 +2059,7 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 1324,
-   "planningResponseInterval": {
-    "countdownSeconds": 3.0
-   },
-   "responseHold": {
-    "startFrame": 1234,
-    "endFrame": 1324
-   }
+   "durationInFrames": 1234
   },
   {
    "id": "method",
@@ -3403,8 +3396,8 @@
   {
    "id": "runs-prediction",
    "title": "three runs, and a prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "We predicted zero point eight eight grams, and measured zero point eight two. Two more runs lose zero point eight three and zero point eight one, so the mean is zero point eight two grams, about seven percent below the prediction. The runs agree closely, so this isn't random scatter. So where's the difference? Did some mass vanish, did gas stay inside the system, or did something extra get in?",
     "audioFile": null,
@@ -3903,7 +3896,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 822
+   "durationInFrames": 912,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 822,
+    "endFrame": 912
+   }
   },
   {
    "id": "gas-inside",
