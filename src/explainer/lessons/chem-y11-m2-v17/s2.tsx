@@ -150,31 +150,39 @@ export const SceneHidden: React.FC = () => {
 
 // ---------- 9. a two-state calculation ----------
 const K9 = K('two-state-calc', {now: 'Now a two-state', sealed: 'A sealed syringe', pushed: 'pushed in slowly', what: "What's the new", temp: 'The temperature and', re: 'Rearranged, V two', thats: "That's a hundred times", forty: 'forty point zero', up: 'Pressure went up', checks: 'That checks out'});
-const G9: SyrG = syrGeo(200, 720, 190);
+const G9: SyrG = syrGeo(140, 660, 220);
+const LOG9 = {x: 1180, y: 640, h: 220};
 const B9 = syrBox(G9);
 const CFG9: BoxConfig = {seed: 191, frames: dur('two-state-calc'), w: B9.w, h: B9.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 8, volume: [[0, vol5(60)], [K9.pushed, vol5(60)], [K9.pushed + 60, vol5(40)]]};
 const GIV9: Seg[][] = [[{t: 'state 1: ', c: INK}, {t: 'P_1 = 100.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: 'V_1 = 60.0 mL', c: V_T}], [{t: 'state 2: ', c: INK}, {t: 'P_2 = 150.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: 'V_2 = ?', c: V_T}]];
 export const SceneCalc: React.FC = () => {
 	const f = useCurrentFrame();
 	const run = useRun(CFG9);
-	const m = lerp(60, 40, smooth(prog(f, K9.pushed, 60)));
+	const pushed = f >= K9.pushed + 60;
+	const vLab: Seg[] = f < K9.pushed ? [{t: '60.0 mL', c: V_T}] : f < K9.forty ? [{t: 'V_2 = ?', c: V_T}] : [{t: '40.0 mL', c: V_T}];
+	const state: Seg[] = !pushed ? [{t: 'state 1: ', c: INK}, {t: '100.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: '60.0 mL', c: V_T}] : [{t: 'state 2: ', c: INK}, {t: '150.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: f < K9.forty ? 'V_2 = ?' : '40.0 mL', c: V_T}];
+	const nz = nozzle(G9);
 	return (
 		<SVG>
 			<Sx x={96} y={150} text={HEAD} size={60} color={INK} hand weight={700} at={-1000} />
 			<CondStrip text={COND} />
 			<TaskStrip text="Find V₂" y={190} at={K9.sealed} />
 			<Rich x={96} y={330} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}, {t: '   (constant T, n)'}]} size={48} at={K9.temp - 10} />
-			<GivensCard x={96} y={370} w={780} lines={GIV9} size={38} lh={64} />
-			<g opacity={prog(f, K9.what, 12) * (1 - prog(f, K9.re, 12))}><Rich x={960} y={480} segs={[{t: 'V_2 = ?', c: V_T}]} size={72} /></g>
-			<g opacity={prog(f, K9.pushed, 12) * (1 - prog(f, K9.re - 10, 12))}><Rich x={960} y={620} segs={[{t: 'P: 100.0 → 150.0 kPa', c: P_T}]} size={52} /><Rich x={960} y={700} segs={[{t: 'same gas, same T', c: TEAL_T}]} size={44} /></g>
-			<Rich x={900} y={450} segs={[{t: 'V_2 = P_1V_1 ÷ P_2'}]} size={48} at={K9.re} />
-			<Rich x={900} y={550} segs={[{t: '= 100.0 × 60.0 ÷ 150.0'}]} size={48} at={K9.thats} />
-			<Framed x={890} y={680} segs={[{t: '= '}, {t: '40.0 mL', c: V_T}]} at={K9.forty} size={56} />
-			<Chip x={1300} y={630} segs={[{t: 'P ↑ so V ↓'}]} at={K9.up} size={40} color={TEAL_T} />
-			<Chip x={1060} y={760} segs={[{t: '150.0 × 60.0 ÷ 100.0 = 90.0 mL'}]} at={K9.up + 20} size={38} color={RED_T} strike={K9.checks} />
-			<Tag x={1060} y={900} t="ratio flipped: V can't grow" at={K9.checks + 8} color={RED_T} size={42} />
-			<Syringe g={G9} run={run} k="O2" u={5} id="s9" />
-			<Sx x={sealAt(G9, run.wallX[Math.min(run.frames - 1, f)])} y={G9.Y(366) - 20} text={m.toFixed(1) + ' mL'} size={34} color={V_T} anchor="middle" weight={800} at={K9.sealed} />
+			<GivensCard x={96} y={370} w={800} lines={GIV9} size={40} lh={62} />
+			<g opacity={prog(f, K9.what, 12) * (1 - prog(f, K9.re, 12))}><Rich x={960} y={430} segs={[{t: 'V_2 = ?', c: V_T}]} size={72} /></g>
+			<g opacity={prog(f, K9.pushed, 12) * (1 - prog(f, K9.re - 10, 12))}><Rich x={960} y={520} segs={[{t: 'P: 100.0 → 150.0 kPa', c: P_T}]} size={52} /><Rich x={960} y={590} segs={[{t: 'same gas, same T', c: TEAL_T}]} size={44} /></g>
+			<Rich x={960} y={410} segs={[{t: 'V_2 = P_1V_1 ÷ P_2'}]} size={48} at={K9.re} />
+			<Rich x={960} y={490} segs={[{t: '= 100.0 × 60.0 ÷ 150.0'}]} size={48} at={K9.thats} />
+			<Framed x={950} y={590} segs={[{t: '= '}, {t: '40.0 mL', c: V_T}]} at={K9.forty} size={56} />
+			<Chip x={1570} y={650} segs={[{t: 'P ↑ so V ↓'}]} at={K9.up} size={40} color={TEAL_T} />
+			<Chip x={1180} y={900} segs={[{t: '150.0 × 60.0 ÷ 100.0 = 90.0 mL'}]} at={K9.up + 20} size={38} color={RED_T} strike={K9.checks} />
+			<Tag x={1180} y={1010} t="ratio flipped: V can't grow" at={K9.checks + 8} color={RED_T} size={42} />
+			{/* the sealed syringe on its pressure logger: the reading changes as the plunger is pushed */}
+			<Tube a={nz} b={logSocket(LOG9)} />
+			<Logger g={LOG9} text={pushed ? '150.0 kPa' : '100.0 kPa'} />
+			<Syringe g={G9} run={run} k="O2" u={6} id="s9" />
+			<Rich x={sealAt(G9, run.wallX[Math.min(run.frames - 1, f)])} y={G9.Y(366) - 22} segs={vLab} size={38} anchor="middle" />
+			<Rich x={140} y={960} segs={state} size={44} />
 			{void K9.now}{void K9.what}
 		</SVG>
 	);

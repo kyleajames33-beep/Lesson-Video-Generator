@@ -46,18 +46,23 @@ export const SceneFeedback1: React.FC = () => (
 		<Write x={96} y={150} text="Your turn" at={-1000} size={60} color={INK} />
 		<CondStrip text="0 °C, 100 kPa" at={K11.at} />
 		<Givens segs={[{t: '0.640 g O_2   |   0 °C, 100 kPa   |   V_m: 22.71 L mol^{−1} (0 °C), 24.79 L mol^{−1} (25 °C)'}]} y={186} />
-		<Rich x={96} y={380} segs={[{t: 'n(O_2) = 0.640 ÷ 32.00 = '}, {t: '0.02000 mol', c: TEAL_T}]} size={50} at={K11.so} />
-		<Fade at={K11.at}>
-			<rect x={1000} y={300} width={460} height={190} rx={18} fill="#eef3fa" stroke={SLATE_T2} strokeWidth={3} />
-			<Rich x={1024} y={370} segs={[{t: '0 °C: '}, {t: '22.71', c: SLATE_T2}, {t: ' use'}]} size={44} />
-			<Rich x={1024} y={450} segs={[{t: '25 °C: 24.79', c: GREY_T}]} size={40} weight={700} />
-			<TickMark x={1400} y={356} at={K11.at + 8} />
-		</Fade>
+		<Rich x={96} y={380} segs={[{t: 'n(O_2) = 0.640 ÷ 32.00 = '}]} size={50} at={K11.mm} />
+		<Rich x={96 + richW([{t: 'n(O_2) = 0.640 ÷ 32.00 = '}], 50)} y={380} segs={[{t: '0.02000 mol', c: TEAL_T}]} size={50} at={K11.so} />
+		{/* which molar volume: both data-sheet values from the first frame; the 0 °C one is ticked when it is chosen */}
+		<g>
+			<rect x={1040} y={300} width={420} height={190} rx={18} fill="#eef3fa" stroke={SLATE_T2} strokeWidth={3} />
+			<Rich x={1064} y={370} segs={[{t: '0 °C: '}, {t: '22.71', c: SLATE_T2}]} size={44} />
+			<Rich x={1064} y={450} segs={[{t: '25 °C: 24.79', c: GREY_T}]} size={40} weight={700} />
+			<TickMark x={1410} y={356} at={K11.at + 8} />
+		</g>
 		<Framed x={86} y={560} segs={[{t: 'V = n × V_m = 0.02000 × 22.71 = '}, {t: '0.454 L', c: SLATE_T2}]} at={K11.vol} size={50} />
 		<Chip x={96} y={660} segs={[{t: '0.496 L (24.79 at 0 °C)'}]} at={K11.using} size={44} color={RED_T} strike={K11.wrong} />
 		<Tag x={120} y={820} t="wrong Vm for 0 °C" at={K11.wrong + 8} color={RED_T} size={48} />
 		<PB p={JAR2} cx={1650} bottom={930} h={600} />
-		{void K11.mm}
+		{/* the current case on the jar: 0.640 g of O2 at 0 °C; its volume is found, then written in */}
+		<Rich x={1650} y={300} segs={[{t: '0.640 g O_2', c: INK}]} size={44} anchor="middle" />
+		<Fade at={-1000} out={K11.vol}><Rich x={1650} y={660} segs={[{t: 'V = ?', c: SLATE_T2}]} size={56} anchor="middle" /></Fade>
+		<Fade at={K11.vol}><Rich x={1650} y={660} segs={[{t: '0.454 L', c: SLATE_T2}]} size={56} anchor="middle" /></Fade>
 	</SVG>
 );
 

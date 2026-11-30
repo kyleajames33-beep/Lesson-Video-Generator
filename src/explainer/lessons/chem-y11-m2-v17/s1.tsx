@@ -123,7 +123,7 @@ export const SceneHits: React.FC = () => {
 
 // ---------- 3. P x V stays the same ----------
 const K3 = K('pv-constant', {keep: 'Keep going', squeeze: 'Squeeze it to', four: 'to four hundred', spread: 'spread out to', fifty: 'to fifty', whenever: 'Whenever the volume', inverse: 'inverse proportion', times: 'pressure times volume', ten: 'here ten thousand', boyle: "That's Boyle's law", p1: 'P one V'});
-export const G3: SyrG = syrGeo(60, 330, 190);
+export const G3: SyrG = syrGeo(80, 250, 250);
 const B3 = syrBox(G3);
 /** Volume to run volume: 200 mL sits near the barrel's open end (native seal at about 660). */
 const VOL = (mL: number) => (mL * (940 / 200)) / (1600 - 1262);
@@ -138,39 +138,42 @@ export const ScenePV: React.FC = () => {
 	const f = useCurrentFrame();
 	const run = useRun(CFG3);
 	const V = vAt(f), P = 10000 / V;
-	const sx = (v: number) => 120 + (v / 200) * 700;
+	const sx = (v: number) => 140 + (v / 200) * 960;
 	return (
 		<SVG>
 			<Sx x={96} y={150} text={HEAD} size={60} color={INK} hand weight={700} at={-1000} />
 			<CondStrip text={COND} />
-			<Syringe g={G3} run={run} k="O2" u={6} id="s3" />
+			<Syringe g={G3} run={run} k="O2" u={7} id="s3" />
 			{/* the volume slider */}
-			<line x1={sx(0)} x2={sx(200)} y1={660} y2={660} stroke={INK} strokeWidth={5} strokeLinecap="round" />
-			{[25, 50, 100, 200].map(t => <g key={t}><line x1={sx(t)} x2={sx(t)} y1={646} y2={674} stroke={INK} strokeWidth={3} /><Sx x={sx(t)} y={710} text={t + ' mL'} size={28} color={V_T} anchor="middle" weight={700} at={-1000} /></g>)}
-			<circle cx={sx(V)} cy={660} r={17} fill="#bcd3ee" stroke={V_T} strokeWidth={4} />
+			<line x1={sx(0)} x2={sx(200)} y1={590} y2={590} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+			{[25, 50, 100, 200].map(t => <g key={t}><line x1={sx(t)} x2={sx(t)} y1={574} y2={606} stroke={INK} strokeWidth={4} /><Sx x={sx(t)} y={648} text={t + ' mL'} size={32} color={V_T} anchor="middle" weight={700} at={-1000} /></g>)}
+			<circle cx={sx(V)} cy={590} r={20} fill="#bcd3ee" stroke={V_T} strokeWidth={5} />
 			{/* live readouts (ideal values) */}
-			<Rich x={940} y={290} segs={[{t: 'V = ', c: INK}, {t: V.toFixed(0) + ' mL', c: V_T}]} size={52} />
-			<Rich x={940} y={360} segs={[{t: 'P = ', c: INK}, {t: P.toFixed(0) + ' kPa', c: P_T}]} size={52} />
-			<Rich x={940} y={430} segs={[{t: 'P × V = ', c: INK}, {t: '10 000 kPa mL', c: PV_T}]} size={52} />
-			<Tag x={1520} y={470} t="never changes" at={K3.times} color={PV_T} size={40} />
-			<PenRing cx={1250} cy={414} rx={250} ry={44} at={K3.times + 6} color={PV_T} />
+			<Rich x={1220} y={300} segs={[{t: 'V = ', c: INK}, {t: V.toFixed(0) + ' mL', c: V_T}]} size={56} />
+			<Rich x={1220} y={375} segs={[{t: 'P = ', c: INK}, {t: P.toFixed(0) + ' kPa', c: P_T}]} size={56} />
+			<Rich x={1220} y={450} segs={[{t: 'P × V = ', c: INK}, {t: '10 000 kPa mL', c: PV_T}]} size={52} />
+			<Tag x={1520} y={520} t="never changes" at={K3.times} color={PV_T} size={40} />
+			<PenRing cx={1520} cy={434} rx={320} ry={46} at={K3.times + 6} color={PV_T} />
 			{/* the PV table */}
-			<Sx x={940} y={520} text="V (mL)   P (kPa)   P × V" size={32} color={INK} weight={800} at={-1000} />
+			<Sx x={1220} y={590} text="V (mL)" size={34} color={V_T} weight={800} at={-1000} />
+			<Sx x={1400} y={590} text="P (kPa)" size={34} color={P_T} weight={800} at={-1000} />
+			<Sx x={1590} y={590} text="P × V" size={34} color={PV_T} weight={800} at={-1000} />
+			<line x1={1210} x2={1820} y1={606} y2={606} stroke={INK} strokeWidth={3} />
 			{ROWS3.map((r, i) => (
 				<Fade key={i} at={r.at}>
-					<Sx x={940} y={566 + i * 44} text={r.v} size={36} color={V_T} weight={800} at={-1000} />
-					<Sx x={1090} y={566 + i * 44} text={r.p} size={36} color={P_T} weight={800} at={-1000} />
-					<Sx x={1250} y={566 + i * 44} text="10 000" size={36} color={PV_T} weight={800} at={K3.times + i * 6} />
+					<Sx x={1220} y={652 + i * 48} text={r.v} size={40} color={V_T} weight={800} at={-1000} />
+					<Sx x={1400} y={652 + i * 48} text={r.p} size={40} color={P_T} weight={800} at={-1000} />
+					<Sx x={1590} y={652 + i * 48} text="10 000" size={40} color={PV_T} weight={800} at={K3.times + i * 6} />
 				</Fade>
 			))}
-			<Chip x={1430} y={540} segs={[{t: 'inversely proportional:'}]} at={K3.inverse} size={30} color={INK} fill="#fffaf0" />
-			<Sx x={1440} y={630} text="one × 2, the other ÷ 2" size={30} color={INK} weight={700} at={K3.inverse + 6} />
-			<Tag x={1440} y={680} t="× 2 and ÷ 2" at={K3.whenever} color={V_T} size={36} />
+			<Tag x={140} y={730} t="× 2 and ÷ 2" at={K3.whenever} color={V_T} size={40} />
+			<Chip x={420} y={690} segs={[{t: 'inversely proportional:'}]} at={K3.inverse} size={34} color={INK} fill="#fffaf0" />
+			<Sx x={860} y={730} text="one × 2, the other ÷ 2" size={34} color={INK} weight={700} at={K3.inverse + 6} />
 			<Fade at={K3.boyle}>
-				<rect x={96} y={760} width={1728} height={86} rx={18} fill="#eef2fa" stroke={NAVY_T} strokeWidth={4} />
-				<Rich x={124} y={816} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'for a fixed amount of gas at constant temperature, P ∝ 1/V', w: 700}]} size={38} />
+				<rect x={96} y={844} width={1728} height={86} rx={18} fill="#eef2fa" stroke={NAVY_T} strokeWidth={4} />
+				<Rich x={124} y={900} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'for a fixed amount of gas at constant temperature, P ∝ 1/V', w: 700}]} size={38} />
 			</Fade>
-			<Framed x={110} y={918} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}, {t: '   (constant T and n)'}]} at={K3.p1} size={42} tick={false} />
+			<Framed x={110} y={1018} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}, {t: '   (constant T and n)'}]} at={K3.p1} size={42} tick={false} />
 			{void K3.keep}{void K3.spread}{void K3.ten}
 		</SVG>
 	);

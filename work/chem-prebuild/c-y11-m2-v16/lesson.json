@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here are those three jars, each holding one litre of gas at twenty-five degrees and a hundred kilopascals. The hydrogen has a mass of less than a tenth of a gram. The carbon dioxide is more than twenty times heavier. Back in the molar mass practical, we used a rule that equal volumes of gases hold equal numbers of particles, and promised to explain it. So, quick prediction. Does the heavy carbon dioxide jar hold fewer particles than the hydrogen jar, more, or the same?",
     "audioFile": null,
@@ -615,7 +615,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 975
+   "durationInFrames": 1065,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 975,
+    "endFrame": 1065
+   }
   },
   {
    "id": "empty-space",

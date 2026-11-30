@@ -10,7 +10,7 @@ import {HEAD as HEAD15} from '../chem-y11-m2-v15/s1';
 import {JAR15, METHODS, METHOD_X, METHOD_Y, V15_NEXT} from '../chem-y11-m2-v15/final';
 import {JAR, K, dur, hold} from './common';
 import {
-	AMB_T, Block, CONC_T, Chip, CondStrip, Countdown, Cube, Fade, Framed, GREY_T, GasWin, INK, JarGas, LOW_T, MolK, NAVY_T, PAPER, PB, PenArrow, PenRing, Rich, SLATE_T2, Sx, SVG, Syringe, TEAL_T, Tag,
+	AMB_T, Block, CONC_T, Chip, chipW, CondStrip, Countdown, Cube, Fade, Framed, GREY_T, GasWin, INK, JarGas, LOW_T, MolK, NAVY_T, PAPER, PB, PenArrow, PenRing, Rich, SLATE_T2, Sx, SVG, Syringe, TEAL_T, Tag,
 	TickMark, Write, hitsAt, jarWin, lerp, prog, richW, smooth, syrBox, syrGeo, useRun,
 } from './parts';
 
@@ -142,9 +142,11 @@ export const SceneSpace: React.FC = () => {
 
 // ---------- 3. what sets a gas's volume ----------
 const K3 = K('what-sets-volume', {what: 'So what does', never: 'never stop moving', hits: 'hits a wall', pushes: 'All those pushes', pressure: "gas's pressure", spreads: 'A gas spreads', matches: 'matches the push', hundred: 'here a hundred', often: 'how often the', hard: 'how hard each'});
-export const G3 = syrGeo(150, 480, 300);
+export const G3 = syrGeo(130, 470, 340);
 const B3 = syrBox(G3);
 const CFG3: BoxConfig = {seed: 23, frames: dur('what-sets-volume'), w: B3.w, h: B3.h, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 9, volume: [[0, 1.3], [K3.matches, 1.3], [K3.matches + 50, 1.55]]};
+const CH3 = [{t: 'particles never stop moving', at: K3.never, c: INK}, {t: 'each hit: a push', at: K3.hits, c: TEAL_T}, {t: 'all the pushes: pressure', at: K3.pushes, c: LOW_T}];
+const CH3X = CH3.reduce<number[]>((xs, c, i) => [...xs, i ? xs[i - 1] + chipW([{t: CH3[i - 1].t}], 34, false) + 72 : 150], []);
 export const SceneVolume: React.FC = () => {
 	const f = useCurrentFrame();
 	const run = useRun(CFG3);
@@ -158,7 +160,8 @@ export const SceneVolume: React.FC = () => {
 			<CondStrip text={COND} />
 			<GasChip />
 			<Syringe g={G3} run={run} k="O2" u={7} id="s3" />
-			<Sx x={G3.X(1200)} y={G3.Y(330)} text="O₂ sealed in a syringe; the plunger is free to slide" size={32} color={INK} anchor="middle" weight={700} at={-1000} />
+			<Rich x={96} y={330} segs={[{t: "What sets a gas's volume?", c: INK}]} size={48} />
+			<Sx x={G3.X(1000)} y={G3.Y(330)} text="O₂ sealed in a syringe; the plunger is free to slide" size={32} color={INK} anchor="middle" weight={700} at={-1000} />
 			{/* the pushes on the plunger */}
 			<g opacity={arr}>
 				{[-46, 0, 46].map((d, i) => (
@@ -168,25 +171,32 @@ export const SceneVolume: React.FC = () => {
 					</g>
 				))}
 			</g>
-			<Tag x={160} y={870} t="100 kPa = 100 kPa" at={K3.hundred} color={LOW_T} size={46} />
-			<Tag x={160} y={930} t="movable boundary: it moves until the pushes match" at={K3.hundred + 10} color={GREY_T} size={38} />
+			{/* the cause in steps, written as each is said: moving particles hit the wall, each hit pushes, the pushes add up */}
+			{CH3.map((c, i) => (
+				<g key={i}>
+					{i ? <PenArrow a={[CH3X[i] - 62, 876]} b={[CH3X[i] - 10, 876]} at={c.at} color={INK} bend={0} width={5} /> : null}
+					<Chip x={CH3X[i]} y={850} segs={[{t: c.t}]} at={c.at} size={34} color={c.c} />
+				</g>
+			))}
+			<Tag x={160} y={950} t="100 kPa = 100 kPa" at={K3.hundred} color={LOW_T} size={46} />
+			<Tag x={160} y={1010} t="movable boundary: it moves until the pushes match" at={K3.hundred + 10} color={GREY_T} size={38} />
 			<Chip x={260} y={186} segs={[{t: 'pressure: ', c: INK}, {t: 'the push on each square metre of wall (kPa)', w: 700}]} at={K3.pressure} size={32} color={INK} fill="#fffaf0" />
 			{/* the hit counter, read from the run */}
 			<Fade at={K3.hits}>
-				<rect x={1330} y={300} width={494} height={150} rx={18} fill={PAPER} stroke={INK} strokeWidth={3} />
-				<Sx x={1352} y={346} text="hits on the plunger" size={32} color={INK} weight={700} at={-1000} />
-				<Sx x={1352} y={420} text={String(Math.max(0, hits))} size={56} color={TEAL_T} weight={800} at={-1000} />
-				<PenArrow a={[1330, 420]} b={[seal + 30, cy - 60]} at={K3.hits} color={TEAL_T} bend={0.15} />
+				<rect x={1330} y={200} width={494} height={150} rx={18} fill={PAPER} stroke={INK} strokeWidth={3} />
+				<Sx x={1352} y={246} text="hits on the plunger" size={32} color={INK} weight={700} at={-1000} />
+				<Sx x={1352} y={320} text={String(Math.max(0, hits))} size={56} color={TEAL_T} weight={800} at={-1000} />
+				<PenArrow a={[1330, 320]} b={[seal + 30, cy - 60]} at={K3.hits} color={TEAL_T} bend={0.15} />
 			</Fade>
-			<Tag x={1580} y={430} t="how often" at={K3.often} color={TEAL_T} size={40} />
+			<Tag x={1580} y={330} t="how often" at={K3.often} color={TEAL_T} size={40} />
 			<Fade at={K3.hard}>
-				<rect x={1330} y={810} width={494} height={130} rx={18} fill={PAPER} stroke={INK} strokeWidth={3} />
-				<Sx x={1352} y={852} text="push per hit" size={32} color={INK} weight={700} at={-1000} />
-				<rect x={1352} y={870} width={300 * prog(f, K3.hard, 16)} height={50} rx={8} fill="#f2b4ae" stroke={LOW_T} strokeWidth={3} />
-				<Tag x={1670} y={910} t="how hard" at={K3.hard + 4} color={LOW_T} size={36} />
+				<rect x={1330} y={850} width={494} height={130} rx={18} fill={PAPER} stroke={INK} strokeWidth={3} />
+				<Sx x={1352} y={892} text="push per hit" size={32} color={INK} weight={700} at={-1000} />
+				<rect x={1352} y={910} width={300 * prog(f, K3.hard, 16)} height={50} rx={8} fill="#f2b4ae" stroke={LOW_T} strokeWidth={3} />
+				<Tag x={1670} y={950} t="how hard" at={K3.hard + 4} color={LOW_T} size={36} />
 			</Fade>
-			<PB p={JAR} cx={1180} bottom={440} h={190} at={K3.spreads} />
-			<Sx x={640} y={400} text="rigid jar: the gas just fills it" size={28} color={INK} weight={700} at={K3.spreads} />
+			<PB p={JAR} cx={1180} bottom={440} h={170} at={K3.spreads} />
+			<Sx x={1262} y={424} text="rigid jar: the gas just fills it" size={28} color={INK} weight={700} at={K3.spreads} />
 			{void K3.what}{void K3.never}{void K3.pushes}
 		</SVG>
 	);

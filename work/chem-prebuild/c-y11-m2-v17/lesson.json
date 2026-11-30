@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's that sealed syringe again, holding a hundred millilitres of air at twenty-five degrees and a hundred kilopascals. Last time, every comparison kept the temperature and the pressure fixed. Now we change something. Keep the temperature steady, and push the plunger in until the air fills only fifty millilitres. So, quick prediction. Does the pressure stay the same, halve, or double?",
     "audioFile": null,
@@ -447,7 +447,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 815
+   "durationInFrames": 905,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 815,
+    "endFrame": 905
+   }
   },
   {
    "id": "twice-the-hits",

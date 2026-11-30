@@ -9,7 +9,7 @@ import {V17Final, finalCfg17} from './final';
 import {HEAD} from './s1';
 import {AID17, MemoryCard17} from './s2';
 import {
-	Axes, Card, Chip, Fade, Fn, Framed, Givens, INK, NAVY_T, P_T, PV_T, PauseHoldR, Plate, Pts, QTag, RED_T, Rich, Sx, SVG, Syringe, TEAL_T, Tag, V_T, Write, prog, richW, syrGeo, useRun,
+	Axes, Cable, Card, Chip, Logger, Sensor, Tube, logSocket, sensorGeo, Fade, Fn, Framed, Givens, INK, NAVY_T, P_T, PV_T, PauseHoldR, Pts, QTag, RED_T, Rich, Sx, SVG, Syringe, TEAL_T, Tag, V_T, Write, prog, richW, syrGeo, useRun,
 } from './parts';
 import type {GraphG, Seg} from './parts';
 
@@ -57,6 +57,10 @@ export const SceneFeedback1: React.FC = () => (
 
 // ---------- 13. attempt 2 ----------
 const K13 = K('attempt-2', {last: 'Last one', pause: 'Pause here'});
+const GA2 = syrGeo(1190, 600, 80);
+const NZ13: [number, number] = [GA2.X(1833), GA2.Y(505)];
+const PORT13: [number, number] = [NZ13[0] + 44, NZ13[1]];
+const LOG13 = {x: 1470, y: 712, h: 165};
 export const SceneAttempt2: React.FC = () => (
 	<SVG>
 		<Write x={96} y={150} text="Last one" at={0} size={60} color={INK} cps={40} />
@@ -69,7 +73,12 @@ export const SceneAttempt2: React.FC = () => (
 			"support Boyle's law, and the shape the graph should have.",
 			'(2 marks)',
 		]} y0={310} lh={84} />
-		<Plate p={SENSOR} x={1450} y={660} h={120} />
+		{/* the set-up the question describes (untagged; no graph, nothing answer-bearing) */}
+		<Tube a={NZ13} b={PORT13} />
+		<Cable a={sensorGeo(PORT13, 86).cable} b={logSocket(LOG13)} />
+		<Syringe g={GA2} id="sa2" />
+		<Sensor port={PORT13} h={86} />
+		<Logger g={LOG13} text="100.0 kPa" />
 		<PauseHoldR h={hold('attempt-2')} at={K13.pause} x={140} y={850} cx={1100} cy={820} />
 		{void K13.last}
 	</SVG>
@@ -118,6 +127,13 @@ export const SceneConclusion: React.FC = () => {
 				<Rich x={190} y={512} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'fixed n and constant T, P ∝ 1/V', w: 700}]} size={44} />
 				<Rich x={190} y={660} segs={[{t: 'same particles, less space → more hits on each part of the wall'}]} size={40} weight={700} at={K15.so} />
 				<Rich x={190} y={750} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}, {t: ' at constant temperature'}]} size={44} at={K15.at} />
+			</g>
+			{/* the earlier result kept small at the right while the new set-up builds, then the new condition; it leaves
+			    before the final frame so V17Final is unchanged */}
+			<g opacity={prog(f, K15.what + 24, 14) * (1 - prog(f, D - 56, 30))}>
+				<rect x={900} y={738} width={924} height={112} rx={16} fill="#eef2fa" stroke={NAVY_T} strokeWidth={4} />
+				<Rich x={924} y={784} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'T fixed, so P × V stays the same', w: 700}]} size={34} />
+				<Rich x={924} y={830} segs={[{t: 'Now: ', c: TEAL_T}, {t: 'P fixed, T changes. What happens to V?', w: 700}]} size={34} at={K15.free} />
 			</g>
 			<V17Final run={run} at={{rig: K15.what + 16, head: K15.what + 24, cond: K15.what + 20, tag: K15.stand, row1: K15.reads, warm: K15.warm + 30, row2: K15.creeps, ask: K15.double, next: K15.kelvin}} />
 		</SVG>

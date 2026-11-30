@@ -75,19 +75,21 @@ export const SceneDecide: React.FC = () => {
 					<g key={i}>
 						<rect x={x} y={400} width={844} height={520} rx={18} fill={i === 0 ? '#fdf3ea' : '#eef3fa'} stroke={i === 0 ? AMB_T : SLATE_T2} strokeWidth={3} />
 						<Sx x={x + 24} y={452} text={i === 0 ? '25 °C, 100 kPa' : '0 °C, 100 kPa'} size={40} color={i === 0 ? AMB_T : SLATE_T2} weight={800} at={-1000} />
+						{/* the molar volume these conditions give (from the data sheet, as in the last scene), shown from the start */}
+						<Rich x={x + 24} y={512} segs={[{t: 'V_m = ', c: INK}, {t: i === 0 ? '24.79' : '22.71', c: i === 0 ? AMB_T : SLATE_T2}, {t: ' L mol^{−1}', c: INK}]} size={40} />
 						<GasWin run={runs[i]} x={x + 520} y={700} k="CO2" u={7} id={'b7' + i} fill={PAPER} frame />
 						<Sx x={x + 520} y={680} text={i === 0 ? '25 °C: faster' : '0 °C: slower, more fit'} size={30} color={INK} weight={700} at={-1000} />
 					</g>
 				);
 			})}
-			<Framed x={110} y={560} segs={[{t: 'n = 4.96 ÷ 24.79 = '}, {t: '0.200 mol', c: TEAL_T}]} at={K7.thats} size={44} />
-			<Framed x={994} y={560} segs={[{t: 'n = 4.96 ÷ 22.71 = '}, {t: '0.218 mol', c: TEAL_T}]} at={K7.its} size={44} />
-			<PenRing cx={110 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={545} rx={80} ry={36} at={K7.its + 20} color={NAVY_T} />
-			<PenRing cx={994 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={545} rx={80} ry={36} at={K7.its + 26} color={NAVY_T} />
-			<Tag x={130} y={660} t="conditions pick the Vm" at={K7.its + 30} color={NAVY_T} size={42} />
-			<Tag x={130} y={760} t="same volume, more moles" at={K7.same} color={TEAL_T} size={40} />
-			<Tag x={130} y={820} t="colder particles push less," at={K7.colder} color={INK} size={38} />
-			<Tag x={130} y={870} t="so more of them fit" at={K7.fit} color={INK} size={38} />
+			<Framed x={110} y={604} segs={[{t: 'n = 4.96 ÷ 24.79 = '}, {t: '0.200 mol', c: TEAL_T}]} at={K7.thats} size={44} />
+			<Framed x={994} y={604} segs={[{t: 'n = 4.96 ÷ 22.71 = '}, {t: '0.218 mol', c: TEAL_T}]} at={K7.its} size={44} />
+			<PenRing cx={110 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={589} rx={80} ry={36} at={K7.its + 20} color={NAVY_T} />
+			<PenRing cx={994 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={589} rx={80} ry={36} at={K7.its + 26} color={NAVY_T} />
+			<Tag x={130} y={700} t="conditions pick the Vm" at={K7.its + 30} color={NAVY_T} size={42} />
+			<Tag x={130} y={790} t="same volume, more moles" at={K7.same} color={TEAL_T} size={40} />
+			<Tag x={130} y={845} t="colder particles push less," at={K7.colder} color={INK} size={38} />
+			<Tag x={130} y={895} t="so more of them fit" at={K7.fit} color={INK} size={38} />
 			{void K7.so}{void K7.at25}{void K7.at0}
 		</SVG>
 	);

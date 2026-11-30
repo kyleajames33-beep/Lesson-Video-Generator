@@ -41,3 +41,12 @@ All `K(...)` phrases resolve against the provisional lesson.json (SSR load of al
 
 ## Final grade
 Grade run 3: `PASS WITH WARNINGS: 0 failures, 1 warning` (feedback 1 sparse, 52%). Run 1 FAIL (scene 5 and feedback 1 mostly empty), run 2 FAIL (scene 5). Report: `out/explainer/Explainer-chem-y11-m2-v16/grade/`. Builder's grade: A- (not a clean A): feedback 1's opening, scene 3's lower half before the tags and scene 7's columns before the rows are the thinnest frames.
+
+## Polish pass (1 December 2026)
+- Scene 1 hold: the provisional copy `work/chem-prebuild/c-y11-m2-v16/lesson.json` now gives the hook the design's 3 s countdown (holdSeconds 3, holdKind "countdown", planningResponseInterval {"countdownSeconds": 3}, responseHold 975 to 1065, durationInFrames 975 to 1065). The existing `Countdown` in `SceneHook` now runs (checked on hold still 1020). Carry this into the measured lesson.json when voiced.
+- Scene 3 opening: the scene's question "What sets a gas's volume?" (48 px) is shown from the first frame. The syringe is larger (height 340, one uniform scale). A cause chain under it writes on its cues: "particles never stop moving" → "each hit: a push" → "all the pushes: pressure". The hit counter box moved to the top right, the push-per-hit meter moved below the barrel and the rigid-jar tag moved beside its jar. The two tags (100 kPa = 100 kPa; movable boundary) moved down to y 950 and 1010.
+- Scene 7 opening: each column shows its molar volume from the start ("Vm = 24.79 L mol⁻¹" at 25 °C, "Vm = 22.71 L mol⁻¹" at 0 °C, from the data sheet as in scene 6). The answer rows, pen rings and tags moved down about 40 px to make room.
+- Feedback 1 opening: "n(O2) = 0.640 ÷ 32.00 =" writes on "The molar mass" and the result follows on its own cue. The two-Vm box (0 °C 22.71, 25 °C 24.79) is present from the first frame, and its tick lands on "At zero degrees". The jar carries the current case: "0.640 g O2" above it and "V = ?" on it, which becomes "0.454 L" when the framed answer arrives.
+- Final frame (`V16Final`) and chemistry unchanged.
+
+Grade after the polish pass (2 runs): run 1 `PASS WITH WARNINGS` (1 warning: the scene 1 hold moved the sheet sample in scene 3 to its opening, 56% bare); run 2 `PASS: 0 failures, 0 warnings`. Scene 3 now measures 42%, feedback 1 48% and scene 7 27% bare. Builder's grade: A. Watch points: volume-ratios is 50% bare and avogadro-law is 48%. Neither was flagged.
