@@ -5,11 +5,11 @@
 // (bonds broken climbs only in the very-strong-heating zone). The property table builds from scene 3.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BONDS, DIAMOND, K, MOHS, PENCIL, T, pw} from './common';
+import {BONDS, DIAMOND, DRYICE, K, MOHS, PENCIL, T, pw} from './common';
 import type {PDef} from './common';
 import {
 	BLUE, BLUE_T, CARD_F, Chip, DrawPath, EDot, Fade, Framed, Heading, INK, Lens, MohsBar, MohsMark, Net3, PenArrow, PenRing, Plate, PropTable, RED_T, Readout, Scratch, Sx,
-	TERRA, TERRA_T, WEAK, WeakLine, Write, centreOf, clamp01, co2Net, diamondNet, graphiteNet, hops, lerp, nbrs, prog, projP, smooth,
+	TERRA, TERRA_T, WEAK, WeakLine, Write, centreOf, clamp01, co2Net, diamondNet, graphiteNet, hops, lerp, methaneNet, nbrs, prog, projP, smooth,
 } from './parts';
 import type {MohsG, Net, NetView, TRow, Vec3} from './parts';
 import {OPEN, V24Final, pencilTip} from './opening';
@@ -101,8 +101,10 @@ export const CO2Wisp: React.FC<{x: number; y0: number; y1: number; at: number; n
 };
 
 // ---------- 2. molecular or network ----------
-const K2 = K('molecular-or-network', {most: 'Most covalent', separate: 'separate molecules,', inside: 'inside each molecule', molecules: 'between the molecules', network: 'A covalent network', join: 'Covalent bonds join', layers: 'in layers or', crystal: 'through the crystal', no: 'There are no', melt: 'So to melt', energy: 'of energy', three: 'A 3D network'});
-const LM = {cx: 480, cy: 500, r: 210}, LN = {cx: 1440, cy: 500, r: 210};
+const K2 = K('molecular-or-network', {like: 'like carbon dioxide', most: 'Most covalent', separate: 'separate molecules,', inside: 'inside each molecule', molecules: 'between the molecules', network: 'A covalent network', join: 'Covalent bonds join', layers: 'in layers or', crystal: 'through the crystal', no: 'There are no', melt: 'So to melt', energy: 'of energy', three: 'A 3D network'});
+const LM = {cx: 470, cy: 500, r: 230}, LN = {cx: 1430, cy: 500, r: 230};
+/** Polish (30 Nov): the real substance each lens zooms into, in the middle band: dry ice (CO2 molecules) and diamond. */
+const P2D = {cx: 850, bottom: 690, h: 150}, P2N = {cx: 1080, bottom: 690, h: 170};
 const MOLS2: [number, number, number][] = [[-120, -110, 0.3], [90, -130, 1.9], [-150, 60, 2.6], [50, 30, 0.9], [150, 130, 2.2], [-40, 170, 1.4]];
 export const MoleculeLens: React.FC<{c: {cx: number; cy: number; r: number}; id: string; dotsAt: number; glowAt?: number; spread?: number; leave?: number}> = ({c, id, dotsAt, glowAt, spread = 1, leave = 0}) => {
 	const f = useCurrentFrame();
@@ -130,15 +132,24 @@ export const SceneMolNet: React.FC = () => {
 	return (
 		<SVG>
 			<Heading text="Molecular or network?" at={0} />
-			<Sx x={LM.cx} y={258} text="covalent molecular" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Sx x={LN.cx} y={258} text="covalent network" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={LM.cx} y={248} text="covalent molecular" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={LN.cx} y={248} text="covalent network" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
+			{/* the real substances the lenses zoom into */}
+			<PB p={DRYICE} cx={P2D.cx} bottom={P2D.bottom} h={P2D.h} at={K2.like} />
+			<Sx x={P2D.cx} y={P2D.bottom + 40} text="dry ice" size={32} color={INK} anchor="middle" weight={800} at={K2.like + 6} />
+			<Sx x={P2D.cx} y={P2D.bottom + 76} text="(solid CO_2)" size={30} color={INK} anchor="middle" weight={800} at={K2.like + 6} />
+			<Fade at={K2.like + 8}><line x1={P2D.cx - 112} y1={P2D.bottom - P2D.h / 2} x2={LM.cx + LM.r - 4} y2={LM.cy - 30} stroke={INK} strokeWidth={3} strokeDasharray="6 6" /></Fade>
+			<PB p={DIAMOND} cx={P2N.cx} bottom={P2N.bottom} h={P2N.h} at={K2.network} />
+			<Sx x={P2N.cx} y={P2N.bottom + 40} text="diamond" size={32} color={INK} anchor="middle" weight={800} at={K2.network + 6} />
+			<Sx x={P2N.cx} y={P2N.bottom + 76} text="(pure carbon)" size={30} color={INK} anchor="middle" weight={800} at={K2.network + 6} />
+			<Fade at={K2.network + 8}><line x1={P2N.cx + 96} y1={P2N.bottom - P2N.h / 2} x2={LN.cx - LN.r + 4} y2={LN.cy - 30} stroke={INK} strokeWidth={3} strokeDasharray="6 6" /></Fade>
 			<MoleculeLens c={LM} id="v25l2m" dotsAt={K2.molecules} glowAt={K2.inside} />
 			<Write x={LM.cx} y={762} text="weak attractions between molecules" at={K2.molecules + 6} size={40} color={WEAK} anchor="middle" />
 			<Write x={96} y={330} text="strong bonds" at={K2.inside} size={40} color={INK} />
 			<Write x={96} y={372} text="inside" at={K2.inside + 6} size={40} color={INK} />
 			<PenArrow a={[180, 390]} b={[LM.cx - 150, LM.cy - 100]} at={K2.inside + 10} color={INK} bend={0.25} />
 			<Lens id="v25l2n" cx={LN.cx} cy={LN.cy} r={LN.r}>
-				<Net3 net={DIA} v={{cx: LN.cx, cy: LN.cy, u: 84, yaw, pitch: 0.35}} atomO={i => clamp01(grow - DIA_HOPS[i] + 0.5)} rScale={0.8} />
+				<Net3 net={DIA} v={{cx: LN.cx, cy: LN.cy, u: 92, yaw, pitch: 0.35}} atomO={i => clamp01(grow - DIA_HOPS[i] + 0.5)} rScale={0.8} />
 			</Lens>
 			{/* in layers or in 3D */}
 			<Fade at={K2.layers}>
@@ -196,12 +207,14 @@ const BondNums: React.FC<{net: Net; c: number; v: NetView; ks: number[]; at: num
 
 // ---------- 3. diamond ----------
 const K3 = K('diamond', {start: 'Start with diamond', four: 'forms four covalent', tetra: 'a tetrahedron', methane: 'we saw for methane', repeats: 'That pattern repeats', network: '3D network', scratch: 'To scratch it', hardest: 'the hardest natural', ten: 'a ten on', ranks: 'which ranks minerals', all: 'And all four', none: 'none are free', elec: 'conduct electricity'});
-const L3 = {cx: 1450, cy: 400, r: 220};
+const L3 = {cx: 1440, cy: 430, r: 250};
+const METH = methaneNet();
 const MG3: MohsG = {x0: 520, x1: 1110, y: 600};
 export const SceneDiamond: React.FC = () => {
 	const f = useCurrentFrame();
 	const v: NetView = {cx: L3.cx, cy: L3.cy, u: 70, yaw: DIA_YAW + Math.max(0, f - K3.network) * 0.004, pitch: 0.3};
-	const vBig: NetView = {...v, u: lerp(74, 86, smooth(prog(f, K3.network, 30)))};
+	// polish (30 Nov): a close-up of one carbon's four bonds that pulls back as the network grows
+	const vBig: NetView = {...v, u: lerp(136, 92, smooth(prog(f, K3.network, 40)))};
 	const cb = nbrs(DIA, DIA_C);
 	const grow = f < K3.network ? 1 : lerp(1, 5, smooth(prog(f, K3.network, 40)));
 	const bondIn = (k: number) => {
@@ -214,10 +227,15 @@ export const SceneDiamond: React.FC = () => {
 	return (
 		<SVG>
 			<Heading text="Diamond: four bonds, locked" at={0} />
-			<PB p={DIAMOND} cx={270} bottom={560} h={270} />
-			<Sx x={270} y={610} text="diamond" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Scratch a={[140, 360]} b={[420, 470]} at={K3.scratch} stop={0.32} />
-			<Write x={110} y={680} text="scratch stops" at={K3.scratch + 34} size={40} color={RED_T} />
+			<PB p={DIAMOND} cx={270} bottom={720} h={330} />
+			<Sx x={270} y={772} text="diamond" size={36} color={INK} anchor="middle" weight={800} at={-1000} out={K3.elec - 16} />
+			<Scratch a={[120, 400]} b={[440, 530]} at={K3.scratch} stop={0.32} />
+			<Write x={110} y={330} text="scratch stops" at={K3.scratch + 34} size={40} color={RED_T} />
+			{/* the methane it echoes, while the tetrahedron is drawn */}
+			<Fade at={K3.methane} out={K3.ten - 20}>
+				<Net3 net={METH} v={{cx: 1010, cy: 550, u: 104, yaw: 0.5 + f * 0.01, pitch: 0.3}} rScale={0.9} />
+				<Sx x={1010} y={712} text="methane, CH_4" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+			</Fade>
 			<BondReads x={520} y={240} w={300} bonds={BONDS.diamond.bonds} free={BONDS.diamond.free} />
 			<PenRing cx={556} cy={409} rx={50} ry={46} at={K3.none} color={BLUE_T} />
 			<Write x={840} y={426} text="0 free" at={K3.none + 8} size={46} color={BLUE_T} />
@@ -226,9 +244,9 @@ export const SceneDiamond: React.FC = () => {
 				{tet > 0.01 ? <g opacity={tet}>{[[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].map(([a, b], i) => <line key={i} x1={pn[a].x} y1={pn[a].y} x2={pn[b].x} y2={pn[b].y} stroke={INK} strokeWidth={3} strokeDasharray="10 7" />)}</g> : null}
 				<BondNums net={DIA} c={DIA_C} v={vBig} ks={cb.map(q => q.k)} at={K3.four + 10} step={12} out={K3.network} />
 			</Lens>
-			<Write x={L3.cx + 60} y={668} text="109.5° (like methane)" at={K3.tetra + 10} size={38} color={INK} anchor="middle" out={K3.network + 20} />
-			<Write x={L3.cx} y={712} text="one giant 3D network" at={K3.network + 20} size={40} color={INK} anchor="middle" out={K3.all} />
-			<Write x={L3.cx} y={712} text="all 4 outer electrons in bonds: none free" at={K3.all + 10} size={34} color={BLUE_T} anchor="middle" />
+			<Write x={L3.cx + 60} y={772} text="109.5° (like methane)" at={K3.tetra + 10} size={38} color={INK} anchor="middle" out={K3.network + 20} />
+			<Write x={L3.cx} y={772} text="one giant 3D network" at={K3.network + 20} size={40} color={INK} anchor="middle" out={K3.all} />
+			<Write x={L3.cx} y={772} text="all 4 outer electrons in bonds: none free" at={K3.all + 10} size={34} color={BLUE_T} anchor="middle" out={K3.elec - 16} />
 			<MohsBar g={MG3} at={K3.ten} />
 			<MohsMark g={MG3} v={MOHS.diamond} label="diamond 10" at={K3.ten + 10} />
 			<PropTable y={TABLE_Y} rows={[{...ROW_D, at: K3.elec}]} o={prog(f, K3.elec - 10, 14)} />

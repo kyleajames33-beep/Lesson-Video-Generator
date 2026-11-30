@@ -6,7 +6,7 @@
 import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
 import {Givens, QTag} from '../chem-y11-m1-v01/s3';
-import {DIAMOND, K, PENCIL, SICDISC, T, dur, hold, pw} from './common';
+import {DIAMOND, K, PADLOCK, PENCIL, SICDISC, T, dur, hold, pw} from './common';
 import type {PDef} from './common';
 import {
 	BLUE_T, BoilStrip, CARD_F, CHAR, Card, Chip, Fade, Framed, GREEN_T, Heading, INK, Lens, NAVY_T, Net3, PauseHoldR, PenRing, Plate, RED_T, Rich, STRIP25, StripMark, Sx,
@@ -77,8 +77,11 @@ export const SceneAttempt2: React.FC = () => (
 		<Q lines={['Graphite is used to make electrodes and as a dry', 'lubricant in locks. Diamond is used to tip drill bits.', 'Explain these uses with reference to the structure', 'and bonding of each allotrope.   (4 marks)']} y0={300} lh={70} />
 		<Plate p={PENCIL} x={1290} y={300} h={(470 / PENCIL.box[2]) * PENCIL.box[3]} />
 		<Sx x={1525} y={410} text="graphite" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-		<PB p={DIAMOND} cx={1525} bottom={690} h={220} />
-		<Sx x={1525} y={740} text="diamond" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+		<PB p={DIAMOND} cx={1525} bottom={810} h={290} />
+		<Sx x={1525} y={858} text="diamond" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+		{/* polish (30 Nov): the lock the question names, so the lower card is not bare */}
+		<PB p={PADLOCK} cx={520} bottom={800} h={210} />
+		<Sx x={690} y={790} text="a lock" size={34} color={INK} weight={800} at={-1000} />
 		<PauseHoldR h={hold('attempt-2')} at={K13.pause} x={140} y={936} cx={1000} cy={740} />
 		{void K13.last}
 	</SVG>

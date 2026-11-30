@@ -19,7 +19,8 @@ const SVG: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1
 const PB: React.FC<{p: PDef; cx: number; bottom: number; h: number; at?: number; o?: number; dx?: number}> = ({p, cx, bottom, h, at = -1000, o = 1, dx = 0}) => <Plate p={p} x={cx - pw(p, h) / 2 + dx} y={bottom - h} h={h} at={at} o={o} />;
 
 // ---------- 1. hook ----------
-const K1 = K('hook', {stir: 'Stir salt into water', disappears: 'it disappears', pour: 'Pour oil into', layer: 'own layer', hexane: 'Stir salt into hexane', bottom: 'on the bottom', why: 'So why does', answer: 'The answer comes'});
+const K1 = K('hook', {np: 'made of non-polar', stir: 'Stir salt into water', disappears: 'it disappears', pour: 'Pour oil into', layer: 'own layer', hexane: 'Stir salt into hexane', bottom: 'on the bottom', why: 'So why does', answer: 'The answer comes'});
+const HX1 = {cx: 1745, cy: 470, r: 118};
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
 	const fz = K1.disappears - 12;
@@ -35,7 +36,14 @@ export const SceneHook: React.FC = () => {
 			<Sx x={P26.oil.cx} y={P26.tagY} text="oil + water" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
 			<Sx x={P26.iod.cx} y={P26.tagY} text="iodine + hexane + water" size={40} color={INK} anchor="middle" weight={800} at={-1000} out={K1.bottom - 14} />
 			<Sx x={P26.iod.cx} y={P26.tagY} text="salt + hexane: does not dissolve" size={36} color={RED_T} anchor="middle" weight={800} at={K1.bottom + 8} />
-			<Heading text="Why some things dissolve" at={K1.why} />
+			{/* polish (30 Nov): the heading writes on as v26's frame leaves (the top band was empty until "So why") */}
+			<Heading text="Why some things dissolve" at={fz + 10} />
+			{/* hexane up close: non-polar chain molecules, on "made of non-polar molecules" */}
+			<Lens id="v27l1h" cx={HX1.cx} cy={HX1.cy} r={HX1.r} fill="#fbf7ee" o={prog(f, K1.np, 14)}>
+				{[[-80, -62, 0.15], [-64, -8, -0.12], [-84, 46, 0.1], [-40, 92, -0.2]].map(([x, y, a], i) => <Chain2 key={i} x={HX1.cx + x} y={HX1.cy + y} n={6} ang={a} step={27} r={8} />)}
+			</Lens>
+			<Sx x={HX1.cx} y={HX1.cy + HX1.r + 44} text="hexane: non-polar" size={32} color={INK} anchor="middle" weight={800} at={K1.np + 6} />
+			<Fade at={K1.bottom + 8}><line x1={P26.iod.cx + 60} y1={P26.iod.bottom - 120} x2={HX1.cx - HX1.r * 0.7} y2={HX1.cy + HX1.r * 0.7} stroke={INK} strokeWidth={3} strokeDasharray="6 6" /></Fade>
 			<Write x={P26.salt.cx} y={330} text="dissolves" at={K1.disappears} size={48} color="#2f8a5b" anchor="middle" />
 			<TickMark x={P26.salt.cx + 130} y={316} at={K1.disappears + 10} s={1.3} color="#2f8a5b" />
 			<Write x={P26.oil.cx} y={300} text="separate layer" at={K1.layer} size={48} color={INK} anchor="middle" />

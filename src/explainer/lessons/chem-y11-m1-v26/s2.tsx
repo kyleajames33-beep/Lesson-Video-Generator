@@ -6,8 +6,8 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {K, SUB, degC, gap10, hold} from './common';
 import {
-	CARD_F, Chip, Cloud, Countdown, Lens, DD_S, DD_T, DISP_S, DISP_T, DM, DP, ETag, FLine, Fade, Framed, HAL_D, HB_S, HB_T, Heading, INK, Lobes, Net3, PenArrow, PenRing, RED_T, Sx,
-	TERRA_T, Write, atomXY, diatomic, h2s26, methaneNet, methanolNet, prog, smooth, water26,
+	CARD_F, Chip, Cloud, Countdown, Lens, DD_S, DD_T, DISP_S, DISP_T, DM, DP, E_BL, E_BL_T, ETag, FLine, Fade, Framed, HAL_D, HB_S, HB_T, Heading, INK, Lobes, Net3, OX_F, OX_T, PenArrow, PenRing, RED_T, Sx,
+	TERRA_T, Write, atomXY, diatomic, h2s26, lerp, methaneNet, methanolNet, prog, smooth, water26,
 } from './parts';
 import type {NetView} from './parts';
 import {CMP, CmpNets, CompactCard, FORCES, Gap, Marks} from './s1';
@@ -25,35 +25,57 @@ export const lpDirs = (o: [number, number], nb: [number, number][]): [number, nu
 };
 
 // ---------- 6. hydrogen bonds ----------
-const K6 = K('hydrogen-bonds', {further: 'Methanol goes further', oxygen: 'bonded directly to', positive: 'very positive', attracted: 'That hydrogen is', molecule: 'in the next molecule', hb: "That's a hydrogen", only: 'It forms only', atoms: 'of those atoms', despite: 'Despite its name', strongest: 'strongest of the three', fluoro: 'higher than fluoromethane'});
+const K6 = K('hydrogen-bonds', {pulls: 'pulls the shared', further: 'Methanol goes further', oxygen: 'bonded directly to', positive: 'very positive', attracted: 'That hydrogen is', molecule: 'in the next molecule', hb: "That's a hydrogen", only: 'It forms only', atoms: 'of those atoms', despite: 'Despite its name', strongest: 'strongest of the three', fluoro: 'higher than fluoromethane'});
 export const SceneHBonds: React.FC = () => {
 	const f = useCurrentFrame();
-	const vA: NetView = {cx: 330, cy: 380, u: 110, yaw: 0, pitch: 0.15};
+	// polish (30 Nov): both methanol molecules larger (u 110 to 136); offsets scale with k
+	const k = 1.24;
+	const vA: NetView = {cx: 320, cy: 352, u: 110 * k, yaw: 0, pitch: 0.15};
 	const aH = atomXY(MEOH, 2, vA), aO = atomXY(MEOH, 1, vA), aC = atomXY(MEOH, 0, vA);
 	// B is turned (yaw pi) and placed so its oxygen sits below right of A's O-H hydrogen
-	const vB0: NetView = {cx: 0, cy: 0, u: 110, yaw: Math.PI, pitch: 0.15};
+	const vB0: NetView = {cx: 0, cy: 0, u: 110 * k, yaw: Math.PI, pitch: 0.15};
 	const bO0 = atomXY(MEOH, 1, vB0);
-	const vB: NetView = {...vB0, cx: aH[0] + 70 - bO0[0], cy: aH[1] + 120 - bO0[1]};
+	const vB: NetView = {...vB0, cx: aH[0] + 70 * k - bO0[0], cy: aH[1] + 120 * k - bO0[1]};
 	const bO = atomXY(MEOH, 1, vB), bC = atomXY(MEOH, 0, vB), bH = atomXY(MEOH, 2, vB);
 	const lpA = lpDirs(aO, [aC, aH]), lpB = lpDirs(bO, [bC, bH]);
-	const lobeB: [number, number] = [bO[0] + lpB[0][0] * 36, bO[1] + lpB[0][1] * 36];
-	const lobeB2: [number, number] = [bO[0] + lpB[1][0] * 36, bO[1] + lpB[1][1] * 36];
+	const lobeB: [number, number] = [bO[0] + lpB[0][0] * 36 * k, bO[1] + lpB[0][1] * 36 * k];
+	const lobeB2: [number, number] = [bO[0] + lpB[1][0] * 36 * k, bO[1] + lpB[1][1] * 36 * k];
 	const tgt = Math.hypot(lobeB[0] - aH[0], lobeB[1] - aH[1]) < Math.hypot(lobeB2[0] - aH[0], lobeB2[1] - aH[1]) ? lobeB : lobeB2;
 	const hb = prog(f, K6.molecule, 14);
+	// the O-H bond close-up (until the two-condition box takes its place): O 3.4 pulls the shared pair from H 2.2
+	const pull = smooth(prog(f, K6.pulls, 30));
+	const ohO = prog(f, K6.oxygen, 12) * (1 - prog(f, K6.only - 16, 12));
+	const OH = {h: 1000, o: 1330, y: 290};
+	const pairX = lerp((OH.h + OH.o) / 2, OH.o - 78, pull);
 	return (
 		<SVG>
 			<Heading text="Hydrogen bonds" at={0} />
+			{ohO > 0.005 ? (
+				<g opacity={ohO}>
+					<line x1={OH.h + 36} y1={OH.y} x2={OH.o - 54} y2={OH.y} stroke={INK} strokeWidth={6} />
+					<circle cx={OH.h} cy={OH.y} r={36} fill="#ffffff" stroke={INK} strokeWidth={4} />
+					<Sx x={OH.h} y={OH.y + 13} text="H" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
+					<circle cx={OH.o} cy={OH.y} r={54} fill={OX_F} stroke={OX_T} strokeWidth={4} />
+					<Sx x={OH.o} y={OH.y + 14} text="O" size={40} color="#ffffff" anchor="middle" weight={800} at={-1000} />
+					<circle cx={pairX} cy={OH.y - 11} r={9} fill={E_BL} stroke={E_BL_T} strokeWidth={2} />
+					<circle cx={pairX} cy={OH.y + 11} r={9} fill={E_BL} stroke={E_BL_T} strokeWidth={2} />
+					<Sx x={OH.h} y={OH.y + 84} text="H 2.2" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+					<Sx x={OH.o} y={OH.y + 100} text="O 3.4" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+					<Sx x={(OH.h + OH.o) / 2} y={OH.y - 64} text="electronegativity: O pulls the shared pair" size={30} color={INK} anchor="middle" weight={700} at={K6.pulls} />
+					<Sx x={OH.h} y={OH.y - 50} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K6.positive} />
+				</g>
+			) : null}
 			<Net3 net={MEOH} v={vA} ring={i => (i === 2 && f >= K6.positive ? DP : undefined)} rScale={1.05} />
 			<Net3 net={MEOH} v={vB} rScale={1.05} />
 			<Lobes p={aO} dirs={lpA} o={prog(f, K6.oxygen, 12)} />
 			<Lobes p={bO} dirs={lpB} o={prog(f, K6.oxygen, 12)} />
-			<Sx x={aH[0] - 40} y={aH[1] + 52} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K6.positive} />
-			<Sx x={aO[0] - 6} y={aO[1] - 60} text="δ−" size={44} color={DM} anchor="middle" weight={800} at={K6.oxygen + 10} />
+			<Sx x={aH[0] - 40 * k} y={aH[1] + 52 * k} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K6.positive} />
+			<Sx x={aO[0] - 6} y={aO[1] - 60 * k} text="δ−" size={44} color={DM} anchor="middle" weight={800} at={K6.oxygen + 10} />
 			<FLine a={[aH[0] + 12, aH[1] + 10]} b={[tgt[0] - 6, tgt[1] - 6]} color={HB_S} o={hb} width={7} />
 			<Write x={560} y={300} text="hydrogen bond" at={K6.hb} size={46} color={HB_T} />
 			<PenArrow a={[640, 320]} b={[(aH[0] + tgt[0]) / 2 + 14, (aH[1] + tgt[1]) / 2 - 6]} at={K6.hb + 6} color={HB_T} bend={-0.25} />
-			<PenRing cx={(aH[0] + tgt[0]) / 2} cy={(aH[1] + tgt[1]) / 2} rx={70} ry={58} at={K6.strongest} color={HB_T} />
-			<Write x={96} y={660} text="H to lone pair" at={K6.strongest + 6} size={42} color={HB_T} />
+			<PenRing cx={(aH[0] + tgt[0]) / 2} cy={(aH[1] + tgt[1]) / 2} rx={80} ry={66} at={K6.strongest} color={HB_T} />
+			<Write x={96} y={668} text="H to lone pair" at={K6.strongest + 6} size={42} color={HB_T} />
 			{/* the two conditions */}
 			<Fade at={K6.only}>
 				<rect x={820} y={196} width={660} height={190} rx={16} fill={CARD_F} stroke={HB_T} strokeWidth={4} />
@@ -106,36 +128,38 @@ const K8 = K('water-h2s', {water: 'Water. Its', each: 'each oxygen has', bond: '
 const WCL: [number, number, number][] = [[0, 0, 0], [-120, -70, 2.4], [115, -80, 4.1], [-100, 95, 1.1], [110, 90, 5.3]];
 export const SceneWaterH2S: React.FC = () => {
 	const f = useCurrentFrame();
-	const W = {cx: 330, cy: 420}, S = {cx: 820, cy: 420}, M = {cx: 1210, cy: 420};
+	// polish (30 Nov): all three groups larger (spacing and molecule size times 1.25)
+	const k = 1.25;
+	const W = {cx: 340, cy: 430}, S = {cx: 830, cy: 430}, M = {cx: 1200, cy: 430};
 	const hbo = prog(f, K8.bond, 14);
 	const so = prog(f, K8.sulfur, 14);
 	return (
 		<SVG>
 			<Heading text="Water against H_2S and CH_4" at={0} />
 			{/* water cluster */}
-			{WCL.map(([x, y], i) => WCL.map(([x2, y2], j) => (j > i && Math.hypot(x - x2, y - y2) < 190 ? <FLine key={i + '-' + j} a={[W.cx + x + (x2 - x) * 0.28, W.cy + y + (y2 - y) * 0.28]} b={[W.cx + x + (x2 - x) * 0.72, W.cy + y + (y2 - y) * 0.72]} color={HB_S} o={hbo} width={6} /> : null)))}
-			{WCL.map(([x, y, a], i) => <Net3 key={i} net={WAT} v={{cx: W.cx + x, cy: W.cy + y, u: 58, yaw: 0, pitch: 0.1}} shift={() => [0, 0, 0]} rScale={0.62} scaleR={1} bondW={() => 7} atomO={() => 1} ring={() => undefined} o={1} />)}
-			<ETag x={W.cx} y={260} n={SUB.H2O.e} anchor="middle" />
-			<Write x={W.cx} y={620} text="H on O: hydrogen bonds" at={K8.bond + 10} size={40} color={HB_T} anchor="middle" />
+			{WCL.map(([x, y], i) => WCL.map(([x2, y2], j) => (j > i && Math.hypot(x - x2, y - y2) < 190 ? <FLine key={i + '-' + j} a={[W.cx + (x + (x2 - x) * 0.28) * k, W.cy + (y + (y2 - y) * 0.28) * k]} b={[W.cx + (x + (x2 - x) * 0.72) * k, W.cy + (y + (y2 - y) * 0.72) * k]} color={HB_S} o={hbo} width={6} /> : null)))}
+			{WCL.map(([x, y], i) => <Net3 key={i} net={WAT} v={{cx: W.cx + x * k, cy: W.cy + y * k, u: 58 * k, yaw: 0, pitch: 0.1}} shift={() => [0, 0, 0]} rScale={0.62} scaleR={1} bondW={() => 7} atomO={() => 1} ring={() => undefined} o={1} />)}
+			<ETag x={W.cx} y={236} n={SUB.H2O.e} anchor="middle" />
+			<Write x={W.cx} y={660} text="H on O: hydrogen bonds" at={K8.bond + 10} size={40} color={HB_T} anchor="middle" />
 			{/* H2S */}
-			{[[-90, -40], [90, 50]].map(([x, y], i) => <Net3 key={i} net={H2S} v={{cx: S.cx + x, cy: S.cy + y, u: 62, yaw: 0, pitch: 0.1}} rScale={0.7} />)}
-			<FLine a={[S.cx - 40, S.cy - 30]} b={[S.cx + 50, S.cy + 20]} color={DISP_S} o={so} width={6} />
-			<FLine a={[S.cx - 60, S.cy - 5]} b={[S.cx + 30, S.cy + 45]} color={DD_S} o={so} width={6} />
-			<ETag x={S.cx} y={260} n={SUB.H2S.e} anchor="middle" at={K8.electrons - 20} />
-			<Write x={S.cx} y={620} text="dispersion + weak dipole–dipole" at={K8.only + 6} size={36} color={INK} anchor="middle" />
+			{[[-90, -40], [90, 50]].map(([x, y], i) => <Net3 key={i} net={H2S} v={{cx: S.cx + x * k, cy: S.cy + y * k, u: 62 * k, yaw: 0, pitch: 0.1}} rScale={0.7} />)}
+			<FLine a={[S.cx - 40 * k, S.cy - 30 * k]} b={[S.cx + 50 * k, S.cy + 20 * k]} color={DISP_S} o={so} width={6} />
+			<FLine a={[S.cx - 60 * k, S.cy - 5 * k]} b={[S.cx + 30 * k, S.cy + 45 * k]} color={DD_S} o={so} width={6} />
+			<ETag x={S.cx} y={236} n={SUB.H2S.e} anchor="middle" at={K8.electrons - 20} />
+			<Write x={S.cx} y={660} text="dispersion + weak dipole–dipole" at={K8.only + 6} size={36} color={INK} anchor="middle" />
 			{/* methane */}
 			<Fade at={-1000}>
-				{[[-60, -40], [70, 50]].map(([x, y], i) => <Net3 key={i} net={CH4} v={{cx: M.cx + x, cy: M.cy + y, u: 62, yaw: 0.4 + i, pitch: 0.3}} rScale={0.7} />)}
-				<FLine a={[M.cx - 20, M.cy - 10]} b={[M.cx + 30, M.cy + 20]} color={DISP_S} width={6} />
-				<ETag x={M.cx} y={260} n={SUB.CH4.e} anchor="middle" />
+				{[[-60, -40], [70, 50]].map(([x, y], i) => <Net3 key={i} net={CH4} v={{cx: M.cx + x * k, cy: M.cy + y * k, u: 62 * k, yaw: 0.4 + i, pitch: 0.3}} rScale={0.7} />)}
+				<FLine a={[M.cx - 20 * k, M.cy - 10 * k]} b={[M.cx + 30 * k, M.cy + 20 * k]} color={DISP_S} width={6} />
+				<ETag x={M.cx} y={236} n={SUB.CH4.e} anchor="middle" />
 			</Fade>
-			<Write x={M.cx} y={620} text="non-polar: C–H dipoles cancel" at={K8.methane + 10} size={36} color={INK} anchor="middle" />
+			<Write x={M.cx} y={660} text="non-polar: C–H dipoles cancel" at={K8.methane + 10} size={36} color={INK} anchor="middle" />
 			{/* summary */}
-			<Sx x={96} y={878} text="CH_4: dispersion" size={42} color={INK} weight={800} at={K8.methane + 20} />
-			<Sx x={96} y={800} text="H_2S: dispersion + dipole–dipole" size={42} color={INK} weight={800} at={K8.only + 10} />
-			<Sx x={96} y={722} text="H_2O: dispersion + hydrogen bonding" size={42} color={INK} weight={800} at={K8.bond + 16} out={K8.three} />
-			<Framed x={96} y={722} segs={[{t: 'H_2O: dispersion + hydrogen bonding', c: '#2f8a5b'}]} at={K8.three} size={42} stroke="#2f8a5b" />
-			<Sx x={1000} y={722} text="(+ dipole–dipole)" size={30} color={INK} weight={700} at={K8.bond + 30} />
+			<Sx x={96} y={912} text="CH_4: dispersion" size={42} color={INK} weight={800} at={K8.methane + 20} />
+			<Sx x={96} y={836} text="H_2S: dispersion + dipole–dipole" size={42} color={INK} weight={800} at={K8.only + 10} />
+			<Sx x={96} y={760} text="H_2O: dispersion + hydrogen bonding" size={42} color={INK} weight={800} at={K8.bond + 16} out={K8.three} />
+			<Framed x={96} y={760} segs={[{t: 'H_2O: dispersion + hydrogen bonding', c: '#2f8a5b'}]} at={K8.three} size={42} stroke="#2f8a5b" />
+			<Sx x={1000} y={760} text="(+ dipole–dipole)" size={30} color={INK} weight={700} at={K8.bond + 30} />
 			<Marks marks={[['H2O', K8.why], ['H2S', K8.why + 10], ['CH4', K8.three - 10]]} />
 			<Gap a={SUB.H2S.bp} b={SUB.H2O.bp} label={`about ${gap10(SUB.H2O.bp, SUB.H2S.bp)} °C`} at={K8.electrons} />
 			{void K8.water}{void K8.each}{void smooth}{void Cloud}{void DD_T}{void DISP_T}{void TERRA_T}{void degC}
@@ -148,28 +172,35 @@ const K9 = K('total-attraction', {but: "But don't rank", only: 'only dispersion 
 export const SceneTotal: React.FC = () => {
 	const f = useCurrentFrame();
 	const lines = prog(f, K9.each, 16);
-	const I = [{cx: 300, cy: 440}, {cx: 760, cy: 440}];
+	// polish (30 Nov): iodine molecules and clouds larger; water shown as two molecules with their hydrogen bond
+	const I = [{cx: 300, cy: 510}, {cx: 800, cy: 510}];
+	const wv = (cx: number, cy: number, yaw: number): NetView => ({cx, cy, u: 100, yaw, pitch: 0.1});
+	const wA = wv(1150, 480, 0), wB = wv(1330, 580, Math.PI);
+	const hA = atomXY(WAT, 2, wA), oB = atomXY(WAT, 0, wB);
+	const mix = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 	return (
 		<SVG>
 			<Heading text="Total attraction decides" at={0} />
 			{I.map((p, i) => (
 				<g key={i}>
-					<Cloud cx={p.cx} cy={p.cy} rx={186} ry={108} s={0.3 * Math.sin(f / 10 + i)} />
-					<Net3 net={I2} v={{cx: p.cx, cy: p.cy, u: 76, yaw: 0, pitch: 0}} rScale={0.85} />
+					<Cloud cx={p.cx} cy={p.cy} rx={212} ry={126} s={0.3 * Math.sin(f / 10 + i)} />
+					<Net3 net={I2} v={{cx: p.cx, cy: p.cy, u: 88, yaw: 0, pitch: 0}} rScale={0.95} />
 				</g>
 			))}
-			{[-80, -40, 0, 40, 80].map((dy, i) => <FLine key={i} a={[I[0].cx + 150, I[0].cy + dy]} b={[I[1].cx - 150, I[1].cy + dy]} color={DISP_S} o={lines} width={5} />)}
-			<ETag x={300} y={290} n={SUB.I2.e} anchor="middle" size={40} />
-			<Write x={530} y={620} text="many weak contacts add up" at={K9.add} size={42} color={DISP_T} anchor="middle" />
-			<path d={`M${I[0].cx + 140},${I[0].cy - 130} Q${(I[0].cx + I[1].cx) / 2},${I[0].cy - 170} ${I[1].cx - 140},${I[1].cy - 130}`} fill="none" stroke={DISP_T} strokeWidth={4} opacity={prog(f, K9.add + 8, 12)} />
-			{/* water beside it */}
-			<Net3 net={WAT} v={{cx: 1140, cy: 440, u: 76, yaw: 0, pitch: 0.1}} rScale={0.85} />
-			<ETag x={1140} y={290} n={SUB.H2O.e} anchor="middle" size={40} />
-			<Sx x={300} y={590} text="iodine, I_2" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Sx x={1140} y={590} text="water" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Chip x={96} y={680} segs={[{t: 'hydrogen bonding always gives the highest boiling point'}]} at={K9.total} size={32} color={RED_T} strike={K9.force + 6} />
-			<Write x={140} y={810} text="total attraction decides" at={K9.force + 14} size={46} color={RED_T} />
-			<Sx x={96} y={892} text="shape matters too: long chains touch more than compact ones" size={30} color={INK} weight={700} at={K9.force + 20} />
+			{[-90, -45, 0, 45, 90].map((dy, i) => <FLine key={i} a={[I[0].cx + 170, I[0].cy + dy]} b={[I[1].cx - 170, I[1].cy + dy]} color={DISP_S} o={lines} width={5} />)}
+			<ETag x={300} y={346} n={SUB.I2.e} anchor="middle" size={40} />
+			<Write x={530} y={686} text="many weak contacts add up" at={K9.add} size={42} color={DISP_T} anchor="middle" />
+			<path d={`M${I[0].cx + 150},${I[0].cy - 140} Q${(I[0].cx + I[1].cx) / 2},${I[0].cy - 185} ${I[1].cx - 150},${I[1].cy - 140}`} fill="none" stroke={DISP_T} strokeWidth={4} opacity={prog(f, K9.add + 8, 12)} />
+			{/* water beside it: two molecules and the hydrogen bond between them */}
+			<Net3 net={WAT} v={wA} rScale={0.9} />
+			<Net3 net={WAT} v={wB} rScale={0.9} />
+			<FLine a={mix(hA, oB, 0.3)} b={mix(hA, oB, 0.7)} color={HB_S} width={6} />
+			<ETag x={1240} y={346} n={SUB.H2O.e} anchor="middle" size={40} />
+			<Sx x={300} y={296} text="iodine, I_2" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1240} y={296} text="water" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Chip x={96} y={746} segs={[{t: 'hydrogen bonding always gives the highest boiling point'}]} at={K9.total} size={32} color={RED_T} strike={K9.force + 6} />
+			<Write x={140} y={864} text="total attraction decides" at={K9.force + 14} size={46} color={RED_T} />
+			<Sx x={96} y={930} text="shape matters too: long chains touch more than compact ones" size={30} color={INK} weight={700} at={K9.force + 20} />
 			<Marks marks={[['H2O', -1000], ['I2', K9.only]]} />
 			<PenRing cx={1700} cy={300} rx={90} ry={34} at={K9.water} color={TERRA_T} />
 			{void K9.but}{void DD_S}{void HB_S}{void PenArrow}

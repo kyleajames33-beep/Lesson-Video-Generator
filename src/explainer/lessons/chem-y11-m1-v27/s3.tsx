@@ -8,7 +8,7 @@ import {Freeze, useCurrentFrame} from 'remotion';
 import {Givens, QTag} from '../chem-y11-m1-v01/s3';
 import {G27, ROWS27, V27Final} from '../chem-y11-m2-v01/opening';
 import {M} from '../chem-y11-m2-v01/common';
-import {BK_EMPTY, CANDLE, K, SALTSOL, SUGAR, dur, hold, pw} from './common';
+import {BK_EMPTY, CANDLE, K, SALTHEX, SALTSOL, SUGAR, dur, hold, pw} from './common';
 import type {PDef} from './common';
 import {
 	CARD_F, Card, Chain2, Chip, DISP_T, FLine, Fade, Framed, GREEN_T, HB_S, HB_T, Heading, ID_T, INK, Lens, PauseHoldR, Plate, RED_T, Rich, Sx, Water2, Write, prog,
@@ -77,6 +77,11 @@ export const SceneAttempt2: React.FC = () => (
 		<PB p={SUGAR} cx={1550} bottom={560} h={250} />
 		<Sx x={1550} y={610} text="sugars such as glucose" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
 		<Sx x={1550} y={650} text="are white crystals" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+		{/* polish (30 Nov): the two results the question gives, so the lower card is not bare (white crystals shown) */}
+		<PB p={SALTSOL} cx={330} bottom={812} h={230} />
+		<Sx x={330} y={858} text="in water: dissolves" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+		<PB p={SALTHEX} cx={680} bottom={812} h={270} />
+		<Sx x={680} y={858} text="in hexane: stays solid" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
 		<PauseHoldR h={hold('attempt-2')} at={K13.pause} x={140} y={936} cx={1000} cy={740} />
 		{void K13.last}
 	</SVG>
@@ -144,15 +149,18 @@ export const SceneHandoff: React.FC = () => {
 	const disp = swap > 0.5 ? `${(M.water + M.salt).toFixed(1)} g` : `${(0).toFixed(1)} g`;
 	const bwE = pw(BK_EMPTY, BH), bwS = pw(SALTSOL, BH);
 	const hide = -1000;
+	// polish (30 Nov): the last 20 frames draw V27Final alone (the frame chem-y11-m2-v01 opens on); before that the
+	// overlays pass an empty display, so the balance reading is drawn once (the grade flagged "110.0 g" over itself)
+	if (f >= D - 20) return <SVG><V27Final /></SVG>;
 	return (
 		<SVG>
+			{/* the lens and chip overlays sit under the base layer, so the base balance and its reading stay on top */}
+			<g opacity={prog(f, K15.then + 10, 14)}><V27Final display="" outs={{heading: hide, chip: hide, rows: hide, beaker: hide, tared: hide}} /></g>
+			<g opacity={prog(f, K15.balanced, 14)}><V27Final display="" outs={{heading: hide, rows: hide, lens: hide, beaker: hide, tared: hide}} /></g>
 			<V27Final display={disp} outs={{chip: hide, rows: hide, lens: hide, beaker: hide}} />
 			<Plate p={BK_EMPTY} x={G27.pan[0] - bwE / 2} y={G27.pan[1] + 14 - BH} h={BH} o={1 - swap} />
 			<Plate p={SALTSOL} x={G27.pan[0] - bwS / 2} y={G27.pan[1] + 14 - BH} h={BH} o={swap} />
 			{ROWS27.map((t, i) => <Sx key={i} x={860} y={440 + i * 80} text={t} size={44} color={INK} weight={800} at={i === 0 ? K15.weigh : K15.weighs + 30} />)}
-			<g opacity={prog(f, K15.then + 10, 14)}><V27Final display={disp} outs={{heading: hide, chip: hide, rows: hide, beaker: hide, tared: hide}} /></g>
-			<g opacity={prog(f, K15.balanced, 14)}><V27Final display={disp} outs={{heading: hide, rows: hide, lens: hide, beaker: hide, tared: hide}} /></g>
-			{f >= D - 20 ? <V27Final /> : null}
 			{void K15.one}{void K15.ten}{void K15.lost}{void K15.physical}{void K15.chem}{void K15.next}
 		</SVG>
 	);

@@ -74,3 +74,12 @@ Grade fix:
 Stills checked at feedback 2 ("Hexane can offer"), scene 9 end, scene 5 start and scene 7 end.
 
 Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 3 warnings)`, 30 Nov 2026 12:15 UTC. Warnings: hook 56% and attempt-2 54% sparse (plates on screen), and "110.0 g overlaps 110.0 g" on the handoff (the m2-v01 opening layer draws the same reading exactly on top of itself; not visible).
+
+## Grade A polish pass (30 November 2026, Claude build agent)
+Clears the three warnings. Chemistry, narration and cues are unchanged; the video still ends exactly on chem-y11-m2-v01's `V27Final`.
+- Hook: the heading "Why some things dissolve" writes on as v26's frozen frame leaves (it waited for "So why", leaving the top band empty for 15 s). On "made of non-polar" a small lens beside the third tube shows hexane's zigzag chain molecules ("hexane: non-polar"); its dashed zoom line joins the salt-hexane tube once that tube has swapped in. New cue `np`.
+- Attempt 2: the two results the question gives fill the lower card: the clear salt-solution beaker "in water: dissolves" and the tube with white crystals on the bottom "in hexane: stays solid" (both existing plates, uniform scale; white crystals stand in for glucose; given information only, not the explanation).
+- Handoff: the "110.0 g overlaps 110.0 g" collision was real (three stacked V27Final layers each drew the balance reading). The lens and chip overlays now pass an empty reading and sit under the base layer, so the reading is drawn once and stays visible; for the last 20 frames the scene draws `V27Final` alone. Checked on stills: frame D-21 and D-20 identical; frame 11572 shows "110.0 g"; the last frame matches m2-v01's frame 0 apart from the shell's end fade and header label.
+- Grade runs: 2 of 3 in this pass (plus two stills checks).
+
+Final grade: `Result: PASS (0 failures, 0 warnings). Checked 2026-11-30 12:54 UTC.` I looked at the sheet: every teaching frame has a plate, lens or model; nothing overlaps or is clipped; fullest-empty frames hook, guide-not-law and handoff at 44%.

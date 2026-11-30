@@ -55,7 +55,9 @@ export const DIAMOND = mkp(C + 'y11c-diamond-v1.png', [1254, 1254], [150, 247, 1
 export const QUARTZ = mkp(C + 'y11c-quartz-crystal-v1.png', [1173, 1341], [329, 109, 822, 1213]);
 export const DRYICE = mkp(C + 'y11c-dry-ice-v1.png', [1619, 972], [121, 113, 1468, 921]);
 export const SICDISC = mkp(C + 'y11c-sic-cutting-disc-v1.png', [1254, 1254], [192, 341, 1057, 935]);
-export const PLATES: PDef[] = [PENCIL, DIAMOND, QUARTZ, DRYICE, SICDISC];
+/** Polish (30 Nov): the padlock on a box (attempt 2 names graphite as a lock lubricant). Alpha box measured. */
+export const PADLOCK = mkp(C + 'c4-icon-padlock-box-v1.png', [1600, 1600], [160, 182, 1280, 1236]);
+export const PLATES: PDef[] = [PENCIL, DIAMOND, QUARTZ, DRYICE, SICDISC, PADLOCK];
 /** Width of a plate drawn at height h. */
 export const pw = (p: PDef, h: number) => (h / p.box[3]) * p.box[2];
 /** Height of a plate drawn at width w. */

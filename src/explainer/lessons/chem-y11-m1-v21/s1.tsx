@@ -3,7 +3,7 @@
 // H-Cl and Na-Cl (the pair placed by the two values, live readouts); the spectrum with the dial sweeping its examples
 // and the periodic distance; the H-F prediction.
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {Freeze, useCurrentFrame} from 'remotion';
 import {cues} from '../../cues';
 import {Givens} from '../chem-y11-m1-v01/s3';
 import {CLJAR, DRYICE, EL, MARKS, SALT, dM, f1, hold, pw, sc, typeOf, working} from './common';
@@ -14,6 +14,8 @@ import {
 } from './parts';
 import type {BarG, DialG, OG, SG} from './parts';
 import {V20, V20Final} from './opening';
+import {SceneHandoff as V20Handoff} from '../chem-y11-m1-v20/s3';
+import {dur as v20dur} from '../chem-y11-m1-v20/common';
 
 const PB: React.FC<{p: PDef; cx: number; bottom: number; h: number; at?: number; o?: number}> = ({p, cx, bottom, h, at = -1000, o = 1}) => <Plate p={p} x={cx - pw(p, h) / 2} y={bottom - h} h={h} at={at} o={o} />;
 const HEAD = 'Electronegativity: one pull, from sharing to transfer';
@@ -32,9 +34,14 @@ export const SceneHook: React.FC = () => {
 	// the small v20 rope moves down and grows into the dial's rope
 	const r0 = V20.rope;
 	const rx0 = lerp(r0.x0, G1.a[0], grow), rx1 = lerp(r0.x1, G1.b[0], grow), ry = lerp(r0.y, G1.a[1], grow);
+	// the seam: v20's real final frame (its handoff scene frozen on its last frame) until the first part leaves; then the
+	// same drawing redrawn here (V20Final, identical geometry and text) so its parts can leave on their cues
+	const swap = Math.min(K1.but, K1.remember - 14);
 	return (
+		<>
+		{f < swap ? <div style={{position: 'absolute', inset: 0}}><Freeze frame={v20dur('handoff') - 1}><V20Handoff /></Freeze></div> : null}
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-			<V20Final outs={{heading: K1.remember - 14, chip: K1.remember - 14, q: K1.but, rope: K1.remember, tags: K1.remember}} />
+			{f >= swap ? <V20Final outs={{heading: K1.remember - 14, chip: K1.remember - 14, q: K1.but, rope: K1.remember, tags: K1.remember}} /> : null}
 			<Heading text={HEAD} at={K1.remember} />
 			{/* the two real substances */}
 			<PB p={SALT} cx={346} bottom={860} h={280} at={K1.named} />
@@ -54,6 +61,7 @@ export const SceneHook: React.FC = () => {
 			<PenArrow a={[pairXOf(G1, 0.9), G1.a[1] - 40]} b={[G1.b[0] - G1.R - 10, G1.a[1] - 40]} at={K1.completely} color={TEAL_C} bend={0.3} out={K1.bonding} />
 			{void K1.even}{void K1.harder}{void K1.see}{void smooth}{void clamp01}
 		</svg>
+		</>
 	);
 };
 

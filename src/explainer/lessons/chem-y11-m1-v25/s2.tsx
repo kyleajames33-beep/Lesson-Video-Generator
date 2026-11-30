@@ -185,7 +185,7 @@ export const SceneSiO2: React.FC = () => {
 
 // ---------- 9. carbon dioxide ----------
 const K9 = K('carbon-dioxide', {why: 'So why is', double: 'double bonds to two', finished: "it's finished", unit: 'Each O C O', weakly: 'only weakly', dry: 'dry ice', degrees: 'seventy-eight degrees', silicon: 'Silicon makes four', closes: 'never closes off', same: 'Same group', network: 'other is a network'});
-const LC = {cx: 760, cy: 440, r: 220}, LS = {cx: 1440, cy: 440, r: 250};
+const LC = {cx: 780, cy: 440, r: 240}, LS = {cx: 1470, cy: 440, r: 262};
 export const SceneCO2: React.FC = () => {
 	const f = useCurrentFrame();
 	const leave = smooth(prog(f, K9.degrees, 50)) * 0.8;
@@ -194,14 +194,14 @@ export const SceneCO2: React.FC = () => {
 	return (
 		<SVG>
 			<Heading text="Why is carbon dioxide a gas?" at={0} />
-			<PB p={DRYICE} cx={290} bottom={600} h={200} />
-			<Sx x={290} y={650} text="dry ice (solid CO_2)" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Write x={290} y={722} text={`sublimes at ${String(T.co2Sub).replace('-', '−')} °C`} at={K9.degrees + 10} size={42} color={TERRA_T} anchor="middle" />
+			<PB p={DRYICE} cx={290} bottom={620} h={250} />
+			<Sx x={290} y={672} text="dry ice (solid CO_2)" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Write x={290} y={744} text={`sublimes at ${String(T.co2Sub).replace('-', '−')} °C`} at={K9.degrees + 10} size={42} color={TERRA_T} anchor="middle" />
 			<MoleculeLens c={LC} id="v25l9c" dotsAt={K9.weakly} glowAt={K9.double} leave={leave} />
-			<PB p={QUARTZ} cx={LS.cx} bottom={LS.cy + 200} h={400} o={1 - si} />
+			<PB p={QUARTZ} cx={LS.cx} bottom={LS.cy + 230} h={470} o={1 - si} />
 			<Sx x={LS.cx} y={LS.cy + LS.r + 56} text="quartz (SiO_2)" size={44} color={INK} anchor="middle" weight={800} at={-1000} out={K9.silicon} />
 			<Lens id="v25l9s" cx={LS.cx} cy={LS.cy} r={LS.r} o={si}>
-				<Net3 net={SIO2} v={{cx: LS.cx, cy: LS.cy, u: 52, yaw: 0.4 + f * 0.004, pitch: 0.3}} atomO={i => clamp01(reach - SIO2_HOPS[i] + 0.5)} ring={i => (i === SIO2_C ? SI_T : undefined)} rScale={0.7} />
+				<Net3 net={SIO2} v={{cx: LS.cx, cy: LS.cy, u: 56, yaw: 0.4 + f * 0.004, pitch: 0.3}} atomO={i => clamp01(reach - SIO2_HOPS[i] + 0.5)} ring={i => (i === SIO2_C ? SI_T : undefined)} rScale={0.7} />
 			</Lens>
 			<Sx x={LC.cx} y={LC.cy + LC.r + 56} text="CO_2: molecular" size={44} color={INK} anchor="middle" weight={800} at={K9.unit} />
 			<Sx x={LS.cx} y={LS.cy + LS.r + 56} text="SiO_2: covalent network" size={44} color={INK} anchor="middle" weight={800} at={K9.network} />

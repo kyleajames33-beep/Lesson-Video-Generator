@@ -86,6 +86,9 @@ const SURF = 600;
 /** Liquid molecules: grid positions below the surface; the top two rows can leave. */
 const LIQ: {x: number; y: number; a: number; leave: number}[] = [];
 for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) LIQ.push({x: LB.cx - 250 + c * 100 + (r % 2) * 50, y: SURF + 50 + r * 82, a: (r * 1.7 + c * 2.3) % 6.28, leave: r === 0 ? [0.1, 0.5, 0.25, 0.8, 0.4, 0.65][c] : r === 1 ? [1.2, 0.9, 1.4, 1.1, 1.6, 1.3][c] : 9});
+/** Polish (30 Nov): where each leaving molecule ends up in the gas above the surface (spread out, still whole), so the
+ *  lens shows steam molecules far apart instead of an empty space. Index matches LIQ (top two rows leave). */
+const GAS: [number, number][] = LIQ.map((_, i) => [LB.cx - 165 + (i % 4) * 110 + ((i >> 2) % 2) * 30, 330 + Math.floor(i / 4) * 90]);
 export const SceneWhatBoils: React.FC = () => {
 	const f = useCurrentFrame();
 	const heat = smooth(clamp01((f - 10) / Math.max(40, K2.still - 10)));
@@ -93,7 +96,9 @@ export const SceneWhatBoils: React.FC = () => {
 	const boilT = (f - K2.whole + 20) / 90; // in "leave units"
 	const pos = LIQ.map(m => {
 		const u = clamp01(boilT - m.leave);
-		return {x: m.x + Math.sin(m.a * 3) * 60 * u, y: lerp(m.y, 60, smooth(u)), u, a: m.a};
+		const [gx, gy] = GAS[LIQ.indexOf(m)];
+		const w = smooth(u);
+		return {x: lerp(m.x, gx, w) + Math.sin(f / 23 + m.a * 3) * 14 * w, y: lerp(m.y, gy, w) + Math.cos(f / 29 + m.a) * 10 * w, u, a: m.a};
 	});
 	return (
 		<SVG>
@@ -119,8 +124,8 @@ export const SceneWhatBoils: React.FC = () => {
 			<PenRing cx={1346} cy={389} rx={44} ry={44} at={K2.intact + 8} color={RED_T} />
 			<Sx x={900} y={540} text="intermolecular: between molecules" size={36} color={HB_T} weight={800} at={K2.forces} />
 			<Sx x={900} y={582} text="(overcome on boiling)" size={34} color={HB_T} weight={700} at={K2.forces} />
-			<Sx x={900} y={652} text="intramolecular: within a molecule" size={36} color={INK} weight={800} at={K2.forces + 10} />
-			<Sx x={900} y={694} text="(covalent bonds, unchanged)" size={34} color={INK} weight={700} at={K2.forces + 10} />
+			<Sx x={900} y={652} text="intramolecular: within a molecule" size={36} color={INK} weight={800} at={K2.forces} />
+			<Sx x={900} y={694} text="(covalent bonds, unchanged)" size={34} color={INK} weight={700} at={K2.forces} />
 			<PenArrow a={[890, 530]} b={[700, 650]} at={K2.forces + 4} color={HB_T} bend={0.2} />
 			<Write x={1440} y={496} text="inter = between" at={K2.inter} size={40} color={HB_T} />
 			<Chip x={900} y={730} segs={[{t: 'stronger intermolecular forces → higher boiling point'}]} at={K2.higher} size={32} />
@@ -230,12 +235,12 @@ export const SceneFairTest: React.FC = () => {
 			<Sx x={130} y={314} text="electron clouds and shapes still differ" size={30} color={INK} weight={700} at={-1000} />
 			{CMP.map((k, i) => (
 				<g key={k}>
-					<Net3 net={NETS_CMP[i]} v={{cx: CMP_X[i], cy: 480, u: 78, yaw: yaw + i, pitch: 0.25}} rScale={0.85} />
-					<Sx x={CMP_X[i]} y={650} text={SUB[k].f} size={44} color={INK} anchor="middle" weight={800} at={-1000} />
-					<Sx x={CMP_X[i]} y={700} text={SUB[k].name} size={32} color={INK} anchor="middle" weight={700} at={-1000} />
-					<ETag x={CMP_X[i]} y={752} n={SUB[k].e} anchor="middle" />
-					<Sx x={CMP_X[i]} y={830} text={degC(SUB[k].bp)} size={44} color={TERRA_T} anchor="middle" weight={800} at={bpAt[i]} />
-					<PenRing cx={CMP_X[i]} cy={480} rx={150} ry={120} at={at[i]} out={at[i] + 50} color={INK} />
+					<Net3 net={NETS_CMP[i]} v={{cx: CMP_X[i], cy: 490, u: 116, yaw: yaw + i, pitch: 0.25}} rScale={1} />
+					<Sx x={CMP_X[i]} y={690} text={SUB[k].f} size={44} color={INK} anchor="middle" weight={800} at={-1000} />
+					<Sx x={CMP_X[i]} y={738} text={SUB[k].name} size={32} color={INK} anchor="middle" weight={700} at={-1000} />
+					<ETag x={CMP_X[i]} y={790} n={SUB[k].e} anchor="middle" />
+					<Sx x={CMP_X[i]} y={866} text={degC(SUB[k].bp)} size={44} color={TERRA_T} anchor="middle" weight={800} at={bpAt[i]} />
+					<PenRing cx={CMP_X[i]} cy={490} rx={180} ry={150} at={at[i]} out={at[i] + 50} color={INK} />
 				</g>
 			))}
 			<Marks marks={[['F2', K4.f2 + 30], ['CH3F', K4.seventy], ['CH3OH', K4.five]]} />
@@ -254,28 +259,33 @@ const CH3F = ch3x('F');
 export const SceneDipole: React.FC = () => {
 	const f = useCurrentFrame();
 	const turn = smooth(prog(f, K5.next - 10, 30));
-	const A = {cx: 330, cy: 420}, B = {cx: 860, cy: 420};
-	const vA = {cx: A.cx, cy: A.cy, u: 100, yaw: 0, pitch: 0.2};
-	const vB = {cx: B.cx, cy: B.cy, u: 100, yaw: lerp(-1.4, 0, turn), pitch: 0.2};
+	// polish (30 Nov): the two molecules larger (u 100 to 136) and further apart; every offset below scales with k
+	const k = 1.36;
+	const A = {cx: 350, cy: 430}, B = {cx: 990, cy: 430};
+	const vA = {cx: A.cx, cy: A.cy, u: 100 * k, yaw: 0, pitch: 0.2};
+	const vB = {cx: B.cx, cy: B.cy, u: 100 * k, yaw: lerp(-1.4, 0, turn), pitch: 0.2};
 	const aF = atomXY(CH3F, 1, vA), aC = atomXY(CH3F, 0, vA), bF = atomXY(CH3F, 1, vB), bC = atomXY(CH3F, 0, vB);
 	const arr = prog(f, K5.end - 10, 14);
 	return (
 		<SVG>
 			<Heading text="Dipole–dipole forces" at={0} />
+			{/* polish (30 Nov): each molecule's electron cloud, permanently heavier at the fluorine end (a permanent dipole) */}
+			<Cloud cx={(aC[0] + aF[0]) / 2} cy={A.cy} rx={190} ry={118} s={0.55} />
+			<Cloud cx={(bC[0] + bF[0]) / 2} cy={B.cy} rx={lerp(130, 190, turn)} ry={118} s={0.55 * turn} />
 			<Net3 net={CH3F} v={vA} rScale={1} />
 			<Net3 net={CH3F} v={vB} rScale={1} />
-			<DipoleArrow a={[aC[0] - 70, aC[1] + 110]} b={[aF[0] + 20, aF[1] + 110]} o={arr} />
-			<DipoleArrow a={[bC[0] - 70, bC[1] + 110]} b={[bF[0] + 20, bF[1] + 110]} o={arr * (0.3 + 0.7 * turn)} />
-			<Sx x={aF[0]} y={aF[1] - 52} text="δ−" size={44} color={DM} anchor="middle" weight={800} at={K5.end} />
-			<Sx x={aC[0] - 120} y={aC[1] + 14} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K5.end} />
-			<Sx x={bF[0]} y={bF[1] - 52} text="δ−" size={44} color={DM} anchor="middle" weight={800} at={K5.next + 20} />
-			<Sx x={bC[0] - 120} y={bC[1] + 14} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K5.next + 20} />
-			<FLine a={[aF[0] + 34, aF[1] - 8]} b={[bC[0] - 96, bC[1] - 8]} color={DD_S} o={prog(f, K5.negative, 12)} width={7} />
-			<FLine a={[aF[0] + 34, aF[1] + 24]} b={[bC[0] - 96, bC[1] + 24]} color={DISP_S} o={prog(f, K5.adds, 12)} width={5} />
-			<Write x={96} y={620} text="dipole–dipole: permanent dipoles, polar molecules only" at={K5.dd} size={38} color={DD_T} />
-			<Write x={1130} y={480} text="dispersion too" at={K5.adds + 6} size={40} color={DISP_T} />
-			<Write x={520} y={270} text="δ− to δ+" at={K5.negative + 10} size={44} color={DD_T} />
-			<PenArrow a={[600, 290]} b={[(aF[0] + bC[0]) / 2 - 30, aF[1] - 30]} at={K5.negative + 16} color={DD_T} bend={0.2} />
+			<DipoleArrow a={[aC[0] - 70 * k, aC[1] + 110 * k]} b={[aF[0] + 20 * k, aF[1] + 110 * k]} o={arr} />
+			<DipoleArrow a={[bC[0] - 70 * k, bC[1] + 110 * k]} b={[bF[0] + 20 * k, bF[1] + 110 * k]} o={arr * (0.3 + 0.7 * turn)} />
+			<Sx x={aF[0]} y={aF[1] - 52 * k} text="δ−" size={48} color={DM} anchor="middle" weight={800} at={K5.end} />
+			<Sx x={aC[0] - 120 * k} y={aC[1] + 16} text="δ+" size={48} color={DP} anchor="middle" weight={800} at={K5.end} />
+			<Sx x={bF[0]} y={bF[1] - 52 * k} text="δ−" size={48} color={DM} anchor="middle" weight={800} at={K5.next + 20} />
+			<Sx x={bC[0] - 120 * k} y={bC[1] + 16} text="δ+" size={48} color={DP} anchor="middle" weight={800} at={K5.next + 20} />
+			<FLine a={[aF[0] + 34 * k, aF[1] - 8 * k]} b={[bC[0] - 96 * k, bC[1] - 8 * k]} color={DD_S} o={prog(f, K5.negative, 12)} width={7} />
+			<FLine a={[aF[0] + 34 * k, aF[1] + 24 * k]} b={[bC[0] - 96 * k, bC[1] + 24 * k]} color={DISP_S} o={prog(f, K5.adds, 12)} width={5} />
+			<Write x={96} y={660} text="dipole–dipole: permanent dipoles, polar molecules only" at={K5.dd} size={38} color={DD_T} />
+			<Write x={1200} y={520} text="dispersion too" at={K5.adds + 6} size={40} color={DISP_T} />
+			<Write x={560} y={262} text="δ− to δ+" at={K5.negative + 10} size={44} color={DD_T} />
+			<PenArrow a={[640, 282]} b={[(aF[0] + bC[0]) / 2 - 30, aF[1] - 40]} at={K5.negative + 16} color={DD_T} bend={0.2} />
 			<CompactCard fill={[-1000, K5.fluorine, 1e9]} />
 			<Marks marks={[['F2', -1000], ['CH3F', -1000], ['CH3OH', -1000]]} />
 			<Gap a={SUB.F2.bp} b={SUB.CH3F.bp} label="?" at={-1000} out={K5.fluorine} hand={false} x={STRIP26.x - 120} />
