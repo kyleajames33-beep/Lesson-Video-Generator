@@ -139,24 +139,26 @@ export const stop7 = (f: number): [number, number] => {
 export const SceneTransfer: React.FC = () => {
 	const f = useCurrentFrame();
 	const a = K7.rinse, b = K7.every;
+	// first pour keyed to its cues (on provisional timing these equal the old fixed frames 24, 64, 84, 200, 220, 262)
+	const go = K7.pour + 4, at = Math.max(go + 20, K7.funnel - 5), tl = at + 20, stop = Math.max(tl + 40, K7.made - 14), up = stop + 20, rest = Math.max(up + 30, K7.look - 70);
 	// beaker keyframes: scene 6 place, pour pose, rest, pour pose again for the rinse, rest
 	const pts: [number, number, number, number, number][] = [
-		[0, 800, 900, 440, 0], [24, 800, 900, 440, 0], [64, POUR.cx, POUR.bottom, POUR.h, 0], [84, POUR.cx, POUR.bottom, POUR.h, POUR.tilt],
-		[200, POUR.cx, POUR.bottom, POUR.h, POUR.tilt], [220, POUR.cx, POUR.bottom, POUR.h, 0], [262, REST.cx, REST.bottom, REST.h, 0],
+		[0, 800, 900, 440, 0], [go, 800, 900, 440, 0], [at, POUR.cx, POUR.bottom, POUR.h, 0], [tl, POUR.cx, POUR.bottom, POUR.h, POUR.tilt],
+		[stop, POUR.cx, POUR.bottom, POUR.h, POUR.tilt], [up, POUR.cx, POUR.bottom, POUR.h, 0], [rest, REST.cx, REST.bottom, REST.h, 0],
 		[a, REST.cx, REST.bottom, REST.h, 0], [a + 30, POUR.cx, POUR.bottom, POUR.h, 0], [a + 44, POUR.cx, POUR.bottom, POUR.h, POUR.tilt],
 		[b - 20, POUR.cx, POUR.bottom, POUR.h, POUR.tilt], [b - 4, POUR.cx, POUR.bottom, POUR.h, 0], [b + 30, REST.cx, REST.bottom, REST.h, 0],
 	];
 	const col = (i: number) => kf(f, pts.map(p => [p[0], p[i]] as [number, number]));
 	const bm = bkm(col(1), col(2), col(3));
 	const tilt = col(4);
-	const pour1 = prog(f, 84, 6) * (1 - prog(f, 196, 8));
+	const pour1 = prog(f, tl, 6) * (1 - prog(f, stop - 4, 8));
 	const rinse1 = prog(f, a + 2, 6) * (1 - prog(f, a + 30, 6));
 	const pour2 = prog(f, a + 44, 6) * (1 - prog(f, b - 22, 6));
 	const rinse2 = prog(f, b - 18, 6) * (1 - prog(f, b + 10, 6));
 	const rinse3 = prog(f, b + 12, 6) * (1 - prog(f, b + 40, 6));
-	const lvBk = f < 230 ? kf(f, [[0, 1440], [84, 1440], [200, BK_N.floor - 20]]) : f < a ? BK_N.floor : kf(f, [[a, BK_N.floor], [a + 30, 1700], [b - 20, BK_N.floor - 10]]);
-	const fill = kf(f, [[0, 0], [86, 0], [200, 0.36], [a + 44, 0.36], [b - 20, 0.42], [b + 40, 0.48]]);
-	const film = f < 220 ? 0 : 1 - prog(f, b + 10, 20);
+	const lvBk = f < up + 10 ? kf(f, [[0, 1440], [tl, 1440], [stop, BK_N.floor - 20]]) : f < a ? BK_N.floor : kf(f, [[a, BK_N.floor], [a + 30, 1700], [b - 20, BK_N.floor - 10]]);
+	const fill = kf(f, [[0, 0], [tl + 2, 0], [stop, 0.36], [a + 44, 0.36], [b - 20, 0.42], [b + 40, 0.48]]);
+	const film = f < up ? 0 : 1 - prog(f, b + 10, 20);
 	const spout = rotP([bm.X(BK_N.spout[0]), bm.Y(BK_N.spout[1])], [bm.X(BK_N.spout[0]), bm.Y(BK_N.spout[1])], tilt);
 	const wm = washm(WB7.cx, WB7.bottom, WB7.h);
 	const funIn = smooth(prog(f, 30, 30));
@@ -165,8 +167,9 @@ export const SceneTransfer: React.FC = () => {
 	const rodRest: [[number, number], [number, number]] = [[REST.cx + 70, REST.bottom - 330], [REST.cx - 30, REST.bottom - 40]];
 	const rodScene6: [[number, number], [number, number]] = [[900, 400], [790, 850]];
 	const rp = (u: number, A: [[number, number], [number, number]], B: [[number, number], [number, number]]): [[number, number], [number, number]] => [[lerp(A[0][0], B[0][0], u), lerp(A[0][1], B[0][1], u)], [lerp(A[1][0], B[1][0], u), lerp(A[1][1], B[1][1], u)]];
-	const rod = f < 64 ? rp(smooth(prog(f, 24, 40)), rodScene6, rodPour) : f < 220 ? rodPour : f < a ? rp(smooth(prog(f, 220, 40)), rodPour, rodRest) : f < b - 22 ? rp(smooth(prog(f, a, 30)), rodRest, rodPour) : f < b + 12 ? rodPour : rp(smooth(prog(f, b + 12, 30)), rodPour, rodRest);
-	const lens = prog(f, K7.cling, 16);
+	const rod = f < at ? rp(smooth(prog(f, go, at - go)), rodScene6, rodPour) : f < up ? rodPour : f < a ? rp(smooth(prog(f, up, 40)), rodPour, rodRest) : f < b - 22 ? rp(smooth(prog(f, a, 30)), rodRest, rodPour) : f < b + 12 ? rodPour : rp(smooth(prog(f, b + 12, 30)), rodPour, rodRest);
+	// the film lens hides while the beaker is away at the funnel for its rinse, and returns with it to show the film empty
+	const lens = prog(f, K7.cling, 16) * (1 - smooth(prog(f, a, 16)) * (1 - prog(f, b + 30, 14)));
 	const filmIons = 1 - prog(f, K7.into + 10, 24);
 	const nl = prog(f, K7.quant + 24, 10);
 	const fileU = smooth(prog(f, K7.lower, 30));

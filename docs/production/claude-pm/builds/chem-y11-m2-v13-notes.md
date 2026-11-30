@@ -45,3 +45,11 @@ All `K(...)` phrases resolve (SSR harness loads every scene: 165 samples, 0 erro
 
 ## Final grade
 Grade run 2 of 4: `PASS WITH WARNINGS: 0 failures, 3 warnings` (hook frame 432 54% bare while the pipette drains; c1V1 frame 3885 56% bare; attempt 2 card 54% (question scene)). Run 1: the same three warnings (58%, 56%, 54%); fixes between runs: pipette length, larger right-hand pictures in scene 5. Report: `out/explainer/Explainer-chem-y11-m2-v13/grade/`. Builder's honest grade: A- (no failures; every teaching frame carries a plate or working diagram, but the hook's draining moment and the scene 5 opening are lighter than A frames).
+
+## Review 3 fixes (1 Dec 2026, work/visual-review-2026-11-30/chem-m2-review-3.md)
+- V13-1: provisional `work/chem-prebuild/c-y11-m2-v13/lesson.json` `hook-prediction` now has holdSeconds 3, holdKind "countdown", planningResponseInterval {countdownSeconds: 3}, durationInFrames 816 to 906, responseHold 816 to 906. The existing Countdown ring now runs (seen on the hold frame 861). Codex still owns the same change in `docs/production/claude-pm/lessons/c-y11-m2-v13/lesson.json`.
+- V13-2 (scene 7): chip "invert 10+ times" at `K7.turn`, matching v12's wording; the three animated turns stay.
+- V13-3 (scene 7): the flask opens at the aliquot level (0.1, as scene 6 ends) with the dots packed low; a wash bottle fades in at "Then make up" and its jet fills to 0.95 by "with a dropper" (dots spread as it fills), then the existing dropper finishes to the mark.
+- V13-4 (scene 8, optional, done): the tag reads "20.8 mL by burette, then made up to 250 mL" (size 36).
+
+Grade after review 3 (run 1 of 2): `PASS WITH WARNINGS: 0 failures, 3 warnings` (hook frame 435 54% bare, c1V1 frame 3911 58%, attempt 2 card 54%). Sparse-frame warnings only, on frames waiting for their cue or a question card. Grade: A-minus (unchanged class from before).

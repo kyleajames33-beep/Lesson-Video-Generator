@@ -9,9 +9,9 @@ import {useCurrentFrame} from 'remotion';
 import {usePour} from '../../sims/titration-views';
 import {EqBox, HCL13, HCL_CARD, HCL_LABEL, HCL_LV, EXACT13, LAB13, PIP13, STD13, V13_NEXT} from '../chem-y11-m2-v13/final';
 import {LABEL12} from '../chem-y11-m2-v12/final';
-import {CASE, DROPB, K, MENISCUS, carbLeft} from './common';
+import {CASE, DROPB, K, MENISCUS, carbLeft, hold} from './common';
 import {
-	AMB_T, Beaker, Burette, Chip, CONC_C, Dropper, DropFall, Fade, Flask, FlaskSt, Framed, Funnel, GaugeTR, Gloss, HEAD13, HEAD14, INK, LOW_C, LabelCard, Lens, MOL_C, NAVY_T,
+	AMB_T, Beaker, Burette, Chip, CONC_C, Countdown, Dropper, DropFall, Fade, Flask, FlaskSt, Framed, Funnel, GaugeTR, Gloss, HEAD13, HEAD14, INK, LOW_C, LabelCard, Lens, MOL_C, NAVY_T,
 	PAPER, PB, PenRing, Pip, RED_T, Readout, Rich, Sx, SVG, Tag, Tile, TokenMatch, Carb, VOL_C, Write, burAt, burPt, kf, lerp, prog, richW, smooth, vfLevel, vfm,
 } from './parts';
 
@@ -32,6 +32,7 @@ export const SceneHook: React.FC = () => {
 	const len = kf(f, [[0, PIP13.len], [T - 30, PIP13.len], [T, 360]]);
 	const fill = kf(f, [[T + 4, 0], [T + 40, 0.74], [T + 60, 0.68]]);
 	const cardStrike = prog(f, K1.about, 10);
+	const h = hold('hook-prediction');
 	return (
 		<SVG>
 			<g opacity={1 - prog(f, 0, 16)}><Sx x={96} y={150} text={HEAD13} size={60} color={INK} hand weight={700} at={-1000} /></g>
@@ -61,6 +62,7 @@ export const SceneHook: React.FC = () => {
 			<Chip x={440} y={780} segs={[{t: 'the same'}]} at={K1.same} size={44} color={INK} />
 			<Chip x={680} y={780} segs={[{t: 'double'}]} at={K1.double} size={44} color={INK} />
 			<Chip x={890} y={780} segs={[{t: 'half'}]} at={K1.half} size={44} color={INK} />
+			{h.endFrame - h.startFrame > 6 ? <Countdown start={h.startFrame} end={h.endFrame} x={1700} y={820} r={50} /> : null}
 			{void K1.here}{void K1.our}{void STD13}
 		</SVG>
 	);
@@ -148,7 +150,7 @@ const burReadAt = (mL: number) => {
 
 // ---------- 4. seeing the endpoint ----------
 const K4 = K('endpoint', {how: 'But how do', drops: 'few drops of', methyl: 'methyl orange', yellow: 'stays yellow', run: 'Run the acid', then: 'then drop by', flashes: 'orange flashes', moment: 'The moment one', stays: 'it stays orange', endpoint: "That's the endpoint", past: 'One drop past', red: 'turns red'});
-const POUR4 = [[K4.run, 0], [K4.run + 90, 15], [K4.flashes + 10, 18.75], [K4.moment + 20, 18.8], [K4.red - 4, 18.8], [K4.red + 6, 18.85]] as const;
+const POUR4 = [[K4.run, 0], [K4.run + 90, 15], [K4.flashes + 10, 18.75], [K4.moment + 20, 18.8]] as const;
 export const SceneEndpoint: React.FC = () => {
 	const f = useCurrentFrame();
 	const {added, flow} = usePour(POUR4);
@@ -188,6 +190,7 @@ export const SceneEndpoint: React.FC = () => {
 			<g opacity={red}>
 				<FlaskSt cx={1500} bottom={900} h={260} s={{red: 1}} />
 				<Tag x={1340} y={590} t="overshoot: too far" at={K4.red} color={RED_T} size={40} />
+				<Sx x={1660} y={820} text="18.85 mL" size={36} color={VOL_C} weight={800} at={-1000} />
 			</g>
 			<Sx x={960} y={200} text="yellow: carbonate left; orange: all reacted" size={30} color={INK} weight={800} at={K4.yellow} />
 			<Write x={960} y={300} text="How do you see when" at={0} out={K4.run - 6} size={48} color={INK} />

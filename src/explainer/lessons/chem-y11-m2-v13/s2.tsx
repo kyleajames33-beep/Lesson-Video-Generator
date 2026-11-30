@@ -9,7 +9,7 @@ import {useCurrentFrame} from 'remotion';
 import {BK_CLEAR, BOTTLE, GOGGLES, K, VFLASK} from './common';
 import {
 	AMB_T, Chip, CONC_C, DOT10, DOT_C, Dot, DropFall, Dropper, ErrCard, Fade, Flask, Framed, GaugeTR, Gloss, HEAD13, INK, LOW_C, LabelCard, Lens, MOL_C, MemCard13, NAVY_T, PAPER,
-	PB, PenRing, Pip, RED_T, Rich, Sx, SVG, Tag, TaskW, TickMark, Tray, VOL_C, Beaker, bkm, kf, lerp, prog, rotP, smooth, vfLevel, vfm,
+	PB, PenRing, Pip, RED_T, Rich, Stream, Sx, SVG, Tag, TaskW, TickMark, Tray, VOL_C, Beaker, WashBottle, bkm, kf, lerp, prog, rotP, smooth, vfLevel, vfm, washm,
 } from './parts';
 import {flaskDot} from './s1';
 
@@ -81,6 +81,7 @@ const PIP_AT_LINE = 0.68;
 // ---------- 7. two rinses, two different rules ----------
 const K7 = K('rinse-rules', {why: 'Why rinse the', water: 'If water were', dilute: 'would dilute the', fewer: 'carry fewer moles', lower: 'come out lower', flask: 'The flask is', wet: 'Water left in', anyway: 'mark anyway', then: 'Then make up', dropper: 'with a dropper', stopper: 'stopper the flask', turn: 'turn it over', standard: 'for the standard'});
 export const N7 = vfm(1450, 900, 560);
+const WB7 = {cx: 1230, bottom: 760, h: 300};
 /** Nine dot slots for the water-rinsed aliquot (the top of the bulb holds the water film's share). */
 const BULB = {cx: 450, top: 300, bot: 740, rx: 120};
 export const SceneRinse: React.FC = () => {
@@ -88,7 +89,12 @@ export const SceneRinse: React.FC = () => {
 	const rise = smooth(prog(f, K7.dilute, K7.fewer - K7.dilute));
 	const nDots = rise > 0.05 ? Math.min(9, Math.ceil(rise * 9)) : 0;
 	const fileA = smooth(prog(f, K7.lower + 30, 24)), fileB = smooth(prog(f, K7.anyway + 6, 24));
-	const lv = vfLevel(kf(f, [[0, 0.95], [K7.dropper + 6, 0.95], [K7.stopper - 4, 1]]));
+	// scene 6 ends with the aliquot only (0.1); the wash bottle fills to just below the mark, the dropper finishes it
+	const fillU = kf(f, [[0, 0], [K7.then - 10, 0], [K7.dropper - 4, 1]]);
+	const lv = vfLevel(kf(f, [[0, 0.1], [K7.then - 10, 0.1], [K7.dropper - 4, 0.95], [K7.dropper + 6, 0.95], [K7.stopper - 4, 1]]));
+	const wbO = prog(f, K7.then - 28, 12) * (1 - prog(f, K7.dropper, 10));
+	const wm7 = washm(WB7.cx, WB7.bottom, WB7.h);
+	const jet = f >= K7.then - 10 && f < K7.dropper - 4 ? 1 : 0;
 	const sIn = smooth(prog(f, K7.stopper, 20));
 	const t = Math.min(1, Math.max(0, (f - K7.turn) / Math.max(20, K7.standard - 6 - K7.turn)));
 	const rot = f < K7.turn ? 0 : 90 * (1 - Math.cos(2 * Math.PI * 3 * t));
@@ -123,7 +129,10 @@ export const SceneRinse: React.FC = () => {
 			</g>
 			<Tag x={870} y={910} t="water is added to the mark anyway" at={K7.anyway} color={INK} size={34} />
 			<Flask m={N7} lv={lv} stopper={sIn >= 0.999 ? 'on' : [lerp(160, 0, sIn), lerp(520, 0, sIn) - Math.sin(Math.PI * sIn) * 60]} rot={rot} />
-			{rot === 0 ? DOT10.map((_, i) => { const [x, y] = flaskDot(N7, i, 1); return <Dot key={i} x={x} y={y} r={10} />; }) : null}
+			{rot === 0 ? DOT10.map((_, i) => { const [x, y] = flaskDot(N7, i, fillU); return <Dot key={i} x={x} y={y} r={10} />; }) : null}
+			<WashBottle {...WB7} o={wbO} />
+			<Stream a={wm7.tip} b={[N7.X(1024), N7.Y(352) + 30]} v={jet} bend={0.3} />
+			<Chip x={760} y={440} segs={[{t: 'invert 10+ times'}]} at={K7.turn} size={40} color={INK} />
 			<Dropper tip={[N7.X(1024), tipY]} k={0.15} col={0.5} o={prog(f, K7.dropper - 10, 12) * (1 - prog(f, K7.stopper - 6, 10))} />
 			<DropFall x={N7.X(1024)} y0={tipY + 4} y1={N7.Y(lv)} at={K7.dropper + 4} n={3} every={10} />
 			<LabelCard x={1270} y={720} w={420} lines={[[{t: 'Na_2CO_3(aq)'}], [{t: '0.01003 mol L^{−1}', c: CONC_C}]]} at={K7.standard - 6} size={34} />
@@ -152,7 +161,7 @@ export const SceneAcid: React.FC = () => {
 			<g opacity={mo}><Rich x={700} y={390} segs={[{t: 'V_1', c: VOL_C}, {t: ' = '}, {t: 'c_2', c: CONC_C}, {t: 'V_2', c: VOL_C}, {t: ' ÷ '}, {t: 'c_1', c: CONC_C}]} size={64} /></g>
 			<Rich x={700} y={520} segs={[{t: 'V_1 = 0.500 × 250 ÷ 6.00'}]} size={48} at={K8.thats} out={K8.which} />
 			<Framed x={690} y={520} segs={[{t: 'V_1 = 0.500 × 250 ÷ 6.00 = '}, {t: '20.8 mL', c: VOL_C}]} at={K8.which} size={48} />
-			<Tag x={700} y={610} t="then made up to 250 mL" at={K8.made} color={VOL_C} size={40} />
+			<Tag x={700} y={610} t="20.8 mL by burette, then made up to 250 mL" at={K8.made} color={VOL_C} size={36} />
 			<Fade at={K8.work}>
 				<rect x={96} y={660} width={1340} height={96} rx={16} fill="#fffaf0" stroke={AMB_T} strokeWidth={5} />
 				<PB p={GOGGLES} cx={190} bottom={735} h={56} />

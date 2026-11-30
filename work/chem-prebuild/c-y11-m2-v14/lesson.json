@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's the technician's hydrochloric acid. It's about zero point two moles per litre, but about isn't good enough for an analysis. Our standard can find the exact value, because sodium carbonate reacts with hydrochloric acid. Suppose we take twenty point zero zero millilitres of the standard. That's two point zero zero six times ten to the minus three moles of sodium carbonate. Quick prediction. How many moles of acid react with all of it: the same, double, or half?",
     "audioFile": null,
@@ -573,7 +573,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 980
+   "durationInFrames": 1070,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 980,
+    "endFrame": 1070
+   }
   },
   {
    "id": "double-idea",

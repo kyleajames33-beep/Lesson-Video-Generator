@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's our standard, zero point one zero zero three moles per litre, and we need a solution ten times weaker. So we pipette twenty-five point zero zero millilitres of it, run it into an empty two hundred and fifty millilitre flask, and add water up to the mark. Quick prediction. Compared with the twenty-five millilitres we took, does the flask now hold more sodium carbonate, less, or the same?",
     "audioFile": null,
@@ -503,7 +503,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 816
+   "durationInFrames": 906,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 816,
+    "endFrame": 906
+   }
   },
   {
    "id": "same-moles",

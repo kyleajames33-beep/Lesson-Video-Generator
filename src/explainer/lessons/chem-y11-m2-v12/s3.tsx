@@ -16,16 +16,19 @@ import {FL7, NeckLens, STOP7} from './s2';
 // ---------- 9. prediction ----------
 const K9 = K('prediction', {quick: 'Quick prediction', suppose: 'Suppose one drop', above: 'just above the', high: 'too high, or'});
 export const ScenePrediction: React.FC = () => {
+	const f = useCurrentFrame();
 	const h = hold('prediction');
 	const tipY = FL7.Y(352) - 12;
+	// scene 8 ends on the mark: the level rises one drop over only when the drop lands
+	const over = smooth(prog(f, K9.suppose + 26, 10));
 	return (
 		<SVG>
 			<Sx x={96} y={150} text={HEAD12} size={60} color={INK} hand weight={700} at={-1000} />
 			<GaugeTR nLock={1} />
-			<Flask m={FL7} lv={vfLevel(1.03)} stopper={STOP7} ions={1} />
+			<Flask m={FL7} lv={vfLevel(1 + 0.03 * over)} stopper={STOP7} ions={1} />
 			<Dropper tip={[FL7.X(1024), tipY]} k={0.15} col={0.4} />
-			<DropFall x={FL7.X(1024)} y0={tipY + 4} y1={FL7.Y(vfLevel(1.03))} at={K9.suppose + 6} n={1} every={20} />
-			<NeckLens o={1} dy={46} />
+			<DropFall x={FL7.X(1024)} y0={tipY + 4} y1={FL7.Y(vfLevel(1))} at={K9.suppose + 6} n={1} every={20} />
+			<NeckLens o={1} dy={46 * over} />
 			<Tag x={1250} y={480} t="one drop over" at={K9.above} color={LOW_C} size={44} />
 			<Write x={1250} y={410} text="Quick prediction" at={K9.quick} size={52} color={INK} />
 			<Chip x={1250} y={540} segs={[{t: 'too high'}]} at={K9.high} size={44} color={INK} />
@@ -43,7 +46,8 @@ const nFresh = STD.rec / STD.MM;
 /** The run: slider volume (mL) and the moles in the flask, frame by frame. */
 const run10 = (f: number) => {
 	const s = K10.smaller, o = K10.out, c = K10.carries, b = K10.below;
-	const V = f < b ? kf(f, [[0, 250.3], [s, 250.3], [s + 24, 249.0], [s + 110, 251.0], [s + 140, 250.4], [o + 40, 250.4], [c + 40, 250.0]]) : kf(f, [[b, 250.0], [b + 30, 249.6], [K10.high + 4, 249.6], [K10.high + 16, 250.0]]);
+	// V only rises on "bigger" and "smaller" (so c only falls while those words are spoken)
+	const V = f < b ? kf(f, [[0, 250.3], [K10.bigger, 250.3], [Math.max(K10.bigger + 30, s + 60), 251.0], [Math.max(K10.bigger + 60, s + 90), 250.4], [o + 40, 250.4], [c + 40, 250.0]]) : kf(f, [[b, 250.0], [b + 30, 249.6], [K10.high + 4, 249.6], [K10.high + 16, 250.0]]);
 	// taking 0.4 mL out removes solute with it: n scales by 250.0 / 250.4 (concentration unchanged)
 	const removed = f < b ? kf(f, [[o + 40, 0], [c + 40, 1]]) : 0;
 	const n = nFresh * (1 - removed * (0.4 / 250.4));
@@ -52,6 +56,8 @@ const run10 = (f: number) => {
 export const SceneOneDrop: React.FC = () => {
 	const f = useCurrentFrame();
 	const r = run10(f);
+	// at "Stopping below" the run restarts with a fresh flask: the readouts dip and come back with the new case named
+	const fresh = 1 - 0.9 * prog(f, K10.below - 8, 8) * (1 - prog(f, K10.below, 12));
 	const mY = NK.mark - (r.V - 250) * NK.pxPerMl;
 	const dropO = prog(f, K10.out, 12) * (1 - prog(f, K10.start, 12));
 	const dropDown = smooth(prog(f, K10.out + 6, 30));
@@ -76,9 +82,9 @@ export const SceneOneDrop: React.FC = () => {
 			<g opacity={dropO}><Dropper tip={tip} k={0.42} col={col} /></g>
 			<Chip x={1200} y={190} segs={[{t: 'too low'}]} at={0} size={40} color={INK} />
 			<TickMark x={1420} y={220} at={K10.too + 4} s={1.1} />
-			<Readout x={1200} y={360} w={560} text={'n = ' + r.n.toFixed(5) + ' mol'} color={MOL_C} at={0} size={50} />
-			<Readout x={1200} y={460} w={560} text={'c = ' + r.c.toFixed(4) + ' mol L⁻¹'} color={CONC_C} at={0} size={50} />
-			<Readout x={1200} y={560} w={560} text={'V = ' + r.V.toFixed(1) + ' mL'} color={VOL_C} at={0} size={50} />
+			<Readout x={1200} y={360} w={560} text={'n = ' + r.n.toFixed(5) + ' mol'} color={MOL_C} at={0} size={50} o={fresh} label={f >= K10.below ? 'new flask, made correctly' : undefined} />
+			<Readout x={1200} y={460} w={560} text={'c = ' + r.c.toFixed(4) + ' mol L⁻¹'} color={CONC_C} at={0} size={50} o={fresh} />
+			<Readout x={1200} y={560} w={560} text={'V = ' + r.V.toFixed(1) + ' mL'} color={VOL_C} at={0} size={50} o={fresh} />
 			<g>
 				<line x1={sliderX(249)} x2={sliderX(251)} y1={720} y2={720} stroke={INK} strokeWidth={6} strokeLinecap="round" />
 				{[249, 250, 251].map(V => (

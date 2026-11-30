@@ -46,3 +46,11 @@ All `K(...)` phrases resolve (SSR harness: 165 samples, 0 errors). Attempt rings
 
 ## Final grade
 Grade run 4 of 4: `PASS WITH WARNINGS: 0 failures, 4 warnings` (set-up frame 2157 54% bare, endpoint frame 3020 52%, slip frame 6471 56%, key notes 481 characters). Run 1: could not run (funnel missing from assets); run 2: FAIL (endpoint opening 67% empty); run 3: pass with 5 warnings. Report: `out/explainer/Explainer-chem-y11-m2-v14/grade/`. Builder's honest grade: A- (no failures; three teaching frames are lighter than A while the next element waits for its cue).
+
+## Review 3 fixes (1 Dec 2026, work/visual-review-2026-11-30/chem-m2-review-3.md)
+- V14-1: provisional `work/chem-prebuild/c-y11-m2-v14/lesson.json` `hook-prediction` now has holdSeconds 3, holdKind "countdown", planningResponseInterval {countdownSeconds: 3}, durationInFrames 980 to 1070, responseHold 980 to 1070. `s1.tsx` SceneHook now draws the Countdown on that hold (x 1700, y 820, r 50, as v13), clear of the "half" chip (hold frame 1025 checked). Codex still owns the same change in `docs/production/claude-pm/lessons/c-y11-m2-v14/lesson.json`.
+- V14-2 (scene 4): the main rig stops at 18.80 mL (last two POUR4 keys removed); the separate red overshoot flask carries an "18.85 mL" label beside "overshoot: too far".
+- V14-3 (optional): not done; the readout was not otherwise touched.
+- V14Final and all exports unchanged (v15 to v17 may import it).
+
+Grade after review 3 (run 1 of 2): `PASS WITH WARNINGS: 0 failures, 5 warnings` (set-up 58% bare, endpoint 52%, slip 56%, rinse-errors 56%, key notes 481 characters). The rinse-errors warning is new only because the 90-frame hook hold moved the sample frames. Grade: A-minus (unchanged class from before).

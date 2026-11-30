@@ -50,3 +50,13 @@ All `K(...)` phrases resolve against the provisional lesson.json (the SSR harnes
 
 ## Final grade
 Grade run 3 of 4: `PASS WITH WARNINGS: 0 failures, 2 warnings` (attempt 1 card 52% bare (question scene, warn only); key notes 487 characters on screen). Run 1: FAIL (conclusion frame 60% empty before the board change); run 2: pass with 3 warnings (hook sparse 52%), then the gloss moved to "standard solution" and the attempt 1 flask enlarged. Report: `out/explainer/Explainer-chem-y11-m2-v12/grade/`. Builder's honest grade: A (every teaching frame carries a plate or a working diagram; no failures; the two warnings are a question card and a notes count just over the advisory 480).
+
+## Review 3 fixes (1 Dec 2026, work/visual-review-2026-11-30/chem-m2-review-3.md)
+- V12-1 (scene 10): the slider no longer drops to 249.0 mL on "smaller". V holds at 250.3 until "a little bigger", then rises to 251.0 and settles at 250.4, so c only falls while "bigger" and "smaller" are spoken.
+- V12-2 (scene 10): at "Stopping below the" the three readouts dip and return, and the n readout gains the label "new flask, made correctly", so the n jump reads as a fresh case.
+- V12-3 (scene 9): the scene opens on the mark; the level and the neck-lens meniscus rise one drop over in 10 frames from `K9.suppose + 26`, when the drop lands.
+- V12-4 (scene 7): the film lens hides while the beaker is away at the funnel for its rinse (from "So rinse each") and returns with it at `K7.every + 30`, so its leader never points at bare bench; "film rinsed: empty" then shows on the returned beaker.
+- V12-5 / finding 12 (scene 7): the first pour is keyed to cues (`K7.pour`, `K7.funnel`, `K7.made`, `K7.look`) instead of fixed frames 24 to 262; on provisional timing the frames are unchanged, and the return to rest lands 70 frames before "look at the beaker" on any take (with minimum gaps guarded).
+- Checked with stills at scene-local frames 300, 650, 760 (scene 7), 40, 100 (scene 9), 200, 260, 550, 560 (scene 10).
+
+Grade after review 3 (run 1 of 2): `PASS WITH WARNINGS: 0 failures, 2 warnings` (attempt 1 card 52% bare; key notes 487 characters), the same warnings as before. Grade: A.
