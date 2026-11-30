@@ -85,7 +85,7 @@ export const SceneFeedback2: React.FC = () => {
 			<Givens segs={[{t: `${STERLING.Ag}% Ag, ${STERLING.Cu}% Cu     |     Cu atoms smaller than Ag`}]} />
 			<Plate p={SPOON} x={1600} y={300} h={ph(SPOON, 210)} />
 			<Lens g={L15} id="v24f2">
-				<Sea g={S15} base={SILVER} wash={0.7} s={0.85} alloy={{big: [5, 10], scale: 0.78, pinch: prog(f, K15.lattice, 16), label: 'Cu', small: true, fill: '#f0c9a8', stroke: '#9c5a2a'}} slide={{s, rows: 2}} />
+				<Sea g={S15} base={SILVER} wash={0.7} s={1.05} alloy={{big: [5, 10], scale: 0.78, pinch: prog(f, K15.lattice, 16), label: 'Cu', small: true, fill: '#f0c9a8', stroke: '#9c5a2a'}} slide={{s, rows: 2}} />
 			</Lens>
 			<Rich x={96} y={360} segs={[{t: 'different-sized Cu atoms disrupt the regular layers'}]} size={44} at={K15.lattice} />
 			<FramedLines x={96} y={480} lines={[[{t: 'layers slide less easily: more force', c: GREEN_C}], [{t: 'needed: harder', c: GREEN_C}]]} at={K15.shape} size={44} lh={58} />
@@ -100,6 +100,8 @@ export const SceneFeedback2: React.FC = () => {
 const K16 = cues(sc('handoff'), {so: 'So in metals', but: "But metals aren't", graphite: 'The graphite', carbon: 'only of carbon', diamond: 'Diamond is', all: 'conduct at all', sand: 'And sand', silica: 'silicon dioxide, is', next: 'Next time', props: 'different properties'});
 /** Final-frame geometry, exported for chem-y11-m1-v25's opening. */
 export const HF24 = {pencil: {x: 96, y: 520, w: 560}, diamond: {cx: 980, top: 380, h: 300}, quartz: {cx: 1600, top: 320, h: 430}, chip: {x: 96, y: 190, size: 40}};
+const HL16: LensG = {cx: 1300, cy: 500, r: 230};
+const HS16: SeaG = {x0: 1300 - 2 * 92, y0: 500 - 2 * 92, sp: 92, cols: 5, rows: 5};
 export const SceneHandoff: React.FC = () => {
 	const f = useCurrentFrame();
 	const P = HF24.pencil;
@@ -111,6 +113,15 @@ export const SceneHandoff: React.FC = () => {
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
+			{/* recap on "So in metals": the electron sea from this lesson, there from the first frame and leaving as diamond
+			    arrives (grade fix 1 Dec 2026: the frame was 83% bare); the final frame is unchanged */}
+			<g opacity={1 - prog(f, K16.diamond - 16, 16)}>
+				<Lens g={HL16} id="v24h16">
+					<Sea g={HS16} wash={0.85} s={0.8} drift={f} speed={SPEED} />
+				</Lens>
+				<Sx x={HL16.cx} y={HL16.cy + HL16.r + 50} text="metal: delocalised electrons" size={40} color={EL_T} anchor="middle" weight={800} at={-1000} />
+				<Sx x={HL16.cx} y={HL16.cy + HL16.r + 96} text="bends and conducts" size={40} color={CU_T} anchor="middle" weight={800} at={-1000} />
+			</g>
 			<g transform={`translate(${-slideIn(K16.graphite)},0)`} opacity={prog(f, K16.graphite, 16)}>
 				<Plate p={PENCIL} x={P.x} y={P.y} h={phh} />
 				{Array.from({length: 6}, (_, i) => {

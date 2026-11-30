@@ -13,7 +13,7 @@ import {
 	TERRA_T, WEAK, WeakLine, Write, clamp01, lerp, methaneNet, prog, richW, sicNet, smooth, sty, waterNet,
 } from './parts';
 import type {Seg} from './parts';
-import {DIA} from './s1';
+import {DIA, GR3} from './s1';
 import {MemoryCard25} from './s2';
 
 const PB: React.FC<{p: PDef; cx: number; bottom: number; h: number; at?: number}> = ({p, cx, bottom, h, at = -1000}) => <Plate p={p} x={cx - pw(p, h) / 2} y={bottom - h} h={h} at={at} />;
@@ -86,12 +86,23 @@ export const SceneAttempt2: React.FC = () => (
 
 // ---------- 14. feedback 2 ----------
 const K14 = K('feedback-2', {three: 'three bonds per carbon', one: 'one delocalised', electrode: 'as an electrode', layers: 'Its layers', lubricates: 'it lubricates', diamond: 'Diamond has four', cutting: 'ideal for cutting', saying: 'Saying graphite', trap: 'the trap'});
-export const SceneFeedback2: React.FC = () => (
+/** Feedback 2's two structure lenses, solid from the scene's first frame (grade fix 1 Dec 2026: the frame was 63% bare
+ *  before the rows arrived): graphite's stacked sheets above, diamond's 3D network below, each with its use. */
+const FB2G = {cx: 1660, cy: 420, r: 135}, FB2D = {cx: 1660, cy: 755, r: 135};
+export const SceneFeedback2: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
 	<SVG>
 		<Heading text="Last one" at={-1000} />
 		<Givens segs={[{t: 'graphite: electrodes, lock lubricant   |   diamond: drill bits'}]} />
-		<Plate p={PENCIL} x={1500} y={300} h={(320 / PENCIL.box[2]) * PENCIL.box[3]} />
-		<PB p={DIAMOND} cx={1660} bottom={560} h={170} />
+		<Lens id="v25fb2g" cx={FB2G.cx} cy={FB2G.cy} r={FB2G.r}>
+			<Net3 net={GR3} v={{cx: FB2G.cx, cy: FB2G.cy, u: 34, yaw: 0.25 + f * 0.003, pitch: 0.42}} rScale={0.5} />
+		</Lens>
+		<Sx x={FB2G.cx} y={FB2G.cy + FB2G.r + 36} text="graphite: layers" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+		<Lens id="v25fb2d" cx={FB2D.cx} cy={FB2D.cy} r={FB2D.r}>
+			<Net3 net={DIA} v={{cx: FB2D.cx, cy: FB2D.cy, u: 40, yaw: 0.4 + f * 0.003, pitch: 0.35}} rScale={0.42} />
+		</Lens>
+		<Sx x={FB2D.cx} y={FB2D.cy + FB2D.r + 36} text="diamond: 3D network" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 		<Row y={360} t="graphite: 3 bonds per C, 1 delocalised electron" at={K14.three} />
 		<Row y={460} t="electrons move along layers: conducts (electrode)" at={K14.electrode} />
 		<Row y={560} t="weak attractions between layers: slide (lubricant)" at={K14.layers} />
@@ -100,7 +111,8 @@ export const SceneFeedback2: React.FC = () => (
 		<Write x={140} y={870} text="weak between layers; strong within" at={K14.trap + 16} size={46} color={RED_T} />
 		{void K14.one}{void K14.lubricates}{void K14.cutting}
 	</SVG>
-);
+	);
+};
 
 // ---------- 15. handoff: breaking bonds or separating molecules (final frame; chem-y11-m1-v26 opens on it) ----------
 const K15 = K('handoff', {network: 'network solids', molecular: 'molecular substances, like', pulls: 'pulls the molecules', different: 'can be very different', water: 'Water boils', methane: 'but methane', two: 'sixty-two', next: 'Next time', points: 'boiling points'});

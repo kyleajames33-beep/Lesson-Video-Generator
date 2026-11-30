@@ -58,3 +58,21 @@ Exported read-only from `src/explainer/lessons/chem-y11-m1-v23/s3.tsx`: `SceneHa
 - Scene 5: BCl₃ turning from edge-on to face-on over about 1.7 s.
 - Scene 10: the Cl-to-H colour and size morph, and the C–H arrows reversing.
 - Scene 16: the wire plate sliding in from the right.
+
+## Grade fix pass, 1 Dec 2026 (11 grade failures)
+
+No science findings for v23 in chem-build-review-2. δ convention unchanged (δ+ red, δ− blue; the series convention root confirmed).
+
+Changes (all keep the design's pictures; no padding boxes):
+- Hook: the flat pair grows x1.3 as it moves to the centre (models then at x 440 and 1480); verdict chips and the bottom lines at 44 px (the CO2 chip reads "CO2: non-polar molecule" to fit); beaker 300 px, dry ice 440 px wide; "why so different?" 44 px.
+- Bond dipoles: C and O drawn larger and further apart (r 84 and 92); the turning CO2 model and the dry-ice plate are on screen from the first frame (they used to fade in on "Oxygen is more"); the two model dipoles still draw on "both arrows".
+- Four groups: models enlarged (unit 190 to 245), angle arcs scaled, the NH3 thumbnail moved left clear of water.
+- Prediction and cancel-or-add: models enlarged (CO2 unit 190 at x 700, water unit 210 at x 1340), shared by both scenes so the cut matches; the dry-ice (250 px) and beaker (260 px) plates enlarged and moved to the free corners; δ labels re-placed.
+- Lone pairs: models enlarged (BCl3 unit 185, NH3 unit 250); a line under each name states the groups ("3 bonding groups, no lone pair" / "3 bonding groups + 1 lone pair"); the tip-to-tail triangle and the NH3 chain moved below the models so they no longer cross atoms.
+- Outer atoms: CCl4 enlarged (unit 260); electronegativity-difference bars (bond-dipole lengths) under the EN lines: "C–Cl difference 0.61" from "four identical", "C–H difference 0.35" on "but C H"; the tip-to-tail chain moved to (1250, 900) and the verdict lines re-placed so the red resultant crosses nothing.
+- Method: the shape table at full size (its 0.72 scale gave 15 to 23 px text), steps moved right to x 900, the two worked models enlarged.
+- Handoff: "these molecules" now shows CO2 and NH3 beside water, their bonds and lone pairs lit with water's, fading on "Metals are" before the wire arrives. The final frame (v24's opening) is unchanged.
+
+Checked on stills at every failing frame and at the later states of scenes 9 and 10 (no overlaps after the re-layout).
+
+Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 11 warnings)`, 30 Nov 2026 12:22 UTC. Warnings: ten sparse frames at 52 to 58% (each now carries its large model or plate) and "Few pictures" (3 of 13 teaching frames count as plate or diagram; the coded ball-and-stick models fall under the checker's 40-shape diagram count). Root to judge the sheet: the models are the lesson's main pictures.

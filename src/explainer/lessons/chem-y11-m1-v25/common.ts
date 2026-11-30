@@ -68,8 +68,8 @@ export const MOHS = {graphite: 1.5, glass: 5.5, quartz: 7, diamond: 10};
 export const BONDS = {diamond: {bonds: 4, free: 0}, graphite: {bonds: 3, free: 1}};
 /** Temperatures shown (°C). */
 export const T = {sio2Melt: 1713, graphiteZone: 3500, co2Sub: -78, water: 100, methane: -162, room: 25};
-/** The outlined SiO2 patch: Si 4, O 8, so 1 : 2. */
-export const PATCH = {si: 4, o: 8};
+/** SiO2 sharing count: 1 Si, 4 O each shared by 2 Si, so 1 : 4 x 1/2 = 1 : 2 (root ruling 1 Dec 2026). */
+export const PATCH = {si: 1, o: 2};
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const ratioOf = (a: number, b: number) => [a / gcd(a, b), b / gcd(a, b)] as const;
 export const SRC_SIO2 = 'CRC via PubChem';

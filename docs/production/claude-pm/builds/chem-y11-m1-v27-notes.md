@@ -57,3 +57,20 @@ Frames (provisional timing, global, 30 fps) root should inspect first: 420 (hook
 - The ledger arm tilting between cases.
 - Iodine spreading (2 s) in scene 7; the chain slider stepping across "Watch the chain grow ... less soluble".
 - All cue timings once the measured take replaces the provisional file.
+
+## Fix pass, 1 Dec 2026 (review chem-build-review-2 and grade failure)
+
+Rulings applied (root):
+- Scene 9 (finding 1, S1): the hydration target is now `ag[0]` (an Ag+ cation), so the waters turn oxygen-first toward the cation, as scene 3 teaches. Every other hydration drawing checked: scene 3/4 lens uses `faceAngle(..., s.k === 'Cl')` (O toward Na+, H toward Cl−, correct); feedback 2's waters point an H at each glucose −OH oxygen (correct for a hydrogen bond); the other water drawings are not around ions.
+- δ colours: inherited from v26 `DM`/`DP`, now δ+ red, δ− blue (water's δ labels in `Water2`; hand tags "δ− O to Na+" blue and "δ+ H to Cl−" red). Design colour lines in `chem-y11-m1-v27.md` (Decisions colour roles; script colour key) edited with the dated root-ruling note. Not edited (outside the "Colour" lines): scene 3 Visual "hand tags red δ− ... blue δ+"; the build follows the ruling.
+- Scene 5 (finding 2): each hydrogen-bond line's opacity is the smaller of its two waters' visibility (`clearOf`), so no line runs to a hidden water or across the oil.
+- Feedback 2 (finding 3): glucose now has six carbons: five ring C plus the ring O; C1 to C4 carry −OH; C5 (beside the ring O, `V[5]`) carries CH2OH (an extra C 40 px out, then the O−H, its violet ring, dotted line and water shifted out by the same 40 px). Five −OH groups as before.
+- Handoff (finding 4): the balance display changes with the beaker swap (`swap > 0.5`), so a full beaker never reads 0.0 g.
+- Scene 7 (finding 5): the two rule rows moved to y 880 and 926 (and the flammable note to 926), clear of the bottom band.
+
+Grade fix:
+- Feedback 1 (frame 11 was 60% bare): from the first frame, two small lenses at the bottom right show the outcomes: "wax in hexane: mixes" (wax chains spread among hexane chains) and "wax in water: stays out" (waters hydrogen-bonded to each other, the wax chain apart). The candle plate moved up to make room.
+
+Stills checked at feedback 2 ("Hexane can offer"), scene 9 end, scene 5 start and scene 7 end.
+
+Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 3 warnings)`, 30 Nov 2026 12:15 UTC. Warnings: hook 56% and attempt-2 54% sparse (plates on screen), and "110.0 g overlaps 110.0 g" on the handoff (the m2-v01 opening layer draws the same reading exactly on top of itself; not visible).

@@ -116,6 +116,14 @@ export const SceneHandoff: React.FC = () => {
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
 			<Mol3D m={MOL.H2O} v={v} lone={1} lonePulse={loneP} bondGlow={bondG} />
+			{/* "these molecules": CO2 and NH3 from the lesson beside water, their bonds and lone pairs lit with water's, until
+			    the metal arrives (grade fix 1 Dec 2026: the frame was 77% bare before the wire) */}
+			<g opacity={1 - prog(f, K16.metals, 14)}>
+				<Mol3D m={MOL.CO2} v={{cx: 1160, cy: 420, unit: 185, yaw: sway(f, 0.2, 0.35), pitch: 0.12}} bondGlow={bondG} />
+				<Sx x={1160} y={570} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+				<Mol3D m={MOL.NH3} v={{cx: 1620, cy: 470, unit: 200, yaw: sway(f, 0.4, 0.35), pitch: 0.25}} lone={1} lonePulse={loneP} bondGlow={bondG} />
+				<Sx x={1620} y={700} text="ammonia" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+			</g>
 			<Write x={480} y={830} text="every outer electron held in a bond or lone pair" at={K16.held + 10} size={38} color={INK} anchor="middle" />
 			<Write x={480} y={890} text="pure water: a poor conductor" at={K16.pure} size={38} color={GREY_T} anchor="middle" out={K16.metals + 20} />
 			<Write x={1450} y={760} text="metal: outer electrons not held by one atom" at={K16.arent} size={36} color={AMB_T} anchor="middle" out={K16.next} />

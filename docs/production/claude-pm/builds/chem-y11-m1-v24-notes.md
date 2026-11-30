@@ -59,3 +59,17 @@ Exported read-only from `src/explainer/lessons/chem-y11-m1-v24/s3.tsx`: `SceneHa
 - The bend in scene 6 (strip stays inside the lens at 120°).
 - The alloy stall in scene 10 (the slide stops short; it should read as blocked, not slow).
 - The handoff's three plates sliding in, one per cue.
+
+## Grade fix pass, 1 Dec 2026 (4 grade failures)
+
+No science findings for v24 in chem-build-review-2; δ convention unchanged.
+
+Changes:
+- Charge signs: `Sea` labels now have a 26 px floor (`Math.max(26, ...)`), and every small sea was enlarged so the floor fits inside its circles: hook lens (r 90, 3 x 3 at s 0.62), charge-carriers metal lens (r 170, 3 x 3 at s 0.78), feedback 2's sterling-silver lens (s 1.05, so "Cu" fits). The salt insets (v22's `Section`, whose `Ion` already floors signs at 26 px) were enlarged: hook inset s 0.6, sp 60 in a 560 x 305 frame; conduction inset s 0.55, sp 44, moved to the free bottom-left under the switch (it was crowding the "cations moved" readout and its label).
+- Charge carriers: all three lenses r 170 (ionic lattice s 0.66, water model unit 125); the rows and tags below moved down to suit.
+- Alloys (frame 9 was 77% bare): the lattice lens is on screen from the first frame, first as pure copper ("pure copper: identical cations"), cross-fading to the alloy with bigger Al atoms on "and nickel" ("alloy: some bigger atoms"); the dashed lines to the coins appear with the coins.
+- Handoff (frame 14 was 83% bare): on "So in metals", a recap electron-sea lens ("metal: delocalised electrons", "bends and conducts") sits at the right and leaves as the diamond arrives. The final frame (v25's opening) is unchanged.
+
+Stills checked: hook, conduction with the inset, charge carriers, alloys before and after "nickel", feedback 2, handoff early and late.
+
+Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 3 warnings)`, 30 Nov 2026 12:29 UTC. Warnings: electron-sea 52% and handoff 58% sparse (lens on screen), and attempt 2 at 73% (question scene, warn only: the sterling-silver spoon plate is long and thin; root may want a larger spoon or a lattice picture on the card).

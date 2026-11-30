@@ -55,3 +55,14 @@ Frames (provisional timing, global, 30 fps) root should inspect first: 120 (hook
 - Scene 4's slide test (top sheet moves 1.3 bond lengths and back) while the readout stays at 0.
 - Scene 9: CO2 molecules leaving the lens on "seventy-eight degrees".
 - All cue timings once the measured take replaces the provisional file.
+
+## Fix pass, 1 Dec 2026 (review chem-build-review-2 and grade failures)
+
+Rulings applied (root):
+- Scene 8 SiO2 (review finding 1, S2/S4): the fixed 190 x 160 px "patch" box and the constant "Si 4, O 8" are gone. Departure from the design wording ("Si 4, O 8"; Numbers used): from "It's the ratio" the lens stops turning (yaw held at the cue frame), zooms in, rings the centre Si (`SIO2_C`, solid green) and its four O (`nbrs(SIO2, SIO2_C)`, dashed green rings), each O with a "½" badge, and the label reads "1 Si : 4 × ½ O = 1 : 2" with "(each O shared by 2 Si)" under it. The lone-pair lobes fade as the count arrives so the ringed atoms stay clear. `PATCH` in common.ts is now {si: 1, o: 2} (the sharing count); the framed "1 : 2, so SiO2 (a ratio, not a molecule)" line is unchanged. Checked on a still at the ratio moment (frame 7079).
+- Scene 5 (finding 2): `zone = (T.graphiteZone - 25) / (4000 - 25)` (0.874), so the terracotta zone, the first broken bond and the "above 3500 °C" readout all start at the labelled 3500 °C. Checked on a still (frame 4440).
+
+Grade fix:
+- Feedback 2 (frame 13 was 63% bare before the rows arrived): the pencil and diamond plates are replaced by two structure lenses at the right, solid from the first frame: graphite's stacked sheets ("graphite: layers") and diamond's 3D network ("diamond: 3D network"). The rows, chip and red tag are unchanged.
+
+Final grade (2 runs): `Result: PASS WITH WARNINGS (0 failures, 5 warnings)`, 30 Nov 2026 12:09 UTC. Warnings are sparse frames at 52 to 58% (molecular-or-network, diamond, carbon-dioxide, attempt-2, handoff); each has its main lens or plate on screen. Sheet looked at: every frame shows its model or plate.

@@ -11,7 +11,7 @@ import {M} from '../chem-y11-m2-v01/common';
 import {BK_EMPTY, CANDLE, K, SALTSOL, SUGAR, dur, hold, pw} from './common';
 import type {PDef} from './common';
 import {
-	CARD_F, Card, Chain2, Chip, DISP_T, FLine, Fade, Framed, GREEN_T, HB_S, HB_T, Heading, ID_T, INK, PauseHoldR, Plate, RED_T, Rich, Sx, Water2, Write, prog,
+	CARD_F, Card, Chain2, Chip, DISP_T, FLine, Fade, Framed, GREEN_T, HB_S, HB_T, Heading, ID_T, INK, Lens, PauseHoldR, Plate, RED_T, Rich, Sx, Water2, Write, prog,
 } from './parts';
 import type {Seg} from './parts';
 import {AID27} from './s2';
@@ -38,12 +38,25 @@ export const SceneAttempt1: React.FC = () => (
 
 // ---------- 12. feedback 1 ----------
 const K12 = K('feedback-1', {wax: 'Wax molecules are', hexane: 'In hexane, dispersion', water: 'To dissolve in water', saying: 'Saying water repels', slip: 'the classic slip', weakly: 'just too weakly'});
+const FB1H = {cx: 1180, cy: 790, r: 115}, FB1W = {cx: 1580, cy: 790, r: 115};
 export const SceneFeedback1: React.FC = () => (
 	<SVG>
 		<Heading text="Your turn" at={-1000} />
 		<Givens segs={[{t: 'wax: C and H only, long chains   |   hexane: dissolves   |   water: does not'}]} />
-		<PB p={CANDLE} cx={1720} bottom={520} h={200} />
-		<Chain2 x={1430} y={620} n={9} step={40} r={10} />
+		<PB p={CANDLE} cx={1720} bottom={430} h={200} />
+		{/* grade fix 1 Dec 2026 (frame was 60% bare before the rows): the two outcomes drawn from the first frame. Hexane
+		    lens: wax chains spread among hexane chains (dispersion for dispersion). Water lens: water keeps its hydrogen
+		    bonds and the wax chain stays out on top. */}
+		<Lens id="v27fb1h" cx={FB1H.cx} cy={FB1H.cy} r={FB1H.r} fill="#f4f1fa">
+			{[[-100, -70, 0.1], [-70, 0, -0.1], [-110, 70, 0.15], [10, 40, 0.05], [0, -40, -0.05]].map(([x, y, a], i) => <Chain2 key={i} x={FB1H.cx + x} y={FB1H.cy + y} n={i % 2 ? 8 : 6} ang={a} step={26} r={7} />)}
+		</Lens>
+		<Sx x={FB1H.cx} y={FB1H.cy + FB1H.r + 38} text="wax in hexane: mixes" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+		<Lens id="v27fb1w" cx={FB1W.cx} cy={FB1W.cy} r={FB1W.r} fill="#eef5fb">
+			<Chain2 x={FB1W.cx - 100} y={FB1W.cy - 70} n={8} step={28} r={7} />
+			{[[-80, 0, 0.3], [-10, 10, 2.2], [60, 0, 4.0], [-60, 64, 1.1], [10, 70, 3.4], [80, 60, 5.2]].map(([x, y, a], i) => <Water2 key={i} x={FB1W.cx + x} y={FB1W.cy + y} a={a} s={0.75} />)}
+			{[[[-80, 0], [-10, 10]], [[-10, 10], [60, 0]], [[-60, 64], [10, 70]], [[10, 70], [80, 60]], [[-80, 0], [-60, 64]], [[60, 0], [80, 60]]].map(([p, q], i) => <FLine key={'h' + i} a={[FB1W.cx + p[0] + (q[0] - p[0]) * 0.3, FB1W.cy + p[1] + (q[1] - p[1]) * 0.3]} b={[FB1W.cx + p[0] + (q[0] - p[0]) * 0.7, FB1W.cy + p[1] + (q[1] - p[1]) * 0.7]} color={HB_S} width={4} />)}
+		</Lens>
+		<Sx x={FB1W.cx} y={FB1W.cy + FB1W.r + 38} text="wax in water: stays out" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
 		<Sx x={96} y={360} text="wax: non-polar, dispersion forces only" size={42} color={INK} weight={800} at={K12.wax} />
 		<Row y={470} t="in hexane: dispersion for dispersion, a fair trade: dissolves" at={K12.hexane} />
 		<Row y={570} t="in water: H-bonds given up for weak dispersion: does not" at={K12.water} tick />
@@ -71,7 +84,8 @@ export const SceneAttempt2: React.FC = () => (
 
 // ---------- 14. feedback 2 ----------
 const K14 = K('feedback-2', {each: 'Each O H group', dissolves: 'and it dissolves', hexane: 'Hexane can offer', saying: 'Saying glucose', trap: 'the trap', polar: "It's a polar"});
-/** A glucose ring (five C and one O), each of five carbons carrying an O-H, ringed violet. */
+/** Glucose, C6H12O6: a ring of five C and one O; C1 to C4 carry an O-H, and C5 (next to the ring O) carries CH2OH,
+ *  so six carbons and five O-H groups, each O-H ringed violet. */
 const Glucose: React.FC<{cx: number; cy: number; ring?: number; hb?: number}> = ({cx, cy, ring = 0, hb = 0}) => {
 	const R = 62;
 	const V = Array.from({length: 6}, (_, i) => {
@@ -79,12 +93,16 @@ const Glucose: React.FC<{cx: number; cy: number; ring?: number; hb?: number}> = 
 		return [cx + Math.cos(a) * R, cy + Math.sin(a) * R, a] as [number, number, number];
 	});
 	const ringO = 0; // vertex 0 is the ring oxygen
-	const oh = V.filter((_, i) => i !== ringO).map(([x, y, a]) => [x + Math.cos(a) * 54, y + Math.sin(a) * 54, a] as [number, number, number]);
+	const C6I = 4; // oh index 4 is on V[5], the ring carbon beside the ring O on the far side from C1: it carries CH2OH
+	const ext = (i: number) => (i === C6I ? 40 : 0);
+	const oh = V.filter((_, i) => i !== ringO).map(([x, y, a], i) => [x + Math.cos(a) * (54 + ext(i)), y + Math.sin(a) * (54 + ext(i)), a] as [number, number, number]);
+	const c6: [number, number] = [V[5][0] + Math.cos(V[5][2]) * 40, V[5][1] + Math.sin(V[5][2]) * 40];
 	return (
 		<g>
 			{V.map(([x, y], i) => <line key={i} x1={x} y1={y} x2={V[(i + 1) % 6][0]} y2={V[(i + 1) % 6][1]} stroke={INK} strokeWidth={5} />)}
 			{oh.map(([x, y], i) => <line key={'l' + i} x1={V[i + 1][0]} y1={V[i + 1][1]} x2={x} y2={y} stroke={INK} strokeWidth={4} />)}
 			{V.map(([x, y], i) => <circle key={'v' + i} cx={x} cy={y} r={i === ringO ? 13 : 10} fill={i === ringO ? '#b5583c' : '#4a4540'} stroke={INK} strokeWidth={2} />)}
+			<circle cx={c6[0]} cy={c6[1]} r={10} fill="#4a4540" stroke={INK} strokeWidth={2} />
 			{oh.map(([x, y, a], i) => (
 				<g key={'o' + i}>
 					<circle cx={x} cy={y} r={12} fill="#b5583c" stroke={INK} strokeWidth={2} />
@@ -121,8 +139,9 @@ const BH = 230;
 export const SceneHandoff: React.FC = () => {
 	const f = useCurrentFrame();
 	const D = dur('handoff');
-	const disp = f >= K15.weighs + 30 ? `${(M.water + M.salt).toFixed(1)} g` : `${(0).toFixed(1)} g`;
 	const swap = prog(f, K15.then, 20);
+	// the reading changes with the beaker swap (no 0.0 g under a full beaker)
+	const disp = swap > 0.5 ? `${(M.water + M.salt).toFixed(1)} g` : `${(0).toFixed(1)} g`;
 	const bwE = pw(BK_EMPTY, BH), bwS = pw(SALTSOL, BH);
 	const hide = -1000;
 	return (

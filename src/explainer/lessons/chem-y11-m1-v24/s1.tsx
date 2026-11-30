@@ -44,7 +44,7 @@ export const SceneHook: React.FC = () => {
 	const lend = nat(LAMP, LP1.x, LP1.top, LP1.h, ...NATIVE.lead);
 	const bulb = nat(LAMP, LP1.x, LP1.top, LP1.h, 761, 300);
 	const term = NATIVE.batt.map(([u, v]) => nat(BATT, BT1.x, BT1.top, BT1.h, u, v));
-	const G: SecG = {x0: 1340, y0: 350, sp: 50, s: 0.4};
+	const G: SecG = {x0: 1310, y0: 340, sp: 60, s: 0.6}; // larger ions so the charge signs read (grade fix 1 Dec 2026)
 	const sg = kf(f, [[K1.shatters - 10, 0], [K1.shatters + 14, 1]]);
 	const lift = kf(f, [[K1.shatters + 14, 0], [K1.shatters + 30, 36]]);
 	const lens = prog(f, K1.electrons, 16);
@@ -68,13 +68,13 @@ export const SceneHook: React.FC = () => {
 				<PenArrow a={[low[0] + 130, low[1] - 40]} b={[LP1.x + 40, LP1.top + LP1.h - 30]} at={K1.lit + 10} color={INK} bend={-0.15} />
 				{/* the salt crystal from an earlier video */}
 				<Fade at={K1.remember}>
-					<SaltInset G={G} g={sg} lift={lift} frame={[1290, 280, 460, 260]} />
-					<PB p={CLEAVED} cx={1520} top={570} h={150} />
+					<SaltInset G={G} g={sg} lift={lift} frame={[1255, 265, 560, 305]} />
+					<PB p={CLEAVED} cx={1540} top={590} h={150} />
 				</Fade>
-				<Write x={1520} y={780} text="salt: shatters" at={K1.shatters + 16} size={44} color={RED_C} anchor="middle" />
+				<Write x={1540} y={800} text="salt: shatters" at={K1.shatters + 16} size={44} color={RED_C} anchor="middle" />
 				<Write x={960} y={900} text="both: attractions between charges" at={K1.both} size={40} color={INK} anchor="middle" />
-				<Lens g={{cx: low[0], cy: low[1] - 70, r: 70}} id="v24l1" grow={lens} o={lens}>
-					<Sea g={{x0: low[0] - 60, y0: low[1] - 130, sp: 40, cols: 4, rows: 4}} s={0.35} />
+				<Lens g={{cx: low[0], cy: low[1] - 70, r: 90}} id="v24l1" grow={lens} o={lens}>
+					<Sea g={{x0: low[0] - 56, y0: low[1] - 126, sp: 56, cols: 3, rows: 3}} s={0.62} />
 				</Lens>
 				{void K1.why}{void K1.answer}
 			</svg>
@@ -168,7 +168,7 @@ export const SceneConduction: React.FC = () => {
 	const wh = ph(WIRE, Wr.w);
 	const e0 = nat(WIRE, Wr.x, Wr.y, wh, ...WIRE_ENDS[0]), e1 = nat(WIRE, Wr.x, Wr.y, wh, ...WIRE_ENDS[1]);
 	const lend = nat(LAMP, Lp.x, Lp.top, Lp.h, ...NATIVE.lead);
-	const G: SecG = {x0: 1510, y0: 360, sp: 40, s: 0.32};
+	const G: SecG = {x0: 132, y0: 760, sp: 44, s: 0.55}; // below the readouts, larger ions (grade fix 1 Dec 2026)
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Electrons carry the current" at={0} />
@@ -192,8 +192,8 @@ export const SceneConduction: React.FC = () => {
 			<PenRing cx={1270} cy={639} rx={170} ry={58} at={K4.vibrate + 6} color={CU_T} seed={4} />
 			<Sx x={1120} y={900} text="(metals also conduct heat: a later topic)" size={28} color={INK} weight={700} at={K4.so} />
 			<Fade at={K4.salt}>
-				<SaltInset G={G} g={0} lift={0} frame={[1480, 300, 340, 220]} />
-				<Sx x={1650} y={560} text="ionic solid: ions can't move" size={30} color={INK} anchor="middle" weight={800} at={-1000} />
+				<SaltInset G={G} g={0} lift={0} frame={[96, 718, 380, 198]} />
+				<Sx x={286} y={946} text="ionic solid: ions can't move" size={30} color={INK} anchor="middle" weight={800} at={-1000} />
 			</Fade>
 			{void K4.first}{void K4.needs}{void K4.fresh}{void K4.stay}{void K4.dissolves}{void AN_S}{void CAT_S}
 		</svg>

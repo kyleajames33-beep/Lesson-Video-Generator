@@ -10,7 +10,7 @@ import {
 	TERRA_T, Write, atomXY, diatomic, h2s26, methaneNet, methanolNet, prog, smooth, water26,
 } from './parts';
 import type {NetView} from './parts';
-import {CompactCard, Gap, Marks} from './s1';
+import {CMP, CmpNets, CompactCard, FORCES, Gap, Marks} from './s1';
 
 const SVG: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>{children}</svg>;
 const MEOH = methanolNet(), WAT = water26(), H2S = h2s26(), CH4 = methaneNet(), I2 = diatomic('I', HAL_D.I);
@@ -187,6 +187,7 @@ const Icon: React.FC<{x: number; y: number; color: string}> = ({x, y, color}) =>
 		<FLine a={[x + 18, y]} b={[x + 60, y]} color={color} width={6} />
 	</g>
 );
+const M10_X = [230, 820, 1410];
 export const SceneMethod: React.FC = () => {
 	const f = useCurrentFrame();
 	const items: {t: string; c: string; at: number; icon?: string}[] = [
@@ -208,11 +209,27 @@ export const SceneMethod: React.FC = () => {
 				</g>
 			))}
 			<Write x={270} y={616} text="→ more energy to overcome → higher boiling point" at={K10.compare + 30} size={46} color={INK} cps={36} />
+			{/* the method applied to the 18-electron trio, solid from the first frame (grade fix 1 Dec 2026: the frame was 71%
+			    bare); each force line ticks on as its step is named, the boiling points on "compare"; gives way to H-FON */}
+			<Fade at={-1000} out={K10.n - 14}>
+				{CMP.map((k, i) => {
+					const x = M10_X[i];
+					const ats = [K10.list + 10, K10.polar + 10, K10.hyd + 10];
+					return (
+						<g key={k}>
+							<Net3 net={CmpNets[i]} v={{cx: x, cy: 770, u: 70, yaw: 0.3 + f * 0.01 + i, pitch: 0.25}} rScale={0.85} />
+							<Sx x={x} y={905} text={SUB[k].f} size={40} color={INK} anchor="middle" weight={800} at={-1000} />
+							{FORCES[i].map((s2, j) => <Sx key={j} x={x + 128} y={712 + j * 44} text={s2.t} size={32} color={s2.c} weight={800} at={ats[j]} />)}
+							<Sx x={x + 128} y={712 + 3 * 44 + 8} text={degC(SUB[k].bp)} size={44} color={TERRA_T} weight={800} at={K10.compare + 40 + i * 8} />
+						</g>
+					);
+				})}
+			</Fade>
 			<Fade at={K10.n}>
 				<rect x={240} y={690} width={1440} height={150} rx={22} fill={CARD_F} stroke={HB_T} strokeWidth={5} />
 				<Write x={290} y={786} text={HFON} at={K10.n} size={52} color={HB_T} />
 			</Fade>
-			{void K10.here}{void K10.remember}{void Framed}{void TERRA_T}
+			{void K10.here}{void K10.remember}{void Framed}
 		</SVG>
 	);
 };

@@ -21,31 +21,37 @@ const sway = (f: number, base = 0, amp = 0.45, period = 420) => base + amp * Mat
 // ---------- 1. hook ----------
 const K1 = cues(sc('hook'), {common: 'in common', oxygen: 'bonds to oxygen', yet: 'Yet water', not: 'are not', that: 'That one difference', bonds: "isn't in the", shape: 'in the shape'});
 const MOVE = {dW: [560 - 980, 380 - 510] as V2, dC: [1360 - 1540, 400 - 540] as V2};
+/** Hook model centres after the move and the x1.3 growth (560 and 1360 scaled about x 960). */
+const XW = 960 + (560 - 960) * 1.3, XC = 960 + (1360 - 960) * 1.3;
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
 	const m = smooth(prog(f, 20, 40));
 	const lift = prog(f, K1.shape, 16);
-	const wV: View = {cx: 560, cy: 380, unit: 144, yaw: sway(f - K1.shape, 0, 0.5), pitch: 0.12};
-	const cV: View = {cx: 1360, cy: 400, unit: 160, yaw: sway(f - K1.shape, 0, 0.5), pitch: 0.12};
-	const bh = 250, dh = ph(DRYICE, 340);
+	// grade fix 1 Dec 2026: the pair grows (x1.3 about the centre) as it moves, the plates and the lines are larger
+	const g = 1 + 0.3 * m;
+	const wV: View = {cx: XW, cy: 380, unit: 190, yaw: sway(f - K1.shape, 0, 0.5), pitch: 0.12};
+	const cV: View = {cx: XC, cy: 400, unit: 205, yaw: sway(f - K1.shape, 0, 0.5), pitch: 0.12};
+	const bh = 300, dh = ph(DRYICE, 440);
 	return (
 		<>
 			<V22Frame out={6} />
 			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 				<Heading text={HEAD} at={K1.shape} />
+				<g transform={`translate(${960 * (1 - g)},${390 * (1 - g)}) scale(${g})`}>
 				<Pair2D dW={[MOVE.dW[0] * m, MOVE.dW[1] * m]} dC={[MOVE.dC[0] * m, MOVE.dC[1] * m]} glow={1 - prog(f, 20, 20)} delta={1 - prog(f, K1.not, 12)} arrows={1 - prog(f, K1.not, 12)} q={1 - prog(f, K1.not, 12)} names={1 - prog(f, K1.not, 12)} bondGlow={prog(f, K1.oxygen, 12) * (1 - prog(f, K1.not + 20, 16))} o={1 - lift} />
+				</g>
 				<Mol3D m={MOL.H2O} v={wV} o={lift} ar={2.5} />
 				<Mol3D m={MOL.CO2} v={cV} o={lift} ar={2.5} />
 				<Write x={960} y={270} text="polar bonds" at={K1.oxygen + 6} size={46} color={DIP_T} anchor="middle" out={K1.not + 20} />
-				<Chip x={560} y={520} segs={[{t: 'water: polar molecule'}]} at={K1.not} size={36} color={RED_C} anchor="middle" />
-				<Chip x={1360} y={520} segs={[{t: 'carbon dioxide: non-polar molecule'}]} at={K1.not + 8} size={36} color={GREY_T} anchor="middle" />
+				<Chip x={XW} y={545} segs={[{t: 'water: polar molecule'}]} at={K1.not} size={44} color={RED_C} anchor="middle" />
+				<Chip x={XC} y={545} segs={[{t: 'CO_2: non-polar molecule'}]} at={K1.not + 8} size={44} color={GREY_T} anchor="middle" />
 				<Sx x={960} y={430} text="?" size={80} color={INK} anchor="middle" weight={800} at={K1.not + 14} />
-				<PB p={BEAKER} cx={560} top={600} h={bh} at={K1.that} />
-				<Plate p={DRYICE} x={1360 - 170} y={640} h={dh} at={K1.that + 6} />
-				<Write x={560} y={905} text="water: liquid at room temperature" at={K1.that + 18} size={36} color={INK} anchor="middle" />
-				<Write x={1360} y={905} text="solid CO_2: a gas above −78 °C" at={K1.that + 24} size={36} color={DIP_T} anchor="middle" />
-				<PenArrow a={[720, 760]} b={[1150, 760]} at={K1.that + 30} color={RED_C} bend={-0.12} />
-				<Write x={935} y={705} text="why so different?" at={K1.that + 36} size={40} color={RED_C} anchor="middle" />
+				<PB p={BEAKER} cx={XW} top={600} h={bh} at={K1.that} />
+				<Plate p={DRYICE} x={XC - 220} y={630} h={dh} at={K1.that + 6} />
+				<Write x={XW} y={942} text="water: liquid at room temperature" at={K1.that + 18} size={44} color={INK} anchor="middle" />
+				<Write x={XC} y={942} text="solid CO_2: a gas above −78 °C" at={K1.that + 24} size={44} color={DIP_T} anchor="middle" />
+				<PenArrow a={[620, 770]} b={[1240, 770]} at={K1.that + 30} color={RED_C} bend={-0.12} />
+				<Write x={930} y={715} text="why so different?" at={K1.that + 36} size={44} color={RED_C} anchor="middle" />
 				{void K1.common}{void K1.yet}{void K1.bonds}{void bh}
 			</svg>
 		</>
@@ -56,19 +62,19 @@ export const SceneHook: React.FC = () => {
 const K2 = cues(sc('bond-dipoles'), {share: 'share a pair', closer: 'sits closer', more: 'more electronegative atom', minus: 'delta minus,', plus: 'gets delta plus', draw: 'We can draw', dipole: 'called a bond', end: 'minus end', oxygen: 'Oxygen is more', both: 'both arrows'});
 export const SceneBondDipoles: React.FC = () => {
 	const f = useCurrentFrame();
-	const C: V2 = [560, 440], O: V2 = [1040, 440];
+	const C: V2 = [400, 440], O: V2 = [1000, 440];
 	const slide = smooth(prog(f, K2.closer, 30));
 	const px = lerp((C[0] + O[0]) / 2, C[0] + (O[0] - C[0]) * 0.68, slide);
-	const cV: View = {cx: 1520, cy: 520, unit: 130, yaw: sway(f, 0, 0.4), pitch: 0.12};
+	const cV: View = {cx: 1520, cy: 560, unit: 165, yaw: sway(f, 0, 0.4), pitch: 0.12};
 	const both = prog(f, K2.both, 14);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Bond dipoles" at={0} />
 			{[-11, 11].map(d => <line key={d} x1={C[0]} y1={C[1] + d} x2={O[0]} y2={O[1] + d} stroke={INK} strokeWidth={8} />)}
-			<circle cx={C[0]} cy={C[1]} r={70} fill={ELC.C.fill} stroke={INK} strokeWidth={5} />
-			<Sx x={C[0]} y={C[1] + 24} text="C" size={64} color="#ffffff" anchor="middle" weight={800} at={-1000} />
-			<circle cx={O[0]} cy={O[1]} r={76} fill={ELC.O.fill} stroke={INK} strokeWidth={5} />
-			<Sx x={O[0]} y={O[1] + 24} text="O" size={64} color="#ffffff" anchor="middle" weight={800} at={-1000} />
+			<circle cx={C[0]} cy={C[1]} r={84} fill={ELC.C.fill} stroke={INK} strokeWidth={5} />
+			<Sx x={C[0]} y={C[1] + 26} text="C" size={72} color="#ffffff" anchor="middle" weight={800} at={-1000} />
+			<circle cx={O[0]} cy={O[1]} r={92} fill={ELC.O.fill} stroke={INK} strokeWidth={5} />
+			<Sx x={O[0]} y={O[1] + 26} text="O" size={72} color="#ffffff" anchor="middle" weight={800} at={-1000} />
 			{/* the shared pair */}
 			<circle cx={px - 14} cy={C[1] - 40} r={13} fill="#2f6fd0" stroke="#1f4f9e" strokeWidth={3} opacity={prog(f, K2.share, 10)} />
 			<circle cx={px + 14} cy={C[1] - 40} r={13} fill="#2f6fd0" stroke="#1f4f9e" strokeWidth={3} opacity={prog(f, K2.share, 10)} />
@@ -77,19 +83,18 @@ export const SceneBondDipoles: React.FC = () => {
 			<Sx x={O[0]} y={O[1] - 110} text="δ−" size={56} color={AN_S} anchor="middle" weight={800} at={K2.minus} />
 			<Sx x={C[0]} y={C[1] + 128} text={`C ${en1('C')}`} size={40} color={INK} anchor="middle" weight={800} at={K2.more} />
 			<Sx x={O[0]} y={O[1] + 128} text={`O ${en1('O')}`} size={40} color={INK} anchor="middle" weight={800} at={K2.more} />
-			<Write x={800} y={O[1] + 128} text="pulls harder →" at={K2.more + 8} size={36} color={INK} anchor="middle" />
+			<Write x={700} y={O[1] + 128} text="pulls harder →" at={K2.more + 8} size={36} color={INK} anchor="middle" />
 			{/* the bond dipole */}
 			<g opacity={prog(f, K2.dipole, 10)}>
 				<DArrow a={[C[0] + 40, 660]} b={[lerp(C[0] + 40, O[0] - 40, clamp01((f - K2.dipole) / 20)), 660]} w={10} head={30} />
 			</g>
 			<Write x={96} y={780} text="bond dipole: an arrow from δ+ to δ−" at={K2.end} size={46} color={DIP_T} />
 			<Sx x={C[0] + 40} y={720} text="crossed tail at δ+" size={30} color={INK} anchor="middle" weight={800} at={K2.end + 10} />
-			{/* the CO2 model returns */}
-			<Fade at={K2.oxygen}>
-				<Mol3D m={MOL.CO2} v={cV} dip={both} />
-				<Sx x={1520} y={680} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-			</Fade>
-			<PB p={DRYICE} cx={1520} top={740} h={150} at={K2.oxygen + 10} />
+			{/* the CO2 model and its plate stay on screen from the first frame (grade fix 1 Dec 2026: the frame was 77% bare);
+			    its two bond dipoles draw on "both arrows" */}
+			<Mol3D m={MOL.CO2} v={cV} dip={both} />
+			<Sx x={1520} y={730} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+			<PB p={DRYICE} cx={1520} top={760} h={170} />
 			<Write x={1250} y={330} text="electrons pulled toward O" at={K2.both} size={38} color={AN_S} />
 			<PenRing cx={C[0]} cy={C[1] - 120} rx={50} ry={36} at={K2.both + 6} color={CAT_S} seed={4} />
 			{void K2.draw}{void EN}
@@ -212,14 +217,14 @@ const K6 = cues(sc('four-groups'), {three: 'three dimensions', methane: "Methane
 export const SceneFourGroups: React.FC = () => {
 	const f = useCurrentFrame();
 	const sw = 1 - prog(f, K6.ammonia, 16), sn = prog(f, K6.ammonia, 16) * (1 - prog(f, K6.water, 16)), so = prog(f, K6.water, 16);
-	const v: View = {cx: 560, cy: 560, unit: 190, yaw: 0.5 + f * 0.005, pitch: 0.25};
+	const v: View = {cx: 560, cy: 580, unit: 245, yaw: 0.5 + f * 0.005, pitch: 0.25}; // enlarged (grade fix 1 Dec 2026)
 	const vN: View = {...v, yaw: sway(f, 0.4, 0.5), pitch: 0.2};
 	const vW: View = {...v, yaw: sway(f, 0.0, 0.45), pitch: 0.15};
 	const hp = molPts(MOL.CH4, v), np = molPts(MOL.NH3, vN), wp = molPts(MOL.H2O, vW);
 	const dashN = prog(f, K6.pyramidal, 14);
 	const dashW = prog(f, K6.bent, 14) * (1 - prog(f, K6.push, 12));
 	const pulse = prog(f, K6.push, 8) * (0.5 + 0.5 * Math.sin((f - K6.push) * 0.25));
-	const thumb: View = {cx: 300, cy: 820, unit: 80, yaw: 0.4, pitch: 0.2};
+	const thumb: View = {cx: 190, cy: 820, unit: 80, yaw: 0.4, pitch: 0.2};
 	const tp = molPts(MOL.NH3, thumb);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -228,7 +233,7 @@ export const SceneFourGroups: React.FC = () => {
 			<g opacity={sw}>
 				<Edges pts={hp.slice(1)} at={K6.corners} color={INK} width={3.5} />
 				<Mol3D m={MOL.CH4} v={v} />
-				<AngleArc c={hp[0]} a={hp[1]} b={hp[2]} r={64} text={deg(109.5)} at={K6.apart} size={40} lab={2} />
+				<AngleArc c={hp[0]} a={hp[1]} b={hp[2]} r={80} text={deg(109.5)} at={K6.apart} size={40} lab={2} />
 				<Write x={150} y={320} text="3D, not flat" at={K6.three} size={44} color={INK} />
 				<Write x={150} y={880} text="tetrahedron" at={K6.corners + 8} size={42} color={INK} />
 			</g>
@@ -236,11 +241,11 @@ export const SceneFourGroups: React.FC = () => {
 				<Mol3D m={MOL.NH3} v={vN} lone={1} loneDash={dashN} />
 				<Write x={150} y={880} text="shape named from the atoms" at={K6.name} size={42} color={LONE} />
 				<Write x={150} y={320} text="lone pair" at={K6.lone + 6} size={44} color={LONE} />
-				<AngleArc c={np[0]} a={np[1]} b={np[2]} r={60} text={deg(107)} at={K6.pyramidal + 10} size={40} lab={2.1} />
+				<AngleArc c={np[0]} a={np[1]} b={np[2]} r={76} text={deg(107)} at={K6.pyramidal + 10} size={40} lab={2.1} />
 			</g>
 			<g opacity={so}>
 				<Mol3D m={MOL.H2O} v={vW} lone={1} loneDash={dashW} lonePulse={pulse} />
-				<AngleArc c={wp[0]} a={wp[1]} b={wp[2]} r={64} text={deg(104.5)} at={K6.four} size={40} lab={2.2} />
+				<AngleArc c={wp[0]} a={wp[1]} b={wp[2]} r={80} text={deg(104.5)} at={K6.four} size={40} lab={2.2} />
 				<Write x={150} y={320} text="lone pairs push harder" at={K6.push} size={44} color={LONE} />
 				<PenArrow a={[400, 340]} b={[wp[0][0] - 20, wp[0][1] - 90]} at={K6.push + 8} color={LONE} bend={-0.2} />
 				<Mol3D m={MOL.NH3} v={thumb} lone={prog(f, K6.seven - 30, 12)} o={prog(f, K6.seven - 30, 12)} />

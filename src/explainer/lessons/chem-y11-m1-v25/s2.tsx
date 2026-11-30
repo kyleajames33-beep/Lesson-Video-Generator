@@ -112,11 +112,14 @@ const MG8: MohsG = {x0: 580, x1: 1380, y: 840};
 export const SceneSiO2: React.FC = () => {
 	const f = useCurrentFrame();
 	const grow = lerp(1.5, 6, smooth(prog(f, K8.every, 40)));
-	const v: NetView = {cx: L8.cx, cy: L8.cy, u: lerp(70, 52, smooth(prog(f, K8.every, 40))), yaw: 0.4 + f * 0.003, pitch: 0.3};
-	const lp = prog(f, K8.outer, 14);
 	const box = prog(f, K8.ratio, 14);
+	// from "It's the ratio" the turn holds and the lens zooms in on the centre Si and its four O (the sharing count)
+	const v: NetView = {cx: L8.cx, cy: L8.cy, u: lerp(70, 52, smooth(prog(f, K8.every, 40))) + 30 * smooth(prog(f, K8.ratio, 24)), yaw: 0.4 + Math.min(f, K8.ratio) * 0.003, pitch: 0.3};
+	const lp = prog(f, K8.outer, 14) * (1 - box);
 	const tbl = prog(f, K8.celsius - 6, 14);
 	const [a, b] = ratioOf(PATCH.si, PATCH.o);
+	const pc8 = projP(SIO2.atoms[SIO2_C].p, v);
+	const o8 = nbrs(SIO2, SIO2_C).map(({j}) => projP(SIO2.atoms[j].p, v));
 	// the lone pairs: violet lobes on a few front oxygens
 	const front = SIO2.atoms.map((at, i) => ({at, i, q: projP(at.p, v)})).filter(x => x.at.el === 'O' && SIO2_HOPS[x.i] <= 3).sort((p, q) => q.q.z - p.q.z).slice(0, 5);
 	return (
@@ -139,7 +142,22 @@ export const SceneSiO2: React.FC = () => {
 						<ellipse cx={q.x + 15} cy={q.y - 18} rx={9} ry={14} fill={VIOL_F} stroke={VIOL_T} strokeWidth={2.5} transform={`rotate(30,${q.x + 15},${q.y - 18})`} />
 					</g>
 				)) : null}
-				{box > 0.01 ? <rect x={L8.cx - 95} y={L8.cy - 80} width={190} height={160} rx={10} fill="none" stroke={GREEN_T} strokeWidth={6} strokeDasharray="14 8" opacity={box} /> : null}
+				{box > 0.01 ? (
+					<g opacity={box}>
+						<circle cx={pc8.x} cy={pc8.y} r={34} fill="none" stroke={GREEN_T} strokeWidth={6} />
+						{o8.map((q, i) => {
+							const dx = q.x - pc8.x, dy = q.y - pc8.y, L = Math.hypot(dx, dy) || 1;
+							const hx = q.x + (dx / L) * 58, hy = q.y + (dy / L) * 58;
+							return (
+								<g key={i}>
+									<circle cx={q.x} cy={q.y} r={26} fill="none" stroke={GREEN_T} strokeWidth={5} strokeDasharray="10 6" />
+									<circle cx={hx} cy={hy} r={22} fill={CARD_F} stroke={GREEN_T} strokeWidth={3} />
+									<Sx x={hx} y={hy + 11} text="½" size={30} color={GREEN_T} anchor="middle" weight={800} at={-1000} />
+								</g>
+							);
+						})}
+					</g>
+				) : null}
 			</Lens>
 			{/* the diamond beside it */}
 			<Lens id="v25l8d" cx={1590} cy={330} r={120}>
@@ -157,7 +175,8 @@ export const SceneSiO2: React.FC = () => {
 			<PropTable y={760} rows={[{...ROW_D, at: -1000}, {...ROW_G, at: -1000}, {...ROW_S, at: K8.celsius}]} o={tbl} hi={2} />
 			<Sx x={1820} y={690} text="CRC via PubChem" size={26} color={INK} anchor="end" weight={700} at={K8.celsius + 20} />
 			<Write x={L8.cx} y={686} text="outer electrons in bonds and lone pairs: none free to move" at={K8.outer + 6} size={34} color={VIOL_T} anchor="middle" out={K8.ratio - 6} />
-			<Sx x={1270} y={630} text={`Si ${PATCH.si}, O ${PATCH.o}`} size={44} color={GREEN_T} weight={800} at={K8.ratio + 6} />
+			<Sx x={1250} y={610} text="1 Si : 4 × ½ O = 1 : 2" size={44} color={GREEN_T} weight={800} at={K8.ratio + 6} />
+			<Sx x={1250} y={652} text="(each O shared by 2 Si)" size={32} color={GREEN_T} weight={800} at={K8.ratio + 12} />
 			<Framed x={L8.cx} y={698} segs={[{t: `${a} : ${b}, so SiO_2 (a ratio, not a molecule)`, c: GREEN_T}]} at={K8.crystal - 10} size={42} anchor="middle" stroke={GREEN_T} />
 			{void K8.hard}{void K8.melts}{void K8.current}{void K8.formula}{void T}{void TERRA_T}
 		</SVG>

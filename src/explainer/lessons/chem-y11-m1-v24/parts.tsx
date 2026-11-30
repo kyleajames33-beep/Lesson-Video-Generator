@@ -114,7 +114,7 @@ export const Sea: React.FC<{g: SeaG} & SeaOpts> = ({g, s = 1, q = '+', free = 1,
 					<g key={n}>
 						<circle cx={c.x} cy={c.y} r={rr} fill={fill} stroke={stroke} strokeWidth={Math.max(2.5, 4 * s)} />
 						<g opacity={c.big ? 1 : cation}>
-							<Sx x={c.x} y={c.y + rr * 0.36 * (lab.length > 1 ? 0.9 : 1.15)} text={lab} size={rr * (lab.length > 1 ? 0.8 : 1.15)} color={c.big ? alloy?.stroke ?? AL_S : base?.text ?? CU_T} anchor="middle" weight={800} at={-1000} />
+							<Sx x={c.x} y={c.y + rr * 0.36 * (lab.length > 1 ? 0.9 : 1.15)} text={lab} size={Math.max(26, rr * (lab.length > 1 ? 0.8 : 1.15))} color={c.big ? alloy?.stroke ?? AL_S : base?.text ?? CU_T} anchor="middle" weight={800} at={-1000} />
 						</g>
 					</g>
 				);

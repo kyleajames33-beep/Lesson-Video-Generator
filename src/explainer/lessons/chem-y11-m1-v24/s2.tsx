@@ -20,8 +20,8 @@ const K7 = cues(sc('charge-carriers'), {pattern: 'a pattern exam', needs: 'needs
 const COLS = [360, 960, 1560];
 export const SceneCarriers: React.FC = () => {
 	const f = useCurrentFrame();
-	const lg = (i: number): LensG => ({cx: COLS[i], cy: 430, r: 130});
-	const sm: SeaG = {x0: COLS[0] - 1.5 * 62, y0: 430 - 62, sp: 62, cols: 4, rows: 3};
+	const lg = (i: number): LensG => ({cx: COLS[i], cy: 455, r: 170}); // larger lenses and particles (grade fix 1 Dec 2026)
+	const sm: SeaG = {x0: COLS[0] - 84, y0: 455 - 84, sp: 84, cols: 3, rows: 3};
 	const rows: [string, string, number, string][] = [
 		['delocalised electrons:', 'conducts solid and liquid', K7.liquid, EL_T],
 		['ions: conduct only when', 'molten or dissolved', K7.dissolved, RED_C],
@@ -32,23 +32,23 @@ export const SceneCarriers: React.FC = () => {
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Three kinds of solid" at={0} />
 			{['metal', 'ionic', 'molecular'].map((t, i) => <Sx key={t} x={COLS[i]} y={262} text={t} size={44} color={INK} anchor="middle" weight={800} at={-1000} />)}
-			<Lens g={lg(0)} id="v24c0"><Sea g={sm} s={0.42} wash={0.8} drift={f} speed={SPEED} /></Lens>
-			<Lens g={lg(1)} id="v24c1"><BubLattice g={{cx: COLS[1], cy: 430, r: 130}} cols={4} rows={3} sp={58} s={0.5} vib={2} /></Lens>
-			<Lens g={lg(2)} id="v24c2"><Mol3D m={MOL.H2O} v={{cx: COLS[2], cy: 410, unit: 95, yaw: 0.4 * Math.sin(f * 0.015), pitch: 0.15}} lone={1} /></Lens>
-			<Sx x={960} y={630} text="mobile charge carriers?" size={40} color={NAVY_C} anchor="middle" weight={800} at={K7.needs} />
+			<Lens g={lg(0)} id="v24c0"><Sea g={sm} s={0.78} wash={0.8} drift={f} speed={SPEED} /></Lens>
+			<Lens g={lg(1)} id="v24c1"><BubLattice g={{cx: COLS[1], cy: 455, r: 170}} cols={4} rows={3} sp={76} s={0.66} vib={2} /></Lens>
+			<Lens g={lg(2)} id="v24c2"><Mol3D m={MOL.H2O} v={{cx: COLS[2], cy: 440, unit: 125, yaw: 0.4 * Math.sin(f * 0.015), pitch: 0.15}} lone={1} /></Lens>
+			<Sx x={960} y={672} text="mobile charge carriers?" size={40} color={NAVY_C} anchor="middle" weight={800} at={K7.needs} />
 			{rows.map(([a, b, at, c], i) => (
 				<Fade key={i} at={at}>
-					<Sx x={COLS[i]} y={700} text={a} size={34} color={c} anchor="middle" weight={800} at={-1000} />
-					<Sx x={COLS[i]} y={744} text={b} size={34} color={c} anchor="middle" weight={800} at={-1000} />
+					<Sx x={COLS[i]} y={724} text={a} size={34} color={c} anchor="middle" weight={800} at={-1000} />
+					<Sx x={COLS[i]} y={766} text={b} size={34} color={c} anchor="middle" weight={800} at={-1000} />
 				</Fade>
 			))}
 			{tags.map(([t, c, at, ok], i) => (
 				<g key={i}>
-					<Write x={COLS[i]} y={826} text={t} at={at} size={38} color={c} anchor="middle" />
-					{ok ? <TickMark x={COLS[i] + 250} y={810} at={at + 10} /> : <g opacity={prog(f, at + 10, 8)} stroke={RED_C} strokeWidth={7} strokeLinecap="round"><line x1={COLS[i] + 120} y1={794} x2={COLS[i] + 150} y2={824} /><line x1={COLS[i] + 150} y1={794} x2={COLS[i] + 120} y2={824} /></g>}
+					<Write x={COLS[i]} y={846} text={t} at={at} size={38} color={c} anchor="middle" />
+					{ok ? <TickMark x={COLS[i] + 250} y={830} at={at + 10} /> : <g opacity={prog(f, at + 10, 8)} stroke={RED_C} strokeWidth={7} strokeLinecap="round"><line x1={COLS[i] + 120} y1={814} x2={COLS[i] + 150} y2={844} /><line x1={COLS[i] + 150} y1={814} x2={COLS[i] + 120} y2={844} /></g>}
 				</g>
 			))}
-			<Sx x={960} y={910} text="exam answers: name the mobile charge carrier" size={34} color={INK} anchor="middle" weight={800} at={K7.molecular} />
+			<Sx x={960} y={926} text="exam answers: name the mobile charge carrier" size={34} color={INK} anchor="middle" weight={800} at={K7.molecular} />
 			{void K7.pattern}{void K7.metal}{void K7.ionic}{void K7.water}{void K7.charge}
 		</svg>
 	);
@@ -122,9 +122,13 @@ export const SceneAlloys: React.FC = () => {
 			<Plate p={COINS} x={96} y={330} h={ph(COINS, 460)} at={K10.coins} dy={20} />
 			<Chip x={96} y={650} segs={[{t: `about ${COIN.Cu}% copper, ${COIN.Al}% aluminium, ${COIN.Ni}% nickel`}]} at={K10.copper} size={32} color={INK} />
 			<Sx x={96} y={300} text="an alloy: a metal mixed with other elements" size={34} color={INK} weight={800} at={K10.alloy} />
-			<Lens g={L10} id="v24l10" src={[420, 480]} o={prog(f, K10.nickel, 14)}>
-				<Sea g={S10} wash={0.8} s={0.85} alloy={{big: BIG, scale: 1.35, pinch}} slide={{s, rows: 2}} drift={t} speed={SPEED * 0.8} />
+			{/* the copper lattice is on screen from the first frame (grade fix 1 Dec 2026: the frame was 77% bare); the bigger
+			    aluminium atoms cross-fade in on "and nickel", as before */}
+			<Lens g={L10} id="v24l10" src={f >= K10.coins ? [420, 480] : undefined}>
+				<g opacity={1 - prog(f, K10.nickel, 14)}><Sea g={S10} wash={0.8} s={0.85} drift={t} speed={SPEED * 0.8} /></g>
+				<g opacity={prog(f, K10.nickel, 14)}><Sea g={S10} wash={0.8} s={0.85} alloy={{big: BIG, scale: 1.35, pinch}} slide={{s, rows: 2}} drift={t} speed={SPEED * 0.8} /></g>
 			</Lens>
+			<Sx x={L10.cx} y={L10.cy - L10.r - 20} text={f < K10.nickel ? 'pure copper: identical cations' : 'alloy: some bigger atoms'} size={36} color={CU_T} anchor="middle" weight={800} at={-1000} />
 			<g opacity={prog(f, K10.slide - 10, 10)} stroke={FORCE} strokeWidth={10} strokeLinecap="round" fill="none">
 				<line x1={880} y1={S10.y0 + 0.5 * S10.sp} x2={975} y2={S10.y0 + 0.5 * S10.sp} />
 				<path d={`M${955},${S10.y0 + 0.5 * S10.sp - 22} L${982},${S10.y0 + 0.5 * S10.sp} L${955},${S10.y0 + 0.5 * S10.sp + 22}`} />

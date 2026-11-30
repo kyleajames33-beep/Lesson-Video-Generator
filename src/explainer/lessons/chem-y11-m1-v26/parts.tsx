@@ -18,7 +18,7 @@ export * from '../chem-y11-m1-v25/parts';
 export const DISP_S = '#3d8fd0', DISP_T = '#1f6fb2', DISP_F = '#d6e8f8';
 export const DD_S = '#e07b12', DD_T = '#a35400';
 export const HB_S = '#7a4fb0', HB_T = '#5b2aa8';
-export const DM = '#c4362f', DP = '#1f4f9e';
+export const DM = '#1f4f9e', DP = '#c4362f'; // series convention: δ+ red, δ− blue (root ruling 1 Dec 2026)
 export const STRIP26: StripG = {x: 1640, top: 300, bot: 880, tmin: -200, tmax: 200};
 export const TICKS26 = [-200, -100, 0, 100, 200];
 
@@ -95,7 +95,7 @@ export const Lobes: React.FC<{p: [number, number]; dirs: [number, number][]; o?:
 	</g>
 ));
 /** The resultant dipole arrow: from a (delta-plus end, crossed tail) to b (delta-minus end). */
-export const DipoleArrow: React.FC<{a: [number, number]; b: [number, number]; o?: number; color?: string}> = ({a, b, o = 1, color = DM}) => {
+export const DipoleArrow: React.FC<{a: [number, number]; b: [number, number]; o?: number; color?: string}> = ({a, b, o = 1, color = '#c4362f'}) => {
 	if (o <= 0.005) return null;
 	const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
 	const t: [number, number] = [a[0] + ux * 18, a[1] + uy * 18];

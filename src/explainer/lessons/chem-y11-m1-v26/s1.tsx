@@ -278,8 +278,8 @@ export const SceneDipole: React.FC = () => {
 			<PenArrow a={[600, 290]} b={[(aF[0] + bC[0]) / 2 - 30, aF[1] - 30]} at={K5.negative + 16} color={DD_T} bend={0.2} />
 			<CompactCard fill={[-1000, K5.fluorine, 1e9]} />
 			<Marks marks={[['F2', -1000], ['CH3F', -1000], ['CH3OH', -1000]]} />
-			<Gap a={SUB.F2.bp} b={SUB.CH3F.bp} label="?" at={-1000} out={K5.fluorine} hand={false} />
-			<Gap a={SUB.F2.bp} b={SUB.CH3F.bp} label={`about ${gap10(SUB.CH3F.bp, SUB.F2.bp)} °C`} at={K5.fluorine} />
+			<Gap a={SUB.F2.bp} b={SUB.CH3F.bp} label="?" at={-1000} out={K5.fluorine} hand={false} x={STRIP26.x - 120} />
+			<Gap a={SUB.F2.bp} b={SUB.CH3F.bp} label={`about ${gap10(SUB.CH3F.bp, SUB.F2.bp)} °C`} at={K5.fluorine} x={STRIP26.x - 120} />
 			<Gap a={SUB.CH3F.bp} b={SUB.CH3OH.bp} label="?" at={-1000} hand={false} />
 			{void K5.polar}{void K5.shapes}{void WeakLine}{void HB_T}{void Lens}
 		</SVG>

@@ -56,3 +56,15 @@ Scene 1 opens on v25's handoff frozen on its last frame (imported read-only), ov
 - The heat slider and molecules leaving in scene 2.
 - Molecule B's turn in scene 5 (yaw −1.4 to 0 over 1 s on "of the next").
 - All cue timings once the measured take replaces the provisional file.
+
+## Fix pass, 1 Dec 2026 (review chem-build-review-2 and grade failure)
+
+Rulings applied (root):
+- δ colours (finding 1): series convention wins, δ+ red, δ− blue (as v21 to v24). `parts.tsx`: `DM = '#1f4f9e'` (δ−), `DP = '#c4362f'` (δ+). `DipoleArrow`'s default is now red `'#c4362f'` so the arrow keeps its colour. Every δ label checked after the swap: CH3F labels (s1 scene 5), the Cloud flicker labels (parts), methanol's δ+ H ring and δ+/δ− labels and "O: very electronegative" (s2), v27's water labels and hand tags (shared constants). Design colour lines edited in `chem-y11-m1-v26.md` (Decisions colour roles; script colour key) with the dated root-ruling note. Not edited (outside the "Colour" lines): scene 6 Visual "the O-H hydrogen glows blue δ+"; the build draws it red.
+- Feedback 2 (finding 2): propane and methoxymethane marks are drawn directly with `StripMark` offsets (`dy` +18 and −18), so "CH3OCH3 −24" and "C3H8 −42" sit 59 px apart. Checked on a still.
+- Scene 5 (finding 3): both F2 to CH3F gap brackets moved to `x = STRIP26.x − 120`, so "about 110 °C" ends at x 1506, about 30 px clear of the compact card edge (1256 + label width).
+
+Grade fix:
+- Method (frame 10 was 71% bare): under the checklist, from the first frame, the 18-electron trio (F2, CH3F, CH3OH turning models) with each force line ticking on as its step is named (dispersion on "List every force", dipole-dipole on "Polar molecule", hydrogen bonding on "Hydrogen on nitrogen") and the boiling points on "Then compare". The trio fades as the H-FON card arrives. Stills checked at "compare" and "O or N".
+
+Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 7 warnings)`, 30 Nov 2026 12:11 UTC. Warnings: sparse frames at 52 to 56% (each with its model or strip) and one faint-text warning on scene 2's grey intramolecular tag (pre-existing, not a failure). After that run the method trio was enlarged (u 58 to 70); checked on stills, not re-graded.

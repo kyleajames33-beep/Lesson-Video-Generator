@@ -211,7 +211,7 @@ export const SceneOilWater: React.FC = () => {
 			<Sx x={260} y={890} text="oil + water" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 			<Ledger rows={[{give: 'hydrogen bonds (strong)', form: 'dispersion (weak)', tilt: -1, verdict: 'a bad trade', verdictColor: RED_T, at: K5.spread}]} />
 			<Lens id="v27l5" cx={LH.cx} cy={LH.cy} r={LH.r} fill="#eef5fb">
-				{W.map((p, i) => W.map((q, j) => (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 125 ? <FLine key={i + '-' + j} a={[p[0] + (q[0] - p[0]) * 0.3, p[1] + (q[1] - p[1]) * 0.3]} b={[p[0] + (q[0] - p[0]) * 0.7, p[1] + (q[1] - p[1]) * 0.7]} color={HB_S} width={4 + hb * 2} /> : null)))}
+				{W.map((p, i) => W.map((q, j) => (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 125 ? <FLine key={i + '-' + j} a={[p[0] + (q[0] - p[0]) * 0.3, p[1] + (q[1] - p[1]) * 0.3]} b={[p[0] + (q[0] - p[0]) * 0.7, p[1] + (q[1] - p[1]) * 0.7]} color={HB_S} width={4 + hb * 2} o={Math.min(clearOf([p[0], p[1]], cpts, 46), clearOf([q[0], q[1]], cpts, 46))} /> : null)))}
 				{W.map(([x, y, a], i) => <Water2 key={i} x={x} y={y} a={a} s={0.85} o={clearOf([x, y], cpts, 46)} />)}
 				{chains.map(([x, y, a], i) => {
 					const X = lerp(x, top[i][0], sep), Y = lerp(y, top[i][1], sep);

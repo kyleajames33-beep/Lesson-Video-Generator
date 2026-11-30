@@ -338,7 +338,7 @@ export const SceneSoftNotWeak: React.FC = () => {
 	const strong = prog(f, K5.sheet, 12);
 	const heat = smooth(clamp01((f - K5.stays + 10) / Math.max(40, K5.celsius + 40 - K5.stays)));
 	const tC = 25 + heat * (4000 - 25);
-	const zone = 0.82;
+	const zone = (T.graphiteZone - 25) / (4000 - 25);
 	const broken = Math.round(MAX_BROKEN * smooth(clamp01((heat - zone) / (1 - zone))) ** 1.5);
 	const tText = tC >= T.graphiteZone ? `above ${T.graphiteZone} °C` : `${Math.round(tC / 100) * 100} °C`;
 	return (

@@ -92,9 +92,9 @@ export const SceneIodine: React.FC = () => {
 			<Write x={1360} y={630} text="dispersion for" at={K7.when + 20} size={42} color={DISP_T} />
 			<Write x={1360} y={676} text="dispersion" at={K7.when + 26} size={42} color={DISP_T} />
 			<Chip x={1360} y={740} segs={[{t: 'like dissolves like'}]} at={K7.like} size={40} />
-			<Sx x={96} y={900} text="polar and ionic solutes → polar solvents (water)" size={36} color={HB_T} weight={800} at={K7.polar} />
-			<Sx x={96} y={946} text="non-polar solutes → non-polar solvents (hexane)" size={36} color={DISP_T} weight={800} at={K7.solvents - 30} />
-			<Sx x={1820} y={946} text="hexane is flammable: fume cupboard, no flames" size={26} color={INK} anchor="end" weight={700} at={-1000} />
+			<Sx x={96} y={880} text="polar and ionic solutes → polar solvents (water)" size={36} color={HB_T} weight={800} at={K7.polar} />
+			<Sx x={96} y={926} text="non-polar solutes → non-polar solvents (hexane)" size={36} color={DISP_T} weight={800} at={K7.solvents - 30} />
+			<Sx x={1820} y={926} text="hexane is flammable: fume cupboard, no flames" size={26} color={INK} anchor="end" weight={700} at={-1000} />
 			{void K7.hexane}{void K7.so}{void K7.idea}{void I2}{void Net3}
 		</SVG>
 	);
@@ -157,7 +157,7 @@ export const SceneGuide: React.FC = () => {
 	const turn = smooth(prog(f, K9.apart - 30, 30));
 	const ag: {k: 'Ag' | 'Cl'; x: number; y: number}[] = Array.from({length: 8}, (_, n) => ({k: ((n % 4 + Math.floor(n / 4)) % 2 === 0 ? 'Ag' : 'Cl') as 'Ag' | 'Cl', x: LA.cx - 100 + (n % 4) * 64, y: LA.cy + 60 + Math.floor(n / 4) * 62}));
 	const ws: [number, number, number][] = [[LA.cx - 130, LA.cy - 60, 0.4], [LA.cx - 30, LA.cy - 90, 2.3], [LA.cx + 70, LA.cy - 60, 4.4], [LA.cx + 160, LA.cy - 10, 1.0], [LA.cx - 60, LA.cy - 10, 3.0]];
-	const tgt = ag[1];
+	const tgt = ag[0]; // the Ag+ cation: water turns oxygen-first toward it (scene 3's rule)
 	return (
 		<SVG>
 			<Heading text="A guide, not a law" at={0} />

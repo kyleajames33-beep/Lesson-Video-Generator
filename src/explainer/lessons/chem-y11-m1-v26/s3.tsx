@@ -10,7 +10,7 @@ import {CAMPGAS, GASJAR, I2TUBE, K, OILTUBE, SALTSOL, SUB, dur, hold, pw} from '
 import type {PDef} from './common';
 import {
 	CARD_F, Card, Chip, PenRing, STRIP26, DISP_T, DD_T, FLine, Fade, Framed, GREEN_T, HB_S, HB_T, Heading, INK, NAVY_T, Net3, PauseHoldR, Plate, RED_T, Rich, Sx, Write, diatomic, dmeNet,
-	ethanolNet, prog, propaneNet, richW,
+	StripMark, ethanolNet, prog, propaneNet, richW,
 } from './parts';
 import type {Seg} from './parts';
 import {Marks} from './s1';
@@ -90,7 +90,9 @@ export const SceneFeedback2: React.FC = () => (
 		<Row x={330} y={378} t="propane −42 °C: dispersion only" at={K14.propane} />
 		<Row x={330} y={488} t="methoxymethane −24 °C: + dipole–dipole" at={K14.meth} />
 		<Row x={330} y={598} t="ethanol 78 °C: + hydrogen bonding (O–H)" at={K14.ethanol} tick />
-		<Marks g={{...STRIP26, top: 360}} marks={[['C3H8', K14.propane + 10], ['DME', K14.meth + 10], ['EtOH', K14.ethanol + 10]]} size={30} />
+		<Marks g={{...STRIP26, top: 360}} marks={[['EtOH', K14.ethanol + 10]]} size={30} />
+		<StripMark g={{...STRIP26, top: 360}} t={SUB.C3H8.bp} label={`${SUB.C3H8.f} ${String(SUB.C3H8.bp).replace("-", "−")}`} at={K14.propane + 10} size={30} dy={18} />
+		<StripMark g={{...STRIP26, top: 360}} t={SUB.DME.bp} label={`${SUB.DME.f} ${String(SUB.DME.bp).replace("-", "−")}`} at={K14.meth + 10} size={30} dy={-18} />
 		<Chip x={96} y={690} segs={[{t: 'CH_3OCH_3 forms hydrogen bonds'}]} at={K14.giving} size={38} color={RED_T} strike={K14.trap + 6} />
 		<Write x={140} y={840} text="no H on O: its H atoms are on C" at={K14.its} size={44} color={RED_T} />
 		{void K14.nonpolar}{void K14.polar}{void K14.adds}{void DISP_T}{void DD_T}
