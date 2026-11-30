@@ -24,7 +24,7 @@ const G6: SyrG = syrGeo(40, 360, 150);
 const B6 = syrBox(G6);
 const rowAt = (i: number) => K6.as + i * 36;
 const mL6 = (f: number) => { let m = 100; DATA.V.forEach((v, i) => { if (f >= rowAt(i)) m = v; }); return m; };
-const CFG6: BoxConfig = {seed: 161, frames: dur('results-pv'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8, volume: Array.from({length: Math.ceil(dur('results-pv') / 5) + 1}, (_, i) => [i * 5, vol5(mL6(i * 5 - 10))] as const)};
+const CFG6: BoxConfig = {seed: 161, frames: dur('results-pv'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30, volume: Array.from({length: Math.ceil(dur('results-pv') / 5) + 1}, (_, i) => [i * 5, vol5(mL6(i * 5 - 10))] as const)};
 const fmtK = (n: number) => (n >= 10000 ? '10 000' : String(n).replace(/(\d)(\d{3})$/, '$1 $2'));
 export const SceneResults: React.FC = () => {
 	const f = useCurrentFrame();
@@ -101,7 +101,7 @@ const K8 = K('hidden-gas', {now: 'Now the clue', look: 'Look closely', above: 'a
 const GZ: GraphG = {x: 200, y: 260, w: 980, h: 560, xMin: 0, xMax: 0.022, yMax: 220};
 const G8: SyrG = syrGeo(40, 380, 200);
 const B8 = syrBox(G8);
-const CFG8: BoxConfig = {seed: 181, frames: dur('hidden-gas'), w: B8.w, h: B8.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8, volume: 1};
+const CFG8: BoxConfig = {seed: 181, frames: dur('hidden-gas'), w: B8.w, h: B8.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30, volume: 1};
 export const SceneHidden: React.FC = () => {
 	const f = useCurrentFrame();
 	const run = useRun(CFG8);
@@ -150,10 +150,12 @@ export const SceneHidden: React.FC = () => {
 
 // ---------- 9. a two-state calculation ----------
 const K9 = K('two-state-calc', {now: 'Now a two-state', sealed: 'A sealed syringe', pushed: 'pushed in slowly', what: "What's the new", temp: 'The temperature and', re: 'Rearranged, V two', thats: "That's a hundred times", forty: 'forty point zero', up: 'Pressure went up', checks: 'That checks out'});
-const G9: SyrG = syrGeo(140, 660, 220);
-const LOG9 = {x: 1180, y: 640, h: 220};
+const G9: SyrG = syrGeo(96, 760, 150);
+const LOG9 = {x: 1500, y: 730, h: 180};
+/** Pressure-sensor gas port between the syringe nozzle and the logger. */
+const SENS9: [number, number] = [860, 830];
 const B9 = syrBox(G9);
-const CFG9: BoxConfig = {seed: 191, frames: dur('two-state-calc'), w: B9.w, h: B9.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 8, volume: [[0, vol5(60)], [K9.pushed, vol5(60)], [K9.pushed + 60, vol5(40)]]};
+const CFG9: BoxConfig = {seed: 191, frames: dur('two-state-calc'), w: B9.w, h: B9.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 30, volume: [[0, vol5(60)], [K9.pushed, vol5(60)], [K9.pushed + 60, vol5(40)]]};
 const GIV9: Seg[][] = [[{t: 'state 1: ', c: INK}, {t: 'P_1 = 100.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: 'V_1 = 60.0 mL', c: V_T}], [{t: 'state 2: ', c: INK}, {t: 'P_2 = 150.0 kPa', c: P_T}, {t: ', ', c: INK}, {t: 'V_2 = ?', c: V_T}]];
 export const SceneCalc: React.FC = () => {
 	const f = useCurrentFrame();
@@ -174,15 +176,17 @@ export const SceneCalc: React.FC = () => {
 			<Rich x={960} y={410} segs={[{t: 'V_2 = P_1V_1 ÷ P_2'}]} size={48} at={K9.re} />
 			<Rich x={960} y={490} segs={[{t: '= 100.0 × 60.0 ÷ 150.0'}]} size={48} at={K9.thats} />
 			<Framed x={950} y={590} segs={[{t: '= '}, {t: '40.0 mL', c: V_T}]} at={K9.forty} size={56} />
-			<Chip x={1570} y={650} segs={[{t: 'P ↑ so V ↓'}]} at={K9.up} size={40} color={TEAL_T} />
-			<Chip x={1180} y={900} segs={[{t: '150.0 × 60.0 ÷ 100.0 = 90.0 mL'}]} at={K9.up + 20} size={38} color={RED_T} strike={K9.checks} />
-			<Tag x={1180} y={1010} t="ratio flipped: V can't grow" at={K9.checks + 8} color={RED_T} size={42} />
-			{/* the sealed syringe on its pressure logger: the reading changes as the plunger is pushed */}
-			<Tube a={nz} b={logSocket(LOG9)} />
+			<Chip x={1380} y={545} segs={[{t: 'P ↑ so V ↓'}]} at={K9.up} size={40} color={TEAL_T} />
+			<Chip x={960} y={640} segs={[{t: '150.0 × 60.0 ÷ 100.0 = 90.0 mL'}]} at={K9.up + 20} size={36} color={RED_T} strike={K9.checks} />
+			<Tag x={960} y={752} t="ratio flipped: V can't grow" at={K9.checks + 8} color={RED_T} size={38} />
+			{/* the sealed syringe: gas tube to the pressure sensor, sensor cable to the logger; the reading changes as the plunger is pushed */}
+			<Tube a={nz} b={SENS9} />
+			<Sensor port={SENS9} h={90} />
+			<Cable a={sensorGeo(SENS9, 90).cable} b={logSocket(LOG9)} />
 			<Logger g={LOG9} text={pushed ? '150.0 kPa' : '100.0 kPa'} />
-			<Syringe g={G9} run={run} k="O2" u={6} id="s9" />
-			<Rich x={sealAt(G9, run.wallX[Math.min(run.frames - 1, f)])} y={G9.Y(366) - 22} segs={vLab} size={38} anchor="middle" />
-			<Rich x={140} y={960} segs={state} size={44} />
+			<Syringe g={G9} run={run} k="O2" u={5} id="s9" cap={false} />
+			<Rich x={sealAt(G9, run.wallX[Math.min(run.frames - 1, f)])} y={G9.Y(366) - 22} segs={vLab} size={36} anchor="middle" />
+			<Rich x={96} y={690} segs={state} size={40} />
 			{void K9.now}{void K9.what}
 		</SVG>
 	);
@@ -199,8 +203,8 @@ export const MemoryCard17: React.FC<{x: number; y: number; w: number; h: number;
 	</Fade>
 );
 const CFG10: BoxConfig[] = [
-	{seed: 201, frames: dur('units-memory'), w: 760, h: 300, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8},
-	{seed: 203, frames: dur('units-memory'), w: 380, h: 300, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8},
+	{seed: 201, frames: dur('units-memory'), w: 760, h: 300, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30},
+	{seed: 203, frames: dur('units-memory'), w: 380, h: 300, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30},
 ];
 export const SceneUnits: React.FC = () => {
 	const runs = CFG10.map(c => useRun(c));

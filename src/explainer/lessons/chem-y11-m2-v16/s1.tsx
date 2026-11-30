@@ -22,7 +22,7 @@ export const MASSES = ['0.0813 g', '1.29 g', '1.78 g'];
 const FORM = ['H_2', 'O_2', 'CO_2'];
 export const MASS_N = [2.016, 32.0, 44.01];
 /** One run per jar: the same eight particles, heavier ones slower. */
-export const jarCfg = (i: number, frames: number, seed = 11): BoxConfig => ({seed: seed + i * 7, frames, w: 200, h: 418, species: [{id: 'g', r: 6, mass: MASS_N[i]}], initial: [{species: 'g', count: 8}], speed: 5});
+export const jarCfg = (i: number, frames: number, seed = 11): BoxConfig => ({seed: seed + i * 7, frames, w: 200, h: 418, species: [{id: 'g', r: 6, mass: MASS_N[i]}], initial: [{species: 'g', count: 8}], speed: 14});
 const GasChip: React.FC = () => <Chip x={96} y={186} segs={METHODS[3]} at={-1000} size={32} color={AMB_T} fill="#fbefd9" />;
 
 // ---------- 1. hook and prediction ----------
@@ -144,7 +144,7 @@ export const SceneSpace: React.FC = () => {
 const K3 = K('what-sets-volume', {what: 'So what does', never: 'never stop moving', hits: 'hits a wall', pushes: 'All those pushes', pressure: "gas's pressure", spreads: 'A gas spreads', matches: 'matches the push', hundred: 'here a hundred', often: 'how often the', hard: 'how hard each'});
 export const G3 = syrGeo(130, 470, 340);
 const B3 = syrBox(G3);
-const CFG3: BoxConfig = {seed: 23, frames: dur('what-sets-volume'), w: B3.w, h: B3.h, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 9, volume: [[0, 1.3], [K3.matches, 1.3], [K3.matches + 50, 1.55]]};
+const CFG3: BoxConfig = {seed: 23, frames: dur('what-sets-volume'), w: B3.w, h: B3.h, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 26, volume: [[0, 1.3], [K3.matches, 1.3], [K3.matches + 50, 1.55]]};
 const CH3 = [{t: 'particles never stop moving', at: K3.never, c: INK}, {t: 'each hit: a push', at: K3.hits, c: TEAL_T}, {t: 'all the pushes: pressure', at: K3.pushes, c: LOW_T}];
 const CH3X = CH3.reduce<number[]>((xs, c, i) => [...xs, i ? xs[i - 1] + chipW([{t: CH3[i - 1].t}], 34, false) + 72 : 150], []);
 export const SceneVolume: React.FC = () => {
@@ -205,7 +205,7 @@ export const SceneVolume: React.FC = () => {
 // ---------- 4. lighter particles move faster ----------
 const K4 = K('mass-cancels', {surprise: 'Now the surprise', sixteen: 'sixteen times lighter', expect: 'you might expect', faster: 'four times faster', quarter: 'a quarter as', many: 'four times as many', cancel: 'two effects cancel', every: 'every gas particle', average: 'on average'});
 const WIN = {w: 560, h: 250, y: 330, xs: [100, 1160]};
-const winCfg = (mass: number, seed: number, frames: number): BoxConfig => ({seed, frames, w: WIN.w, h: WIN.h, species: [{id: 'g', r: 5, mass}], initial: [{species: 'g', count: 10}], speed: 8});
+const winCfg = (mass: number, seed: number, frames: number): BoxConfig => ({seed, frames, w: WIN.w, h: WIN.h, species: [{id: 'g', r: 5, mass}], initial: [{species: 'g', count: 10}], speed: 24});
 const CFG4 = [winCfg(32, 31, dur('mass-cancels')), winCfg(2.016, 37, dur('mass-cancels')), winCfg(44.01, 41, dur('mass-cancels'))];
 export const SceneMass: React.FC = () => {
 	const f = useCurrentFrame();
@@ -217,13 +217,11 @@ export const SceneMass: React.FC = () => {
 	const rightRun = M < 17 ? rH : M > 38 ? rC : rO;
 	const rk: MolK = M < 17 ? 'H2' : M > 38 ? 'CO2' : 'O2';
 	const shown = (v: number) => '× ' + v.toFixed(2);
-	const cnt = (r: typeof rO) => hitsAt(r, f) - hitsAt(r, K4.many - 30);
 	const bars = prog(f, K4.cancel, 16);
-	const Panel: React.FC<{x: number; label: string; sp: string; hits: string; ph: number; phTxt: string; live?: number}> = ({x, label, sp, hits, ph, phTxt, live}) => (
+	const Panel: React.FC<{x: number; label: string; sp: string; hits: string; ph: number; phTxt: string}> = ({x, label, sp, hits, ph, phTxt}) => (
 		<g>
 			<Rich x={x} y={WIN.y + WIN.h + 60} segs={[{t: 'speed ', c: INK, w: 700}, {t: sp, c: SLATE_T2, at: K4.faster}]} size={40} />
 			<Rich x={x} y={WIN.y + WIN.h + 116} segs={[{t: 'hits per second ', c: INK, w: 700}, {t: hits, c: TEAL_T, at: K4.many}]} size={40} />
-			{live !== undefined ? <Sx x={x + 480} y={WIN.y + WIN.h + 116} text={String(Math.max(0, live))} size={40} color={TEAL_T} weight={800} at={K4.many} /> : null}
 			<Rich x={x} y={WIN.y + WIN.h + 172} segs={[{t: 'push per hit ', c: INK, w: 700}, {t: phTxt, c: LOW_T, at: K4.quarter}]} size={40} />
 			<g opacity={prog(f, K4.quarter, 12)}><rect x={x + 420} y={WIN.y + WIN.h + 140} width={120 * ph} height={36} rx={6} fill="#f2b4ae" stroke={LOW_T} strokeWidth={3} /></g>
 			<g opacity={bars}>
@@ -243,8 +241,8 @@ export const SceneMass: React.FC = () => {
 					<rect x={WIN.xs[i] + WIN.w - 6} y={WIN.y} width={12} height={WIN.h} fill={LOW_T} />
 				</g>
 			))}
-			<Panel x={WIN.xs[0]} label="O₂: 32.00" sp="× 1.00" hits="× 1.00" ph={1} phTxt="× 1.00" live={cnt(rO)} />
-			<Panel x={WIN.xs[1]} label={M < 2.1 ? 'H₂: 2.016' : 'molar mass ' + M.toFixed(2)} sp={shown(speed)} hits={shown(speed)} ph={push} phTxt={shown(push)} live={f < a ? cnt(rH) : undefined} />
+			<Panel x={WIN.xs[0]} label="O₂: 32.00" sp="× 1.00" hits="× 1.00" ph={1} phTxt="× 1.00" />
+			<Panel x={WIN.xs[1]} label={M < 2.1 ? 'H₂: 2.016' : 'molar mass ' + M.toFixed(2)} sp={shown(speed)} hits={shown(speed)} ph={push} phTxt={shown(push)} />
 			<Tag x={760} y={420} t="÷ 16 mass" at={K4.sixteen} color={AMB_T} size={44} />
 			<Tag x={760} y={680} t="× 4 speed" at={K4.faster + 6} color={SLATE_T2} size={40} />
 			<Tag x={760} y={790} t="¼ push per hit" at={K4.quarter + 6} color={LOW_T} size={40} />
@@ -268,7 +266,9 @@ export const JAR5 = {cxs: [150, 420, 690], bottom: 760, h: 540};
 export const G5 = syrGeo(1080, 760, 170);
 const CFG5J = [0, 1, 2].map(i => jarCfg(i, dur('avogadro-law'), 51));
 const B5 = syrBox(G5);
-const CFG5: BoxConfig = {seed: 61, frames: dur('avogadro-law'), w: B5.w, h: B5.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 6}], speed: 8, volume: [[0, 1], [K5.double, 1], [K5.double + 70, 2]], inject: [{at: K5.double, species: 'g', count: 6, region: 'left'}]};
+/** The syringe nozzle (screen), where the extra gas goes in. */
+const NZ5: [number, number] = [G5.X(1812), G5.Y(505)];
+const CFG5: BoxConfig = {seed: 61, frames: dur('avogadro-law'), w: B5.w, h: B5.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 6}], speed: 24, volume: [[0, 1], [K5.double, 1], [K5.double + 70, 2]], inject: [{at: K5.double, species: 'g', count: 6, region: 'left'}]};
 export const SceneLaw: React.FC = () => {
 	const f = useCurrentFrame();
 	const runs = CFG5J.map(c => useRun(c));
@@ -306,7 +306,12 @@ export const SceneLaw: React.FC = () => {
 			</g>
 			<Sx x={810} y={548} text="ideal-gas behaviour: very close at everyday conditions" size={30} color={INK} weight={700} at={K5.real} />
 			<Fade at={K5.other}>
-				<Syringe g={G5} run={run} k="O2" u={6} id="s5" />
+				{/* the cap comes off while the extra 2.00 x 10^-3 mol goes in through the nozzle, then goes back on */}
+				<Syringe g={G5} run={run} k="O2" u={6} id="s5" cap={!(f >= K5.double - 8 && f < K5.double + 46)} />
+				<Fade at={K5.double - 6} out={K5.double + 46}>
+					<PenArrow a={[NZ5[0] + 10, NZ5[1] - 120]} b={[NZ5[0] + 4, NZ5[1] - 26]} at={K5.double - 6} color={SLATE_T2} bend={0} width={6} />
+					<Sx x={NZ5[0] - 10} y={NZ5[1] - 136} text="+ more O₂" size={32} color={SLATE_T2} anchor="end" weight={800} at={-1000} />
+				</Fade>
 				<g opacity={1 - big}><Chip x={1100} y={686} segs={[{t: '2.00 × 10^{−3} mol: 49.6 mL', c: SLATE_T2}]} at={-1000} size={34} color={SLATE_T2} /></g>
 				<g opacity={big}><Chip x={1100} y={686} segs={[{t: '4.00 × 10^{−3} mol: 99.2 mL', c: SLATE_T2}]} at={-1000} size={34} color={SLATE_T2} /></g>
 			</Fade>

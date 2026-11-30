@@ -25,8 +25,10 @@ const sealOf = (g: SyrG, vol: number, b = syrBox(g)) => sealAt(g, vol * b.w);
 // ---------- 1. hook and prediction ----------
 const K1 = K('hook-prediction', {here: "Here's that sealed", hundred: 'a hundred millilitres', last: 'Last time, every', now: 'Now we change', keep: 'Keep the temperature', push: 'push the plunger', fifty: 'fifty millilitres', quick: 'quick prediction', same: 'stay the same', halve: 'halve,', double: 'or double'});
 export const G1: SyrG = syrGeo(100, 400, 300);
-const CFG1: BoxConfig = {seed: 111, frames: dur('hook-prediction'), w: BOX.w, h: BOX.h, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8, volume: [[0, 1], [10, 1], [44, 2], [K1.push, 2], [K1.push + 60, 1]]};
+const CFG1: BoxConfig = {seed: 111, frames: dur('hook-prediction'), w: BOX.w, h: BOX.h, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30, volume: [[0, 1], [10, 1], [44, 2], [K1.push, 2], [K1.push + 60, 1]]};
 export const LOG1 = {x: 1440, y: 420, h: 230};
+/** Scene 1's pressure-sensor gas port: above the logger, the sensor's cable dropping to the logger socket. */
+const SENS1: [number, number] = [1470, 330];
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
 	const run = useRun(CFG1);
@@ -34,8 +36,10 @@ export const SceneHook: React.FC = () => {
 	const g = syrGeo(lerp(G16.x, G1.x, u), lerp(G16.y, G1.y, u), 300);
 	const h = hold('hook-prediction');
 	const pushed = prog(f, K1.push + 30, 20);
-	const logO = prog(f, 20, 20);
+	// the rig joins once the plunger is back at 100 mL (frame 44), so the logger never shows 100 kPa beside 50 mL
+	const logO = prog(f, 44, 20);
 	const nz = nozzle(g);
+	const sens = sensorGeo(SENS1, 90);
 	return (
 		<SVG>
 			{/* chem-y11-m2-v16's final frame for the first frames, then this scene's layout */}
@@ -44,8 +48,13 @@ export const SceneHook: React.FC = () => {
 				<Write x={96} y={150} text={HEAD} at={K1.here} size={60} color={INK} cps={40} />
 				<CondStrip text={COND} />
 				<Syringe g={g} run={run} k="O2" u={7} id="s1" cap={false} ghostWall={f > 44 && f < K1.push + 40 ? BOX.w : undefined} />
-				<Tube a={nz} b={logSocket(LOG1)} o={logO} />
-				<g transform={`translate(${(1 - logO) * 200},0)`}><Logger g={LOG1} text={pushed > 0.5 ? '? kPa' : '100 kPa'} o={logO} /></g>
+				{/* gas tube from the nozzle to the pressure sensor's port; the sensor's cable to the logger (as in scene 5) */}
+				<Tube a={nz} b={SENS1} o={logO} />
+				<g transform={`translate(${(1 - logO) * 200},0)`}>
+					<Sensor port={SENS1} h={90} o={logO} />
+					<Cable a={sens.cable} b={logSocket(LOG1)} o={logO} />
+					<Logger g={LOG1} text={f < 44 ? '? kPa' : pushed > 0.5 ? '? kPa' : '100 kPa'} o={logO} />
+				</g>
 				<PenRing cx={LOG1.x + 190} cy={LOG1.y + 90} rx={150} ry={60} at={K1.push + 50} color={P_T} />
 				<Chip x={sealOf(g, 2)} y={g.Y(366) - 80} segs={[{t: '100 mL'}]} at={K1.hundred} out={K1.push} size={40} color={V_T} anchor="middle" />
 				<Chip x={sealOf(g, 1)} y={g.Y(366) - 80} segs={[{t: '50 mL'}]} at={K1.push + 50} size={40} color={V_T} anchor="middle" />
@@ -71,8 +80,8 @@ export const SceneHook: React.FC = () => {
 const K2 = K('twice-the-hits', {doubles: 'It doubles,', why: "Here's why", hitting: 'particles hitting the', squeezing: "Squeezing doesn't change", speed: 'same average speed', hard: 'just as hard', half: 'share half the', twice: 'twice as many are', patch: 'That patch gets', doubles2: 'the pressure doubles'});
 const WY = 300, WH = 400;
 const CFG2: BoxConfig[] = [
-	{seed: 121, frames: dur('twice-the-hits'), w: 760, h: WH, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8},
-	{seed: 123, frames: dur('twice-the-hits'), w: 380, h: WH, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8},
+	{seed: 121, frames: dur('twice-the-hits'), w: 760, h: WH, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30},
+	{seed: 123, frames: dur('twice-the-hits'), w: 380, h: WH, species: [{id: 'g', r: 5, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30},
 ];
 export const WallViews: React.FC<{runs: ReturnType<typeof useRun>[]; from: number; y?: number; scale?: number; x0?: number; counters?: boolean; id: string}> = ({runs, from, y = WY, scale = 1, x0 = 100, counters = true, id}) => {
 	const f = useCurrentFrame();
@@ -132,7 +141,7 @@ const vAt = (f: number) => {
 	for (let i = 0; i + 1 < k.length; i++) if (f < k[i + 1][0]) return lerp(k[i][1], k[i + 1][1], smooth((f - k[i][0]) / Math.max(1, k[i + 1][0] - k[i][0])));
 	return 200;
 };
-const CFG3: BoxConfig = {seed: 131, frames: dur('pv-constant'), w: B3.w, h: B3.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8, volume: Array.from({length: Math.ceil(dur('pv-constant') / 5) + 1}, (_, i) => [i * 5, VOL(vAt(i * 5))] as const)};
+const CFG3: BoxConfig = {seed: 131, frames: dur('pv-constant'), w: B3.w, h: B3.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30, volume: Array.from({length: Math.ceil(dur('pv-constant') / 5) + 1}, (_, i) => [i * 5, VOL(vAt(i * 5))] as const)};
 const ROWS3: {v: string; p: string; at: number}[] = [{v: '100', p: '100', at: -1000}, {v: '50', p: '200', at: -1000}, {v: '25', p: '400', at: K3.four}, {v: '200', p: '50', at: K3.fifty}];
 export const ScenePV: React.FC = () => {
 	const f = useCurrentFrame();
@@ -169,11 +178,14 @@ export const ScenePV: React.FC = () => {
 			<Tag x={140} y={730} t="× 2 and ÷ 2" at={K3.whenever} color={V_T} size={40} />
 			<Chip x={420} y={690} segs={[{t: 'inversely proportional:'}]} at={K3.inverse} size={34} color={INK} fill="#fffaf0" />
 			<Sx x={860} y={730} text="one × 2, the other ÷ 2" size={34} color={INK} weight={700} at={K3.inverse + 6} />
+			{/* the law card (left, two lines) and the framed equation under the PV table (right), all above the caption band */}
 			<Fade at={K3.boyle}>
-				<rect x={96} y={844} width={1728} height={86} rx={18} fill="#eef2fa" stroke={NAVY_T} strokeWidth={4} />
-				<Rich x={124} y={900} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'for a fixed amount of gas at constant temperature, P ∝ 1/V', w: 700}]} size={38} />
+				<rect x={96} y={776} width={1060} height={150} rx={18} fill="#eef2fa" stroke={NAVY_T} strokeWidth={4} />
+				<Rich x={124} y={834} segs={[{t: "Boyle's law: ", c: NAVY_T}, {t: 'for a fixed amount of gas', w: 700}]} size={38} />
+				<Rich x={124} y={896} segs={[{t: 'at constant temperature, P ∝ 1/V', w: 700}]} size={38} />
 			</Fade>
-			<Framed x={110} y={1018} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}, {t: '   (constant T and n)'}]} at={K3.p1} size={42} tick={false} />
+			<Framed x={1220} y={884} segs={[{t: 'P_1V_1 = P_2V_2', c: PV_T}]} at={K3.p1} size={48} tick={false} />
+			<Sx x={1220} y={938} text="(constant T and n)" size={30} color={INK} weight={700} at={K3.p1} />
 			{void K3.keep}{void K3.spread}{void K3.ten}
 		</SVG>
 	);
@@ -184,14 +196,16 @@ const K4 = K('fixed-t-and-n', {matter: 'Those two conditions', warms: 'warms up'
 const G4: SyrG[] = [syrGeo(70, 330, 140), syrGeo(660, 330, 140), syrGeo(1250, 330, 140)];
 const B4 = syrBox(G4[0]);
 const CFG4: BoxConfig[] = [
-	{seed: 141, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 8, volume: 1.5, temperature: [[0, 1], [K4.warms, 1], [K4.warms + 40, 1.4]]},
-	{seed: 143, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 8, volume: 1.5, remove: [{at: K4.leaks + 10, species: 'g', count: 2}]},
-	{seed: 145, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 8, volume: [[0, 1.5], [K4.even, 1.5], [K4.even + 16, 1.0]], temperature: [[0, 1], [K4.even, 1], [K4.even + 16, 1.25], [K4.even + 160, 1]], thermostat: 0.03},
+	{seed: 141, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 30, volume: 1.5, temperature: [[0, 1], [K4.warms, 1], [K4.warms + 40, 1.4]]},
+	{seed: 143, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 30, volume: 1.5, remove: [{at: K4.leaks + 10, species: 'g', count: 2}]},
+	{seed: 145, frames: dur('fixed-t-and-n'), w: B4.w, h: B4.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 10}], speed: 30, volume: [[0, 1.5], [K4.even, 1.5], [K4.even + 16, 1.0]], temperature: [[0, 1], [K4.even, 1], [K4.even + 16, 1.25], [K4.even + 160, 1]], thermostat: 0.03},
 ];
 /** Relative pressure from each panel's model (the run's own settings): warmed T x 1.4; two of ten particles leak;
  *  squeezed from volume 1.5 to 1.0 quickly with a brief warming that fades. */
 const lin = (f: number, a: number, b: number, v0: number, v1: number) => (f <= a ? v0 : f >= b ? v1 : v0 + ((v1 - v0) * (f - a)) / (b - a));
 const model4 = (i: number, f: number) => i === 0 ? lin(f, K4.warms, K4.warms + 40, 1, 1.4) : i === 1 ? lin(f, K4.leaks + 10, K4.leaks + 11, 1, 0.8) : lin(f, K4.even, K4.even + 16, 1, 1.5) * lin(f, K4.even, K4.even + 16, 1, 1.25) / lin(f, K4.even + 16, K4.even + 160, 1, 1.25);
+/** When the fast-squeezed gas has cooled back (its temperature timeline returns to 1 at K4.even + 160). */
+const SET4 = Math.max(K4.even + 170, K4.bike + 60);
 const PANEL: {t: string; tag: string; c: string; at: number}[] = [
 	{t: 'warmed', tag: 'T changed: not Boyle', c: P_T, at: K4.warms},
 	{t: 'leaking', tag: 'n changed: not Boyle', c: TEAL_T, at: K4.leaks},
@@ -215,12 +229,14 @@ export const SceneFixed: React.FC = () => {
 						<Syringe g={g} run={runs[i]} k="O2" u={5} id={'s4' + i} />
 						<Rich x={x + 20} y={560} segs={[{t: 'pressure × ', c: INK, w: 700}, {t: model4(i, f).toFixed(2), c: P_T}]} size={40} />
 						<Sx x={x + 20} y={600} text="(relative to the start)" size={28} color={INK} weight={700} at={-1000} />
-						<Tag x={x + 20} y={646} t={PANEL[i].tag} at={PANEL[i].at + 10} color={PANEL[i].c} size={34} />
+						<Tag x={x + 20} y={646} t={PANEL[i].tag} at={PANEL[i].at + 10} out={i === 2 ? SET4 : undefined} color={PANEL[i].c} size={34} />
 					</g>
 				);
 			})}
 			<Sx x={1270} y={500} text="(like a bike pump warming up)" size={28} color={AMB_T} weight={700} at={K4.bike} />
-			{[['seal every joint (n fixed)', K4.seal], ['push slowly, wait ~10 s (T fixed)', K4.slowly]].map(([t, at], i) => (
+			{/* once the warmth fades, the settled reading is Boyle's own value for 1.5 → 1.0 (1.5 ÷ 1.0 = × 1.50) */}
+			<Tag x={1270} y={646} t="settled: × 1.50, Boyle's value" at={SET4 + 10} color={AMB_T} size={32} />
+			{[['seal every joint (n fixed)', K4.seal], ['push slowly, wait a few seconds (T fixed)', K4.slowly]].map(([t, at], i) => (
 				<g key={i}>
 					<Rich x={150} y={760 + i * 70} segs={[{t: String(t)}]} size={40} at={Number(at)} />
 					<TickMark x={110} y={748 + i * 70} at={Number(at) + 8} />
@@ -243,7 +259,7 @@ const steps5 = (f: number) => {
 	const into = f < t0 ? 0 : smooth(((f - t0) % 60) / 20);
 	return {mL: 100 - 10 * Math.max(0, n - 1) - 10 * (n > 0 ? into : 0), n};
 };
-const CFG5: BoxConfig = {seed: 151, frames: dur('investigation'), w: B5.w, h: B5.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 8, volume: Array.from({length: Math.ceil(dur('investigation') / 5) + 1}, (_, i) => [i * 5, vol5(steps5(i * 5).mL)] as const)};
+const CFG5: BoxConfig = {seed: 151, frames: dur('investigation'), w: B5.w, h: B5.h, species: [{id: 'g', r: 4, mass: 32}], initial: [{species: 'g', count: 12}], speed: 30, volume: Array.from({length: Math.ceil(dur('investigation') / 5) + 1}, (_, i) => [i * 5, vol5(steps5(i * 5).mL)] as const)};
 export const RIG = {log: {x: 1440, y: 600, h: 220}, sensH: 120};
 export const SceneRig: React.FC = () => {
 	const f = useCurrentFrame();

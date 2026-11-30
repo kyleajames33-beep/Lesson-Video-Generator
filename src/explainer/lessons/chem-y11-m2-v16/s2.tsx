@@ -18,8 +18,8 @@ const K6 = K('molar-volume', {so: 'So one mole', molar: 'its molar volume', data
 const G6 = [syrGeo(130, 300, 170), syrGeo(130, 630, 170)];
 const B6 = syrBox(G6[0]);
 const CFG6: BoxConfig[] = [
-	{seed: 71, frames: dur('molar-volume'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 28}], initial: [{species: 'g', count: 10}], speed: 9, temperature: 0.916, volume: 1.6},
-	{seed: 73, frames: dur('molar-volume'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 28}], initial: [{species: 'g', count: 10}], speed: 9, volume: [[0, 1.6], [K6.harder, 1.6], [K6.harder + 50, 1.6 * 1.0916]]},
+	{seed: 71, frames: dur('molar-volume'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 28}], initial: [{species: 'g', count: 10}], speed: 26, temperature: 0.916, volume: 1.6},
+	{seed: 73, frames: dur('molar-volume'), w: B6.w, h: B6.h, species: [{id: 'g', r: 4, mass: 28}], initial: [{species: 'g', count: 10}], speed: 26, volume: [[0, 1.6], [K6.harder, 1.6], [K6.harder + 50, 1.6 * 1.0916]]},
 ];
 const CARD6: {cond: string; vm: string; at: number}[] = [{cond: '0 °C, 100 kPa: ', vm: '22.71 L mol^{−1}', at: K6.zero}, {cond: '25 °C, 100 kPa: ', vm: '24.79 L mol^{−1}', at: K6.warm}];
 export const SceneMolar: React.FC = () => {
@@ -55,11 +55,11 @@ export const SceneMolar: React.FC = () => {
 };
 
 // ---------- 7. the conditions decide ----------
-const K7 = K('conditions-decide', {so: 'So the conditions', n: 'n equals V', take: 'Take four point', at25: 'At twenty-five degrees', thats: "that's four point", at0: 'At zero degrees', its: "it's over twenty-two", same: 'Same volume, more', colder: 'colder particles push', fit: 'more of them fit', always: 'Always check the'});
+const K7 = K('conditions-decide', {so: 'So the conditions', n: 'n equals V', take: 'Take four point', at25: 'At twenty-five degrees', thats: "that's four point", at0: 'At zero degrees', its: "it's over twenty-two", r200: 'zero point two zero zero', r218: 'zero point two one eight', same: 'Same volume, more', colder: 'colder particles push', fit: 'more of them fit', always: 'Always check the'});
 const BX = {w: 300, h: 190};
 const CFG7: BoxConfig[] = [
-	{seed: 81, frames: dur('conditions-decide'), w: BX.w, h: BX.h, species: [{id: 'g', r: 5, mass: 44}], initial: [{species: 'g', count: 10}], speed: 9},
-	{seed: 83, frames: dur('conditions-decide'), w: BX.w, h: BX.h, species: [{id: 'g', r: 5, mass: 44}], initial: [{species: 'g', count: 11}], speed: 9, temperature: 0.916},
+	{seed: 81, frames: dur('conditions-decide'), w: BX.w, h: BX.h, species: [{id: 'g', r: 5, mass: 44}], initial: [{species: 'g', count: 10}], speed: 26},
+	{seed: 83, frames: dur('conditions-decide'), w: BX.w, h: BX.h, species: [{id: 'g', r: 5, mass: 44}], initial: [{species: 'g', count: 11}], speed: 26, temperature: 0.916},
 ];
 export const SceneDecide: React.FC = () => {
 	const runs = CFG7.map(c => useRun(c));
@@ -82,8 +82,16 @@ export const SceneDecide: React.FC = () => {
 					</g>
 				);
 			})}
-			<Framed x={110} y={604} segs={[{t: 'n = 4.96 ÷ 24.79 = '}, {t: '0.200 mol', c: TEAL_T}]} at={K7.thats} size={44} />
-			<Framed x={994} y={604} segs={[{t: 'n = 4.96 ÷ 22.71 = '}, {t: '0.218 mol', c: TEAL_T}]} at={K7.its} size={44} />
+			{/* the working is written on its cue; each boxed result (and its tick) on its spoken number */}
+			{[{x: 110, vm: '24.79', res: '0.200 mol', at: K7.thats, num: K7.r200}, {x: 994, vm: '22.71', res: '0.218 mol', at: K7.its, num: K7.r218}].map((r, i) => {
+				const segs: Seg[] = [{t: 'n = 4.96 ÷ ' + r.vm + ' = '}, {t: r.res, c: TEAL_T, at: r.num}];
+				return (
+					<g key={i}>
+						<Framed x={r.x} y={604} segs={segs} at={r.at} size={44} tick={false} />
+						<TickMark x={r.x + richW(segs, 44) + 44 * 0.9 + 44 * 0.55} y={604 - 44 * 0.33} at={r.num + 10} />
+					</g>
+				);
+			})}
 			<PenRing cx={110 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={589} rx={80} ry={36} at={K7.its + 20} color={NAVY_T} />
 			<PenRing cx={994 + 22 + richW([{t: 'n = 4.96 ÷ '}], 44) + 60} cy={589} rx={80} ry={36} at={K7.its + 26} color={NAVY_T} />
 			<Tag x={130} y={700} t="conditions pick the Vm" at={K7.its + 30} color={NAVY_T} size={42} />
@@ -147,8 +155,8 @@ export const MemoryCard16: React.FC<{x: number; y: number; w: number; h: number;
 	</Fade>
 );
 const CFG9: BoxConfig[] = [
-	{seed: 91, frames: dur('particles-not-atoms'), w: 200, h: 418, species: [{id: 'g', r: 6, mass: 32}], initial: [{species: 'g', count: 6}], speed: 5},
-	{seed: 93, frames: dur('particles-not-atoms'), w: 200, h: 418, species: [{id: 'g', r: 6, mass: 4}], initial: [{species: 'g', count: 6}], speed: 5},
+	{seed: 91, frames: dur('particles-not-atoms'), w: 200, h: 418, species: [{id: 'g', r: 6, mass: 32}], initial: [{species: 'g', count: 6}], speed: 14},
+	{seed: 93, frames: dur('particles-not-atoms'), w: 200, h: 418, species: [{id: 'g', r: 6, mass: 4}], initial: [{species: 'g', count: 6}], speed: 14},
 ];
 export const SceneAtoms: React.FC = () => {
 	const f = useCurrentFrame();
