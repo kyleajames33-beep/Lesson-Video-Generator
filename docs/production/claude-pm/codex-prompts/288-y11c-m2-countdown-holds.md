@@ -1,0 +1,24 @@
+# Brief 288: Year 11 Chemistry Module 2, three countdown holds in the prepared inputs
+
+Root, 1 December 2026 (overnight). Small data correction before these lessons are voiced. No narration text changes, so no audio is affected.
+
+## Why
+
+Root built chem-y11-m2-v09, v10 and v11 overnight on provisional timing. The builders and an independent review both found that the prepared `lesson.json` holds do not match the designs' prediction countdowns. The built scenes already draw the countdown ring once the hold exists.
+
+## Corrections (in `docs/production/claude-pm/lessons/c-y11-m2-vNN/lesson.json`, and the matching production brief and voice manifest fields if they carry holds)
+
+| Lesson | Scene | Change |
+| --- | --- | --- |
+| c-y11-m2-v09 | `prediction` | `holdSeconds` 0, `holdKind` "visual", remove `planningResponseInterval` |
+| c-y11-m2-v09 | `runs-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
+| c-y11-m2-v10 | `which-concentrated` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
+| c-y11-m2-v11 | `three-labels` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
+
+Check each against its design (`lessons/chem-y11-m2-v09.md`, `v10.md`, `v11.md`) before writing. Optional: the `key-notes` scene titles say "about 60 seconds"; the designs and builds use a 45 s hold.
+
+Root has applied the same holds to its provisional copies in `work/chem-prebuild/`.
+
+## Hand-in
+
+Append to `docs/production/claude-pm/status.md`: the files changed and their new hashes.
