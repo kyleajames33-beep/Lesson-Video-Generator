@@ -1,0 +1,58 @@
+# chem-y11-m1-v26 build notes (intermolecular forces and boiling points)
+
+Built 30 Nov 2026 by a Claude build agent. **Built on PROVISIONAL timing** (`work/chem-prebuild/c-y11-m1-v26/lesson.json`; `common.ts` has `PROVISIONAL = true` and the switch comment to `docs/production/claude-pm/lessons/c-y11-m1-v26/measured/lesson.json`).
+
+**grade pending: stills lock held by voicing.**
+
+Frames (provisional timing, global, 30 fps) root should inspect first: 90 (hook cross-fade), 1228 (what boiling breaks), 2808 (dispersion with iodine), 5183 (hydrogen bonds), 8547 (method and H-FON), 12561 (final frame). No `grade:explainer` run and no stills were rendered (root instruction). Checks done instead are listed under "Verification".
+
+## Files
+
+- `src/explainer/lessons/chem-y11-m1-v26/common.ts`: provisional lookups, plates with measured alpha boxes, the data table `SUB` (formula, name, boiling point as shown, electrons per molecule) that every on-screen boiling point, electron count and "about 110 / 140 / 160 / 260 °C" gap is computed from.
+- `parts.tsx`: re-exports the V25 parts (Net3, Lens, the boiling point strip, readouts); new force colours (dispersion light blue, dipole-dipole orange, hydrogen bonds violet, delta-minus red, delta-plus blue), `FLine`, `Cloud` (a pale blue cloud with a solid rim that sloshes, delta labels above it), molecule builders (halogens, CH3F, CH3OH, water, H2S, HF, and propane, methoxymethane and ethanol from the M7 kit), `Lobes`, `DipoleArrow`, `ETag`, `STRIP26`.
+- `s1.tsx` (scenes 1 to 5), `s2.tsx` (6 to 10), `s3.tsx` (11 to 16), `scenes.tsx`, `config.ts` (key notes at least 1350 frames), `assets.ts`.
+- One shared edit in my own v25: `BoilStrip` gained an optional `roomRight` (puts the dashed 25 °C label right of the strip); v25's default is unchanged.
+- Registry: `config_y11c_m1v26` added after `config_y11c_m1v25`.
+- Scoped typecheck `work/tsc-scope/tsconfig.c11-m1-v26.json`: no errors in v26 (or v24, v25) files.
+
+## Opening
+
+Scene 1 opens on v25's handoff frozen on its last frame (imported read-only), over V26's identical redraw of the strip, the water and methane marks and the two turning models (same geometry `STRIP25`, `H25`, same yaw). The frozen frame (with v25's heading, chip and left lenses) fades as "Water boils at" starts; the beaker and the Bunsen burner then set down at the left.
+
+## Plates (all exist; uniform scale only)
+
+`y11c-beaker-water-36ml-v1.png`, `m5x-bunsen-burner-v1.png`, `y11c-gas-jar-v2.png`, `m7-camping-gas-burner-v1.png`, `m5x-unsaturated-beaker-v1.png`, `m7-oil-water-tube-layers-v1.png`, `y11c-iodine-hexane-water-tube-v1.png` (the requested iodine tube was delivered). Missing plates: none.
+
+## Departures from the design (with reasons)
+
+- The strip: scene 1 keeps v25's strip (range −200 to 150 °C) so the opening does not jump; scenes 3 to 9 and feedback 2 use a strip at the right with range −200 to 200 °C (iodine 184 °C needs it), dashed 25 °C line labelled on the right so the gap brackets on the left stay clear.
+- Scenes 5 and 6 show the comparison card as a compact card along the bottom (names, boiling points, forces present filling on cue) under the molecule pair, instead of the full card from scene 4.
+- Scene 2: the boiling lens shows the liquid surface and molecules rising out of the lens with an ink ring each; temperature climbs 25 to 100 °C during the first two sentences, then molecules keep leaving at 100 °C.
+- Scene 3: the electron readout counts between the four steps as the cloud grows; a small chip lists the three forces on "three kinds of".
+- Scene 7: H2O and H2S sit in two lenses (fills the frame and frames the comparison); the condition box is at the right.
+- Scene 8: the summary rows write progressively (H2O on "hydrogen bond to", H2S on "only dispersion and", CH4 on "And methane is"), and the H2O row becomes the framed green answer on "lowest of the three"; methane is on screen from the first frame.
+- Feedback 1: two HF models in a line, H-F···H-F with the violet hydrogen bond, instead of a free arrangement.
+- Feedback 2: the red tag reads "no H on O: its H atoms are on C" (matches the spoken "Its hydrogens are bonded to carbon").
+- Handoff (final frame, v27 opens on it): the three plates are on screen from the first frame (an empty first 4 s otherwise); each gets a pen ring and its tag on its cue, then the Next chip. Geometry exported as `P26` and `NEXT26` for v27.
+
+## Verification (no stills)
+
+- Cue check (`python work/tsc-scope/c25/cuecheck.py v26`): 114 cue phrases, 0 missing. One repeat: "Water boils at" also matches "than water, boils at" later in the hook; occurrence 1 is the intended one.
+- Layout sweep with the SVG harness (`work/tsc-scope/c25/ssr`, `DENSE=1`, 40 samples per scene, 640 frames): 0 text overlaps other than identical copies during the two cross-fades (v25's frozen frame over its redraw; the H2O row over its framed copy), nothing below 26 px, nothing in the bottom 12%, nothing past the edges, no text crossing a lens rim, box edge or atom. Fixed on the way: the method's fourth line over its continuation, the 25 °C label under the "about 160 °C" bracket, the strip title under the feedback-2 givens strip, delta labels on CH3F's hydrogens.
+- Emptiness proxy (`cover.py`): mean cover 0.56; frames below 0.30 are the first 5 s of feedback 1 and of scene 8, the key-notes fade-in frame and a few single frames.
+
+## For root to inspect first (when the lock is free)
+
+1. Hook, 0 to 5 s: the cross-fade from v25's frozen frame (strip and models must not move).
+2. Scene 2 (what boiling breaks): molecules leaving whole with rings; the four label lines and the two chips at the right.
+3. Scene 3 (dispersion), last 10 s: I2 clouds at full size, the readouts and the four marks.
+4. Scene 6 (hydrogen bonds): the H to lone-pair line between the two methanol models; the condition box.
+5. Scene 10 (method) and the H-FON card.
+6. Handoff final frame (v27's first frame).
+
+## Playback-speed checks for root
+
+- The cloud slosh rate (period about 2 s) and the delta labels flicking sides with it.
+- The heat slider and molecules leaving in scene 2.
+- Molecule B's turn in scene 5 (yaw −1.4 to 0 over 1 s on "of the next").
+- All cue timings once the measured take replaces the provisional file.
