@@ -9,7 +9,7 @@ import {cues} from '../../cues';
 import {BEAKER, DIRS, DRYICE, EN, GROUP_ANGLE, HEAD, MOL, deg, en1, f2, ph, pull, pw, sc} from './common';
 import type {PDef} from './common';
 import {
-	ANG, AN_S, Adder, AngleArc, Balloons, CAT_S, Chip, DArrow, DIP, DIP_T, ELC, Edges, Fade, GREY_T, Heading, INK, LONE, LewisCO2, Mol3D, PenArrow, PenRing, Plate, RED_C, RES,
+	ANG, AN_S, Adder, AngleArc, Balloons, CAT_S, Chip, DArrow, DIP, DIP_T, ELC, Edges, Fade, GREY_T, Heading, INK, LONE, LONE_SOFT, LewisCO2, Mol3D, PenArrow, PenRing, Plate, RED_C, RES,
 	Read, ShapeTable, Slider, Sx, TipToTail, Write, clamp01, kf, lerp, molPts, prog, smooth,
 } from './parts';
 import type {V2, View} from './parts';
@@ -42,7 +42,8 @@ export const SceneHook: React.FC = () => {
 				</g>
 				<Mol3D m={MOL.H2O} v={wV} o={lift} ar={2.5} />
 				<Mol3D m={MOL.CO2} v={cV} o={lift} ar={2.5} />
-				<Write x={960} y={270} text="polar bonds" at={K1.oxygen + 6} size={46} color={DIP_T} anchor="middle" out={K1.not + 20} />
+				{/* polish 30 Nov 2026: the shared fact stays as the puzzle's premise (top row was bare until the heading) */}
+				<Write x={960} y={228} text="each has two polar bonds to oxygen" at={K1.oxygen + 6} size={46} color={DIP_T} anchor="middle" />
 				<Chip x={XW} y={545} segs={[{t: 'water: polar molecule'}]} at={K1.not} size={44} color={RED_C} anchor="middle" />
 				<Chip x={XC} y={545} segs={[{t: 'CO_2: non-polar molecule'}]} at={K1.not + 8} size={44} color={GREY_T} anchor="middle" />
 				<Sx x={960} y={430} text="?" size={80} color={INK} anchor="middle" weight={800} at={K1.not + 14} />
@@ -62,10 +63,10 @@ export const SceneHook: React.FC = () => {
 const K2 = cues(sc('bond-dipoles'), {share: 'share a pair', closer: 'sits closer', more: 'more electronegative atom', minus: 'delta minus,', plus: 'gets delta plus', draw: 'We can draw', dipole: 'called a bond', end: 'minus end', oxygen: 'Oxygen is more', both: 'both arrows'});
 export const SceneBondDipoles: React.FC = () => {
 	const f = useCurrentFrame();
-	const C: V2 = [400, 440], O: V2 = [1000, 440];
+	const C: V2 = [300, 440], O: V2 = [1000, 440]; // polish 30 Nov 2026: longer bond
 	const slide = smooth(prog(f, K2.closer, 30));
 	const px = lerp((C[0] + O[0]) / 2, C[0] + (O[0] - C[0]) * 0.68, slide);
-	const cV: View = {cx: 1520, cy: 560, unit: 165, yaw: sway(f, 0, 0.4), pitch: 0.12};
+	const cV: View = {cx: 1560, cy: 560, unit: 175, yaw: sway(f, 0, 0.4), pitch: 0.12};
 	const both = prog(f, K2.both, 14);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -83,7 +84,7 @@ export const SceneBondDipoles: React.FC = () => {
 			<Sx x={O[0]} y={O[1] - 110} text="δ−" size={56} color={AN_S} anchor="middle" weight={800} at={K2.minus} />
 			<Sx x={C[0]} y={C[1] + 128} text={`C ${en1('C')}`} size={40} color={INK} anchor="middle" weight={800} at={K2.more} />
 			<Sx x={O[0]} y={O[1] + 128} text={`O ${en1('O')}`} size={40} color={INK} anchor="middle" weight={800} at={K2.more} />
-			<Write x={700} y={O[1] + 128} text="pulls harder →" at={K2.more + 8} size={36} color={INK} anchor="middle" />
+			<Write x={650} y={O[1] + 128} text="pulls harder →" at={K2.more + 8} size={36} color={INK} anchor="middle" />
 			{/* the bond dipole */}
 			<g opacity={prog(f, K2.dipole, 10)}>
 				<DArrow a={[C[0] + 40, 660]} b={[lerp(C[0] + 40, O[0] - 40, clamp01((f - K2.dipole) / 20)), 660]} w={10} head={30} />
@@ -93,9 +94,10 @@ export const SceneBondDipoles: React.FC = () => {
 			{/* the CO2 model and its plate stay on screen from the first frame (grade fix 1 Dec 2026: the frame was 77% bare);
 			    its two bond dipoles draw on "both arrows" */}
 			<Mol3D m={MOL.CO2} v={cV} dip={both} />
-			<Sx x={1520} y={730} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-			<PB p={DRYICE} cx={1520} top={760} h={170} />
-			<Write x={1250} y={330} text="electrons pulled toward O" at={K2.both} size={38} color={AN_S} />
+			{/* polish 30 Nov 2026: the dry-ice plate large above the model (it carries the frame), the tag below */}
+			<Sx x={1560} y={730} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+			<PB p={DRYICE} cx={1560} top={110} h={280} />
+			<Write x={1560} y={810} text="electrons pulled toward O" at={K2.both} size={38} color={AN_S} anchor="middle" />
 			<PenRing cx={C[0]} cy={C[1] - 120} rx={50} ry={36} at={K2.both + 6} color={CAT_S} seed={4} />
 			{void K2.draw}{void EN}
 		</svg>
@@ -105,35 +107,39 @@ export const SceneBondDipoles: React.FC = () => {
 // ---------- 3. adding the pulls (the dipole adder) ----------
 const K3 = cues(sc('adding-pulls'), {whole: 'whole molecule', treat: 'Treat each', ropes: 'two ropes', opposite: 'opposite directions', knot: "knot doesn't", cancel: 'dipoles cancel', nonpolar: 'molecule is non-polar', ifp: 'If the pulls', overall: 'overall dipole', positive: 'slightly positive', polarm: "That's a polar", shape: 'know the shape'});
 const AC: V2 = [620, 380];
+/** Where the tip-to-tail chain is drawn (polish 30 Nov 2026). */
+const TT3: V2 = [1150, 400];
 export const SceneAddingPulls: React.FC = () => {
 	const f = useCurrentFrame();
 	const a = kf(f, [[K3.ifp, 180], [K3.ifp + 50, 150], [K3.overall + 10, 120], [K3.positive - 20, 90]]);
 	const p = pull(a);
 	const tt = smooth(prog(f, K3.cancel - 10, 24));
-	const sumO = 1 - prog(f, K3.ifp, 14);
+	// polish 30 Nov 2026: the tip-to-tail chain stays on screen and follows the angle (the red resultant grows from
+	// the same two arrows as the adder); the readouts moved to the right column
+	const hA = ((a / 2) * Math.PI) / 180;
 	const ropeO = 1 - prog(f, K3.shape, 14);
 	const tug = Math.sin(f * 0.5) * 6 * prog(f, K3.opposite, 8) * (1 - prog(f, K3.knot + 30, 10));
 	const L = 210;
-	const arrows: [V2, V2][] = [[[AC[0] + 38, AC[1]], [AC[0] + L, AC[1]]], [[AC[0] - 38, AC[1]], [AC[0] - L, AC[1]]]];
+	const arrows: [V2, V2][] = [[[AC[0], AC[1]], [AC[0] + L * Math.sin(hA), AC[1] + L * Math.cos(hA)]], [[AC[0], AC[1]], [AC[0] - L * Math.sin(hA), AC[1] + L * Math.cos(hA)]]];
+	const st = -26 * clamp01(1 - (180 - a) / 12);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Adding the pulls" at={0} />
 			<Adder c={AC} L={L} a={a} res={prog(f, K3.ifp + 20, 20)} o={1} />
 			<Sx x={AC[0]} y={AC[1] - 70} text="one central atom, two equal bond dipoles" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 			{/* tip to tail for the 180° case */}
-			<g opacity={sumO}>
-				<TipToTail arrows={arrows} at={[1080, 470]} t={tt} res={prog(f, K3.nonpolar, 12)} stagger={-26} />
-			</g>
-			<Write x={1040} y={600} text="no overall dipole: non-polar molecule" at={K3.nonpolar} size={40} color={GREY_T} out={K3.ifp} />
+			<TipToTail arrows={arrows} at={TT3} t={tt} res={prog(f, K3.nonpolar, 12)} stagger={st} />
+			<Sx x={TT3[0]} y={TT3[1] - 70} text="tip to tail" size={34} color={INK} anchor="middle" weight={800} at={K3.cancel - 10} />
+			<Write x={1150} y={510} text="no overall dipole: non-polar molecule" at={K3.nonpolar} size={40} color={GREY_T} anchor="middle" out={K3.ifp} />
 			<Write x={AC[0]} y={760} text="overall dipole: polar molecule" at={K3.positive} size={42} color={RES} anchor="middle" />
 			<Write x={AC[0]} y={815} text="angle closes, pull grows" at={K3.positive + 20} size={40} color={RES} anchor="middle" />
 			{/* the slider and readouts */}
 			<Slider x0={300} x1={940} y={885} u={(180 - a) / 90} color={ANG} left="180°" right="90°" />
-			<Read x={1090} y={700} w={300} label="bond angle" text={deg(a)} color={ANG} frame={ANG} anchor="middle" />
-			<Read x={1430} y={700} w={240} label="overall pull" text={f2(p)} anchor="middle" />
-			<Sx x={1430} y={812} text="× one bond dipole" size={30} color={INK} weight={800} at={-1000} />
-			<PenRing cx={1550} cy={738} rx={140} ry={56} at={K3.nonpolar + 10} color={GREY_T} seed={3} out={K3.ifp} />
-			<Write x={1690} y={680} text="cancel" at={K3.nonpolar + 14} size={40} color={GREY_T} out={K3.ifp} />
+			<Read x={1520} y={540} w={300} label="bond angle" text={deg(a)} color={ANG} frame={ANG} anchor="middle" />
+			<Read x={1520} y={710} w={300} label="overall pull" text={f2(p)} anchor="middle" />
+			<Sx x={1520} y={822} text="× one bond dipole" size={30} color={INK} weight={800} at={-1000} />
+			<PenRing cx={1670} cy={748} rx={175} ry={56} at={K3.nonpolar + 10} color={GREY_T} seed={3} out={K3.ifp} />
+			<Write x={1400} y={790} text="cancel" at={K3.nonpolar + 14} size={40} color={GREY_T} anchor="end" out={K3.ifp} />
 			{/* two ropes on one knot */}
 			<g opacity={ropeO * prog(f, K3.ropes, 12)}>
 				<path d={`M${1420 + tug},${300} L${1560},${300}`} stroke={DIP} strokeWidth={8} strokeLinecap="round" />
@@ -150,7 +156,7 @@ export const SceneAddingPulls: React.FC = () => {
 
 // ---------- 4. VSEPR: the group stepper ----------
 const K4 = cues(sc('vsepr'), {rule: 'the rule that', groups: 'groups of electrons', repel: 'repel each other', spread: 'spread out as', agroup: 'A group can', lone: 'a lone pair', vsepr: 'called VSEPR', lewis: 'the Lewis diagram', count: 'count the electron'});
-const SV: View = {cx: 560, cy: 580, unit: 210, yaw: 0, pitch: 0};
+const SV: View = {cx: 520, cy: 600, unit: 250, yaw: 0, pitch: 0}; // enlarged (polish 30 Nov 2026)
 export const SceneVsepr: React.FC = () => {
 	const f = useCurrentFrame();
 	const STEPS: [number, number][] = [[2, K4.groups], [3, K4.repel], [4, K4.spread]];
@@ -166,14 +172,26 @@ export const SceneVsepr: React.FC = () => {
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Electron groups spread out (VSEPR)" at={0} />
 			<Balloons v={v} dirs={dirs} spread={f < K4.groups ? 1 : sp} />
-			<Write x={SV.cx} y={300} text="push apart" at={K4.repel} size={46} color={INK} anchor="middle" />
+			<Write x={SV.cx} y={290} text="push apart" at={K4.repel} size={46} color={INK} anchor="middle" />
 			<PenArrow a={[SV.cx - 60, 330]} b={[SV.cx - 220, 380]} at={K4.repel + 6} color={INK} bend={0.2} />
 			<PenArrow a={[SV.cx + 60, 330]} b={[SV.cx + 220, 380]} at={K4.repel + 6} color={INK} bend={-0.2} />
-			<Read x={1000} y={300} w={380} label="angle between groups" text={deg(Math.round(ang * 2) / 2)} color={ANG} frame={ANG} anchor="middle" />
-			<Read x={1420} y={300} w={180} label="groups" text={`${f < K4.groups ? 2 : n}`} anchor="middle" />
-			<Write x={1000} y={490} text="group = single bond, double bond" at={K4.agroup} size={40} color={INK} />
-			<Write x={1000} y={544} text="or lone pair" at={K4.agroup + 24} size={40} color={INK} />
-			<Write x={1000} y={600} text="lone pair: a pair not shared" at={K4.lone + 10} size={38} color={LONE} />
+			{/* polish 30 Nov 2026: readouts in the top row; under them each step's spread is kept as a small record (2, 3, 4
+			    groups with their angle) once the stepper has reached it */}
+			<Read x={1000} y={170} w={380} label="angle between groups" text={deg(Math.round(ang * 2) / 2)} color={ANG} frame={ANG} anchor="middle" />
+			<Read x={1420} y={170} w={180} label="groups" text={`${f < K4.groups ? 2 : n}`} anchor="middle" />
+			{STEPS.map(([g, at], i) => {
+				const o = prog(f, at + 34, 14);
+				const tv: View = {cx: 1100 + i * 290, cy: 345, unit: 78, yaw: g === 4 ? 0.5 : 0, pitch: g === 4 ? 0.3 : 0};
+				return o > 0.005 ? (
+					<g key={g} opacity={o}>
+						<Balloons v={tv} dirs={g === 2 ? DIRS.linear : g === 3 ? DIRS.planar : DIRS.tetra} spread={1} />
+						<Sx x={tv.cx} y={460} text={`${g}: ${deg(GROUP_ANGLE[g])}`} size={36} color={ANG} anchor="middle" weight={800} at={-1000} />
+					</g>
+				) : null;
+			})}
+			<Write x={1000} y={540} text="group = single bond, double bond" at={K4.agroup} size={40} color={INK} />
+			<Write x={1000} y={590} text="or lone pair" at={K4.agroup + 24} size={40} color={INK} />
+			<Write x={1000} y={642} text="lone pair: a pair not shared" at={K4.lone + 10} size={38} color={LONE} />
 			<Write x={96} y={930} text="VSEPR: valence shell electron pair repulsion" at={K4.vsepr} size={38} color={INK} />
 			<LewisCO2 x={1400} y={800} ring={prog(f, K4.count, 12)} o={prog(f, K4.lewis, 12)} />
 			<Write x={1110} y={930} text="a double bond counts as one group" at={K4.count + 16} size={36} color={ANG} />
@@ -251,7 +269,30 @@ export const SceneFourGroups: React.FC = () => {
 				<Mol3D m={MOL.NH3} v={thumb} lone={prog(f, K6.seven - 30, 12)} o={prog(f, K6.seven - 30, 12)} />
 				<AngleArc c={tp[0]} a={tp[1]} b={tp[2]} r={34} text={deg(107)} at={K6.seven} size={36} lab={2.6} />
 			</g>
-			{void K6.methane}{void Read}{void RED_C}{void ELC}{void Chip}
+			{/* polish 30 Nov 2026: the current molecule's electron groups, counted under the table (bonding groups grey, lone
+			    pairs violet), so the row being read has its count on screen */}
+			<GroupCount x={1450} y={690} lone={0} o={sw * prog(f, K6.methane, 14)} />
+			<GroupCount x={1450} y={690} lone={1} o={sn} />
+			<GroupCount x={1450} y={690} lone={2} o={so} />
+			{void Read}{void RED_C}{void ELC}{void Chip}
 		</svg>
+	);
+};
+
+/** Four electron groups around a centre, as pills: (4 - lone) bonding groups (grey) then lone pairs (violet), with the
+ *  count line under them (polish 30 Nov 2026). */
+const GroupCount: React.FC<{x: number; y: number; lone: number; o: number}> = ({x, y, lone, o}) => {
+	if (o <= 0.005) return null;
+	const nb = 4 - lone;
+	const line = lone === 0 ? '4 bonding groups, no lone pair' : `${nb} bonding groups + ${lone} lone pair${lone > 1 ? 's' : ''}`;
+	return (
+		<g opacity={o}>
+			{[0, 1, 2, 3].map(i => {
+				const lp = i >= nb;
+				return <ellipse key={i} cx={x - 225 + i * 150} cy={y} rx={62} ry={32} fill={lp ? LONE_SOFT : '#e9e4dc'} stroke={lp ? LONE : INK} strokeWidth={4} />;
+			})}
+			<Sx x={x} y={y + 100} text={line} size={40} color={lone ? LONE : INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={x} y={y + 152} text="4 electron groups" size={36} color={ANG} anchor="middle" weight={800} at={-1000} />
+		</g>
 	);
 };

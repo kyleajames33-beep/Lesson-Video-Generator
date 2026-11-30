@@ -50,6 +50,11 @@ export const SceneCancelAdd: React.FC = () => {
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Cancel or add?" at={0} />
+			{/* polish 30 Nov 2026: the prediction's names and question carry over the cut and leave as each answer arrives
+			    (the scene opened 56% bare) */}
+			<Sx x={CV7.cx} y={600} text="carbon dioxide: linear" size={40} color={INK} anchor="middle" weight={800} at={-1000} out={K8.opposite - 14} />
+			<Sx x={WV7.cx} y={600} text="water: bent" size={40} color={INK} anchor="middle" weight={800} at={-1000} out={K8.lean - 14} />
+			<g opacity={1 - prog(f, K8.opposite - 14, 12)}><Chip x={960} y={720} segs={[{t: 'CO_2 or H_2O: do the dipoles cancel?'}]} at={-1000} size={44} color={INK} anchor="middle" /></g>
 			<Mol3D m={MOL.CO2} v={CV7} dip={1} dipHide={tC > 0.01 ? 1 : 0} />
 			<Mol3D m={MOL.H2O} v={WV7} dip={1} dipHide={tW > 0.01 ? 1 : 0} />
 			{tC > 0.01 ? <TipToTail arrows={cA} at={[CV7.cx - 40, 590]} t={tC} res={prog(f, K8.cancel, 12)} stagger={-24} /> : null}
@@ -75,30 +80,31 @@ export const SceneCancelAdd: React.FC = () => {
 
 // ---------- 9. lone pairs break symmetry ----------
 const K9 = cues(sc('lone-pairs'), {boron: 'Boron trichloride', three: 'Three equal', spread: 'spread evenly', cancel: 'so they cancel', ammonia: "Ammonia's three", lean: 'all lean', dont: "they don't cancel", polar: 'Ammonia is polar', clue: 'the clue', lone: 'A lone pair', symmetry: 'the symmetry'});
-const BV9: View = {cx: 500, cy: 570, unit: 185, yaw: 0, pitch: 0.1}; // enlarged (grade fix 1 Dec 2026)
+const BV9: View = {cx: 430, cy: 620, unit: 225, yaw: 0, pitch: 0.1}; // enlarged (grade fix 1 Dec 2026; polish 30 Nov 2026)
 export const SceneLonePairs: React.FC = () => {
 	const f = useCurrentFrame();
-	const nV: View = {cx: 1400, cy: 530, unit: 250, yaw: sway(f, 0.35, 0.35), pitch: 0.28};
+	const nV: View = {cx: 1480, cy: 600, unit: 290, yaw: sway(f, 0.35, 0.35), pitch: 0.28};
 	const bA = arrowsOf(MOL.BCl3, BV9), nA = arrowsOf(MOL.NH3, nV);
 	const tB = smooth(prog(f, K9.spread, 30)), tN = smooth(prog(f, K9.lean, 30));
-	const nO: V2 = [nV.cx + 140, 930];
+	// polish 30 Nov 2026: both tip-to-tail sums sit in the middle column, beside their molecules
+	const bO: V2 = [760, 870], nO: V2 = [1250, 900];
 	const pulse = prog(f, K9.symmetry, 8) * (0.5 + 0.5 * Math.sin((f - K9.symmetry) * 0.3));
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Lone pairs break symmetry" at={0} />
 			<Mol3D m={MOL.BCl3} v={BV9} dip={prog(f, K9.three, 16)} dipHide={tB > 0.01 ? 1 : 0} />
 			<Mol3D m={MOL.NH3} v={nV} lone={1} lonePulse={pulse} dip={prog(f, K9.ammonia, 16)} dipHide={tN > 0.01 ? 1 : 0} />
-			{tB > 0.01 ? <TipToTail arrows={bA} at={[BV9.cx - 60, 910]} t={tB} res={prog(f, K9.cancel, 12)} /> : null}
+			{tB > 0.01 ? <TipToTail arrows={bA} at={bO} t={tB} res={prog(f, K9.cancel, 12)} /> : null}
 			{tN > 0.01 ? <TipToTail arrows={nA} at={nO} t={tN} res={prog(f, K9.dont, 20)} /> : null}
 			<Sx x={BV9.cx} y={206} text="BCl_3: trigonal planar" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
 			<Sx x={nV.cx} y={206} text="NH_3: trigonal pyramidal" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Write x={BV9.cx + 130} y={800} text="non-polar" at={K9.cancel} size={44} color={GREY_T} />
-			<Write x={120} y={850} text="even spread" at={K9.cancel + 10} size={40} color={GREY_T} />
-			<Write x={nO[0] + 110} y={880} text="polar" at={K9.polar} size={44} color={RES} />
+			<Write x={bO[0] + 170} y={bO[1] - 90} text="non-polar" at={K9.cancel} size={44} color={GREY_T} />
+			<Write x={120} y={890} text="even spread" at={K9.cancel + 10} size={40} color={GREY_T} />
+			<Write x={nO[0] - 40} y={nO[1] - 10} text="polar" at={K9.polar} size={44} color={RES} anchor="end" />
 			<PenRing cx={nV.cx} cy={nV.cy - 150} rx={84} ry={72} at={K9.symmetry} color={LONE} seed={5} />
 			<Sx x={BV9.cx} y={250} text="3 bonding groups, no lone pair" size={34} color={INK} anchor="middle" weight={700} at={-1000} />
 			<Sx x={nV.cx} y={250} text="3 bonding groups + 1 lone pair" size={34} color={LONE} anchor="middle" weight={700} at={-1000} />
-			<Chip x={960} y={880} segs={[{t: 'lone pair on the centre: usually polar'}]} at={K9.lone} size={40} color={LONE} anchor="middle" />
+			<Chip x={960} y={330} segs={[{t: 'lone pair on the centre: usually polar'}]} at={K9.lone} size={40} color={LONE} anchor="middle" />
 			{void K9.boron}{void K9.clue}
 		</svg>
 	);
@@ -109,7 +115,7 @@ const K10 = cues(sc('outer-atoms'), {needs: 'Symmetry also', tetra: 'Tetrachloro
 const K10D = 2;
 export const SceneOuterAtoms: React.FC = () => {
 	const f = useCurrentFrame();
-	const v: View = {cx: 560, cy: 550, unit: 260, yaw: 0.5 + f * 0.003, pitch: 0.28}; // enlarged (grade fix 1 Dec 2026)
+	const v: View = {cx: 600, cy: 590, unit: 262, yaw: 0.5 + f * 0.003, pitch: 0.28}; // enlarged (grade fix 1 Dec 2026; polish 30 Nov 2026)
 	const mt = smooth(prog(f, K10.swap, 40));
 	const m = MOL.CCl4;
 	const lCl = arrowLen('C', 'Cl') * K10D, lH = arrowLen('C', 'H') * K10D;
@@ -125,30 +131,30 @@ export const SceneOuterAtoms: React.FC = () => {
 	const t = kf(f, [[K10.pull, 0], [K10.pull + 34, 1], [K10.swap - 6, 1], [K10.swap + 20, 0], [K10.strong, 0], [K10.strong + 30, 1]]);
 	const res = f < K10.swap ? prog(f, K10.cancel, 12) : prog(f, K10.balanced, 16);
 	const pts = molPts(m, v);
-	const chain: V2 = [1250, 900];
+	const chain: V2 = [1330, 800]; // polish 30 Nov 2026: the EN block moved up, the chain into the middle
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Symmetry needs matching outer atoms" at={0} />
 			<Mol3D m={m} v={v} morph={{i: [1, 2, 3], to: 'H', t: mt}} />
 			{t < 0.99 ? arrows.map(([a, b], i) => <DArrow key={i} a={a} b={b} o={prog(f, K10.identical, 14) * (1 - t)} />) : null}
 			{t > 0.01 ? <TipToTail arrows={arrows} at={chain} t={t} res={res} /> : null}
-			<Sx x={v.cx} y={900} text={mt < 0.5 ? 'tetrachloromethane, CCl_4' : 'chloromethane, CH_3Cl'} size={38} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Sx x={1100} y={300} text={`C ${en1('C')}   Cl ${en1('Cl')}`} size={44} color={INK} weight={800} at={K10.identical} />
+			<Sx x={v.cx} y={922} text={mt < 0.5 ? 'tetrachloromethane, CCl_4' : 'chloromethane, CH_3Cl'} size={38} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1100} y={215} text={`C ${en1('C')}   Cl ${en1('Cl')}`} size={44} color={INK} weight={800} at={K10.identical} />
 			{/* electronegativity differences as bars (the bond-dipole lengths): C–Cl from the start, C–H on "but C H" */}
 			<Fade at={K10.identical}>
-				<rect x={1100} y={400} width={(EN.Cl - EN.C) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
-				<Sx x={1100 + (EN.Cl - EN.C) * 500 + 20} y={430} text={`C–Cl difference ${(EN.Cl - EN.C).toFixed(2)}`} size={36} color={DIP_T} weight={800} at={-1000} />
+				<rect x={1100} y={260} width={(EN.Cl - EN.C) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
+				<Sx x={1100 + (EN.Cl - EN.C) * 500 + 20} y={290} text={`C–Cl difference ${(EN.Cl - EN.C).toFixed(2)}`} size={36} color={DIP_T} weight={800} at={-1000} />
 			</Fade>
 			<Fade at={K10.ch}>
-				<rect x={1100} y={460} width={(EN.C - EN.H) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
-				<Sx x={1100 + (EN.C - EN.H) * 500 + 20} y={490} text={`C–H difference ${(EN.C - EN.H).toFixed(2)}`} size={36} color={DIP_T} weight={800} at={-1000} />
+				<rect x={1100} y={410} width={(EN.C - EN.H) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
+				<Sx x={1100 + (EN.C - EN.H) * 500 + 20} y={440} text={`C–H difference ${(EN.C - EN.H).toFixed(2)}`} size={36} color={DIP_T} weight={800} at={-1000} />
 			</Fade>
-			<Sx x={1100} y={362} text={`C ${en1('C')}   H ${en1('H')}`} size={44} color={INK} weight={800} at={K10.ch} />
-			<Write x={chain[0] + 170} y={860} text="non-polar" at={K10.nonpolar} size={44} color={GREY_T} out={K10.swap} />
-			<Write x={1330} y={930} text="different outer atoms: polar" at={K10.balanced + 10} size={44} color={RES} />
+			<Sx x={1100} y={385} text={`C ${en1('C')}   H ${en1('H')}`} size={44} color={INK} weight={800} at={K10.ch} />
+			<Write x={chain[0] + 205} y={chain[1] - 60} text="non-polar" at={K10.nonpolar} size={44} color={GREY_T} out={K10.swap} />
+			<Write x={1100} y={900} text="different outer atoms: polar" at={K10.balanced + 10} size={44} color={RES} />
 			<Fade at={K10.ch}>
 				<Write x={pts[1][0] + 70} y={pts[1][1] + 10} text="big" at={K10.ch} size={42} color={DIP_T} />
-				<Write x={v.cx} y={846} text="tiny: the C–H arrows" at={K10.ch + 10} size={42} color={INK} anchor="middle" />
+				<Write x={1470} y={600} text="tiny: the C–H arrows" at={K10.ch + 10} size={42} color={INK} />
 			</Fade>
 			<PenRing cx={pts[1][0]} cy={pts[1][1]} rx={70} ry={64} at={K10.strong} color={RED_C} seed={2} />
 			{void K10.needs}{void K10.tetra}{void K10.chloro}{void K10.still}{void K10.polar}
@@ -162,21 +168,27 @@ export const SceneMethod: React.FC = () => {
 	// grade fix 1 Dec 2026: the shape table at full size (its 0.72 scale gave 15 to 23 px text), the steps moved right,
 	// the two worked models larger
 	const sx = 900;
-	const cV: View = {cx: 250, cy: 680, unit: 105, yaw: 0, pitch: 0.1}, wV: View = {cx: 640, cy: 650, unit: 120, yaw: 0, pitch: 0.1};
+	// polish 30 Nov 2026: the steps start in the top row (it was bare), the worked models a little larger
+	const cV: View = {cx: 270, cy: 660, unit: 135, yaw: 0, pitch: 0.1}, wV: View = {cx: 690, cy: 630, unit: 150, yaw: 0, pitch: 0.1};
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="The method" at={0} />
 			<ShapeTable x={96} y={200} rows={[-1000, -1000, -1000, -1000, -1000]} />
 			<Mol3D m={MOL.CO2} v={cV} dip={1} />
 			<Mol3D m={MOL.H2O} v={wV} dip={1} />
-			<Sx x={cV.cx} y={768} text="cancel" size={34} color={GREY_T} anchor="middle" weight={800} at={-1000} />
-			<Sx x={wV.cx} y={768} text="add" size={34} color={RES} anchor="middle" weight={800} at={-1000} />
-			<Rich1 x={sx} y={290} at={K11.one} segs={[{t: '1  polar bonds?'}, {t: '   no: non-polar', c: GREY_T, at: K11.none}]} />
-			<Rich1 x={sx} y={380} at={K11.two} segs={[{t: '2  shape from the electron groups'}]} />
-			<Rich1 x={sx} y={470} at={K11.three} segs={[{t: '3  symmetrical? '}, {t: 'no lone pair on the centre,', c: INK, at: K11.lone}]} />
-			<Rich1 x={sx} y={530} at={K11.identical} segs={[{t: '    identical outer atoms: dipoles cancel'}]} />
-			<Rich1 x={sx} y={610} at={K11.not} segs={[{t: '    no: ', c: RES}, {t: 'polar', c: RES, at: K11.polar}]} />
-			<TickMark x={sx + 860} y={516} at={K11.ifis} color={GREY_T} />
+			<Sx x={cV.cx} y={775} text="cancel" size={34} color={GREY_T} anchor="middle" weight={800} at={-1000} />
+			<Sx x={wV.cx} y={775} text="add" size={34} color={RES} anchor="middle" weight={800} at={-1000} />
+			<Rich1 x={sx} y={210} at={K11.one} segs={[{t: '1  polar bonds?'}, {t: '   no: non-polar', c: GREY_T, at: K11.none}]} />
+			<Rich1 x={sx} y={300} at={K11.two} segs={[{t: '2  shape from the electron groups'}]} />
+			<Rich1 x={sx} y={390} at={K11.three} segs={[{t: '3  symmetrical? '}, {t: 'no lone pair on the centre,', c: INK, at: K11.lone}]} />
+			<Rich1 x={sx} y={450} at={K11.identical} segs={[{t: '    identical outer atoms: dipoles cancel'}]} />
+			<Rich1 x={sx} y={530} at={K11.not} segs={[{t: '    no: ', c: RES}, {t: 'polar', c: RES, at: K11.polar}]} />
+			<TickMark x={sx + 860} y={436} at={K11.ifis} color={GREY_T} />
+			{/* polish 30 Nov 2026: the hook's two samples return beside step 3, so the method ends on the behaviour it explains */}
+			<Plate p={DRYICE} x={960} y={568} h={215} />
+			<Sx x={1340} y={700} text="CO_2: non-polar" size={36} color={GREY_T} weight={800} at={-1000} />
+			<PB p={BEAKER} cx={1750} top={565} h={175} />
+			<Sx x={1750} y={790} text="H_2O: polar" size={36} color={RES} anchor="middle" weight={800} at={-1000} />
 			<MemCard x={96} y={800} w={1300} at={K11.short} text="Polar bonds + perfect symmetry = non-polar molecule." />
 			{void K11.so}{void K11.molecule}{void HEAD}
 		</svg>

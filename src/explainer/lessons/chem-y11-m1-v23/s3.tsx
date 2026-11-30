@@ -7,11 +7,11 @@ import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
 import {cues} from '../../cues';
 import {Givens, QTag} from '../chem-y11-m1-v01/s3';
-import {HEAD, MOL, NEXT23, PHOS, SILICON, SULFUR, WIRE, arrowLen, dur, hold, ph, pw, sc} from './common';
+import {HEAD, MOL, NEXT23, PHOS, SILICON, SULFUR, WIRE, arrowLen, dur, hold, outerPos, ph, pw, sc} from './common';
 import type {Mol, PDef} from './common';
 import {
 	AMB_T, ANG, Card, Chip, DIP_T, Fade, FramedLines, GREEN_C, GREY_T, Heading, INK, LONE, MemCard, Mol3D, NAVY_C, PAPER, PauseHoldR, Plate, RED_C, RES, Rich, Sx, TipToTail,
-	Write, dipPts, prog, richW, smooth,
+	Write, dipPts, p2, prog, richW, smooth,
 } from './parts';
 import type {Seg, V2, View} from './parts';
 
@@ -45,7 +45,7 @@ export const SceneFeedback1: React.FC = () => {
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="Your turn" at={-1000} />
 			<Givens segs={[{t: 'S: 2 bonding pairs, 2 lone pairs     |     H 2.2, S 2.6'}]} />
-			<Plate p={SULFUR} x={1620} y={282} h={ph(SULFUR, 190)} />
+			<Plate p={SULFUR} x={1600} y={272} h={ph(SULFUR, 240)} /> {/* enlarged from 190 wide (polish 30 Nov 2026) */}
 			<Mol3D m={MOL.H2S} v={v} lone={1} dip={prog(f, K13.slightly, 14)} dipLen={i => arrowLen('S', MOL.H2S.outer[i]) * 3} dipHide={t > 0.01 ? 1 : 0} />
 			{t > 0.01 ? <TipToTail arrows={A} at={[v.cx, 860]} t={t} res={prog(f, K13.dont, 16)} /> : null}
 			<FramedLines x={96} y={370} lines={[[{t: '(a) bent  (4 groups, 2 lone pairs)', c: GREEN_C}]]} at={K13.shape} size={44} />
@@ -109,24 +109,29 @@ export const SceneHandoff: React.FC = () => {
 	const v: View = {...HF23.water, yaw: sway(f, 0, 0.45), pitch: 0.15};
 	const bondG = prog(f, K16.held, 10) * (1 - prog(f, K16.lone + 10, 12));
 	const loneP = prog(f, K16.lone, 8) * (1 - prog(f, K16.so, 12));
-	const slide = smooth(prog(f, K16.conduct - 10, 24));
+	// polish 30 Nov 2026: the wire slides in on "aren't held" (was "still conduct"), as the molecules leave, so the
+	// right side is not bare for 8 s; it is in place well before the final frame, which is unchanged
+	const slide = smooth(prog(f, K16.arent, 24));
 	const cw = richW([{t: NEXT23}], HF23.chip.size, false, 700) + 64;
 	const [sx, sy] = HF23.spark;
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
 			<Mol3D m={MOL.H2O} v={v} lone={1} lonePulse={loneP} bondGlow={bondG} />
-			{/* "these molecules": CO2 and NH3 from the lesson beside water, their bonds and lone pairs lit with water's, until
+			{/* polish 30 Nov 2026: water's outer electrons as pairs (two per bond on "held in a bond", two per lone pair on
+			    "lone pair"), gone by "So substances" so the final frame is unchanged */}
+			<PairDots v={v} bond={prog(f, K16.held, 10) * (1 - prog(f, K16.so, 12))} lone={prog(f, K16.lone, 10) * (1 - prog(f, K16.so, 12))} />
+			{/* "these molecules" (enlarged and spread, polish 30 Nov 2026): CO2 and NH3 from the lesson beside water, their bonds and lone pairs lit with water's, until
 			    the metal arrives (grade fix 1 Dec 2026: the frame was 77% bare before the wire) */}
-			<g opacity={1 - prog(f, K16.metals, 14)}>
-				<Mol3D m={MOL.CO2} v={{cx: 1160, cy: 420, unit: 185, yaw: sway(f, 0.2, 0.35), pitch: 0.12}} bondGlow={bondG} />
-				<Sx x={1160} y={570} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-				<Mol3D m={MOL.NH3} v={{cx: 1620, cy: 470, unit: 200, yaw: sway(f, 0.4, 0.35), pitch: 0.25}} lone={1} lonePulse={loneP} bondGlow={bondG} />
-				<Sx x={1620} y={700} text="ammonia" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+			<g opacity={1 - prog(f, K16.arent - 14, 14)}>
+				<Mol3D m={MOL.CO2} v={{cx: 1110, cy: 610, unit: 250, yaw: sway(f, 0.2, 0.35), pitch: 0.12}} bondGlow={bondG} />
+				<Sx x={1110} y={775} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+				<Mol3D m={MOL.NH3} v={{cx: 1660, cy: 400, unit: 235, yaw: sway(f, 0.4, 0.35), pitch: 0.25}} lone={1} lonePulse={loneP} bondGlow={bondG} />
+				<Sx x={1660} y={640} text="ammonia" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 			</g>
 			<Write x={480} y={830} text="every outer electron held in a bond or lone pair" at={K16.held + 10} size={38} color={INK} anchor="middle" />
 			<Write x={480} y={890} text="pure water: a poor conductor" at={K16.pure} size={38} color={GREY_T} anchor="middle" out={K16.metals + 20} />
-			<Write x={1450} y={760} text="metal: outer electrons not held by one atom" at={K16.arent} size={36} color={AMB_T} anchor="middle" out={K16.next} />
+			<Write x={1450} y={760} text="metal: outer electrons not held by one atom" at={K16.arent} size={36} color={AMB_T} anchor="middle" out={K16.electricity} />
 			<g transform={`translate(${(1 - slide) * 400},0)`} opacity={slide}>
 				<Plate p={WIRE} x={HF23.wire.x} y={HF23.wire.y} h={ph(WIRE, HF23.wire.w)} />
 				<polygon points={Array.from({length: 12}, (_, i) => { const a = (i * Math.PI) / 6, r = i % 2 ? 22 : 46; return `${sx + Math.cos(a) * r},${sy + Math.sin(a) * r}`; }).join(' ')} fill="#ffd968" stroke={AMB_T} strokeWidth={4} />
@@ -136,8 +141,27 @@ export const SceneHandoff: React.FC = () => {
 				<rect x={HF23.chip.x} y={HF23.chip.y} width={cw} height={84} rx={22} fill={PAPER} stroke={NAVY_C} strokeWidth={4} />
 				<Sx x={HF23.chip.x + 32} y={HF23.chip.y + 56} text={NEXT23} size={HF23.chip.size} color={NAVY_C} weight={700} at={-1000} />
 			</Fade>
-			{void K16.notice}{void K16.copper}
+			{void K16.notice}{void K16.copper}{void K16.metals}{void K16.conduct}
 		</svg>
+	);
+};
+
+/** Water's valence electron pairs on the model: two dots beside each O–H bond and two in each lone-pair lobe. */
+const PairDots: React.FC<{v: View; bond: number; lone: number}> = ({v, bond, lone}) => {
+	const c = p2(v, [0, 0, 0]);
+	/** Two dots: beside a bond (along it, offset to one side) or across a lone-pair lobe. */
+	const pair = (q: V2, key: string, o: number, across = false) => {
+		const dx = q[0] - c[0], dy = q[1] - c[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+		return [-1, 1].map(k => {
+			const x = across ? q[0] - uy * 12 * k : q[0] + ux * 13 * k - uy * 22, y = across ? q[1] + ux * 12 * k : q[1] + uy * 13 * k + ux * 22;
+			return <circle key={key + k} cx={x} cy={y} r={9} fill="#2f6fd0" stroke="#1f4f9e" strokeWidth={3} opacity={o} />;
+		});
+	};
+	return (
+		<g>
+			{bond > 0.005 ? MOL.H2O.outer.map((_, i) => { const h = p2(v, outerPos(MOL.H2O, i)); return pair([(c[0] + h[0]) / 2, (c[1] + h[1]) / 2], 'b' + i, bond); }) : null}
+			{lone > 0.005 ? MOL.H2O.lone.map((d, i) => pair(p2(v, [d[0] * 0.62, d[1] * 0.62, d[2] * 0.62]), 'l' + i, lone, true)) : null}
+		</g>
 	);
 };
 

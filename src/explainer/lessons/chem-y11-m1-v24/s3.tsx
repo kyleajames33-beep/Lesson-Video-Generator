@@ -66,11 +66,28 @@ export const SceneAttempt2: React.FC = () => (
 		<QTag />
 		<Card h={700} />
 		<Q lines={[`Sterling silver is an alloy of about ${STERLING.Ag}% silver and`, `${STERLING.Cu}% copper. Explain why sterling silver is harder than`, 'pure silver, with reference to its structure.   (3 marks)']} />
-		<Plate p={SPOON} x={1250} y={420} h={ph(SPOON, 460)} />
-		<Sx x={1480} y={580} text="sterling silver" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-		<PauseHoldR h={hold('attempt-2')} at={K14.pause} x={140} y={820} cx={1480} cy={740} />
+		{/* polish 30 Nov 2026 (the card was 73% bare with a long thin spoon): the spoon larger at the top right and the
+		    given composition drawn as a bar (by mass); nothing answer-bearing (no lattice) */}
+		<Plate p={SPOON} x={1240} y={470} h={ph(SPOON, 570)} />
+		<Sx x={1525} y={450} text="sterling silver" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+		<CompBar x={140} y={520} w={1040} />
+		<PauseHoldR h={hold('attempt-2')} at={K14.pause} x={140} y={830} cx={1525} cy={740} />
 	</svg>
 );
+/** The given composition of sterling silver as one bar, by mass (92.5% Ag, 7.5% Cu, from the data table). */
+const CompBar: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
+	const wa = (w * STERLING.Ag) / 100, h = 100;
+	return (
+		<g>
+			<rect x={x} y={y} width={wa} height={h} fill={SILVER.fill} stroke={SILVER.stroke} strokeWidth={4} />
+			<rect x={x + wa} y={y} width={w - wa} height={h} fill="#f0c9a8" stroke="#9c5a2a" strokeWidth={4} />
+			<Sx x={x + 28} y={y + 64} text={`silver ${STERLING.Ag}%`} size={38} color={SILVER.text} weight={800} at={-1000} />
+			<line x1={x + wa + (w - wa) / 2} y1={y + h} x2={x + wa + (w - wa) / 2} y2={y + h + 30} stroke="#9c5a2a" strokeWidth={4} />
+			<Sx x={x + w} y={y + h + 70} text={`copper ${STERLING.Cu}%`} size={38} color={CU_T} anchor="end" weight={800} at={-1000} />
+			<Sx x={x} y={y + h + 70} text="sterling silver, by mass" size={34} color={INK} weight={700} at={-1000} />
+		</g>
+	);
+};
 
 // ---------- 15. feedback 2 ----------
 const K15 = cues(sc('feedback-2'), {size: 'different size', lattice: 'regular lattice', applied: 'is applied', force: 'more force is', shape: 'change the shape', saying: "Saying it's", trap: 'the trap', disrupted: 'disrupted layers'});
@@ -100,8 +117,9 @@ export const SceneFeedback2: React.FC = () => {
 const K16 = cues(sc('handoff'), {so: 'So in metals', but: "But metals aren't", graphite: 'The graphite', carbon: 'only of carbon', diamond: 'Diamond is', all: 'conduct at all', sand: 'And sand', silica: 'silicon dioxide, is', next: 'Next time', props: 'different properties'});
 /** Final-frame geometry, exported for chem-y11-m1-v25's opening. */
 export const HF24 = {pencil: {x: 96, y: 520, w: 560}, diamond: {cx: 980, top: 380, h: 300}, quartz: {cx: 1600, top: 320, h: 430}, chip: {x: 96, y: 190, size: 40}};
-const HL16: LensG = {cx: 1300, cy: 500, r: 230};
-const HS16: SeaG = {x0: 1300 - 2 * 92, y0: 500 - 2 * 92, sp: 92, cols: 5, rows: 5};
+// polish 30 Nov 2026: the recap lens enlarged (r 230 to 300) so the frame is not 58% bare before diamond arrives
+const HL16: LensG = {cx: 1420, cy: 490, r: 300};
+const HS16: SeaG = {x0: 1420 - 2.5 * 110, y0: 490 - 2.5 * 110, sp: 110, cols: 6, rows: 6};
 export const SceneHandoff: React.FC = () => {
 	const f = useCurrentFrame();
 	const P = HF24.pencil;
@@ -117,7 +135,7 @@ export const SceneHandoff: React.FC = () => {
 			    arrives (grade fix 1 Dec 2026: the frame was 83% bare); the final frame is unchanged */}
 			<g opacity={1 - prog(f, K16.diamond - 16, 16)}>
 				<Lens g={HL16} id="v24h16">
-					<Sea g={HS16} wash={0.85} s={0.8} drift={f} speed={SPEED} />
+					<Sea g={HS16} wash={0.85} s={0.95} drift={f} speed={SPEED} />
 				</Lens>
 				<Sx x={HL16.cx} y={HL16.cy + HL16.r + 50} text="metal: delocalised electrons" size={40} color={EL_T} anchor="middle" weight={800} at={-1000} />
 				<Sx x={HL16.cx} y={HL16.cy + HL16.r + 96} text="bends and conducts" size={40} color={CU_T} anchor="middle" weight={800} at={-1000} />

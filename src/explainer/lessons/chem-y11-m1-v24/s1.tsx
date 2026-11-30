@@ -99,9 +99,10 @@ export const SceneElectronSea: React.FC = () => {
 			<Lens g={L2} id="v24l2" src={[296, 610]}>
 				<Sea g={S2} free={free} cation={prog(f, K2.lattice, 14)} wash={prog(f, K2.moving, 20) * 0.9} />
 			</Lens>
-			<Write x={96} y={330} text="copper atoms" at={0} size={44} color={CU_T} out={K2.lattice} />
-			<Write x={96} y={386} text="each gives up" at={K2.outer} size={40} color={INK} out={K2.lattice} />
-			<Write x={96} y={436} text="its outer electrons" at={K2.outer + 14} size={40} color={EL_T} out={K2.lattice} />
+			<Write x={96} y={330} text="copper atoms" at={0} size={44} color={CU_T} />
+			<Write x={96} y={386} text="each gives up" at={K2.outer} size={40} color={INK} />
+			{/* polish 30 Nov 2026: the first step stays on screen (the left side went bare after "lattice") */}
+			<Write x={96} y={436} text="its outer electrons" at={K2.outer + 14} size={40} color={EL_T} />
 			<Write x={1460} y={330} text="delocalised: not tied" at={K2.deloc} size={38} color={EL_T} />
 			<Write x={1460} y={374} text="to any one atom" at={K2.tied} size={38} color={EL_T} />
 			<Write x={1460} y={470} text="cations in a" at={K2.lattice} size={38} color={CU_T} />

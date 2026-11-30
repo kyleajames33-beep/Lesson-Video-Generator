@@ -73,3 +73,12 @@ Changes:
 Stills checked: hook, conduction with the inset, charge carriers, alloys before and after "nickel", feedback 2, handoff early and late.
 
 Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 3 warnings)`, 30 Nov 2026 12:29 UTC. Warnings: electron-sea 52% and handoff 58% sparse (lens on screen), and attempt 2 at 73% (question scene, warn only: the sterling-silver spoon plate is long and thin; root may want a larger spoon or a lattice picture on the card).
+
+## Polish pass, 30 Nov 2026 (3 warnings)
+
+Chemistry, cues, exported names and the handoff's final frame unchanged.
+- Attempt 2: the spoon larger (570 px wide) under the question at the right with its caption above; the given composition drawn as one bar by mass ("silver 92.5%", "copper 7.5%", "sterling silver, by mass", read from `STERLING`); countdown inside the card. Nothing answer-bearing (no lattice). Was 73% bare; now about 44%.
+- Handoff: the transient recap lens enlarged (r 230 to 300, 6 x 6 sea) so the frame before the diamond is not 58% bare; it still leaves as the diamond arrives.
+- Electron sea: the first step ("copper atoms / each gives up / its outer electrons") stays on screen instead of fading on "lattice".
+
+Final grade (3 runs): `Result: PASS WITH WARNINGS (0 failures, 1 warning)`, 30 Nov 2026. Remaining: electron-sea frame 1304 at 52% (sampled 2 s before "cations in a regular lattice" writes at the right; the lens is on screen). Out of grade runs, so not changed further.

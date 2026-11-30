@@ -76,3 +76,22 @@ Changes (all keep the design's pictures; no padding boxes):
 Checked on stills at every failing frame and at the later states of scenes 9 and 10 (no overlaps after the re-layout).
 
 Final grade (1 run): `Result: PASS WITH WARNINGS (0 failures, 11 warnings)`, 30 Nov 2026 12:22 UTC. Warnings: ten sparse frames at 52 to 58% (each now carries its large model or plate) and "Few pictures" (3 of 13 teaching frames count as plate or diagram; the coded ball-and-stick models fall under the checker's 40-shape diagram count). Root to judge the sheet: the models are the lesson's main pictures.
+
+## Polish pass to grade A, 30 Nov 2026 (11 warnings)
+
+Chemistry, cue phrases, exported names and the handoff's final frame are unchanged (checked on a still of the last handoff frame). Every addition is lesson content already on screen elsewhere or a given of the scene; no filler boxes.
+- Hook: "each has two polar bonds to oxygen" (the narration's first fact, 46 px) now stays at the top centre as the puzzle's premise instead of fading.
+- Bond dipoles: longer C=O bond (C at x 300); the dry-ice plate 280 px tall at the top right above the CO2 model (it now counts as a picture); "electrons pulled toward O" under the model.
+- Adding the pulls: the tip-to-tail chain stays on screen and follows the slider angle (the same two arrows as the adder, so the red resultant equals the "overall pull" readout); "tip to tail" label; readouts stacked in the right column.
+- VSEPR: readouts in the top row; under them a small record of each step reached (2: 180°, 3: 120°, 4: 109.5° balloon sets); main balloons enlarged (unit 210 to 250); text and Lewis panel re-spaced.
+- Four groups: an electron-group count under the shape table for the current molecule (four pills, bonding grey and lone pairs violet, "4 bonding groups, no lone pair" / "3 bonding groups + 1 lone pair" / "2 bonding groups + 2 lone pairs", "4 electron groups"), cross-fading with the models.
+- Cancel or add: the prediction's names ("carbon dioxide: linear", "water: bent") and question chip carry over the cut and leave as each answer starts.
+- Lone pairs: models enlarged and lowered (BCl3 unit 225, NH3 unit 290); both tip-to-tail sums in the lower middle; the "usually polar" chip moved to the upper middle.
+- Outer atoms: EN lines and bars moved up (C–Cl at the top, C–H below it), the chain at (1330, 800), "different outer atoms: polar" at the bottom right, "tiny: the C–H arrows" beside the chain (it was crossed by the turning model); model at cx 600, unit 262, name at y 922.
+- Method: steps start in the top row; worked models larger; the hook's dry-ice (CO2: non-polar) and beaker (H2O: polar) plates beside step 3.
+- Feedback 1: sulfur plate 240 px wide (was 190).
+- Handoff: the transient CO2 and NH3 enlarged and spread; water's valence electrons shown as pairs (two dots per bond on "held in a bond", two per lone-pair lobe on "lone pair"), gone by "So substances"; the molecules leave and the wire slides in on "aren't held" (was "still conduct"; design said "On conduct") so the right side is not bare for 8 s; the "metal: outer electrons not held by one atom" tag stays until "conduct electricity". Final frame identical.
+
+Checked with stills (scripts/explainer-stills.mjs under the lock) at 30 frames across the changed scenes for overlaps; one overlap found and fixed (outer-atoms label under the turning model).
+
+Final grade (2 runs): `Result: PASS (0 failures, 0 warnings)`, 30 Nov 2026. All 13 teaching frames 50% bare or less (most 40 to 48%); pictures in 7 or more teaching frames.
