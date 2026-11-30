@@ -121,7 +121,7 @@ export const S03: React.FC = () => {
 			</FrameSvg>
 			<Lbl x={HG3.x + 20} y={HG3.y + 30} at={pl + 10} color={GREY.ink} size={26}>illustrative modern data</Lbl>
 			<Lbl x={96} y={470} at={ps} color={INK} size={30}>rhythm → true brightness (luminosity)</Lbl>
-			<Chip x={96} y={510} at={di} size={28} w={600} color={INK}>dimmer than expected → farther (inverse square law, Year 11)</Chip>
+			<Chip x={96} y={510} at={di} size={28} w={500} color={INK}>dimmer than expected → farther (inverse square law, Year 11)</Chip>
 			<HandTag x={0} y={0} at={tf} color={NAVY.stroke} marks={[{kind: 'circle', cx: px(HG3, 200), cy: py(HG3, 14000), rx: 26, ry: 24}, {kind: 'circle', cx: px(HG3, 400), cy: py(HG3, 28000), rx: 26, ry: 24}]} />
 			<HandTag x={px(HG3, 200) + 30} y={py(HG3, 14000) + 50} text="× 2, × 2" at={tf + 12} size={34} color={NAVY.ink} />
 			<Strip x={96} y={640} at={vh} size={40}>v = H₀d</Strip>

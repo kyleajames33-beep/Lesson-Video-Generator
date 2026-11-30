@@ -90,7 +90,7 @@ export const S08: React.FC = () => {
 					<line x1={gx(DB, DATA_HALF)} y1={dy(DB, 10)} x2={gx(DB, 2 * DATA_HALF)} y2={dy(DB, 10)} /><line x1={gx(DB, 2 * DATA_HALF)} y1={dy(DB, 10)} x2={gx(DB, 2 * DATA_HALF)} y2={dy(DB, 0)} />
 				</g> : null}
 			</FrameSvg>
-			<Lbl x={disp[0]} y={disp[3] + 40} at={-30} color={GREY.ink} size={26}>counts per second, no source</Lbl>
+			<Lbl x={disp[0]} y={disp[3] + 130} at={-30} color={GREY.ink} size={26}>counts per second, no source</Lbl>
 			<HandTag x={96} y={500} text="background: no source" at={10} size={36} color={GREY.ink} marks={[{kind: 'circle', cx: (disp[0] + disp[2]) / 2, cy: (disp[1] + disp[3]) / 2, rx: 140, ry: 44}]} />
 			<div style={{position: 'absolute', left: 96, top: 560, display: 'grid', gridTemplateColumns: '210px repeat(5, 92px)', rowGap: 8, fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, color: INK, opacity: prog(f, sr, 14)}}>
 				<div>t (s)</div>{DATA_T.map(t => <div key={t}>{t}</div>)}

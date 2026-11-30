@@ -154,7 +154,9 @@ export const S04: React.FC = () => {
 				<Elec x={ex} y={ey} r={12} />
 				{sp(PS.y)}
 				<rect x={860} y={PS.y} width={70} height={PS.h} rx={8} fill={sw} stroke={INK} strokeWidth={2.5} />
-				<LineStrip x={OS.x} y={OS.y} w={OS.w} h={OS.h} lines={LINES5} strengths={STR5} labels={['656', '486', '434', '410', '']} opacity={prog(f, fb, 14)} />
+				<LineStrip x={OS.x} y={OS.y} w={OS.w} h={OS.h} lines={LINES5} strengths={STR5} labels={['656', '486', '434', '', '']} opacity={prog(f, fb, 14)} />
+				{/* 410 one row lower so it never merges with 434 (root, 30 Nov) */}
+				<text x={OS.x + ((410 - 380) / 370) * OS.w} y={OS.y + OS.h + 26 + 6 + 34} textAnchor="middle" opacity={prog(f, fb, 14)} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 26, fill: INK}}>410</text>
 				<Supply at={{x: 96, y: 690, w: 300}} opacity={prog(f, gh, 14)} />
 				<GlowTube x={450} y={600} h={300} glow={prog(f, gh, 16)} opacity={prog(f, gh, 14)} />
 				<LPlate spec={SPECTRO} p={{x: 470 + tubeW(300), y: 700, w: 400}} opacity={prog(f, gh + 6, 14)} />

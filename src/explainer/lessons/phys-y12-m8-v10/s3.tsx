@@ -139,7 +139,7 @@ export const HandoffBoard10: React.FC<{f: number; final?: boolean; heading?: boo
 			<Lbl x={LADH.x - 16} y={yOf(LADH, 5) - 8} at={at(HD.bl)} color={NAVY.ink} size={26} anchor="end">4, 5, 6</Lbl>
 			<Lbl x={LADH.x + LADH.w + 14} y={LADH.top} at={at(HD.bl)} color={NAVY.ink} size={26}>n = ∞, E = 0</Lbl>
 			<Lbl x={LADH.x + LADH.w + 14} y={yOf(LADH, 1)} at={at(HD.bl)} color={NAVY.ink} size={26}>n = 1</Lbl>
-			{DROPS.map((n, k) => <Lbl key={n} x={STH.x + ((lineNm(n) - 380) / 370) * STH.w} y={STH.y + STH.h + 34} at={at(k ? HD.fs + 10 * (k - 1) : HD.d3)} color={INK} size={28} anchor="middle">{String(Math.round(lineNm(n)))}</Lbl>)}
+			{DROPS.map((n, k) => <Lbl key={n} x={STH.x + ((lineNm(n) - 380) / 370) * STH.w} y={STH.y + STH.h + 34 + (Math.round(lineNm(n)) === 410 ? 36 : 0)} at={at(k ? HD.fs + 10 * (k - 1) : HD.d3)} color={INK} size={28} anchor="middle">{String(Math.round(lineNm(n)))}</Lbl>)}{/* 410 dropped a row so it never reads as 410434 (root, 30 Nov) */}
 			<Lbl x={STH.x + STH.w} y={STH.y + STH.h + 80} at={at(HD.d3)} color={GREY.ink} size={26} anchor="end">nm (measured)</Lbl>
 			{q ? DROPS.map((n, k) => <Lbl key={n} x={dropX(k)} y={(yOf(LADH, 2) + yOf(LADH, n)) / 2 + 150} at={at(HD.pw)} color={wlColor(lineNm(n))} size={34} anchor="middle">?</Lbl>) : null}
 			<Lbl x={STH.x} y={STH.y - 30} at={at(HD.bl)} color={INK} size={28}>{"hydrogen's four bright visible lines"}</Lbl>

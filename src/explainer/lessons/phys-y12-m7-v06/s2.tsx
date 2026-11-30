@@ -120,7 +120,9 @@ export const S08: React.FC = () => {
 	const f = useCurrentFrame();
 	const calc = cue(id, "That's six hundred and thirty-two point eight"), six = cue(id, 'six point one millimetres'), ang = cue(id, 'nought point one five degrees'), back = cue(id, 'run it backwards'), meas = cue(id, 'Measure a spacing'), nine = cap(id, cue(id, 'three hundred and ninety-six nanometres'));
 	const mm = 20;
-	const u1 = (WE_DX * 1e3) / mm;
+	// Part (b) (root, 30 Nov): once a spacing is measured, the bands, bracket and label show 3.8 mm, and λ becomes the unknown.
+	const DXM = 3.8e-3, dxNow = f >= meas ? DXM : WE_DX;
+	const u1 = (dxNow * 1e3) / mm;
 	const X = (u: number) => SV8.x + ((u + 1) / 2) * SV8.w;
 	return (
 		<>
@@ -129,17 +131,17 @@ export const S08: React.FC = () => {
 			<Strip x={96} y={180} at={back + 10} size={34}>Find λ from a measured spacing.</Strip>
 			<Strip x={96} y={262} at={6} size={44}>Δx = λL / d</Strip>
 			<div style={{position: 'absolute', left: 96, top: 350, width: 720, background: NAVY.soft, border: `3px solid ${NAVY.stroke}`, borderRadius: 14, padding: '6px 22px 10px', opacity: prog(f, 10, 12)}}>
-				{['λ = 632.8 nm = 632.8 × 10⁻⁹ m', 'd = 0.25 mm = 0.25 × 10⁻³ m', 'L = 2.4 m'].map(t => <div key={t} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, color: NAVY.ink}}>{t}</div>)}
+				{[f >= back ? 'λ = ? (to find)' : 'λ = 632.8 nm = 632.8 × 10⁻⁹ m', 'd = 0.25 mm = 0.25 × 10⁻³ m', 'L = 2.4 m'].map(t => <div key={t} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, color: NAVY.ink}}>{t}</div>)}
 				<div style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, color: ROSE.ink, opacity: prog(f, meas, 12)}}>{f >= meas ? 'Δx = 3.8 mm = 3.8 × 10⁻³ m (measured)' : ''}</div>
 			</div>
 			<FrameSvg>
-				<ScreenView x={SV8.x} y={SV8.y} w={SV8.w} h={SV8.h} bright={u => Math.cos((Math.PI * u * mm * 1e-3) / WE_DX) ** 2} color={col(633)} n={240} opacity={prog(f, 12, 12)} />
+				<ScreenView x={SV8.x} y={SV8.y} w={SV8.w} h={SV8.h} bright={u => Math.cos((Math.PI * u * mm * 1e-3) / dxNow) ** 2} color={col(633)} n={240} opacity={prog(f, 12, 12)} />
 				{f >= six ? <path d={`M${X(0)},${SV8.y + SV8.h + 10} v14 M${X(0)},${SV8.y + SV8.h + 17} H${X(u1)} M${X(u1)},${SV8.y + SV8.h + 10} v14`} stroke={INK} strokeWidth={5} fill="none" opacity={prog(f, six, 12)} /> : null}
 				{f >= nine ? <rect x={1500} y={800} width={120} height={70} rx={10} fill={VIOLET_396} stroke={INK} strokeWidth={3} opacity={prog(f, nine, 12)} /> : null}
 			</FrameSvg>
 			<Lbl x={SV8.x} y={SV8.y - 20} at={12} color={INK} size={26}>the red bands (schematic)</Lbl>
-			<Lbl x={X(u1 / 2)} y={SV8.y + SV8.h + 60} at={six + 10} color={INK} size={30} anchor="middle">{`Δx = ${fx(WE_DX * 1e3, 1)} mm`}</Lbl>
-			<div style={{position: 'absolute', left: 96, top: 540, display: 'flex', flexDirection: 'column', gap: 12, width: 1000}}>
+			<Lbl x={X(u1 / 2)} y={SV8.y + SV8.h + 60} at={six + 10} color={INK} size={30} anchor="middle">{`Δx = ${fx(dxNow * 1e3, 1)} mm`}</Lbl>
+			<div style={{position: 'absolute', left: 96, top: 592, display: 'flex', flexDirection: 'column', gap: 12, width: 1000}}>
 				<Row at={calc} ageAt={back} size={44} oldSize={32}><span style={{whiteSpace: 'nowrap'}}>{`Δx = (632.8 × 10⁻⁹ × ${fx(WE.L, 1)}) / (0.25 × 10⁻³)`}</span></Row>
 				<Row at={six - 6} ageAt={back} size={60} oldSize={38}><AnswerBox at={six}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`= ${sci(WE_DX, 1)} m = ${fx(WE_DX * 1e3, 1)} mm`}</span></AnswerBox></Row>
 				<Row at={meas + 10} size={44}><span style={{whiteSpace: 'nowrap'}}>{`λ = Δx d / L = (3.8 × 10⁻³ × 0.25 × 10⁻³) / ${fx(WE.L, 1)}`}</span></Row>

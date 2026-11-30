@@ -204,9 +204,9 @@ export const S09: React.FC = () => {
 			<Row at={hits + 16} size={40} style={{position: 'absolute', left: g.x1 + 20, top: g.yTop - 150}}><AnswerBox at={hits + 26}><span style={{color: NAVY.ink}}>x = {fx(FACT.slowHit.x * 100, 1)} cm</span></AnswerBox></Row>
 			<Readouts x={1400} y={186} w={424} size={34} at={-30} rows={[
 				{label: f >= third ? 't (if it stayed)' : 't inside', value: f >= third ? `${fx(FACT.slowT * 1e9, 1)} ns` : `${fx(MAIN.t * 1e9, 2)} ns`},
-				{label: 'y', value: f >= three ? `would be ${fx(FACT.slow * 1000, 1)} mm` : `${fx(MAIN.y * 1000, 2)} mm`, color: NAVY.ink},
+				{label: 'y', value: f >= three ? `would be ${fx(FACT.slow * 1000, 1)} mm` : f >= third ? '?' : `${fx(MAIN.y * 1000, 2)} mm`, color: NAVY.ink},
 				{label: 'room d/2', value: '10 mm', color: NAVY.ink, ring: only + 10},
-				{label: 'result', value: f >= hits ? 'hits' : 'exits', color: INK, ring: hits + 20},
+				{label: 'result', value: f >= hits ? 'hits' : f >= third ? '?' : 'exits', color: INK, ring: hits + 20},
 			]} />
 			<CrossedChip x={1440} y={560} at={three + 30} crossAt={only + 20} size={28} caption="no room for it">y = {fx(FACT.slow * 1000, 1)} mm</CrossedChip>
 			<HandTag x={1150} y={g.yBot + 80} text="3 × slower → 9 × deflection" at={three + 10} size={30} color={TEAL.ink} anchor="middle" />

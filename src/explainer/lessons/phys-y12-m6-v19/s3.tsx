@@ -25,7 +25,7 @@ export const S13: React.FC = () => <Accent color={ACCENT}><QuestionScene heading
 export const S12: React.FC = () => {
 	const id = 'feedback-1';
 	const f = useCurrentFrame();
-	const torque = cue(id, "there'd be no torque"), returned = cue(id, 'and the torque, returned'), slip = cue(id, 'The classic slip'), all = cap(id, cue(id, 'no push at all'));
+	const torque = cue(id, "there'd be no torque"), returned = cue(id, 'and the torque, returned'), slip = cue(id, 'is saying friction causes'), all = cap(id, cue(id, 'no push at all'));
 	const phi = 60 + 1.2 * f;
 	const rho = phi - 30 * (1 - prog(f, torque, 30)) - 22 * prog(f, returned, 30);
 	return (
@@ -53,7 +53,7 @@ export const S12: React.FC = () => {
 export const S14: React.FC = () => {
 	const id = 'feedback-2';
 	const f = useCurrentFrame();
-	const incr = cue(id, 'so the slip increases'), current = cue(id, 'a bigger rotor current'), lower = cue(id, 'at a lower speed'), slip = cue(id, 'The slip here is saying'), old = cap(id, cue(id, 'to its old speed'));
+	const incr = cue(id, 'so the slip increases'), current = cue(id, 'a bigger rotor current'), lower = cue(id, 'at a lower speed'), slip = cue(id, 'here is saying the rotor'), old = cap(id, cue(id, 'to its old speed'));
 	const v = 0.57 - 0.2 * prog(f, incr, 30);
 	const phi = 40 + 1.4 * f;
 	const rho = 10 + turned(f, g => 1.4 * (0.95 - 0.07 * prog(g, incr, 30)));

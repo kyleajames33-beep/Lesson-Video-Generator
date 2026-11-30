@@ -37,7 +37,7 @@ export const S01: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				{pl > 0 ? BRIGHT.map((nm, i) => <rect key={i} x={stripX(STH.x, STH.w, nm) - 10} y={STH.y - 8} width={20} height={STH.h + 16} fill="none" stroke={wlColor(nm)} strokeWidth={4} opacity={pl} />) : null}
-				<GlowTube x={1640} y={520} h={340} />
+				<GlowTube x={1700} y={600} h={340} />
 				{f >= od ? <DropArrow g={LADH} x={dropX(0)} from={3} to={2} color={RED_C} width={12} opacity={pulseOf(f, od, 30)} /> : null}
 				{f >= od + 10 && fly < 1 ? <Packet x={dropX(0) + (x656 - dropX(0)) * fly} y={(y2 + y3) / 2 + (STH.y + STH.h / 2 - (y2 + y3) / 2) * fly} len={60} color={RED_C} /> : null}
 			</FrameSvg>

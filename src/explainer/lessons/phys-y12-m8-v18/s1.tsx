@@ -130,7 +130,7 @@ export const S03: React.FC = () => {
 			<FrameSvg>
 				<BindingCurve b={BC3} size={26} ticksA={[4, 16, 56, 92, 141, 235]} />
 				<CurveMark b={BC3} A={235} B={BA_U} text={`²³⁵U ${fx(BA_U, 2)} (≈ ${fx(BA_U, 1)})`} color={NAVY.stroke} size={28} dy={44} dx={-40} opacity={prog(f, uh, 12)} />
-				<CurveMark b={BC3} A={141} B={BA_BA} text={`¹⁴¹Ba ${fx(BA_BA, 2)} (≈ ${fx(BA_BA, 1)})`} color={AMBER.ink} size={28} dy={86} dx={10} opacity={prog(f, ft, 12)} />
+				<CurveMark b={BC3} A={141} B={BA_BA} text={`¹⁴¹Ba ${fx(BA_BA, 2)} (≈ ${fx(BA_BA, 1)})`} color={AMBER.ink} size={28} dy={-40} dx={0} opacity={prog(f, ft, 12)} />
 				<CurveMark b={BC3} A={92} B={BA_KR} text={`⁹²Kr ${fx(BA_KR, 2)} (≈ ${fx(BA_KR, 1)})`} color={AMBER.ink} size={28} dy={-34} dx={-30} anchor="end" opacity={prog(f, ft + 6, 12)} />
 				{ar > 0.001 ? <ArrowLine b={BC3} a0={235} b0={BA_U} a1={115} b1={8.42} t={ar} /> : null}
 				{f >= lm ? <g opacity={prog(f, lm, 14)}>

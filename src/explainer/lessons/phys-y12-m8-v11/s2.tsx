@@ -65,7 +65,7 @@ export const S08: React.FC = () => {
 			</FrameSvg>
 			<Strip x={440} y={190} at={0} size={34}>{`kept: 3 → 2: ${fx(1e9 / INV32)} nm`}</Strip>
 			<Givens x={440} y={270} w={700} at={n4} size={32} lines={['nf = 2, ni = 4']} />
-			<div style={{position: 'absolute', left: 440, top: 380, display: 'flex', flexDirection: 'column', gap: 18}}>
+			<div style={{position: 'absolute', left: 500, top: 380, display: 'flex', flexDirection: 'column', gap: 18}}>
 				<Row at={ts} ageAt={nm + 20} size={46}>{`1/4 − 1/16 = 3/16 = ${fx(3 / 16, 4)};  1/λ = ${sci(INV42, 3)} m⁻¹`}</Row>
 				<Row at={nm} size={52}><AnswerBox at={nm + 6}>{`λ = ${fx(1e9 / INV42)} nm`}</AnswerBox></Row>
 			</div>

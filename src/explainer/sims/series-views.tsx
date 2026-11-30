@@ -159,7 +159,10 @@ export const SeriesGraph: React.FC<{
 			{xs.map(v => <g key={`x${v}`}><line x1={X(v)} x2={X(v)} y1={T + ph} y2={T + ph + 10} stroke={INK} strokeWidth={3} /><text x={X(v)} y={T + ph + 44} textAnchor="middle" style={text} fill={INK}>{fmt(v)}</text></g>)}
 			{ys.map(v => <g key={`y${v}`}><line x1={L - 10} x2={L} y1={Y(v)} y2={Y(v)} stroke={INK} strokeWidth={3} /><text x={L - 18} y={Y(v) + 10} textAnchor="end" style={text} fill={INK}>{fmt(v)}</text></g>)}
 			{xLabel ? <text x={L + pw / 2} y={h - 8} textAnchor="middle" style={text} fill={INK_SOFT}>{xLabel}</text> : null}
-			{yLabel ? <text transform={`translate(30,${T + ph / 2}) rotate(-90)`} textAnchor="middle" style={text} fill={INK_SOFT}>{yLabel}</text> : null}
+			{/* A short symbol label (I, ε, v) stays upright: rotated, ε reads as ω and I as a dash (root, 30 Nov 2026). */}
+			{yLabel ? (yLabel.length <= 3
+				? <text x={48} y={T + ph / 2 + 10} textAnchor="middle" style={text} fill={INK_SOFT}>{yLabel}</text>
+				: <text transform={`translate(30,${T + ph / 2}) rotate(-90)`} textAnchor="middle" style={text} fill={INK_SOFT}>{yLabel}</text>) : null}
 		</svg>
 	);
 };

@@ -244,9 +244,9 @@ export const S05: React.FC = () => {
 				<Scope p={SC5} fn={slipOut} grow={prog(f, alt, 60)} span={2} />
 				{f >= cycle ? <path d={`M${SC5.x + 90},${SC5.y + 10} l0,-16 l${SC5.w * 0.27},0 l0,16`} fill="none" stroke={ROSE.stroke} strokeWidth={5} opacity={prog(f, cycle, 10)} /> : null}
 			</FrameSvg>
-			<Chip x={96} y={170} at={cont} size={28} w={980} color={GREY.ink} border={GREY.stroke}>Slip rings: “Continuous conducting rings that maintain electrical contact with a rotating coil without swapping its external connections.”</Chip>
-			<Lbl x={g.rc[0] - 200} y={g.rc[1] + 250} at={joined} color={GREY.ink} size={30} anchor="middle">one ring for each end</Lbl>
-			<HandTag x={400} y={820} text="always the same end" at={same + 6} size={36} color={GREY.ink} />
+			<Chip x={1100} y={170} at={cont} size={28} w={740} color={GREY.ink} border={GREY.stroke}>Slip rings: “Continuous conducting rings that maintain electrical contact with a rotating coil without swapping its external connections.”</Chip>
+			<Lbl x={g.rc[0] - 240} y={g.rc[1] + 310} at={joined} color={GREY.ink} size={30} anchor="middle">one ring for each end</Lbl>
+			<HandTag x={620} y={820} text="always the same end" at={same + 6} size={36} color={GREY.ink} />
 			<div style={{position: 'absolute', left: 1200, top: 760, width: 640}}><Row at={alt} size={48}><AnswerBox at={alt + 20}><span style={{color: ROSE.ink}}>AC out</span></AnswerBox></Row></div>
 			<Lbl x={SC5.x + 40} y={SC5.y - 40} at={cycle + 6} color={ROSE.ink} size={30}>1 turn = 1 cycle</Lbl>
 			<HandTag x={1200} y={905} text="current reverses each half cycle" at={lamp} size={32} color={ORANGE.ink} />

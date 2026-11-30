@@ -161,7 +161,8 @@ export const S04: React.FC = () => {
 				<FrameSvg>
 					<BBPlot g={G3} curves={[{T: T_SUN, color: TCOL[5800], width: 6}, {T: T_COOL, color: TCOL[3500], draw: f < cool ? 0 : prog(f, cool, 30), width: 6}, {T: T_HOT, color: TCOL[10000], draw: f < hot ? 0 : prog(f, hot, 30), width: 6}]} ticks={[500, 1000, 1500, 2000]} shade={1} band={1} fill={f >= every ? {T: T_HOT, color: TCOL[10000], opacity: 0.12 * prog(f, every, 12)} : undefined} />
 					{[T_COOL, T_SUN, T_HOT].map(T => (T === T_COOL && f < cool + 30) || (T === T_HOT && f < hot + 30) ? null : <circle key={T} cx={pkPt(T)[0]} cy={Math.max(G3.y - 10, pkPt(T)[1])} r={10} fill={TCOL[T]} stroke={INK} strokeWidth={3} />)}
-					{f >= wl ? <path d={`M${pkPt(T_COOL)[0]},${pkPt(T_COOL)[1] - 20} Q${pkPt(T_SUN)[0] + 60},${G3.y + 40} ${pkPt(T_HOT)[0] + 20},${G3.y - 4}`} fill="none" stroke={BLUE.stroke} strokeWidth={5} strokeDasharray={`${900 * prog(f, wl, 24)} 1000`} /> : null}
+					{/* Trend through the three peaks (root, 30 Nov): ink, not the 10 000 K blue, and it passes the 5800 K peak. */}
+					{f >= wl ? <path d={`M${pkPt(T_COOL)[0]},${pkPt(T_COOL)[1] - 22} L${pkPt(T_SUN)[0]},${pkPt(T_SUN)[1] - 22} L${pkPt(T_HOT)[0]},${G3.y - 4}`} fill="none" stroke={INK} strokeWidth={4} strokeDasharray={`${900 * prog(f, wl, 24)} 1000`} /> : null}
 					<Countdown start={pred} end={pred + 90} x={1700} y={200} r={40} />
 					{f >= hot ? <Mark x={250} y={905} at={hot} kind="tick" color={INK} size={32} /> : null}
 				</FrameSvg>
@@ -172,7 +173,7 @@ export const S04: React.FC = () => {
 				<Chip x={96} y={880} at={pred} size={28} w={300} color={INK}>left (shorter)</Chip>
 				<Chip x={420} y={880} at={pred + 4} size={28} w={300} color={INK}>right (longer)</Chip>
 				<Chip x={740} y={880} at={pred + 8} size={28} w={200} color={INK}>stays</Chip>
-				<HandTag x={bbX(G3, 900)} y={G3.y + 140} text="hotter → shorter λ_max" at={wl + 10} size={32} color={BLUE.ink} />
+				<HandTag x={bbX(G3, 900)} y={G3.y + 140} text="hotter → shorter λ_max" at={wl + 10} size={32} color={INK} />
 				<HandTag x={bbX(G3, 1300)} y={G3.y + 280} text="higher at every λ" at={every + 10} size={32} color={BLUE.ink} />
 				<div style={{position: 'absolute', left: G3.x - 20, top: G3.y + 40, transform: 'translateX(-100%)', fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, color: INK}}>intensity</div>
 				<Lbl x={G3.x + G3.w / 2} y={G3.y + G3.h + 90} at={-30} color={INK} size={30} anchor="middle">wavelength λ (nm)</Lbl>

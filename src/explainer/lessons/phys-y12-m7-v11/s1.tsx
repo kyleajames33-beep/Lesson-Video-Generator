@@ -178,7 +178,7 @@ export const S03: React.FC = () => {
 				</g> : null}
 			</FrameSvg>
 			<Lbl x={GAP.x + 20} y={GAP.y + GAP.h + 90} at={0} color={GREY.ink} size={26}>the gap, magnified</Lbl>
-			<Lbl x={GAP.x + 10} y={GAP.y - 70} at={0} color={INK} size={28}>cathode</Lbl>
+			<Lbl x={GAP.x + 10} y={GAP.y - 40} at={0} color={INK} size={28}>cathode</Lbl>
 			<Lbl x={GAP.x + GAP.w - 10} y={GAP.y - 70} at={0} color={INK} size={28} anchor="end">anode (−)</Lbl>
 			<Lbl x={GAP.x + GAP.w / 2} y={GAP.y - 46} at={push} color={INK} size={30} anchor="middle">E</Lbl>
 			<Lbl x={GAP.x + 400} y={GAP.y + GAP.h + 46} at={push} color={AMBER.ink} size={28}>F on electron</Lbl>

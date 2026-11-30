@@ -277,7 +277,7 @@ export const S05: React.FC = () => {
 					<Connectors a={R5} b={O5} lines={STAR5} lean={fac} opacity={prog(f, elem - 20, 12)} color={NAVY.stroke} />
 				</g> : null}
 			</FrameSvg>
-			<Lbl x={Z5.x} y={Z5.y - 56} at={14} out={chk} color={INK} size={28}>rest (grey dashed) and observed (rose)</Lbl>
+			<Lbl x={Z5.x} y={Z5.y - 56} at={14} out={chk} color={INK} size={28}>rest dashed, star in rose</Lbl>
 			<HandTag x={Z5.x + Z5.w} y={Z5.y + Z5.h + 70} text="+0.9 nm: longer" at={nm + 10} out={chk} size={34} color={ROSE.ink} anchor="end" />
 			<Lbl x={R5.x - 12} y={R5.y + 30} at={chk + 6} color={GREY.ink} size={26} anchor="end">at rest</Lbl>
 			<Lbl x={O5.x - 12} y={O5.y + 30} at={chk + 6} color={INK} size={26} anchor="end">the star</Lbl>

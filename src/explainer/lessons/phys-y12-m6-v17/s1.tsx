@@ -87,7 +87,7 @@ export const S02: React.FC = () => {
 				<MotorModel c={C2} alpha={alpha} fieldColor={FLUX} coilColor={ORANGE.stroke} />
 				<ModelSpin c={C2} t={f} color={AMBER.stroke} />
 				<g opacity={prog(f, flux, 12)}>
-					<text x={C2.cx + 30} y={C2.cy - 250} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 44 + 24 * Math.abs(c), fill: FLUX}}>Φ{c < 0 ? ' (reversed)' : ''}</text>
+					<text x={C2.cx + 30} y={C2.cy - 300} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 44 + 12 * Math.abs(c), fill: FLUX}}>Φ{c < 0 ? ' (reversed)' : ''}</text>
 				</g>
 				<g opacity={prog(f, supply, 14)}>
 					<CardRect x={1150} y={560} w={660} h={260} />
@@ -97,7 +97,7 @@ export const S02: React.FC = () => {
 				</g>
 				<Ring cx={1480} cy={725} rx={280} ry={80} at={supply + 20} color={ROSE.stroke} />
 			</FrameSvg>
-			<HandTag x={C2.cx + 160} y={C2.cy - 250} text="Φ changing" at={flux + 10} size={34} color={FLUX} />
+			<HandTag x={C2.cx + 230} y={C2.cy - 300} text="Φ changing" at={flux + 10} size={34} color={FLUX} />
 			<Lbl x={C2.cx - 10} y={C2.cy + 40} at={emf} color={ROSE.ink} size={56} anchor="middle">ε</Lbl>
 			<Chip x={1150} y={180} at={emf + 6} size={30} w={600} color={ROSE.ink} border={ROSE.stroke}>Faraday: changing Φ → ε</Chip>
 			<Chip x={1150} y={250} at={gen} size={30} w={330} color={ORANGE.ink} border={ORANGE.stroke}>motor (current → turning)</Chip>

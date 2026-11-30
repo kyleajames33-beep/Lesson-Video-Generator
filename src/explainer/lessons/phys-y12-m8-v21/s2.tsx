@@ -211,8 +211,9 @@ export const S11: React.FC = () => {
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
-				<SMBoard g={G11} state={allOn} higgs={prog(f, hd, 16)} higgsLit={pulseAt(f, hd + 10, 40)} />
+				{/* Gold mass lines drawn under the board so they never cross the photon and gluon cells (root, 30 Nov). */}
 				{ln > 0.001 ? <g opacity={0.85}>{MASS_LINKS.map((cid, i) => { const [x, y] = cellC(G11, cid); return <line key={cid} x1={G11.hx} y1={G11.hy} x2={lerp(G11.hx, x, Math.min(1, ln * 1.3 - i * 0.02))} y2={lerp(G11.hy, y, Math.min(1, ln * 1.3 - i * 0.02))} stroke={GOLD.stroke} strokeWidth={3} />; })}</g> : null}
+				<SMBoard g={G11} state={allOn} higgs={prog(f, hd, 16)} higgsLit={pulseAt(f, hd + 10, 40)} />
 				<LPlate spec={CMS} p={{x: 1420, y: 440, w: 420}} />
 				{f >= pm ? <g opacity={prog(f, pm, 14)}><rect x={PB.x} y={PB.y} width={PB.w} height={PB.h} fill="#f3d9c9" stroke={INK} strokeWidth={3} /><rect x={PB.x} y={PB.y} width={PB.w * 0.01 + 6} height={PB.h} fill={GOLD.stroke} /></g> : null}
 			</FrameSvg>

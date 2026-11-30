@@ -75,6 +75,21 @@ export const BBPlot: React.FC<{g: BBGeom; curves: readonly BBCurve[]; ticks?: re
 		return Array.from({length: k}, (_, i) => { const t = fromRight ? 1 - i / (N - 1) : i / (N - 1); const nm = g.nm0 + t * (g.nm1 - g.nm0); return [bbX(g, nm), bbY(g, fn(nm))] as Pt; });
 	};
 	const path = (p: Pt[]) => p.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+	// A curve above the clamped top leaves the plot and re-enters (root, 30 Nov 2026): no flat plateau along the top edge,
+	// which read as constant intensity. The break marks below still flag the off-scale peak.
+	const top = bbY(g, 1.08);
+	const gapPath = (p: Pt[]) => {
+		const ex = (g.y - 0.12 * g.h).toFixed(1), f = (q: Pt) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+		const out: string[] = [];
+		let started = false, above = false;
+		p.forEach((q, i) => {
+			if (q[1] <= top + 0.01) { if (started && !above) out.push(`L${q[0].toFixed(1)},${ex}`); above = true; return; }
+			if (above || (!started && i > 0)) out.push(`M${q[0].toFixed(1)},${ex}`, `L${f(q)}`);
+			else out.push(`${started ? 'L' : 'M'}${f(q)}`);
+			started = true; above = false;
+		});
+		return out.join(' ');
+	};
 	const pw = g.pow ?? 1;
 	const x400 = Math.max(g.x, bbX(g, 400)), x700 = Math.min(g.x + g.w, bbX(g, 700));
 	return (
@@ -91,7 +106,7 @@ export const BBPlot: React.FC<{g: BBGeom; curves: readonly BBCurve[]; ticks?: re
 				{ticks.map(t => <g key={t}><line x1={bbX(g, t)} y1={g.y + g.h} x2={bbX(g, t)} y2={g.y + g.h + 10} stroke={INK} strokeWidth={3} /><text x={bbX(g, t)} y={g.y + g.h + 26 + tick} textAnchor="middle" style={{fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: tick, fill: INK}}>{t}</text></g>)}
 			</g> : null}
 			{classical && classical.draw > 0.001 ? <path d={path(leaveTop(pts(nm => Math.pow(classicalRadiance(nm * 1e-9, classical.T) / g.ref, pw), classical.draw, true), g))} fill="none" stroke={classical.color} strokeWidth={5} strokeDasharray="14 10" opacity={classical.opacity ?? 1} /> : null}
-			{curves.map((c, i) => (c.opacity ?? 1) <= 0.001 || (c.draw ?? 1) <= 0.001 ? null : <path key={i} d={path(pts(nm => bbVal(c.T, nm, g.ref, pw), c.draw ?? 1))} fill="none" stroke={c.color} strokeWidth={c.width ?? 5} strokeDasharray={c.dash} opacity={c.opacity ?? 1} strokeLinejoin="round" />)}
+			{curves.map((c, i) => (c.opacity ?? 1) <= 0.001 || (c.draw ?? 1) <= 0.001 ? null : <path key={i} d={gapPath(pts(nm => bbVal(c.T, nm, g.ref, pw), c.draw ?? 1))} fill="none" stroke={c.color} strokeWidth={c.width ?? 5} strokeDasharray={c.dash} opacity={c.opacity ?? 1} strokeLinejoin="round" />)}
 			{curves.map((c, i) => { const pk = peakNm(c.T); const v = bbVal(c.T, pk, g.ref, pw); return v > 1.08 && (c.draw ?? 1) > 0.5 && (c.opacity ?? 1) > 0.001 && pk > g.nm0 && pk < g.nm1 ? <g key={`b${i}`} opacity={c.opacity ?? 1}><path d={`M${bbX(g, pk) - 22},${g.y - 10} l16,-10 M${bbX(g, pk) - 6},${g.y - 6} l16,-10`} stroke={c.color} strokeWidth={4} /></g> : null; })}
 		</g>
 	);

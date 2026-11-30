@@ -38,7 +38,7 @@ const DropPicture: React.FC<{answer?: number; arrows?: number}> = ({answer = 0, 
 		<FieldLines g={G13} step={110} opacity={answer} />
 		<PlatePair g={G13} top={answer > 0 ? '+' : ''} bot={answer > 0 ? '−' : ''} signsOpacity={answer} />
 		<OilDrop cx={330} cy={290} d={80} />
-		<T x={330} y={364} size={32} anchor="middle">oil drop</T>
+		<T x={284} y={302} size={32} anchor="end">oil drop</T>
 		<Bracket x1={580} y1={G13.yTop} x2={580} y2={G13.yBot} color={NAVY.stroke} label="16 mm" size={32} lx={566} anchor="end" />
 		{arrows > 0 ? <g opacity={arrows}>
 			<VecArrow x={330} y={246} dx={0} dy={-60} color={AMBER.stroke} width={7} head={20} label="|q|E" lx={250} ly={210} size={30} labelColor={AMBER.ink} anchor="end" />

@@ -1,0 +1,31 @@
+{
+ "extends": "../../tsconfig.json",
+ "compilerOptions": {
+  "noUnusedLocals": true,
+  "noUnusedParameters": false
+ },
+ "include": [
+  "../../src/explainer/lessons/phys-y12-m6-v01/*.ts",
+  "../../src/explainer/lessons/phys-y12-m6-v01/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m6-v02/*.ts",
+  "../../src/explainer/lessons/phys-y12-m6-v02/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m6-v17/*.ts",
+  "../../src/explainer/lessons/phys-y12-m6-v17/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m6-v18/*.ts",
+  "../../src/explainer/lessons/phys-y12-m6-v18/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m7-v04/*.ts",
+  "../../src/explainer/lessons/phys-y12-m7-v04/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m7-v06/*.ts",
+  "../../src/explainer/lessons/phys-y12-m7-v06/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m7-v09/*.ts",
+  "../../src/explainer/lessons/phys-y12-m7-v09/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m8-v01/*.ts",
+  "../../src/explainer/lessons/phys-y12-m8-v01/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m8-v04/*.ts",
+  "../../src/explainer/lessons/phys-y12-m8-v04/*.tsx",
+  "../../src/explainer/lessons/phys-y12-m8-v21/*.ts",
+  "../../src/explainer/lessons/phys-y12-m8-v21/*.tsx",
+  "../../src/explainer/sims/series-views.tsx",
+  "../../src/explainer/physics/light/thermal.tsx"
+ ]
+}

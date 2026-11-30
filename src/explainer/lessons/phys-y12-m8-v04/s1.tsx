@@ -29,7 +29,8 @@ export const S01: React.FC = () => {
 	return (
 		<>
 			<div style={{position: 'absolute', inset: 0, opacity: 1 - prog(f, 2, 18)}}><HandoffBoard03 f={0} final heading={false} chip={false} /></div>
-			<HandoffBoard03 f={0} final heading={false} chip={false} tags={false} crossed={false} />
+			{/* v03's HR axes fade out with the handoff board (root, 30 Nov): the two 3500 K stars must not sit at 25 000 K and 10 000 K on them. */}
+			<HandoffBoard03 f={0} final heading={false} chip={false} tags={false} crossed={false} axes={false} />
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				{pulse > 0 ? <g fill="none" stroke={RED.stroke} strokeWidth={4 + 4 * pulse}><rect x={SS.x - 6} y={SS.y - 6} width={SS.w + 12} height={SS.h + 12} /><rect x={BS.x - 6} y={BS.y - 6} width={BS.w + 12} height={BS.h + 12} /></g> : null}

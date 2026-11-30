@@ -267,13 +267,14 @@ const TIMES = {q: 1e-6, pa: 1, nf: 180, yr: 3.8e5 * YEAR, st: 2e8 * YEAR};
 export const S12: React.FC = () => {
 	const id = 'timeline-memory-aid';
 	const f = useCurrentFrame();
-	const q = cue(id, 'Quarks become protons and neutrons'), pa = cue(id, 'pairs annihilate'), nf = cue(id, 'nuclei at a few minutes'), yr = cue(id, 'years'), tcp = cue(id, 'too cool to make pairs'), tcn = cue(id, 'too cool to break nuclei'), at = cap(id, cue(id, 'break atoms'));
+	const q = cue(id, 'Quarks become protons and neutrons'), pa = cue(id, 'pairs annihilate'), nf = cue(id, 'nuclei at a few minutes'), yr = cue(id, 'years'), tcp = cue(id, 'too cool to make pairs'), at = cap(id, cue(id, 'break atoms'));
 	const L = Math.log10;
 	const lt = kf(f, [[q, L(TIMES.q)], [pa, L(TIMES.q)], [pa + 30, L(TIMES.pa)], [nf, L(TIMES.pa)], [nf + 30, L(TIMES.nf)], [yr - 30, L(TIMES.nf)], [yr, L(TIMES.yr)]]);
 	const t = 10 ** lt, T = dialT(t), E = ePeakMeV(T), lam = B / T;
 	const X = (s: number) => logPos(s, TL.lo, TL.hi, TL.x0, TL.x1);
 	const stars = yr + 40;
-	const state = f >= at ? 'atoms' : f >= tcn ? 'nuclei' : 'pairs';
+	// The card follows the dial (root, 30 Nov): during the spoken memory aid the dial already sits at 380 000 years.
+	const state = f >= yr ? 'atoms' : f >= nf + 30 ? 'nuclei' : 'pairs';
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
