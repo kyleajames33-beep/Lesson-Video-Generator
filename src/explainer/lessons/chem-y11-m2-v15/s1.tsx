@@ -176,7 +176,8 @@ export const SceneExcess: React.FC = () => {
 	const agcl = 1.435 * Math.min(1, s);
 	const spare = Math.max(0, s - 1) * 1.001;
 	const shown = prog(f, K4.excess, 12);
-	const fmt = (v: number) => (v < 0.0005 ? '0 mol' : v.toFixed(3) + ' × 10^{−2} mol');
+	// v is in units of 10^-2 mol; below 1 it is shown normalised as x.xx × 10^-3 mol
+	const fmt = (v: number) => (v < 0.0005 ? '0 mol' : v >= 0.9995 ? v.toFixed(3) + ' × 10^{−2} mol' : (v * 10).toFixed(2) + ' × 10^{−3} mol');
 	return (
 		<SVG>
 			<Sx x={96} y={150} text={HEAD} size={60} color={INK} hand weight={700} at={-1000} />

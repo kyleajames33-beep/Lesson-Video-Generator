@@ -6,7 +6,7 @@
 // board with the memory card.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {ABAL, BOTTLE, CLOUDY, DESIC, FUNNEL, FUN_N, K, OVEN, SETTLED, WASH, WASH_N, natB, pw} from './common';
+import {ABAL, BEAKER, BK_N, BOTTLE, CLOUDY, DESIC, FUNNEL, FUN_N, K, OVEN, SETTLED, WASH, WASH_N, natB, pw} from './common';
 import {HEAD} from './s1';
 import {
 	AMB_T, BalDisp, BridgeStrip, CLI_S, Chip, CONC_T, Fade, Fleck, Framed, GivensCard, GREY_T, HIGH_T, INK, IonDot, LIQ, LOW_T, LabelCard, PAPER, PB, PenArrow, PenRing, Plate, RED_T, Rich, Sx, SVG,
@@ -81,9 +81,18 @@ export const WashLens: React.FC<{cx: number; cy: number; r: number; washAt?: num
 		</g>
 	);
 };
+/** Funnel plate native outlines (read off a gridded crop, 1 Dec 2026): the painted mound above the glass rim, the rim
+ *  band in front of it, and the front paper fold below the rim. Covered with coded clean paper until the pour. */
+const MOUND_BACK: [number, number][] = [[852, 513], [893, 487], [938, 470], [1008, 438], [1076, 458], [1146, 490], [1188, 512], [1160, 517], [1020, 521], [880, 515]];
+const MOUND_BAND: [number, number][] = [[880, 515], [1020, 521], [1160, 517], [1150, 546], [1020, 551], [895, 544]];
+const MOUND_FRONT: [number, number][] = [[903, 547], [1020, 552], [1142, 548], [1030, 591]];
 export const SceneFilter: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = FN5.h / FUNNEL.box[3];
+	const NB = (u: number, v: number) => natB(FUNNEL, FN5.cx, FN5.bottom, FN5.h, u, v);
+	const NP = (pts: [number, number][]) => 'M' + pts.map(([u, v]) => NB(u, v).map(n => n.toFixed(1)).join(',')).join(' L') + ' Z';
+	// the liquid pours first; the solid follows once the empty paper has been tagged "pre-weighed"
+	const cover = 1 - smooth(prog(f, K5.weighed + 22, 36));
 	const rim = natB(FUNNEL, FN5.cx, FN5.bottom, FN5.h, FUN_N.rim[0], FUN_N.rim[1]);
 	const mound = natB(FUNNEL, FN5.cx, FN5.bottom, FN5.h, FUN_N.mound[0], FUN_N.mound[1]);
 	const spout: [number, number] = [rim[0] + 40, rim[1] - 20];
@@ -93,6 +102,12 @@ export const SceneFilter: React.FC = () => {
 	const slideIn = 1 - smooth(prog(f, K5.filter, 24));
 	const T = {...T0, d: [T0.d[0] + 200 * slideIn, T0.d[1] + 140 * slideIn] as [number, number]};
 	const k0 = BK5H / SETTLED.box[3];
+	const BL = (u: number, v: number) => `${(T.c[0] + (u - 1023) * k0).toFixed(1)},${(T.c[1] + (v - 1024) * k0).toFixed(1)}`;
+	const swap = smooth(prog(f, K5.filter, 8));
+	const tq = smooth(prog(f, K5.filter, 24));
+	// world-level surface: starts at the painted surface, sits at the spout while pouring, then drains a little lower
+	const level = lerp(T.c[1] + (BK_N.surf - 1024) * k0 + T.d[1], spout[1] + 6, tq) + 30 * smooth(prog(f, K5.filter + 24, 70));
+	const solidO = 1 - smooth(prog(f, K5.weighed + 18, 50));
 	// wash bottle: first aimed into the tipped beaker (mirrored, from the right), then over the paper
 	const wk = 290 / WASH.box[3];
 	const rinse = prog(f, K5.rinse - 8, 14) * (1 - prog(f, K5.wash - 8, 12));
@@ -103,9 +118,9 @@ export const SceneFilter: React.FC = () => {
 		const dx = (WASH_N.nozzle[0] - WASH.box[0]) * wk, dy = (WASH_N.nozzle[1] - WASH.box[1]) * wk;
 		return mirror ? `translate(${tip[0] + dx},${tip[1] - dy}) scale(-1,1)` : `translate(${tip[0] - dx},${tip[1] - dy})`;
 	};
-	const pour = prog(f, K5.filter + 20, 8) * (1 - prog(f, K5.rinse - 10, 10));
+	const pour = prog(f, K5.filter + 20, 8) * (1 - prog(f, K5.rinse - 4, 8));
 	const rinseStream = rinse;
-	const cards: TCard[] = [CARD_CL, {t: 'solid left behind', side: 'low', at: K5.low, from: [mound[0] - 100, mound[1] + 60]}, {t: 'not washed: salts dry on', side: 'high', at: K5.leave, from: [LENS5.cx - 160, LENS5.cy + 120]}];
+	const cards: TCard[] = [CARD_CL, {t: 'solid left behind', side: 'low', at: K5.low, from: [mound[0] - 100, mound[1] + 60]}, {t: 'not washed: salts dry on', side: 'high', at: K5.high, from: [LENS5.cx - 160, LENS5.cy + 120]}];
 	const specks = (from: [number, number], to: [number, number], at: number, o: number) => o > 0.02 ? Array.from({length: 6}, (_, i) => {
 		const q = ((f - at + i * 7) % 42) / 42;
 		if (f < at) return null;
@@ -115,16 +130,43 @@ export const SceneFilter: React.FC = () => {
 		<SVG>
 			<Sx x={96} y={150} text={HEAD} size={60} color={INK} hand weight={700} at={-1000} />
 			<PB p={FUNNEL} cx={FN5.cx} bottom={FN5.bottom} h={FN5.h} />
+			{/* the plate paints the solid on the paper: a coded clean paper patch hides it until the pour brings it */}
+			<defs>
+				<linearGradient id="v15paper" gradientUnits="userSpaceOnUse" x1={NB(850, 0)[0]} y1={0} x2={NB(1180, 0)[0]} y2={0}>
+					<stop offset="0" stopColor="#d7d2cf" />
+					<stop offset="1" stopColor="#e8e5e2" />
+				</linearGradient>
+			</defs>
+			<g opacity={cover}>
+				<path d={NP(MOUND_BACK)} fill="url(#v15paper)" />
+				<path d={NP(MOUND_BAND)} fill="url(#v15paper)" opacity={0.7} />
+				<path d={NP(MOUND_FRONT)} fill="#e2dcd7" />
+			</g>
 			{/* coded readout tag on the paper */}
 			<PenArrow a={[330, 480]} b={[rim[0] - 70, rim[1] + 40]} at={K5.weighed} color={AMB_T} bend={-0.2} />
 			<Rich x={100} y={470} segs={[{t: 'pre-weighed:', c: INK, w: 700}]} size={34} at={K5.weighed} />
 			<Rich x={100} y={526} segs={[{t: '0.9125 g', c: AMB_T}]} size={52} at={K5.weighed} />
 			{/* the settled beaker tips its solid and liquid onto the paper */}
+			{/* as it tips, the painted settled plate gives way to the empty glass (same canvas) with coded contents, so the
+			    liquid surface stays level in the world instead of tilting with the glass */}
 			<g opacity={bkO} transform={`translate(${T.d[0]},${T.d[1]}) rotate(${tilt},${T.c[0]},${T.c[1]})`}>
-				<Plate p={SETTLED} x={T.c[0] - (1023 - SETTLED.box[0]) * k0} y={T.c[1] - (1024 - SETTLED.box[1]) * k0} h={BK5H} />
+				<defs><clipPath id="v15bk"><path d={`M${BL(BK_N.wallL + 10, BK_N.rimY)} L${BL(BK_N.wallR - 10, BK_N.rimY)} L${BL(BK_N.wallR - 10, BK_N.floor - 60)} Q${BL(BK_N.wallR - 10, BK_N.floor)} ${BL(BK_N.wallR - 70, BK_N.floor)} L${BL(BK_N.wallL + 70, BK_N.floor)} Q${BL(BK_N.wallL + 10, BK_N.floor)} ${BL(BK_N.wallL + 10, BK_N.floor - 60)} Z`} /></clipPath></defs>
+				{swap < 0.995 ? <g opacity={1 - swap}><Plate p={SETTLED} x={T.c[0] - (1023 - SETTLED.box[0]) * k0} y={T.c[1] - (1024 - SETTLED.box[1]) * k0} h={BK5H} /></g> : null}
+				{swap > 0.005 ? (
+					<g opacity={swap}>
+						<g clipPath="url(#v15bk)">
+							<g transform={`rotate(${-tilt},${T.c[0]},${T.c[1]})`}>
+								<rect x={T.c[0] - 400} y={level - T.d[1]} width={800} height={800} fill="#a9cde6" opacity={0.78} />
+								<line x1={T.c[0] - 400} x2={T.c[0] + 400} y1={level - T.d[1]} y2={level - T.d[1]} stroke="#4f8fbf" strokeWidth={4} />
+							</g>
+							<rect x={T.c[0] - 400} y={T.c[1] + (BK_N.solid - 1024) * k0} width={800} height={200} fill="#f4f1ea" opacity={solidO} />
+						</g>
+						<Plate p={BEAKER} x={T.c[0] - (1023 - BEAKER.box[0]) * k0} y={T.c[1] - (1024 - BEAKER.box[1]) * k0} h={BK5H} />
+					</g>
+				) : null}
 			</g>
 			{pour > 0.02 ? <path d={`M${spout[0]},${spout[1]} Q${spout[0] - 10},${spout[1] + 40} ${mound[0] + 10},${mound[1] - 6}`} fill="none" stroke="#a9cde6" strokeWidth={9} strokeLinecap="round" opacity={pour} /> : null}
-			{specks(spout, [mound[0] + 10, mound[1] - 6], K5.filter + 20, pour)}
+			{specks(spout, [mound[0] + 10, mound[1] - 6], K5.weighed + 18, pour)}
 			{specks(spout, [mound[0] + 10, mound[1] - 6], K5.rinse, rinseStream)}
 			<g opacity={Math.max(rinse, onPaper)}>
 				<g transform={rinse > onPaper ? bottleAt(tipR, true) : bottleAt(tipP, true)}>
@@ -166,7 +208,7 @@ export const SceneDry: React.FC = () => {
 	const gy = (m: number) => graph.y + graph.h - ((m - 2.347) / (2.3525 - 2.347)) * graph.h * 0.85;
 	const gpts = [2.3521, 2.3483, 2.3475, 2.3475].map((m, i) => [graph.x + 30 + i * 100, gy(m)] as [number, number]);
 	const gp = prog(f, K6.fall, 30);
-	const cards: TCard[] = [...CARDS_TO6, {t: 'still damp', side: 'high', at: K6.prove, from: [BL6.cx, 700]}];
+	const cards: TCard[] = [...CARDS_TO6, {t: 'damp: water weighed', side: 'high', at: K6.prove, from: [BL6.cx, 700]}];
 	return (
 		<SVG>
 			<Sx x={96} y={150} text={HEAD} size={60} color={INK} hand weight={700} at={-1000} />
@@ -209,7 +251,7 @@ const Gloss2: React.FC<{at: number; out?: number; term: string; text: string}> =
 
 // ---------- 7. mass to moles ----------
 const K7 = K('mass-to-moles', {calc: 'Now the calculation', paper: 'The paper alone', so: 'so the silver chloride', turn: 'Turn that into', because: "because that's what's", not: 'not chloride alone', one07: 'One hundred and seven', so2: "So that's one", chl: 'moles of silver chloride'});
-export const CARDS_TO7: TCard[] = [...CARDS_TO6, {t: 'still damp', side: 'high', at: -1000}];
+export const CARDS_TO7: TCard[] = [...CARDS_TO6, {t: 'damp: water weighed', side: 'high', at: -1000}];
 export const GIVENS7: Seg[][] = [
 	[{t: 'V = 500.0 mL = 0.5000 L'}],
 	[{t: 'paper 0.9125 g', c: AMB_T}],
@@ -241,7 +283,7 @@ export const SceneMoles: React.FC = () => {
 };
 
 // ---------- 8. ratio, then concentration two ways ----------
-const K8 = K('ratio-concentration', {one: 'One to one', sample: 'so the sample held', was: 'That was in', so: 'so the concentration', litre: ['per litre', 1], mass: 'As a mass', div: 'dividing by half', gives: 'gives about seven', litre2: ['per litre', 2], same: 'Same pattern as', unknown: 'ratio, unknown'});
+const K8 = K('ratio-concentration', {one: 'One to one', sample: 'so the sample held', was: 'That was in', so: 'so the concentration', litre: ['per litre', 1], mass: 'As a mass', div: 'dividing by half', gives: 'gives about seven', litre2: ['per litre', 2], same: 'Same pattern as', unknown: 'ratio, unknown', c02: 'zero point zero two', m35: 'zero point three five'});
 export const SceneConc: React.FC = () => {
 	const f = useCurrentFrame();
 	const upd = prog(f, K8.litre2, 12);
@@ -257,8 +299,10 @@ export const SceneConc: React.FC = () => {
 			<Rich x={500} y={330} segs={[{t: 'Ag^{+} : Cl^{−} : AgCl = 1 : 1 : 1'}]} size={44} at={K8.one} />
 			<Tag x={1260} y={326} t="1 : 1" at={K8.one + 8} color={TEAL_T} size={44} />
 			<Rich x={500} y={404} segs={[{t: 'n(Cl^{−}) = n(AgCl) = '}, {t: '1.001 × 10^{−2} mol', c: TEAL_T}]} size={44} at={K8.sample} />
-			<Framed x={490} y={520} segs={[{t: 'c(Cl^{−}) = 1.001 × 10^{−2} ÷ 0.5000 = '}, {t: '0.02002 mol L^{−1}', c: CONC_T}]} at={K8.so} size={42} />
-			<Rich x={500} y={630} segs={[{t: 'm(Cl^{−}) = 1.001 × 10^{−2} × 35.45 = '}, {t: '0.3549 g = 354.9 mg', c: AMB_T}]} size={42} at={K8.mass} />
+			{/* the working writes on its cue; the result and its frame wait for the spoken number */}
+			<Rich x={490 + 42 * 0.45} y={520} segs={[{t: 'c(Cl^{−}) = 1.001 × 10^{−2} ÷ 0.5000 = '}, {t: '0.02002 mol L^{−1}', c: CONC_T, at: K8.c02}]} size={42} at={K8.so} out={K8.c02 + 14} />
+			<Framed x={490} y={520} segs={[{t: 'c(Cl^{−}) = 1.001 × 10^{−2} ÷ 0.5000 = '}, {t: '0.02002 mol L^{−1}', c: CONC_T}]} at={K8.c02} size={42} />
+			<Rich x={500} y={630} segs={[{t: 'm(Cl^{−}) = 1.001 × 10^{−2} × 35.45 = '}, {t: '0.3549 g = 354.9 mg', c: AMB_T, at: K8.m35}]} size={42} at={K8.mass} />
 			<Framed x={490} y={760} segs={[{t: 'c = 354.9 mg ÷ 0.5000 L ≈ '}, {t: '710 mg L^{−1}', c: CONC_T}]} at={K8.gives} size={52} />
 			<Sx x={500} y={860} text="(709.7 rounds to 710)" size={30} color={INK} weight={700} at={K8.gives + 10} />
 			<Chip x={1100} y={826} segs={[{t: 'last time: known → moles, ratio, unknown'}]} at={K8.same} size={30} color={INK} />
@@ -275,7 +319,7 @@ const BOARD: BCard[] = [
 	{t: 'solid left in the beaker', side: 'low', k: 1, at: K9.speck, tray: 1},
 	{t: 'solid through the paper', side: 'low', k: 2, at: K9.careful},
 	{t: 'not washed: salts dry on', side: 'high', k: 0, at: K9.wash, tray: 0},
-	{t: 'still damp', side: 'high', k: 1, at: K9.dry, tray: 1},
+	{t: 'damp: water weighed', side: 'high', k: 1, at: K9.dry, tray: 1},
 	{t: 'paper not subtracted', side: 'high', k: 2, at: K9.sub, tray: 2},
 ];
 export const AID15: Seg[] = [{t: 'Every ion caught, ', c: LOW_T}, {t: 'nothing else weighed.', c: HIGH_T}];

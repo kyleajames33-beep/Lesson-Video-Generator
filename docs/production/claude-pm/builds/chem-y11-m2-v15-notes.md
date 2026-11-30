@@ -48,3 +48,18 @@ All `K(...)` phrases resolve against the provisional lesson.json (SSR load of al
 
 ## Final grade
 Grade run 2: `PASS: 0 failures, 0 warnings` (run 1: PASS WITH WARNINGS, 4: a 17 px subscript in the bottle label and two sparse attempt cards, all fixed). Report: `out/explainer/Explainer-chem-y11-m2-v15/grade/`. Builder's grade: A (weakest frames: scene 2's opening before the equation arrives, and feedback 1's lower right).
+
+## Review 4 fixes (1 Dec 2026)
+Source: `work/visual-review-2026-11-30/chem-m2-review-4.md`, ranked items 5, 6, 10, 13 and 16. Final frame and exports unchanged.
+- Item 5 (scene 5, empty paper): a coded clean paper patch (three native outlines read off a gridded crop of the funnel plate: mound above the rim, rim band at 0.7, front fold) hides the painted solid. The liquid pours first from "filter it through"; the "pre-weighed: 0.9125 g" tag writes on "already weighed" against the clean paper; the solid specks start at `K5.weighed + 18` and the patch fades over `K5.weighed + 22` to `+ 58`, so the solid arrives with the stream after the tag. The pour stream now runs until just before "Rinse".
+- Item 13 (scene 5, tilted liquid): the settled plate cross-fades over the first 8 frames of the tip to the empty beaker plate (same canvas), with coded contents clipped to the glass interior: a liquid body whose surface stays level in the world (counter-rotated), falling from the painted surface to the spout level as it tips, then draining a little; the settled solid layer fades as the solid leaves.
+- Item 6 (results on their spoken numbers): scene 8 c(Cl⁻) working writes on "so the concentration" unframed; the result and its frame arrive on "zero point zero two"; 0.3549 g = 354.9 mg on "zero point three five"; feedback 1's 5.000 × 10⁻³ mol on "five point zero zero zero".
+- Item 10 (trays): "not washed: salts dry on" files on "too high". The scene 6 card now reads "damp: water weighed" (also in scenes 7 and 9) so the reason is on screen in a scene that never says "too high".
+- Item 16 (scene 4 readout): Cl⁻ left now shows `x.xx × 10⁻³ mol` below 1 × 10⁻² mol (normalised).
+- Stills checked at the changed moments (scene 5 frames 3262 to 3412, scene 6 4561, scene 8 6229 to 6439). Typecheck clean for v15 (scoped tsconfig; the other errors it prints are in unrelated files).
+
+### For root (narration, not changed here)
+- Item 12: feedback 2 narration (scene 13) says "dissolved silver nitrate and sodium nitrate" for a generic chloride question; review suggests "dissolved silver nitrate and other dissolved salts". Scene 5's line is fine (bore water). If changed, the scene 13 visuals need no edit.
+
+### Grade after fixes
+`PASS: 0 failures, 0 warnings`. Sheet read: no regressions. Builder's grade stays A. Still to judge at playback speed: the scene 5 tip with the coded level liquid and the paper patch fade.

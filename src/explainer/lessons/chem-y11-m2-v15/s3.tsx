@@ -42,13 +42,13 @@ export const SceneAttempt1: React.FC = () => (
 );
 
 // ---------- 11. feedback 1 ----------
-const K11 = K('feedback-1', {zero: 'Zero point seven', same: 'so the same moles', but: 'But each magnesium', halve: 'so halve it', div: 'Divided by zero', thats: "that's zero point one", skip: 'Skip the ratio', double: 'double'});
+const K11 = K('feedback-1', {zero: 'Zero point seven', same: 'so the same moles', but: 'But each magnesium', halve: 'so halve it', div: 'Divided by zero', thats: "that's zero point one", skip: 'Skip the ratio', double: 'double', five: 'five point zero zero zero'});
 export const SceneFeedback1: React.FC = () => (
 	<SVG>
 		<Write x={96} y={150} text="Your turn" at={-1000} size={60} color={INK} />
 		<Givens segs={[{t: '25.00 mL of MgCl_2 solution   |   AgCl 0.7168 g   |   Ag = 107.9, Cl = 35.45'}]} y={186} />
 		<BridgeStrip x={96} y={284} w={1728} h={54} size={32} lit={[K11.zero, K11.zero, K11.but, K11.thats]} />
-		<Rich x={96} y={420} segs={[{t: 'n(AgCl) = 0.7168 ÷ 143.35 = '}, {t: '5.000 × 10^{−3} mol', c: TEAL_T}, {t: ' = n(Cl^{−})', at: K11.same}]} size={42} at={K11.zero} />
+		<Rich x={96} y={420} segs={[{t: 'n(AgCl) = 0.7168 ÷ 143.35 = '}, {t: '5.000 × 10^{−3} mol', c: TEAL_T, at: K11.five}, {t: ' = n(Cl^{−})', at: K11.same}]} size={42} at={K11.zero} />
 		<Chip x={1330} y={460} segs={[{t: 'MgCl_2 → Mg^{2+} + 2Cl^{−}'}]} at={K11.but} size={34} color={INK} />
 		<Rich x={96} y={530} segs={[{t: 'MgCl_2 : Cl^{−} = 1 : 2 → n(MgCl_2) = '}, {t: '2.500 × 10^{−3} mol', c: TEAL_T}]} size={42} at={K11.halve} />
 		<Framed x={86} y={650} segs={[{t: 'c = 2.500 × 10^{−3} ÷ 0.02500 = '}, {t: '0.1000 mol L^{−1}', c: CONC_T}]} at={K11.thats} size={44} />
