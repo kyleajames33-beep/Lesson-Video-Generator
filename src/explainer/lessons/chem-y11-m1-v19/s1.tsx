@@ -44,7 +44,7 @@ export const SceneHook: React.FC = () => {
 		<>
 			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 				<Heading text="Balancing nuclear equations: make both rows match" at={-1000} out={K1.put} />
-				<Heading text={HEAD} at={K1.charges} />
+				<Heading text={HEAD} at={K1.put} />
 				<Fade at={K1.put}>
 					<Rich x={480} y={300} segs={[...fseg(il(ION.Na)), {t: ' + '}, ...fseg(il(ION.Cl)), {t: ' → '}]} size={72} anchor="middle" />
 					<Fm x={800} y={300} f="NaCl" size={72} at={K1.ion} />
@@ -56,11 +56,11 @@ export const SceneHook: React.FC = () => {
 				<PenArrow a={[540, 570]} b={[790, 330]} at={K1.ion + 20} color={AMB_SUB} bend={-0.2} />
 				{/* rust */}
 				<Sx x={1420} y={300} text="rust contains an iron oxide" size={48} color={INK} anchor="middle" weight={800} at={K1.rust + 10} />
-				<PB p={RUST} cx={1420} bottom={600} h={240} at={K1.rust} />
-				<Rich x={1420} y={700} segs={fseg('Fe_2O_3')} size={72} anchor="middle" at={K1.oxygens} />
-				<PenRing cx={1420} cy={680} rx={fmW('Fe_2O_3', 72) / 2 + 40} ry={56} at={K1.oxygens + 16} color={RED_T} seed={3} />
-				<Sx x={1420} y={770} text="rust also holds water" size={36} color={INK} anchor="middle" weight={800} at={K1.oxygens + 10} />
-				<Chip x={1420} y={830} segs={[{t: '2 : 3, why?'}]} at={K1.why} size={48} color={RED_T} anchor="middle" />
+				<PB p={RUST} cx={1440} bottom={620} h={250} at={K1.rust} />
+				<Rich x={1420} y={720} segs={fseg('Fe_2O_3')} size={72} anchor="middle" at={K1.oxygens} />
+				<PenRing cx={1420} cy={700} rx={fmW('Fe_2O_3', 72) / 2 + 40} ry={56} at={K1.oxygens + 16} color={RED_T} seed={3} />
+				<Sx x={1420} y={790} text="rust also holds water" size={36} color={INK} anchor="middle" weight={800} at={K1.oxygens + 10} />
+				<Chip x={1420} y={830 + 10} segs={[{t: '2 : 3, why?'}]} at={K1.why} size={48} color={RED_T} anchor="middle" />
 				<Write x={960} y={960} text="the answer: the charges on the ions" at={K1.charges + 10} size={48} color={TEAL_Q} anchor="middle" />
 			</svg>
 			{old > 0.005 ? <div style={{position: 'absolute', inset: 0, opacity: old}}><Freeze frame={v18dur('handoff') - 1}><V18Handoff /></Freeze></div> : null}
@@ -206,6 +206,12 @@ export const SceneShortcut: React.FC = () => {
 			{cr(AL6.x, alW, AL6.x + 40 + fmW('Al_2O', 96) + 20, K6.subscript, AMB_SUB)}
 			<PenArrow a={[AL6.x + alW + 300, AL6.y - 80]} b={[AL6.x + 140, AL6.y + 210]} at={K6.subscript + 8} color={AMB_SUB} bend={-0.25} />
 			<Fm x={AL6.x + 40} y={AL6.y + 280} f="Al_2O_3" size={96} at={K6.give} />
+			{/* check for zero: the ions the formula stands for, 2 Al3+ and 3 O2- */}
+			<g opacity={prog(f, K6.give + 20, 12)}>
+				{[0, 1].map(j => <IonCard key={'a' + j} x={180 + j * 170} y={770} i={ION.Al} w={156} h={60} size={38} />)}
+				{[0, 1, 2].map(j => <IonCard key={'o' + j} x={540 + j * 170} y={770} i={ION.O} w={156} h={60} size={38} />)}
+			</g>
+			<Rich x={102} y={860} segs={[{t: '2 × (+3) = +6', c: POS}, {t: '    '}, {t: '3 × (−2) = −6', c: NEG}, {t: '    sum 0', c: GREEN}]} size={40} at={K6.give + 34} />
 			<Chip x={MG6.x} y={196} segs={[{t: 'always simplify'}]} at={K6.simplify} size={42} color={INK} />
 			<Rich x={MG6.x} y={MG6.y} segs={[...fseg(il(ION.Mg)), {t: '    '}, ...fseg(il(ION.O))]} size={80} at={K6.mg} />
 			<Fm x={MG6.x} y={MG6.y + 170} f="Mg_2O_2" size={72} at={K6.mg + 30} />
@@ -213,11 +219,11 @@ export const SceneShortcut: React.FC = () => {
 			<Write x={MG6.x + fmW('Mg_2O_2', 72) + 30} y={MG6.y + 160} text="not this" at={K6.cancels + 14} size={40} color={RED_T} />
 			<Write x={MG6.x} y={MG6.y + 250} text="÷ 2" at={K6.cancels} size={48} color={INK} />
 			<Framed x={MG6.x + 120} y={MG6.y + 270} segs={fseg('MgO')} at={K6.cancels + 6} size={72} />
-			<Write x={MG6.x + 400} y={MG6.y + 260} text="simplest ratio of ions: 1 : 1" at={K6.simplest} size={38} color={AMB_SUB} />
-			<Write x={MG6.x + 400} y={MG6.y + 320} text="+2 − 2 = 0" at={K6.zero} size={42} color={GREEN} />
+			<Write x={MG6.x} y={MG6.y + 380} text="simplest ratio of ions: 1 : 1" at={K6.simplest} size={42} color={AMB_SUB} />
+			<Write x={MG6.x} y={MG6.y + 450} text="+2 − 2 = 0" at={K6.zero} size={44} color={GREEN} />
 			<Fade at={K6.memory}>
-				<rect x={300} y={790} width={1320} height={120} rx={22} fill={PAPER} stroke={INK} strokeWidth={5} />
-				<Sx x={960} y={868} text="Cross over, cancel down, check for zero." size={52} color={INK} anchor="middle" hand weight={700} at={-1000} />
+				<rect x={300} y={892} width={1320} height={104} rx={22} fill={PAPER} stroke={INK} strokeWidth={5} />
+				<Sx x={960} y={962} text="Cross over, cancel down, check for zero." size={52} color={INK} anchor="middle" hand weight={700} at={-1000} />
 			</Fade>
 			{void K6.quicker}{void K6.cross}{void f}
 		</svg>

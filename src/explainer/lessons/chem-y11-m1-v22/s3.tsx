@@ -11,7 +11,7 @@ import {Givens, QTag} from '../chem-y11-m1-v01/s3';
 import {CACL2, CLEAVED, HALITE, HEAD, MP, NEXT22, RATIO_CARD, dur, f1, hold, sc} from './common';
 import type {PDef} from './common';
 import {
-	AMB_T, AN_S, BallAtom, Bubble, BubLattice, CAT_S, Card, Chip, Cube, DipoleArrow, Drift, Fade, FramedLines, GREEN_C, Heading, INK, MemoryCard, NAVY_C, PAPER, PauseHoldR, Plate,
+	AMB_T, AN_S, BOND, BallAtom, Bubble, BubLattice, CAT_S, Card, Chip, Cube, DipoleArrow, Drift, Fade, FramedLines, GREEN_C, Heading, INK, Ion, MemoryCard, NAVY_C, PAPER, PauseHoldR, Plate,
 	RED_C, Rich, Sx, TEAL_T, Thermo, Write, prog, richW,
 } from './parts';
 import type {BubG, Seg} from './parts';
@@ -90,6 +90,19 @@ export const SceneFeedback2: React.FC = () => (
 		<FramedLines x={96} y={550} lines={[[{t: 'higher charges → stronger attraction', c: GREEN_C}], [{t: '→ more energy → higher melting point', c: GREEN_C}]]} at={K17.higher} size={44} lh={60} />
 		<Chip x={96} y={720} segs={[{t: `${MP.MgO} ÷ ${MP.NaCl} ≈ ${f1(RATIO_CARD)}, so ${f1(RATIO_CARD)} times stronger`}]} at={K17.claiming} size={42} color={INK} strike={K17.slip} />
 		<Write x={96} y={870} text="Celsius ratios mean nothing" at={K17.slip + 8} size={44} color={RED_C} />
+		{/* the attraction being overcome: one ion pair each, the MgO line drawn thicker (as in the charge scene) */}
+		<Fade at={K17.melting}>
+			<line x1={1110} y1={520} x2={1246} y2={520} stroke={BOND} strokeWidth={4} />
+			<Ion x={1090} y={520} cat s={0.9} />
+			<Ion x={1290} y={520} cat={false} s={0.9} />
+			<Sx x={1190} y={600} text="NaCl" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+		</Fade>
+		<Fade at={K17.mgo}>
+			<line x1={1110} y1={680} x2={1246} y2={680} stroke={BOND} strokeWidth={12} />
+			<Ion x={1090} y={680} cat s={0.9} q="2+" qColor={TEAL_T} />
+			<Ion x={1290} y={680} cat={false} s={0.9} q="2−" qColor={TEAL_T} />
+			<Sx x={1190} y={760} text="MgO" size={34} color={TEAL_T} anchor="middle" weight={800} at={-1000} />
+		</Fade>
 		<Thermo g={{x: 1660, top: 320, bottom: 790}} level={MP.MgO} ticks={false} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000, side: 'l', size: 34}, {v: MP.MgO, label: `MgO: ${MP.MgO} °C`, at: -1000, side: 'l', size: 34}]} />
 	</svg>
 );

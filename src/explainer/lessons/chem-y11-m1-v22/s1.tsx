@@ -36,7 +36,7 @@ export const SceneHook: React.FC = () => {
 		<>
 			<V21Frame out={K1.crystal - 8} />
 			<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-				<Heading text={HEAD} at={K1.one} />
+				<Heading text={HEAD} at={K1.crystal} />
 				<Layer dx={LAYER_TO.dx * m} dy={LAYER_TO.dy * m} s={lerp(1, LAYER_TO.s, m)} pulse={bump(f, K1.neighbour, 40)} />
 				<Plate p={HALITE} x={hp.x} y={hp.y} h={hp.h} at={K1.crystal} o={1 - swap} dy={20} />
 				<Plate p={CLEAVED} x={cp.x} y={cp.y} h={cp.h} at={K1.faces} />
@@ -45,6 +45,12 @@ export const SceneHook: React.FC = () => {
 				<Impact x={564} y={381} at={K1.blow + 8} out={K1.faces} />
 				<Write x={380} y={910} text="brittle: breaks along flat faces" at={K1.faces + 8} size={50} color={RED_C} anchor="middle" />
 				<PenRing cx={385} cy={571} rx={270} ry={248} at={K1.faces + 10} color={RED_C} seed={5} />
+				{/* zoom lead: inside the broken pieces is the ion layer at the right */}
+				<g opacity={prog(f, K1.faces + 20, 14) * (1 - prog(f, K1.all, 14))} stroke={INK} strokeWidth={4} strokeDasharray="14 8" fill="none">
+					<line x1={452} y1={488} x2={1232} y2={250} />
+					<line x1={452} y1={552} x2={1232} y2={630} />
+					<circle cx={440} cy={520} r={36} strokeDasharray="none" />
+				</g>
 				<PenRing cx={1540} cy={440} rx={300} ry={180} at={K1.full} color={TEAL_C} seed={2} />
 				<Write x={1540} y={238} text="charged ions" at={K1.full + 6} size={50} color={TEAL_C} anchor="middle" out={K1.does} />
 				<MiniCircuit x={700} y={620} kind="solid" lit={0} label="solid: no current" o={prog(f, K1.all, 12)} />
@@ -146,10 +152,11 @@ export const SceneCharge: React.FC = () => {
 			<Thermo g={TG4} level={kf(f, [[K4.melts, MP.NaCl], [K4.salt, MP.MgOSpoken]])} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000, side: 'l'}, {v: MP.MgOSpoken, label: `MgO: about ${MP.MgOSpoken} °C`, at: K4.salt}]} />
 			<Cube g={GN} v={{...V4, th: V4.th + f * 0.001}} />
 			<Sx x={GN.cx} y={830} text="NaCl: Na^{+} and Cl^{−}" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Fade at={K4.made}>
+			{/* the second lattice arrives with "The charges" (the question); its name and ions write on "magnesium two plus" */}
+			<Fade at={K4.charges}>
 				<Cube g={GM} v={{...V4, th: V4.th + f * 0.001}} thick={thick} qCat="2+" qAn="2−" qColor={TEAL_T} />
-				<Sx x={GM.cx} y={862} text="MgO: Mg^{2+} and O^{2−}" size={40} color={TEAL_T} anchor="middle" weight={800} at={-1000} />
 			</Fade>
+			<Sx x={GM.cx} y={862} text="MgO: Mg^{2+} and O^{2−}" size={40} color={TEAL_T} anchor="middle" weight={800} at={K4.made} />
 			<Write x={GM.cx} y={920} text="×2 charges" at={K4.double} size={46} color={TEAL_C} anchor="middle" />
 			<PenArrow a={[GN.cx + 150, 380]} b={[GM.cx - 120, 420]} at={K4.double + 6} color={TEAL_C} bend={-0.32} />
 			<Write x={1080} y={yM + 64} text="used to line furnaces" at={K4.furnaces} size={36} color={INK} />
@@ -178,9 +185,9 @@ export const SceneRatioTrap: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			<PropRow items={[{t: PROPS.melt, at: -1000}]} />
 			<Thermo g={g} level={MP.MgOSpoken} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000}, {v: MP.MgOSpoken, label: `MgO: about ${MP.MgOSpoken} °C`, at: -1000}]} />
-			<Write x={760} y={330} text="don't divide temperatures" at={K5.dont} size={56} color={RED_C} />
-			<Rich x={760} y={440} segs={[{t: `${MP.MgOSpoken} ÷ ${MP.NaCl} ≈ ${f2(RATIO_SPOKEN)}`}]} size={72} at={K5.two} />
-			<Chip x={760} y={480} segs={[{t: 'about 3.5 times stronger attraction'}]} at={K5.but} size={40} color={INK} strike={K5.but + 40} />
+			<Write x={720} y={330} text="don't divide temperatures" at={K5.dont} size={64} color={RED_C} />
+			<Rich x={720} y={450} segs={[{t: `${MP.MgOSpoken} °C ÷ ${MP.NaCl} °C ≈ ${f2(RATIO_SPOKEN)}`}]} size={80} at={K5.two} />
+			<Chip x={760} y={500} segs={[{t: 'about 3.5 times stronger attraction'}]} at={K5.but} size={40} color={INK} strike={K5.but + 40} />
 			<Write x={780} y={610} text="Celsius ratio: means nothing" at={K5.but + 46} size={42} color={RED_C} />
 			<PenRing cx={g.x} cy={zeroY} rx={70} ry={34} at={K5.zero} color={RED_C} seed={3} />
 			<Write x={780} y={690} text="0 °C is not zero energy" at={K5.zero + 6} size={44} color={RED_C} />

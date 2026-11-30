@@ -79,3 +79,14 @@ The first grade run failed (8 failures). Hook: no 44 px line, 60% bare. Conducti
 Final grade: `Result: PASS WITH WARNINGS (0 failures, 5 warnings). Checked 2026-11-30 12:14 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
 
 Remaining (warnings only): sparse frames in hook (56%), charge (54%), ratio-trap (54%), conducting-needs (54%) and feedback-2 (52%). Not yet done: the dense 3 s sweep, in particular the MgO 2+ and 2− labels (not in a sheet frame) and V23's opening seam with the larger cube.
+
+## Grade A polish pass (30 November 2026, Claude build agent)
+Fills the five sparse frames. Chemistry, values and narration cues are unchanged. Scene 18 (the handoff V23 opens on), `parts.tsx` and `common.ts` are untouched, so V23's imports and the water and CO₂ positions are as before.
+- Scene 1 (hook): the heading writes on with the crystal on "a single salt" (it was on the last sentence; same call as V20's hook). After "faces", a dashed zoom lead (the Bubble's own style: a small circle on the broken pieces, two dashed lines) joins the pieces to the ion layer at the right, so the layer reads as the inside of the crystal; it fades as the circuit sketches arrive on "all".
+- Scene 4 (charge): the MgO cube fades in on "The charges" (the question) instead of a sentence later; its label "MgO: Mg²⁺ and O²⁻" still writes on "magnesium two plus".
+- Scene 5 (ratio-trap): "don't divide temperatures" is 64 px and the working is 80 px with its units, "2850 °C ÷ 801 °C ≈ 3.56", so the step being warned against is plainly a division of Celsius temperatures.
+- Scene 9 (conducting-needs): the wire is longer and thicker (68 px, 120 to 1000) with larger drifting electrons, and the halite plate is 380 px (was 320).
+- Scene 17 (feedback-2): one ion pair per compound at the centre: Na⁺ and Cl⁻ with a thin attraction line on "Melting means", then Mg²⁺ and O²⁻ (teal 2+ and 2−) with a thick line on "Magnesium oxide's ions", the same thin/thick code as scene 4.
+- Grade runs: 1 of 3 in this pass.
+
+Final grade: `Result: PASS (0 failures, 0 warnings). Checked 2026-11-30 12:27 UTC.` I looked at the sheet: nothing overlaps or is clipped in the sampled frames. Ratio-trap sits exactly at the limit (50%). Still to do: the dense 3 s sweep, the hook zoom lead at playback speed (it is not in a sheet frame) and V23's opening seam.

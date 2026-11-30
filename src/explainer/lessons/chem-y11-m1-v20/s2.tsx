@@ -6,7 +6,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {CUO, HEAD, ION, RUST, cuesOf, il} from './common';
 import {
-	AMB_SUB, BLUE_E, COV_C, Chip, Dial, Fade, Fm, Framed, GT0, GroupTable, GREY_T, Heading, INK, ION_C, Lane, MiniStrip, Mol, PAPER, POS, PenArrow, PenRing, RED_T, Rich, Sx,
+	AMB_SUB, BLUE_E, COV_C, Chip, Dial, IonCard, Fade, Fm, Framed, GT0, GroupTable, GREY_T, Heading, INK, ION_C, Lane, MiniStrip, Mol, PAPER, POS, PenArrow, PenRing, RED_T, Rich, Sx,
 	Tile, VIO, Write, fmW, fseg, prog,
 } from './parts';
 import {PB, Task, nm} from './s1';
@@ -78,26 +78,37 @@ export const ScenePoly: React.FC = () => (
 const K9 = cuesOf('covalent-prefixes', {now: 'Now the covalent', noions: 'no ions', co2: 'or as c o two', must: 'must count the', mono: 'Mono means', di: 'di means', tri: 'tri three', tetra: 'tetra four', penta: 'penta five', hexa: 'hexa six', dioxide: 'is carbon dioxide', monoxide: 'is carbon monoxide', drop: 'We drop', not: 'not monocarbon'});
 const PRE = [['mono', 1], ['di', 2], ['tri', 3], ['tetra', 4], ['penta', 5], ['hexa', 6]] as const;
 export const SceneCovalent: React.FC = () => {
+	const f = useCurrentFrame();
 	const ats = [K9.mono, K9.di, K9.tri, K9.tetra, K9.penta, K9.hexa];
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
 			<Lane x={96} y={196} w={760} h={80} kind="covalent" label="covalent: non-metals only" glow={1} />
 			<Write x={900} y={250} text="no ions, no charges" at={K9.noions} size={42} color={COV_C} />
-			<Mol cx={230} cy={380} centre="C" partner="O" k={1} r={40} at={K9.co2 - 30} />
-			<Fm x={200} y={495} f="CO" size={56} at={K9.co2 - 30} />
-			<Mol cx={640} cy={380} centre="C" partner="O" k={2} r={40} at={K9.co2} />
-			<Fm x={590} y={495} f="CO_2" size={56} at={K9.co2} />
-			<Write x={880} y={400} text="same elements, two ratios" at={K9.co2 + 10} size={48} color={INK} />
+			<Mol cx={230} cy={390} centre="C" partner="O" k={1} r={54} at={K9.co2 - 30} />
+			<Fm x={180} y={530} f="CO" size={72} at={K9.co2 - 30} />
+			<Sx x={340} y={530} text="1 C, 1 O" size={40} color={COV_C} weight={800} at={K9.must} />
+			<Mol cx={860} cy={390} centre="C" partner="O" k={2} r={54} at={K9.co2} />
+			<Fm x={790} y={530} f="CO_2" size={72} at={K9.co2} />
+			<Sx x={970} y={530} text="1 C, 2 O" size={40} color={COV_C} weight={800} at={K9.must} />
+			<Write x={1240} y={400} text="same elements, two ratios" at={K9.co2 + 10} size={48} color={INK} />
 			{PRE.map(([p, n], i) => (
-				<Chip key={p} x={96 + i * 290} y={540} segs={[{t: `${p} ${n}`}]} at={ats[i]} size={42} color={COV_C} />
+				<Chip key={p} x={96 + i * 290} y={580} segs={[{t: `${p} ${n}`}]} at={ats[i]} size={48} color={COV_C} />
 			))}
-			<Rich x={120} y={720} segs={[...fseg('CO_2'), {t: '   →   '}, ...nm('carbon <di>oxide')]} size={56} at={K9.dioxide} />
-			<Sx x={120} y={770} text="1 C, 2 O" size={36} color={COV_C} weight={800} at={K9.dioxide} />
-			<Rich x={120} y={860} segs={[...fseg('CO'), {t: '   →   '}, ...nm('carbon <mon>oxide')]} size={56} at={K9.monoxide} />
-			<Chip x={1060} y={760} segs={[{t: 'monocarbon monoxide'}]} at={K9.not} size={40} color={RED_T} strike={K9.not + 14} />
-			<Write x={1080} y={880} text="no mono on the first element" at={K9.not + 18} size={40} color={RED_T} />
-			<Write x={1060} y={690} text="count every atom" at={K9.must} size={42} color={COV_C} />
+			{/* under each prefix, that many atoms */}
+			{PRE.map(([p, n], i) => (
+				<g key={p + 'dots'} opacity={prog(f, ats[i] + 4, 10)}>
+					{Array.from({length: n}, (_, j) => <circle key={j} cx={120 + i * 290 + j * 34} cy={700} r={14} fill={COV_C} stroke={INK} strokeWidth={2.5} />)}
+				</g>
+			))}
+			{/* the two names wait with an empty prefix slot from "must count the atoms"; each prefix lands on its cue */}
+			<Rich x={120} y={810} segs={[...fseg('CO_2'), {t: '   →   '}, {t: 'carbon '}, {t: '?', c: COV_C}, {t: ' oxide'}]} size={56} at={K9.must} out={K9.dioxide} />
+			<Rich x={120} y={810} segs={[...fseg('CO_2'), {t: '   →   '}, ...nm('carbon <di>oxide')]} size={56} at={K9.dioxide} />
+			<Rich x={120} y={930} segs={[...fseg('CO'), {t: '   →   '}, {t: 'carbon '}, {t: '?', c: COV_C}, {t: ' oxide'}]} size={56} at={K9.must} out={K9.monoxide} />
+			<Rich x={120} y={930} segs={[...fseg('CO'), {t: '   →   '}, ...nm('carbon <mon>oxide')]} size={56} at={K9.monoxide} />
+			<Chip x={1060} y={780} segs={[{t: 'monocarbon monoxide'}]} at={K9.not} size={40} color={RED_T} strike={K9.not + 14} />
+			<Write x={1080} y={910} text="no mono on the first element" at={K9.not + 18} size={40} color={RED_T} />
+			<Write x={1240} y={470} text="count every atom" at={K9.must} size={42} color={COV_C} />
 			<Sx x={1824} y={150} text="some molecules keep common names: water, ammonia" size={30} color={INK} anchor="end" weight={800} at={K9.drop} />
 			{void K9.now}
 		</svg>
@@ -135,22 +146,29 @@ export const SceneContrast: React.FC = () => {
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
-			<Lane x={96} y={200} w={840} h={440} kind="ionic" glow={prog(f, K11.route, 12)} />
-			<Lane x={984} y={200} w={840} h={440} kind="covalent" />
-			<PB p={CUO} cx={760} bottom={360} h={100} />
-			<Rich x={126} y={340} segs={nm('copper[II] ox{ide}')} size={52} />
-			<Sx x={126} y={410} text="II = charge of Cu" size={40} color={POS} weight={800} at={K11.ionic} />
-			<PenRing cx={126 + fmW('copper(', 52) + 18} cy={322} rx={34} ry={34} at={K11.ionic} color={POS} seed={2} />
-			<Rich x={1014} y={340} segs={nm('carbon <di>oxide')} size={52} />
-			<Sx x={1014} y={410} text="di = 2 oxygen atoms" size={40} color={COV_C} weight={800} at={K11.covalent} />
-			<PenRing cx={1014 + fmW('carbon ', 52) + 22} cy={322} rx={34} ry={34} at={K11.covalent} color={COV_C} seed={4} />
+			<Lane x={96} y={200} w={840} h={480} kind="ionic" glow={prog(f, K11.route, 12)} />
+			<Lane x={984} y={200} w={840} h={480} kind="covalent" />
+			<Rich x={126} y={320} segs={nm('copper[II] ox{ide}')} size={52} />
+			<Sx x={126} y={384} text="II = charge of Cu" size={40} color={POS} weight={800} at={K11.ionic} />
+			<PenRing cx={126 + fmW('copper(', 52) + 18} cy={302} rx={34} ry={34} at={K11.ionic} color={POS} seed={2} />
+			{/* the ions the numeral describes: Cu2+ and O2-, beside the black powder itself */}
+			<IonCard x={226} y={452} i={ION.Cu2} w={190} h={70} size={44} />
+			<IonCard x={436} y={452} i={ION.O} w={190} h={70} size={44} />
+			<PB p={CUO} cx={730} bottom={480} h={140} />
+			<Rich x={1014} y={320} segs={nm('carbon <di>oxide')} size={52} />
+			<Sx x={1014} y={384} text="di = 2 oxygen atoms" size={40} color={COV_C} weight={800} at={K11.covalent} />
+			<PenRing cx={1014 + fmW('carbon ', 52) + 22} cy={302} rx={34} ry={34} at={K11.covalent} color={COV_C} seed={4} />
+			{/* the molecule the prefix counts */}
+			<Mol cx={1560} cy={530} centre="C" partner="O" k={2} r={52} />
+			<Fm x={1014} y={520} f="CO_2" size={72} />
+			<Sx x={1014} y={590} text="1 C, 2 O" size={40} color={COV_C} weight={800} at={-1000} />
 			<Fade at={K11.also}>
-				<rect x={126} y={460} width={780} height={150} rx={16} fill={PAPER} stroke={GREY_T} strokeWidth={3} />
-				<Sx x={150} y={520} text="also valid IUPAC: copper dichloride" size={36} color={GREY_T} weight={800} at={-1000} />
-				<Sx x={150} y={570} text="(counts the ions)" size={36} color={GREY_T} weight={800} at={-1000} />
+				<rect x={126} y={510} width={780} height={150} rx={16} fill={PAPER} stroke={GREY_T} strokeWidth={3} />
+				<Sx x={150} y={570} text="also valid IUPAC: copper dichloride" size={36} color={GREY_T} weight={800} at={-1000} />
+				<Sx x={150} y={620} text="(counts the ions)" size={36} color={GREY_T} weight={800} at={-1000} />
 			</Fade>
-			<Write x={560} y={600} text="you'll see this too" at={K11.valid} size={36} color={GREY_T} />
-			<Write x={126} y={690} text="our route: the numeral" at={K11.route} size={42} color={ION_C} />
+			<Write x={560} y={645} text="you'll see this too" at={K11.valid} size={36} color={GREY_T} />
+			<Write x={420} y={254} text="our route: the numeral" at={K11.route} size={42} color={ION_C} />
 			<Fade at={K11.mem}>
 				<rect x={240} y={740} width={1440} height={160} rx={22} fill={PAPER} stroke={INK} strokeWidth={5} />
 				<Sx x={280} y={808} text="Ionic: name the charge if it can change." size={48} color={ION_C} hand weight={700} at={-1000} />
@@ -175,7 +193,17 @@ export const SceneRun: React.FC = () => {
 			<Task text={`Name ${fs[st]}`} />
 			<Lane x={96} y={290} w={500} h={110} kind="ionic" glow={ionic && f >= [K12.metal, 0, K12.al][st] ? 1 : 0} />
 			<Lane x={640} y={290} w={500} h={110} kind="covalent" glow={!ionic && f >= K12.both ? 1 : 0} />
-			<Fm x={300} y={560} f={fs[st]} size={110} at={ins[st]} />
+			<Fm x={120} y={560} f={fs[st]} size={110} at={ins[st]} />
+			{/* the particles inside the current formula: its ions (ionic) or its molecule (covalent) */}
+			{st === 0 ? <g opacity={prog(f, K12.fe, 12)}>
+				<IonCard x={860} y={490} i={ION.Fe2} label={f >= K12.sulfate ? undefined : 'Fe^{?}'} w={250} h={96} size={64} />
+				<IonCard x={860} y={610} i={ION.SO4} w={250} h={96} size={64} />
+			</g> : null}
+			{st === 1 ? <Mol cx={880} cy={540} centre="P" partner="Cl" k={5} r={50} at={K12.p} /> : null}
+			{st === 2 ? <g opacity={prog(f, K12.last, 12)}>
+				<IonCard x={770} y={540} i={ION.Al} w={210} h={88} size={58} />
+				{[0, 1, 2].map(j => <IonCard key={j} x={1010} y={450 + j * 100} i={ION.OH} w={210} h={88} size={58} />)}
+			</g> : null}
 			{st === 0 ? <>
 				<Rich x={120} y={680} segs={[...fseg(il(ION.SO4)), {t: ': −2, so '}, ...fseg(il(ION.Fe2))]} size={48} at={K12.sulfate} />
 				<Rich x={120} y={760} segs={[...fseg(il(ION.Fe2), POS), {t: ': numeral', c: POS}]} size={44} at={K12.fes} />

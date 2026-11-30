@@ -113,19 +113,19 @@ export const SceneBrittleness: React.FC = () => {
 const K9 = cues(sc('conducting-needs'), {now: 'Now electricity', current: 'electric current', needs: 'it needs charged', carriers: 'charge carriers', metal: 'metal wire', ionic: 'In an ionic', themselves: 'ions themselves'});
 export const SceneConducting: React.FC = () => {
 	const f = useCurrentFrame();
-	const wy = 380, wx0 = 120, wx1 = 900;
+	const wy = 380, wx0 = 120, wx1 = 1000;
 	const flow = prog(f, K9.current, 12);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text="What does conducting need?" at={0} />
-			<rect x={wx0} y={wy - 22} width={wx1 - wx0} height={44} rx={22} fill="#e8b27a" stroke="#9c5a2a" strokeWidth={5} />
+			<rect x={wx0} y={wy - 34} width={wx1 - wx0} height={68} rx={34} fill="#e8b27a" stroke="#9c5a2a" strokeWidth={5} />
 			<g opacity={flow}>
 				{Array.from({length: 16}, (_, i) => {
 					const x = wx0 + 30 + (((i * 49 + Math.max(0, f - K9.current) * 2.2) % (wx1 - wx0 - 60)) + (wx1 - wx0 - 60)) % (wx1 - wx0 - 60);
-					return <circle key={i} cx={x} cy={wy + (i % 2 ? 7 : -7)} r={9} fill="#2f6fd0" stroke="#1f4f9e" strokeWidth={2} />;
+					return <circle key={i} cx={x} cy={wy + (i % 2 ? 11 : -11)} r={12} fill="#2f6fd0" stroke="#1f4f9e" strokeWidth={2} />;
 				})}
 			</g>
-			<PenArrow a={[wx0 + 260, wy - 60]} b={[wx0 + 520, wy - 60]} at={K9.current + 10} color={INK} bend={0} width={6} />
+			<PenArrow a={[wx0 + 300, wy - 74]} b={[wx0 + 600, wy - 74]} at={K9.current + 10} color={INK} bend={0} width={6} />
 			<Write x={(wx0 + wx1) / 2} y={wy + 90} text="current: charge flowing" at={K9.current + 14} size={44} color={INK} anchor="middle" />
 			<Write x={(wx0 + wx1) / 2} y={wy + 154} text="metal wire: electrons (a later video)" at={K9.metal} size={40} color="#1f4f9e" anchor="middle" />
 			<Chip x={96} y={640} segs={[{t: 'charge carrier: a charged particle free to move'}]} at={K9.carriers} size={44} color={TEAL_C} />
@@ -141,8 +141,8 @@ export const SceneConducting: React.FC = () => {
 			<PenArrow a={[1660, wy - 70]} b={[1760, wy - 70]} at={K9.themselves} color={AN_S} bend={0} width={6} />
 			<Sx x={1792} y={wy - 54} text="+" size={56} color={CAT_S} anchor="middle" weight={800} at={K9.themselves + 10} />
 			{/* the salt crystal this scene is about, solid from the first frame */}
-			<PB p={HALITE} cx={1480} top={540} h={320} />
-			<Sx x={1480} y={910} text="salt crystal: full of ions" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
+			<PB p={HALITE} cx={1480} top={520} h={380} />
+			<Sx x={1480} y={950} text="salt crystal: full of ions" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
 			{void K9.now}
 		</svg>
 	);

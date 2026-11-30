@@ -60,3 +60,12 @@ The first grade run failed (2 failures: stock-numeral 69% bare; run-through 60% 
 Final grade: `Result: PASS WITH WARNINGS (0 failures, 2 warnings). Checked 2026-11-30 12:13 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
 
 Remaining (warnings only): sparse frames in covalent-prefixes (54%) and run-through (54%). The "contrast" board's two lane panels are mostly empty at the sampled moment (44%, not flagged), and need a look at playback speed. Not yet done: the dense 3 s sweep.
+
+## Grade A polish pass (30 November 2026, Claude build agent)
+Fills the sparse teaching frames root flagged. Chemistry, names and narration cues are unchanged; only layout and pictures changed.
+- Scene 9 (covalent-prefixes): CO and CO₂ sketches larger (atom radius 54, formulae 72 px), with amber atom counts "1 C, 1 O" and "1 C, 2 O" on "must count the" (the design's atom counters). Prefix chips are 48 px, and under each prefix that many amber atom dots appear with it (mono 1 to hexa 6). From "must count the", the two names wait with an empty slot ("CO₂ → carbon ? oxide", "CO → carbon ? oxide"); each prefix lands on its existing cue. The crossed "monocarbon monoxide" chip and its tag moved down to match.
+- Scene 11 (contrast): the two panels are no longer mostly empty. The ionic panel shows the Cu²⁺ and O²⁻ ion cards beside a larger black CuO plate (140 px) under "copper(II) oxide"; the covalent panel shows the CO₂ molecule sketch (atom radius 52), "CO₂" at 72 px and "1 C, 2 O". The panels are 480 px tall; the "also valid IUPAC" box sits lower in the ionic panel; "our route: the numeral" writes at the top of the ionic panel.
+- Scene 12 (run-through): the current formula sits at the left (110 px), and the particles inside it appear beside it: Fe²⁺ (shown as "Fe?" until "Sulfate is minus") and SO₄²⁻ cards for FeSO₄; a P with five Cl sketch for PCl₅ (an atom count, not a shape); one Al³⁺ and three OH⁻ cards for Al(OH)₃.
+- Grade runs: 3 of 3 in this pass. After the last run, the prefix dots were recoloured from oxygen red to amber so they read as "count", not "oxygen" (colour only, same positions).
+
+Final grade: `Result: PASS (0 failures, 0 warnings). Checked 2026-11-30 12:23 UTC.` (third run). I looked at the sheet: nothing overlaps or is clipped in the sampled frames. Still to do: the dense 3 s sweep and a playback-speed check, especially the waiting "carbon ? oxide" lines handing over to the final names in scene 9.

@@ -155,18 +155,37 @@ const ST12: CS[] = [
 	{at: -1000, c: ION.Ca, nc: 1, a: ION.NO3, na: 1},
 	{at: K12.need, c: ION.Ca, nc: 1, a: ION.NO3, na: 2},
 ];
+const G12 = {cx: 1180, cy: 440, L: 330, hang: 200};
+const NitratePair: React.FC = () => {
+	const f = useCurrentFrame();
+	const merge = prog(f, K12.outside, 16);
+	return (
+		<g>
+			<Tile x={800} y={850} w={440} h={150} i={ION.NO3} k={3} centre="N" partner="O" size={52} />
+			<g opacity={1 - merge}><Tile x={1280} y={850} w={440} h={150} i={ION.NO3} k={3} centre="N" partner="O" size={52} at={K12.need} /></g>
+			<g opacity={merge}>
+				<Sx x={786} y={958} text="(" size={150} color={AMB_SUB} anchor="end" weight={400} at={-1000} />
+				<Sx x={1254} y={958} text=")" size={150} color={AMB_SUB} weight={400} at={-1000} />
+				<Sx x={1300} y={990} text="2" size={72} color={AMB_SUB} weight={800} at={-1000} />
+				<Sx x={1360} y={940} text="two whole nitrate ions" size={40} color={AMB_SUB} weight={800} at={-1000} />
+			</g>
+		</g>
+	);
+};
 export const SceneBrackets: React.FC = () => (
 	<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 		<Heading text={HEAD} at={-1000} />
 		<Task text="Formula of calcium nitrate" />
 		<IonStrip items={[{i: ION.Ca, cap: 'group 2'}, {i: ION.NO3, cap: 'nitrate'}]} />
-		<Counter g={G} st={ST12} readY={300} tick={K12.need + 20} />
+		<Counter g={G12} st={ST12} readY={262} tick={K12.need + 20} />
+		{/* the nitrate group itself: one tile from the start, a second on "need two", then one bracketed tile with an outside 2 */}
+		<NitratePair />
 		<Write x={96} y={530} text="+2 − 1 − 1 = 0" at={K12.need + 20} size={44} color={GREEN} />
 		<Framed x={110} y={660} segs={fseg('Ca(NO_3)_2')} at={K12.outside} size={72} />
 		<Write x={96} y={740} text="2 of the whole ion" at={K12.close} size={42} color={AMB_SUB} />
 		<Fm x={110} y={860} f="CaNO_3_2" size={64} at={K12.without} base={INK} />
 		<StrikeLine x1={100} y1={850} x2={130 + fmW('CaNO_32', 64)} y2={836} at={K12.itself} />
-		<Write x={420} y={850} text="not 32 oxygens: brackets keep the ion whole" at={K12.itself + 6} size={36} color={RED_T} />
+		<Write x={96} y={940} text="not 32 oxygens: brackets keep the ion whole" at={K12.itself + 6} size={36} color={RED_T} />
 		{void K12.shows}{void K12.ca}
 	</svg>
 );

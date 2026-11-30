@@ -61,3 +61,13 @@ The first grade run failed (4 failures: hook with no 44 px line and 65% bare; va
 Final grade: `Result: PASS WITH WARNINGS (0 failures, 4 warnings). Checked 2026-11-30 12:13 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
 
 Remaining (warnings only): sparse frames in hook (54%), shortcut (58%) and brackets (52%), plus "few pictures" (6 of 14 teaching frames). Shortcut and brackets are formula boards, and the memory card or slip in each only arrives on its late cue. Not yet done: the dense 3 s sweep, a check of the new layouts at playback speed, and timing against the measured take once it is voiced.
+
+## Grade A polish pass (30 November 2026, Claude build agent)
+Fills the sparse frames and adds pictures. Chemistry and narration cues are unchanged. Scene 18 (the handoff that V20 opens on) is untouched.
+- Scene 1 (hook): the new heading writes on with the board on "Put them together" (it was on the last word, so the top band sat empty for most of the hook; same call as V20's hook). The rust plate is 250 px (was 240) with its labels moved down to match.
+- Scene 6 (shortcut): under "Al₂O₃" the ions it stands for drop in (two Al³⁺ and three O²⁻ cards) with "2 × (+3) = +6   3 × (−2) = −6   sum 0": the "check for zero" step shown on the aluminium case. The MgO tags "simplest ratio of ions: 1 : 1" and "+2 − 2 = 0" now sit under MgO (they were placed at x 1480 and would have run off the right edge when they appeared). The memory card is lower (y 892).
+- Scene 12 (brackets): the counter is higher (pivot y 440, readouts y 262). Below it, a nitrate tile (the NO₃⁻ group with its atom sketch) is on screen from the first frame; a second tile drops in on "need two nitrate"; on "two outside" the second fades and amber brackets with an outside "2" close round the first, tagged "two whole nitrate ions" (the design's merge into one bracketed tile). The red "not 32 oxygens" tag moved under "CaNO₃₂".
+- Scene 17 (feedback-2): the CuO and Cu₂O plates are 124 px (were 84 px), labelled "CuO (black)" and "Cu₂O (red)", so the frame carries a picture.
+- Grade runs: 2 of 3 in this pass.
+
+Final grade: `Result: PASS (0 failures, 0 warnings). Checked 2026-11-30 12:26 UTC.` Picture share now 7 of 14 teaching frames (the threshold). I looked at the sheet: nothing overlaps or is clipped in the sampled frames. Still to do: the dense 3 s sweep and a playback-speed check of the bracket merge in scene 12 and the shortcut ion row in scene 6.

@@ -92,8 +92,10 @@ export const SceneFeedback2: React.FC = () => (
 	<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 		<Heading text="Last one" at={-1000} />
 		<Givens segs={[...fseg(il(ION.O)), {t: ' = −2    |    '}, ...fseg('CuO'), {t: ',  '}, ...fseg('Cu_2O'), {t: '    |    '}, ...fseg('Na_2O')] as Seg[]} />
-		<PB p={CUO} cx={1530} bottom={420} h={84} />
-		<PB p={CU2O} cx={1770} bottom={420} h={84} />
+		<PB p={CUO} cx={1350} bottom={430} h={124} />
+		<PB p={CU2O} cx={1700} bottom={430} h={124} />
+		<Rich x={1350} y={490} segs={[...fseg('CuO'), {t: ' (black)'}]} size={34} anchor="middle" />
+		<Rich x={1700} y={490} segs={[...fseg('Cu_2O'), {t: ' (red)'}]} size={34} anchor="middle" />
 		<Rich x={96} y={350} segs={[...fseg('CuO'), {t: ':  −2 from one O, so'}]} size={44} at={K17.cuo} />
 		<Framed x={760} y={350} segs={fseg(il(ION.Cu2))} at={K17.two} size={56} stroke={GREEN} />
 		<Rich x={96} y={470} segs={[...fseg('Cu_2O'), {t: ':  −2 shared by 2 Cu, so each'}]} size={44} at={K17.cu2o} />
