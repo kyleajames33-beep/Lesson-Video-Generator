@@ -202,7 +202,7 @@ export const SceneShortcut: React.FC = () => {
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
 			<Rich x={AL6.x} y={AL6.y} segs={[...fseg(il(ION.Al)), {t: '      '}, ...fseg(il(ION.O))]} size={96} />
-			{cr(AL6.x, alW, AL6.x + 430, K6.subscript, AMB_SUB)}
+			{cr(AL6.x, alW, AL6.x + 40 + fmW('Al_2O', 96) + 20, K6.subscript, AMB_SUB)}
 			<PenArrow a={[AL6.x + alW + 300, AL6.y - 80]} b={[AL6.x + 140, AL6.y + 210]} at={K6.subscript + 8} color={AMB_SUB} bend={-0.25} />
 			<Fm x={AL6.x + 40} y={AL6.y + 280} f="Al_2O_3" size={96} at={K6.give} />
 			<Chip x={MG6.x} y={196} segs={[{t: 'always simplify'}]} at={K6.simplify} size={42} color={INK} />

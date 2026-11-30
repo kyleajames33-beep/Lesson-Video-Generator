@@ -31,7 +31,7 @@ export const SceneWhich: React.FC = () => {
 			<Write x={96} y={260} text="more than one charge: numeral needed" at={K7.ion + 16} size={40} color={POS} />
 			{/* iron chloride on the dial */}
 			<Dial cx={200} cy={760} r={74} keys={[[-1000, 2], [K7.iii, 3]]} label="iron charge" />
-			<Rich x={340} y={720} segs={[...fseg('FeCl_2'), {t: ':  '}, ...nm('iron[II] chlor{ide}')]} size={44} at={K7.fecl3} out={K7.iii} />
+			<Rich x={340} y={720} segs={[...fseg('FeCl_3'), {t: ':  iron chloride?'}]} size={44} at={K7.fecl3} out={K7.iii} />
 			<Framed x={360} y={740} segs={[...fseg('FeCl_3'), {t: ':  '}, ...nm('iron[III] chlor{ide}')]} at={K7.iii} size={48} stroke={GREEN} />
 			<Write x={340} y={850} text="numeral follows the dial" at={K7.iii + 12} size={40} color={POS} />
 			{/* rust */}

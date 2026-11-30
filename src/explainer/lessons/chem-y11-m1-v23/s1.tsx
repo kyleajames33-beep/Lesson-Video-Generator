@@ -90,7 +90,7 @@ export const SceneBondDipoles: React.FC = () => {
 				<Sx x={1520} y={680} text="carbon dioxide" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 			</Fade>
 			<PB p={DRYICE} cx={1520} top={740} h={150} at={K2.oxygen + 10} />
-			<Write x={1250} y={330} text="electrons pulled this way" at={K2.both} size={38} color={RED_C} />
+			<Write x={1250} y={330} text="electrons pulled toward O" at={K2.both} size={38} color={AN_S} />
 			<PenRing cx={C[0]} cy={C[1] - 120} rx={50} ry={36} at={K2.both + 6} color={CAT_S} seed={4} />
 			{void K2.draw}{void EN}
 		</svg>

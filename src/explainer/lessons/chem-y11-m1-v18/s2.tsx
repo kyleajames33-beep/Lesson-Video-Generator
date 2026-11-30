@@ -184,8 +184,9 @@ export const SceneHuman: React.FC = () => {
 				{/* the cobalt work, shrunk to a strip at the top right */}
 				<Sx x={1824} y={300} text="earlier:  ^{59}Co + n → ^{60}Co" size={30} color={INK} anchor="end" weight={700} at={-1000} />
 				{sp < 0.02 ? <Nuc cx={FU.cx} cy={FU.cy} p={16} n={24} r={rU} flick={wob} /> : <>
-					<Nuc cx={ba[0]} cy={ba[1]} p={9} n={14} r={rU} />
-					<Nuc cx={kr[0]} cy={kr[1]} p={7} n={10} r={rU} />
+					<Nuc cx={ba[0]} cy={ba[1]} p={9} n={13} r={rU} />
+					{/* 16 + 24 + 1 in = 9 + 13, 7 + 9, + 3 out (root, 30 Nov: the model conserves nucleons) */}
+					<Nuc cx={kr[0]} cy={kr[1]} p={7} n={9} r={rU} />
 					<Sx x={ba[0]} y={ba[1] + 110} text="barium-141" size={34} color={INK} anchor="middle" weight={800} at={K9.splits + 20} />
 					<Sx x={kr[0]} y={kr[1] - 90} text="krypton-92" size={34} color={INK} anchor="middle" weight={800} at={K9.splits + 20} />
 				</>}
@@ -337,12 +338,13 @@ export const SceneTrap: React.FC = () => {
 			<EqStrip x={140} y={720} terms={RIGHT} size={64} at={K12.element + 14} frameAt={K12.element + 30} />
 			<Write x={140} y={830} text="top same, bottom +1: a new element" at={K12.element + 40} size={40} color={GREEN_T} />
 			{/* the same slip in reverse, from the site item */}
-			<Fade at={K12.tempting}>
+			<Fade at={K12.always}>
 				<rect x={1140} y={280} width={684} height={300} rx={20} fill={PAPER} stroke={INK} strokeWidth={4} />
 				<Sx x={1170} y={330} text="another student's answer" size={32} color={INK} weight={800} at={-1000} />
 				<EqStrip x={1170} y={440} terms={I131} size={48} ns={30} />
-				<StrikeLine x1={1160} y1={430} x2={1790} y2={400} at={K12.tempting + 20} />
-				<Write x={1170} y={530} text="beta: the top doesn't change" at={K12.tempting + 26} size={38} color={RED_T} />
+				<StrikeLine x1={1160} y1={430} x2={1790} y2={400} at={K12.always + 20} />
+				<Write x={1170} y={492} text="(top dropped by 1)" at={K12.always + 24} size={32} color={RED_T} />
+				<Write x={1170} y={530} text="beta: the top doesn't change" at={K12.always + 30} size={38} color={RED_T} />
 			</Fade>
 			<Fade at={K12.separately}>
 				<rect x={1140} y={640} width={684} height={200} rx={20} fill={PAPER} stroke={INK} strokeWidth={5} />

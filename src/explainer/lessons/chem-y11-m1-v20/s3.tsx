@@ -30,7 +30,7 @@ export const SceneAttempt1: React.FC = () => (
 		<Rich x={180} y={640} segs={[{t: '(c)  '}, ...fseg('Fe_2(SO_4)_3')]} size={64} />
 		<QL x={900} y={700} t="(3 marks)" />
 		<PB p={PBO2} cx={1460} bottom={600} h={260} />
-		<Rich x={1460} y={650} segs={[...fseg('PbO_2'), {t: ' (lead dioxide powder)'}]} size={32} anchor="middle" />
+		<Rich x={1460} y={650} segs={[...fseg('PbO_2'), {t: ' (a dark brown powder)'}]} size={32} anchor="middle" />
 		<PauseHoldR h={hold('attempt-1')} at={K13.pause} x={140} y={880} cx={1180} cy={800} />
 		{void K13.turn}
 	</svg>
