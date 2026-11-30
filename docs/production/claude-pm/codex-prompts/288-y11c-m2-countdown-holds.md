@@ -15,6 +15,15 @@ Root built chem-y11-m2-v09, v10 and v11 overnight on provisional timing. The bui
 | c-y11-m2-v10 | `which-concentrated` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
 | c-y11-m2-v11 | `three-labels` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
 
+Added after the second review (same night):
+
+| Lesson | Scene | Change |
+| --- | --- | --- |
+| c-y11-m2-v07 | `hook-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
+| c-y11-m2-v08 | `hook-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
+
+One narration rewording (c-y11-m2-v07 `attempt-2`, before voicing): "C u plus two A g N O three makes C u N O three twice, plus two A g." becomes "C u plus two A g N O three makes copper nitrate plus two A g." Heard aloud, "C u N O three twice" sounds like two units of CuNO₃; the full equation stays on the question card. No source cue uses the old words. Update the production brief, voice manifest and source audit as brief 284 did.
+
 Check each against its design (`lessons/chem-y11-m2-v09.md`, `v10.md`, `v11.md`) before writing. Optional: the `key-notes` scene titles say "about 60 seconds"; the designs and builds use a 45 s hold.
 
 Root has applied the same holds to its provisional copies in `work/chem-prebuild/`.
