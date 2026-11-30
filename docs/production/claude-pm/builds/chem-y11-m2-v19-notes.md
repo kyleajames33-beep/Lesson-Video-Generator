@@ -45,3 +45,15 @@ All `K(...)` phrases resolve against the provisional lesson.json (SSR load of al
 
 ## Final grade
 Grade runs: 1 `FAIL: 1 failure, 4 warnings` (ideal-gas-calc 63% bare); 2 `PASS WITH WARNINGS: 0 failures, 5 warnings`; 3 `PASS WITH WARNINGS: 0 failures, 3 warnings`; 4 (last allowed) `PASS WITH WARNINGS: 0 failures, 2 warnings` (ideal-gas-calc opening 52% bare before the givens are spoken; attempt 2 card 52%). Real-still sweep every 3 s (164 stills, `work/tsc-scope/c11m2d/sw19/`), read in full; fixed from it: the scene 2 plunger running off the left edge, the combined-law windows and their label on the arrow, the why-ideal windows (taller, chips below), small unit pictures, the feedback 2 syringes. Report: `out/explainer/Explainer-chem-y11-m2-v19/grade/`. Builder's grade: A- (two thin opening frames, both warnings, no failures).
+
+## Review 5 fixes (1 Dec 2026)
+Source: `work/visual-review-2026-11-30/chem-m2-review-5.md`. V19-5 needs no fix (kept).
+- Opening: inherits V18-1 through `V18Final` (no "T in K" tag on the Boyle card). `LAWS[0].tk` set false. The v19 design (line 26, "T in K tags on three cards") still says three; root to update it (outside this task's files).
+- V19-1: "real gases: very close" with its tick now sits directly under the everyday window (x 96, y 742); the three assumption chips moved down one row (32 px); the middle column carries only "own size matters".
+- V19-2 (narration, not edited; for root before voicing). Proposed replacement for the first sentence of `conclusion-handoff`:
+  "So P V equals n R T combines the simple laws, because each simple law links two quantities, and those effects multiply."
+  No cue phrase in the build depends on the changed words ("So P V" and "Fix any two" are unchanged).
+- V19-3: the unspoken Celsius slip chip and tag in scene 7 are removed. In their place, a small card keeps the units the calculation needs in view: "R = 8.314 works with P in kPa, V in L, T in K, n in mol" (from scene 5). This also clears the scene's sparse-frame warning.
+- V19-4: accepted as is. "P₁ = 100 kPa" is the site example's value and the narration's "a hundred kilopascals"; the answer is given to 3 s.f.
+- Attempt 2 sparse warning: the card now shows the question's two states as two syringes, "500 mL, 25 °C, 100 kPa" and "250 mL, 75 °C, P = ?", with the gas columns in a 2 : 1 ratio. No answer is shown.
+- Grade after the fixes: `PASS: 0 failures, 0 warnings` (both sparse warnings cleared; sheet read). Typecheck clean for this lesson.

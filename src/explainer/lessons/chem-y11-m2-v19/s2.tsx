@@ -9,7 +9,7 @@ import {BAL, BALLOON, K, VM, WE, dur} from './common';
 import {HeadS, PVNRT, SmallEq, symX} from './s1';
 import {
 	AMB_T, Chip, Fade, Framed, GREY_T, GasWin, INK, K_T, Mol, NAVY_T, N_T, PAPER, P_T, PenArrow, Plate, RED_T, R_T, Rich, Sx, SVG, Syringe, T_T, TEAL_T, Tag, TaskStrip,
-	TickMark, V_T, eq, lerp, prog, smooth, syrGeo, useRun,
+	TickMark, V_T, eq, lerp, prog, smooth, syrGeo, chipW, tw, useRun,
 } from './parts';
 import type {BoxRun, Seg} from './parts';
 
@@ -72,8 +72,10 @@ export const SceneCalc: React.FC = () => {
 			<Rich x={960} y={510} segs={[{t: '= 0.250 × 8.314 × 303.15 ÷ 95.0'}]} size={44} at={K7.that} />
 			<Framed x={950} y={630} segs={[{t: '= '}, {t: '6.63 L', c: V_T}]} at={K7.ans} size={56} />
 			<Tag x={1300} y={620} t="kPa and L: answer in L" at={K7.ans + 12} color={V_T} size={38} />
-			<Chip x={960} y={720} segs={[{t: 'with T = 30: 0.656 L'}]} at={K7.ans + 30} size={40} color={RED_T} strike={K7.ans + 50} />
-			<Tag x={960} y={860} t="Celsius: ten times too small" at={K7.ans + 58} color={RED_T} size={40} />
+			{/* Review 5, V19-3: the unspoken Celsius slip is gone; the units R = 8.314 needs (scene 5) stay in view instead. */}
+			<rect x={960} y={736} width={860} height={150} rx={16} fill="#fffdf8" stroke={R_T} strokeWidth={3} />
+			<Rich x={986} y={796} segs={[{t: 'R = 8.314', c: R_T}, {t: ' works with', c: INK}]} size={38} />
+			<Rich x={986} y={856} segs={[{t: 'P in kPa', c: P_T}, {t: ',  '}, {t: 'V in L', c: V_T}, {t: ',  '}, {t: 'T in K', c: T_T}, {t: ',  '}, {t: 'n in mol', c: N_T}]} size={38} />
 			{void K7.now}{void K7.what}{void WE}
 		</SVG>
 	);
@@ -202,15 +204,16 @@ export const SceneIdeal: React.FC = () => {
 			<HeadS />
 			
 			{runs.map((r, i) => <Win key={i} run={r} i={i} id={'w10' + i} />)}
-			<Chip x={96} y={720} segs={[{t: 'own volume: negligible'}]} at={K10.space} size={34} color={INK} />
-			<Chip x={96} y={784} segs={[{t: 'no attractions'}]} at={K10.attract} size={34} color={INK} />
-			<Chip x={96} y={848} segs={[{t: 'collisions lose no energy'}]} at={K10.energy} size={34} color={INK} />
-			<Sx x={540} y={884} text="(elastic)" size={30} color={GREY_T} weight={700} at={K10.energy + 10} />
+			<Chip x={96} y={764} segs={[{t: 'own volume: negligible'}]} at={K10.space} size={32} color={INK} />
+			<Chip x={96} y={822} segs={[{t: 'no attractions'}]} at={K10.attract} size={32} color={INK} />
+			<Chip x={96} y={880} segs={[{t: 'collisions lose no energy'}]} at={K10.energy} size={32} color={INK} />
+			<Sx x={96 + chipW([{t: 'collisions lose no energy'}], 32, false) + 16} y={916} text="(elastic)" size={30} color={GREY_T} weight={700} at={K10.energy + 10} />
 			<Tag x={690} y={750} t="own size matters" at={K10.crowded} color={RED_T} size={42} />
 			<Tag x={1284} y={750} t="slow particles stick" at={K10.stick} color={T_T} size={40} />
 			<Tag x={1284} y={820} t="ideal gas law fails" at={K10.liquid} color={RED_T} size={42} />
-			<Tag x={690} y={880} t="real gases: very close" at={K10.close} color="#3f5f8a" size={40} />
-			<TickMark x={1110} y={866} at={K10.close + 10} />
+			{/* Review 5, V19-1: "very close" belongs to the everyday window (the chips below moved down one row). */}
+			<Tag x={96} y={742} t="real gases: very close" at={K10.close} color="#3f5f8a" size={38} />
+			<TickMark x={96 + tw('real gases: very close', 38, true, 700) + 34} y={728} at={K10.close + 10} />
 			{void K10.so}{void K10.assumes}{void K10.far}{void K10.high}{void K10.low}{void PAPER}{void GasWin}
 		</SVG>
 	);

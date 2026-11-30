@@ -1,7 +1,7 @@
 // Y11 Chem M2 V18 final frame (chem-y11-m2-v19 opens on it; exported read-only), as the design describes: four law
 // cards in a two-by-two grid, each with its fixed quantities as a slate chip at the top (Boyle top left, Charles top
-// right, Gay-Lussac bottom left, Avogadro bottom right), a deep-orange "T in K" tag on the Boyle, Charles and
-// Gay-Lussac cards, the amber chip "one equation for all four?" where the cards meet, and the Next chip.
+// right, Gay-Lussac bottom left, Avogadro bottom right), a deep-orange "T in K" tag on the Charles and Gay-Lussac
+// cards only (root ruling 1 Dec 2026, review 5 V18-1: Boyle's law has no T in it, T is only held fixed), the amber chip "one equation for all four?" where the cards meet, and the Next chip.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {AMB_T, Chip, INK, K_T, NAVY_T, P_T, PAPER, Rich, Sx, V_T, prog, richW} from './parts';
@@ -10,7 +10,7 @@ import {HEAD} from './s1';
 
 export const V18_NEXT = 'Next: How does PV=nRT combine the simple gas laws?';
 export const V18_CARDS: {x: number; y: number; chip: string; rel: Seg[]; eq: Seg[]; tk: boolean}[] = [
-	{x: 96, y: 190, chip: 'Boyle: fixed T, n', rel: [{t: 'PV = constant', c: P_T}], eq: [{t: 'P_1V_1 = P_2V_2', c: P_T}], tk: true},
+	{x: 96, y: 190, chip: 'Boyle: fixed T, n', rel: [{t: 'PV = constant', c: P_T}], eq: [{t: 'P_1V_1 = P_2V_2', c: P_T}], tk: false},
 	{x: 980, y: 190, chip: 'Charles: fixed P, n', rel: [{t: 'V/T = constant', c: V_T}], eq: [{t: 'V_1/T_1 = V_2/T_2', c: V_T}], tk: true},
 	{x: 96, y: 520, chip: 'Gay-Lussac: fixed V, n', rel: [{t: 'P/T = constant', c: P_T}], eq: [{t: 'P_1/T_1 = P_2/T_2', c: P_T}], tk: true},
 	{x: 980, y: 520, chip: 'Avogadro: fixed T, P', rel: [{t: 'V/n = constant', c: V_T}], eq: [{t: 'V_1/n_1 = V_2/n_2', c: V_T}], tk: false},

@@ -49,7 +49,7 @@ export const SceneHook: React.FC = () => {
 			<g opacity={a}>
 				<Write x={96} y={150} text={HEAD} at={18} size={60} color={INK} cps={40} />
 				<CondStrip text="P steady" />
-				<BathRig t={t} run={run} id="r1" therm={f < K1.eighty ? '20 °C' : '80 °C?'} />
+				<BathRig t={t} run={run} id="r1" therm={f < K1.eighty ? '20 °C' : '80 °C?'} tC={20} />
 				<Sx x={rp(t, 760, 300)[0]} y={300} text="plunger free: P steady" size={36} color={NAVY_T} weight={800} at={-1000} />
 				<Tag x={rp(t, 760, 300)[0]} y={350} t="free to move" at={K1.free} color={V_T} size={38} />
 				<PenRing cx={rp(t, 430, rigSealY(51.8 / 50))[0]} cy={rp(t, 430, rigSealY(51.8 / 50) - 60)[1]} rx={50} ry={80} at={K1.free} color={V_T} />
@@ -95,7 +95,7 @@ export const SceneLine: React.FC = () => {
 		<SVG>
 			<HeadS />
 			<CondStrip text="P steady" />
-			<BathRig t={T2} run={run} id="r2" therm={T + ' °C'} glow={heating} />
+			<BathRig t={T2} run={run} id="r2" therm={T + ' °C'} tC={tempC2(f)} glow={heating} />
 			<Rich x={100} y={740} segs={[{t: 'T = ', c: INK}, {t: T + ' °C', c: C_T}]} size={52} />
 			<Rich x={100} y={810} segs={[{t: 'V = ', c: INK}, {t: CH_V[i] + ' mL', c: V_T}]} size={52} />
 			<Chip x={100} y={850} segs={[{t: 'wait until V stops changing'}]} at={K2.wait} size={30} color={INK} />
@@ -104,7 +104,7 @@ export const SceneLine: React.FC = () => {
 			<Framed x={760} y={252} segs={[{t: 'only a little bigger: '}, {t: '62.4 mL', c: V_T}]} at={K2.only} size={44} />
 			<Sx x={1660} y={760} text="illustrative data" size={30} color={GREY_T} anchor="end" weight={700} at={-1000} />
 			<GLine g={G2} a={[10, vOf(10)]} b={[80, vOf(80)]} at={K2.straight} color={V_T} />
-			<Tag x={1350} y={322} t="+1.8 mL every 10 °C" at={K2.straight + 10} color={V_T} size={38} />
+			<Tag x={1350} y={322} t="about +1.8 mL every 10 °C" at={K2.straight + 10} color={V_T} size={38} />
 			<PenRing cx={tx(G2, 0)} cy={ty(G2, vOf(0))} rx={30} ry={30} at={K2.zero} color={RED_T} />
 			<Tag x={1410} y={570} t="V ≠ 0 at 0 °C" at={K2.zero + 6} color={RED_T} size={40} />
 			<Gloss x={590} y={320} term="extrapolate" lines={['extend the line beyond the data']} at={K2.extrap} size={34} color={NAVY_T} />

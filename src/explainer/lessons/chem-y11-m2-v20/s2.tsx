@@ -7,7 +7,7 @@ import {useCurrentFrame} from 'remotion';
 import {CALC, FIZZ, FL_SPENT, K} from './common';
 import {COND_M, HeadS} from './s1';
 import {
-	AIR_C, CO2_C, Chip, CondStrip, Fade, Framed, GREY_T, GS19, INK, MASS_T, MOL_T, NAVY_T, PAPER, PenArrow, PenRing, Plate, RED_T, Rich, Rig20, Sx, SVG, T_T, TEAL_T, Tag, TaskStrip,
+	CO2_C, Chip, CondStrip, Fade, Framed, GREY_T, GS19, INK, MASS_T, MOL_T, NAVY_T, PAPER, PenArrow, PenRing, Plate, RED_T, Rich, Rig20, Sx, SVG, T_T, TEAL_T, Tag, TaskStrip,
 	TickMark, V_T, eq, fzPt, gsSeal, prog, richW, smooth,
 } from './parts';
 import type {Seg} from './parts';
@@ -39,9 +39,9 @@ export const SceneConditions: React.FC = () => (
 		})}
 		<Framed x={86} y={746} segs={[...eq('PV = nRT'), {t: ' with the measured T and P'}]} at={K6.use + 10} size={46} />
 		<Chip x={96} y={796} segs={[{t: 'if T = 25 °C and P = 100 kPa: n = V ÷ 24.79'}]} at={K6.exactly} size={36} color={GREY_T} />
-		<Tag x={96} y={920} t="correct only what you need" at={K6.correct} color="#3f5f8a" size={42} />
+		<Tag x={96} y={920} t="at 25 °C, 100 kPa: no correction needed" at={K6.correct} color="#3f5f8a" size={42} />
 		<g transform="translate(980,520) scale(0.45)"><Rig20 plates={[{p: FL_SPENT, o: 1}]} mL={71.0} label={false} ticks={false} /></g>
-		<Sx x={1400} y={940} text="71.0 mL at 21.0 °C, 101.3 kPa" size={30} color={V_T} anchor="middle" weight={800} at={-1000} />
+		<Sx x={1400} y={925} text="71.0 mL at 21.0 °C, 101.3 kPa" size={30} color={V_T} anchor="middle" weight={800} at={-1000} />
 		{void K6.so}{void K6.measured}{void K6.neither}
 	</SVG>
 );
@@ -74,8 +74,6 @@ export const SceneMass: React.FC = () => (
 		<Sx x={800} y={400} text="1  n(CO₂)" size={30} color={MOL_T} weight={800} at={K7.first} />
 		<Rich x={800} y={460} segs={[{t: 'n(CO_2) = PV ÷ RT = 101.3 × 0.0710 ÷ (8.314 × 294.15)'}]} size={36} at={K7.n} />
 		<Rich x={800} y={526} segs={[{t: '= '}, {t: '2.94 × 10⁻³ mol', c: MOL_T}]} size={46} at={K7.moles} />
-		<Chip x={1260} y={490} segs={[{t: 'with V = 71.0: 2.94 mol → 294 g'}]} at={K7.moles + 30} out={K7.fin} size={30} color={RED_T} strike={K7.moles + 50} />
-		<Tag x={1260} y={590} t="mL left in: 1000 × too big" at={K7.moles + 58} out={K7.fin} color={RED_T} size={34} />
 		<Sx x={800} y={640} text="2  ratio 1 : 1" size={30} color={MOL_T} weight={800} at={K7.next} />
 		<Rich x={800} y={696} segs={[{t: 'n(CaCO_3) = n(CO_2) = '}, {t: '2.94 × 10⁻³ mol', c: MOL_T}]} size={42} at={K7.same} />
 		<Sx x={800} y={770} text="3  mass" size={30} color={MASS_T} weight={800} at={K7.fin} />
@@ -103,7 +101,7 @@ export const SceneClose: React.FC = () => {
 			<g transform="translate(-60,10) scale(0.8)">
 				<Rig20 plates={[{p: FIZZ, o: 1}]} mL={71.0} label={false} ring={K8.freely} ticks={false} />
 				{f >= K8.dissolves ? [0, 1, 2, 3].map(i => <circle key={i} cx={lx - 120 + i * 80} cy={ly - 10 + (i % 2) * 18} r={11} fill={CO2_C} stroke={INK} strokeWidth={2} opacity={prog(f, K8.dissolves + i * 6, 10)} />) : null}
-				{f >= K8.escapes && esc < 0.99 ? <circle cx={nx + 20 * esc} cy={ny - 30 - 160 * esc} r={14} fill={AIR_C} stroke={INK} strokeWidth={2} opacity={1 - esc * 0.5} /> : null}
+				{f >= K8.escapes && esc < 0.99 ? <circle cx={nx + 20 * esc} cy={ny - 30 - 160 * esc} r={14} fill={CO2_C} stroke={INK} strokeWidth={2} opacity={1 - esc * 0.5} /> : null}
 				{f >= K8.improve ? <g opacity={prog(f, K8.improve, 12)} transform={`rotate(${-50 * tilt},${lx + 40},${ly - 180})`}>
 					<rect x={lx + 20} y={ly - 300} width={44} height={140} rx={18} fill="#f4f1ea" stroke={INK} strokeWidth={4} />
 					{[0, 1, 2].map(i => <rect key={i} x={lx + 26 + (i % 2) * 14} y={ly - 196 + i * 10 + tilt * 0} width={14} height={12} rx={3} fill="#e9e4d8" stroke={INK} strokeWidth={2} />)}

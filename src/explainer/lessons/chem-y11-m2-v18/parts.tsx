@@ -5,6 +5,8 @@
 //   thermometer) drawn in V17's own coordinates and placed by a uniform scale. The beaker plate's painted watch-glass
 //   cover is clipped away (brief 242: the syringe must not pass through it) and the beaker's front rim is redrawn over
 //   the barrel; a coded water tint covers the barrel below the water line; optional coded stirring rod;
+// - ThermoCol: a coded liquid column drawn over the painted thermometer's bore (the plate is painted "hot"), so the
+//   column height follows the temperature label (review 5, V18-4);
 // - PistonBox: a particle-box run drawn in a box whose right wall is the run's piston (scenes 3 and 5);
 // - TAxes, GLine: a temperature graph (°C ticks, optional kelvin row) and a line drawn between two frames;
 // - Flask: the empty conical flask with the rubber stopper (brief 242 fit, front neck redrawn over the stopper) and an
@@ -42,7 +44,26 @@ export const rigSealY = (vol: number) => RIG_NZ[1] - (1833 - 1600) * SK - vol * 
 export type RigT = {x: number; y: number; s: number};
 /** A point of the rig in V17 coordinates, placed on screen. */
 export const rp = (t: RigT, x: number, y: number): [number, number] => [t.x + (x - 430) * t.s, t.y + (y - 920) * t.s];
-export const BathRig: React.FC<{t: RigT; run?: BoxRun; wall?: number; id: string; therm?: string; thermC?: string; glow?: number; lift?: number; stir?: number; o?: number; u?: number; children?: React.ReactNode}> = ({t, run, wall, id, therm, thermC = '#c4582f', glow = 0, lift = 0, stir, o = 1, u = 4, children}) => {
+// ---------- the thermometer column ----------
+/** Native bore of THERMO (216 x 1988): glass x 87 to 131, the bulb starts at y 1628. Column top for a temperature:
+ *  native y 1400 - 12.5 T (20 °C at y 1150, 60 °C at y 650, 80 °C at y 400, the painted top of the column). */
+const thTop = (c: number) => Math.max(260, Math.min(1600, 1400 - 12.5 * c));
+/** Covers the painted column and draws a coded one whose top follows tC (°C); placed like Plate (x, y, h). */
+export const ThermoCol: React.FC<{x: number; y: number; h: number; tC: number}> = ({x, y, h, tC}) => {
+	const k = h / THERMO.box[3];
+	const top = thTop(tC);
+	return (
+		<g transform={`translate(${x - THERMO.box[0] * k},${y - THERMO.box[1] * k}) scale(${k})`}>
+			<rect x={87} y={380} width={44} height={1250} fill="#dcdfdc" />
+			<rect x={90} y={380} width={6} height={1250} fill="#fbfbf8" />
+			<rect x={97} y={top} width={30} height={1632 - top} rx={8} fill="#c8120b" />
+			<rect x={99} y={top + 6} width={5} height={1626 - top} fill="#f0563e" />
+		</g>
+	);
+};
+/** First number in a label such as "60 °C" (20 when there is none). */
+const labelC = (s?: string) => { const m = s?.match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : 20; };
+export const BathRig: React.FC<{t: RigT; run?: BoxRun; wall?: number; id: string; therm?: string; thermC?: string; tC?: number; glow?: number; lift?: number; stir?: number; o?: number; u?: number; children?: React.ReactNode}> = ({t, run, wall, id, therm, thermC = '#c4582f', tC, glow = 0, lift = 0, stir, o = 1, u = 4, children}) => {
 	const f = useCurrentFrame();
 	if (o <= 0.005) return null;
 	const nz: [number, number] = [RIG_NZ[0], RIG_NZ[1] - lift];
@@ -65,6 +86,7 @@ export const BathRig: React.FC<{t: RigT; run?: BoxRun; wall?: number; id: string
 			<rect x={nz[0] - 26} y={RIG_WATER} width={52} height={Math.max(0, nz[1] - RIG_WATER + 10)} rx={6} fill={WATER} opacity={0.35} />
 			<g clipPath={`url(#${id}r)`} opacity={0.85}><PB p={HOTB} cx={HB.cx} bottom={HB.bottom} h={HB.h} /></g>
 			<Plate p={THERMO} x={560} y={330} h={400} />
+			<ThermoCol x={560} y={330} h={400} tC={tC ?? labelC(therm)} />
 			{therm ? <Sx x={474} y={300} text={therm} size={40 / Math.max(0.7, t.s)} color={thermC} weight={800} at={-1000} /> : null}
 			{children}
 		</g>
@@ -206,7 +228,7 @@ export const PortTube: React.FC<{a: [number, number]; to: [number, number]; o?: 
  *  neck, the port tube to the pressure sensor and the sensor cable to the logger. */
 export const FLR = {cx: 470, bottom: 930, h: 640};
 export const FLR_G = flGeo(FLR.cx - 30, FLR.bottom - FLR.h + (1290 - 200) * (FLR.h / 1600), 361);
-export const FlaskRig: React.FC<{id: string; run?: BoxRun; reading: string; therm: string; log: LogG; port: [number, number]; flash?: number; trails?: boolean; glow?: number}> = ({id, run, reading, therm, log, port, flash = 0, trails = false, glow = 0}) => {
+export const FlaskRig: React.FC<{id: string; run?: BoxRun; reading: string; therm: string; tC: number; log: LogG; port: [number, number]; flash?: number; trails?: boolean; glow?: number}> = ({id, run, reading, therm, tC, log, port, flash = 0, trails = false, glow = 0}) => {
 	const k = FLR.h / 1600, top = FLR.bottom - FLR.h;
 	const Y = (v: number) => top + (v - 200) * k, X = (u: number) => FLR.cx - (HOTB.box[2] * k) / 2 + (u - 298) * k;
 	const g = FLR_G;
@@ -228,7 +250,8 @@ export const FlaskRig: React.FC<{id: string; run?: BoxRun; reading: string; ther
 			<g clipPath={`url(#${id}w)`}><rect x={0} y={water} width={1920} height={600} fill={WATER} opacity={0.3} /></g>
 			<g clipPath={`url(#${id}r)`} opacity={0.85}><PB p={HOTB} cx={FLR.cx} bottom={FLR.bottom} h={FLR.h} /></g>
 			<Plate p={THERMO} x={X(1250)} y={Y(520)} h={330} />
-			<Sx x={X(1701) + 44} y={Y(760)} text={therm} size={44} color={C_T} weight={800} at={-1000} />
+			<ThermoCol x={X(1250)} y={Y(520)} h={330} tC={tC} />
+			<Sx x={X(1250) + (THERMO.box[2] * 330) / THERMO.box[3] / 2} y={Y(398) - 22} text={therm} size={44} color={C_T} anchor="middle" weight={800} at={-1000} />
 			<PortTube a={flPort(g)} to={port} />
 			<Sensor port={port} h={80} />
 			<Cable a={s.cable} b={logSocket(log)} />

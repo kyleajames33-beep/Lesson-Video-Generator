@@ -11,7 +11,7 @@ import {V19Final} from '../chem-y11-m2-v19/final';
 import {BURETTE, FIZZ, FL_ACID, FL_CHIPS, FL_FIZZ, FL_SPENT, K, ROOM, RT, RV, THERMO, cue, dur, hold, vAtT} from './common';
 import {
 	AMB_T, Axes, Bubbles, CO2_C, Chip, CondStrip, Countdown, Fade, Fn, Framed, GREY_T, GS19, GasWin, Gloss, INK, MASS_T, MOL_T, NAVY_T, PAPER, PROG_T, PenArrow, PenRing, Plate, Pts, Queue, RED_T, Rich,
-	Rig20, Sx, SVG, T_T, TEAL_T, Tag, TickMark, V_T, Write, eq, fzPt, gX, gY, lerp, prog, smooth, useRun,
+	RedX, Rig20, Sx, SVG, T_T, TEAL_T, Tag, TickMark, V_T, Write, eq, fzPt, gX, gY, lerp, prog, smooth, useRun,
 } from './parts';
 import type {GraphG} from './parts';
 
@@ -104,6 +104,8 @@ export const SceneSetup: React.FC = () => {
 	const f = useCurrentFrame();
 	const c = prog(f, K3.chips, 14), z = prog(f, K3.bung + 20, 14);
 	const seat = Math.sin(Math.PI * Math.min(1, Math.max(0, (f - K3.bung) / 18)));
+	// Review 5, V20-2: the bung waits above the neck while the acid and chips go in, slides in on "push the bung".
+	const bung = {lift: 60 * (1 - smooth(prog(f, K3.bung, 18))), off: 1 - prog(f, K3.bung + 18, 8)};
 	const ts = f < K3.timer ? 0 : (f - K3.timer) / 30;
 	const t = Math.floor(ts);
 	const mL = vAtT(ts);
@@ -113,12 +115,14 @@ export const SceneSetup: React.FC = () => {
 			<HeadS />
 			<rect x={96} y={184} width={1728} height={60} rx={14} fill="#eef2fa" stroke="#3f5f8a" strokeWidth={3} />
 			<Sx x={122} y={226} text="Safety: approved school method; syringe free to move, never a capped vessel; clamps; eye protection." size={30} color="#3f5f8a" weight={800} at={-1000} />
-			<Rig20 plates={[{p: FL_ACID, o: 1 - c}, {p: FL_CHIPS, o: c * (1 - z)}, {p: FIZZ, o: z}]} mL={mL} wisps={f >= K3.timer ? K3.timer : undefined} />
+			<Rig20 plates={[{p: FL_ACID, o: 1 - c}, {p: FL_CHIPS, o: c * (1 - z)}, {p: FIZZ, o: z}]} bung={bung} mL={mL} wisps={f >= K3.timer ? K3.timer : undefined} />
 			{seat > 0.01 ? <rect x={bx - 60} y={by - 40 + seat * 10} width={120} height={70} rx={10} fill="none" stroke={TEAL_T} strokeWidth={5} opacity={seat} /> : null}
 			<Rich x={560} y={760} segs={[{t: 't = ', c: INK}, {t: t + ' s', c: V_T}]} size={52} at={K3.timer} />
 			<Plate p={BURETTE} x={1660} y={270} h={330} />
-			<Chip x={1180} y={300} segs={[{t: 'CO₂ dissolves in water'}]} at={K3.over} size={34} color={RED_T} strike={K3.dissolves + 10} />
-			<Tag x={1220} y={420} t="reads low" at={K3.dissolves + 16} color={RED_T} size={40} />
+			{/* Review 5, V20-1 (root ruling 1 Dec 2026): the method is struck, never the true reason. */}
+			<Chip x={1180} y={300} segs={[{t: 'collect over water'}]} at={K3.over} size={34} color={RED_T} strike={K3.dissolves + 10} />
+			<RedX x={1710} y={436} at={K3.dissolves + 10} s={30} />
+			<Tag x={1180} y={420} t="CO₂ dissolves: reads low" at={K3.dissolves + 16} color={RED_T} size={40} />
 			<Queue x={1060} y={730} w={760} h={130} at={K3.every} every={36} n={6} />
 			<Sx x={1060} y={712} text="cut-away: air (light) and CO₂ (dark)" size={30} color={INK} weight={800} at={K3.air} />
 			<Tag x={500} y={880} t="1 mL made → 1 mL in the syringe" at={K3.made} color={V_T} size={40} />
@@ -135,14 +139,16 @@ export const T3END = (dur('set-up') - cue('set-up', 'start the timer')) / 30;
 const tAt4 = (f: number) => {
 	if (f < K4.now) return T3END + (f / Math.max(1, K4.now)) * 3;
 	if (f < K4.stops + 10) return lerp(T3END + 3, 330, smooth((f - K4.now) / Math.max(1, K4.stops + 10 - K4.now)));
-	if (f < K4.reacted - 30) return 330;
-	return lerp(330, 60, smooth((f - (K4.reacted - 30)) / 30));
+	// Review 5, V20-4: the scrub back to t = 60 s starts on "at sixty seconds", so 45.0 mL shows as it is spoken.
+	if (f < K4.sixty) return 330;
+	return lerp(330, 60, smooth((f - K4.sixty) / 24));
 };
 export const SceneProgress: React.FC = () => {
 	const f = useCurrentFrame();
 	const t = tAt4(f), V = vAtT(t);
 	const tMax = f < K4.stops + 10 ? t : 330;
-	const spent = prog(f, K4.stops, 16);
+	// The thumbnail follows the scrubbed clock: chips remain while t < 270 s (the reaction is still going).
+	const spent = smooth((t - 255) / 15);
 	const pr = V / 71.0;
 	return (
 		<SVG>
@@ -168,15 +174,18 @@ export const SceneProgress: React.FC = () => {
 			<rect x={1200} y={410} width={400 * pr} height={36} rx={10} fill={PROG_T} opacity={0.75} />
 			<Sx x={1610} y={440} text={(pr * 100).toFixed(0) + '%'} size={36} color={PROG_T} weight={800} at={-1000} />
 			<Sx x={1200} y={480} text="fraction of final collected volume" size={28} color={PROG_T} weight={800} at={-1000} />
+			{/* The finished-state checklist steps back while the clock is scrubbed to t = 60 s. */}
+			<g opacity={1 - 0.7 * prog(f, K4.sixty, 16)}>
 			{['flat line', 'no chips left', 'acid in excess'].map((s, i) => (
 				<g key={s}><Rich x={1240} y={560 + i * 52} segs={[{t: s}]} size={36} weight={700} at={K4.flat + i * 12} /><TickMark x={1214} y={548 + i * 52} at={K4.flat + i * 12 + 6} /></g>
 			))}
 			<Tag x={1520} y={612} t="all three: finished" at={K4.flat + 46} color="#3f5f8a" size={36} />
+			</g>
 			<Gloss x={1180} y={700} term="progress" lines={['how much has reacted so far']} at={K4.progress} size={30} color={PROG_T} />
 			<Chip x={1180} y={780} segs={[{t: 'CaCO_3 : CO_2 = 1 : 1'}]} at={K4.one} size={34} color={MOL_T} />
 			<Framed x={1190} y={900} segs={[{t: '45.0 ÷ 71.0 ≈ 63%', c: PROG_T}]} at={K4.reacted} size={40} />
 			<PenRing cx={gX(G4, 60)} cy={gY(G4, 45)} rx={34} ry={30} at={K4.reacted} color={PROG_T} />
-			{void K4.fast}{void K4.meaning}{void K4.sixty}{void Bubbles}{void T_T}{void GasWin}
+			{void K4.fast}{void K4.meaning}{void Bubbles}{void T_T}{void GasWin}
 		</SVG>
 	);
 };

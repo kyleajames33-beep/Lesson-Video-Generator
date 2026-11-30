@@ -42,3 +42,15 @@ All `K(...)` phrases resolve against the provisional lesson.json (SSR load of al
 
 ## Final grade
 Grade runs: 1 `FAIL: 1 failure, 3 warnings` (volume-to-mass 63% bare); 2 `PASS WITH WARNINGS: 0 failures, 1 warning` (feedback 1 52%); 3 `PASS: 0 failures, 0 warnings`. Real-still sweep every 3 s (159 stills, `work/tsc-scope/c11m2d/sw20/`), read in full; fixed from it: the syringe label under the givens card, the cut-away title on the syringe label, the conditions strip text overflowing its box, the third conditions row overlapping the framed line, the empty lower halves of scenes 6 and 8 (rig thumbnail, larger rig and bars), the thermometer label on its plate, tiny syringe tick labels in scaled rigs (ticks off there). Report: `out/explainer/Explainer-chem-y11-m2-v20/grade/`. Builder's grade: A. Watch points: scene 2 (two bars) and the feedback scenes are light before their rows arrive; the syringe plunger at 0 mL sits a little inside the barrel (painted plunger shorter than the barrel).
+
+## Review 5 fixes (1 Dec 2026)
+Source: `work/visual-review-2026-11-30/chem-m2-review-5.md`.
+- V20-1 (root ruling 1 Dec 2026): the strike is on the method, never the fact. Scene 3 chip "collect over water" is struck in red, with a red cross on the burette plate; the reason stays unstruck as the red tag "CO₂ dissolves: reads low". Design scene 3 updated with the dated note.
+- V20-2 (root ruling: mask, do not stretch): `Rig20` takes a `bung` option. Until "push the bung", an SVG mask removes the painted bung (native x 450 to 648, y 306 to 476) from the flask plates, the rim's front edge and neck walls are redrawn in code, and a coded bung waits 60 px above the neck while the acid and chips go in. On "push the bung" it slides down over 18 frames into the painted bung's place, then the mask fades out over 8 frames, handing over to the painted bung before the fizzing plate fades in. The design text for scene 3 still says "a short coded seat motion of the bung outline"; root may want to update it.
+- V20-3: the CO₂ that escapes before sealing (scene 8) is drawn in the CO₂ colour.
+- V20-4: the scrub back to t = 60 s starts on "at sixty seconds" (24 frames), so 45.0 mL and 63% show as they are spoken. The flask thumbnail follows the scrubbed clock (fizzing with chips while t < 270 s, spent after), and the finished-state checklist ("flat line, no chips left, acid in excess") steps back to 30% while the clock reads 60 s.
+- V20-5: the unspoken mL slip chip and tag in scene 7 are removed.
+- V20-6: "71.0 mL at 21.0 °C, 101.3 kPa" raised to baseline y 925.
+- V20-7: scene 6 tag now "at 25 °C, 100 kPa: no correction needed".
+- Real stills checked at scene 3 frames 100, 140, 165, 200 and 460 (bung above, sliding, handed over; struck method chip) and scene 4 frame 800 (t = 60 s, fizzing thumbnail).
+- Grade after the fixes: `PASS: 0 failures, 0 warnings` (sheet read). Typecheck clean for this lesson.

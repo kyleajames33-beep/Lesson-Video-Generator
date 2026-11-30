@@ -66,7 +66,11 @@ export const SceneAttempt2: React.FC = () => (
 			'No gas escapes. Calculate the final pressure',
 			'of the gas. (2 marks)',
 		]} y0={330} lh={86} max={48} />
-		<Syringe g={syrGeo(1180, 620, 140)} id="sa2" />
+		{/* Before and after pictures of the question's two states (no answer shown; P stays "?"). */}
+		<Sx x={1300} y={622} text="500 mL, 25 °C, 100 kPa" size={30} color={INK} weight={800} at={-1000} />
+		<Syringe g={syrGeo(1300, 640, 100)} wall={1.8 * syrBox(syrGeo(1300, 640, 100)).w} id="sa2" />
+		<Sx x={1300} y={782} text="250 mL, 75 °C, P = ?" size={30} color={INK} weight={800} at={-1000} />
+		<Syringe g={syrGeo(1300, 800, 100)} wall={0.9 * syrBox(syrGeo(1300, 800, 100)).w} id="sa2b" />
 		<PauseHoldR h={hold('attempt-2')} at={K13.pause} x={140} y={850} cx={1000} cy={800} />
 		{void K13.last}
 	</SVG>

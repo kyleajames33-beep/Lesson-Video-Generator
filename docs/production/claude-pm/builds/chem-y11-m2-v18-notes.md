@@ -47,3 +47,12 @@ All `K(...)` phrases resolve against the provisional lesson.json (SSR load of al
 
 ## Final grade
 Grade runs: 1 `PASS WITH WARNINGS: 0 failures, 2 warnings` (attempt 1 60% bare, feedback 1 52%); 2 `PASS WITH WARNINGS: 0 failures, 1 warning` (attempt 1); 3 `PASS: 0 failures, 0 warnings` (after the attempt cards were rewrapped at 48 px with larger pictures). Report: `out/explainer/Explainer-chem-y11-m2-v18/grade/`. Builder's grade: A. Watch points: scene 2's graph is mostly empty on the left until the extrapolation (by design: the line reaches back there), scene 4's right panel fills on cue, scene 16's first part is light before the cards.
+
+## Review 5 fixes (1 Dec 2026)
+Source: `work/visual-review-2026-11-30/chem-m2-review-5.md`. V18-2 (the hook countdown in the docs lesson.json) is a Codex brief, not touched here.
+- V18-1 (root ruling 1 Dec 2026): the Boyle card no longer has a "T in K" tag (`final.tsx`, `tk: false`). Boyle's law holds T fixed but has no T in it; only Charles and Gay-Lussac keep the tag. Design lines for the final frame and scene 16 updated with the dated note. v19 opens on `V18Final`, so its opening follows; v19's `LAWS[0].tk` set false too.
+- V18-3: the stills the review used predate the builder's label move (the label was already right of the clamp rod, x 794). It is now centred above the thermometer, just above the beaker rim (`FlaskRig`), so it reads as the thermometer's reading and nothing crosses it.
+- V18-4: new `ThermoCol` in `parts.tsx`: it covers the painted "hot" column (native bore x 87 to 131, never stretched) and draws a coded column whose top follows the temperature (native y = 1400 - 12.5 T: 20 °C low, 60 °C at mid height, 80 °C at the painted top). Wired into `BathRig` (from the label's number, or `tC`) and `FlaskRig` (`tC`). Scene 1 holds 20 °C (the "80 °C?" label is the question); scene 2 rises with each heating step; scene 8 rises 20 to 60 °C with the warm-up; scene 9 rises with the readout. The stand-alone thermometers in scenes 4 and 6 (no reading) are unchanged.
+- V18-5: scene 2 tag now "about +1.8 mL every 10 °C".
+- V18-6: scene 9's temperature and pressure start rising 20 frames after "warm the flask" (they reach 60 °C and 113.6 kPa by "pressure rises", as before).
+- Grade after the fixes: `PASS: 0 failures, 0 warnings` (sheet read; the coded columns show low at 20 °C and high at 60 to 80 °C). Typecheck clean for this lesson.

@@ -35,7 +35,7 @@ export const eq = (s: string, base = INK): Seg[] => {
 
 // ---------- small law cards ----------
 export const LAWS: {chip: string; law: string; tk: boolean}[] = [
-	{chip: 'Boyle: fixed T, n', law: 'PV = constant', tk: true},
+	{chip: 'Boyle: fixed T, n', law: 'PV = constant', tk: false},
 	{chip: 'Charles: fixed P, n', law: 'V/T = constant', tk: true},
 	{chip: 'Gay-Lussac: fixed V, n', law: 'P/T = constant', tk: true},
 	{chip: 'Avogadro: fixed T, P', law: 'V/n = constant', tk: false},

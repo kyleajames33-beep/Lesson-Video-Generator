@@ -80,7 +80,7 @@ export const SceneCalc: React.FC = () => {
 			<TaskStrip text="Find V_2 (constant P, n)" y={184} at={-1000} />
 			<Rich x={96} y={330} segs={[{t: 'V_1/T_1 = V_2/T_2', c: V_T}, {t: '   (T in K)', c: K_T}]} size={48} />
 			<GivensCard x={96} y={370} w={720} lines={GIV8} size={40} lh={62} />
-			<BathRig t={T8} run={run} id="r8" therm={f < K8.warmed + 30 ? '20 °C' : '60 °C'} glow={prog(f, K8.warmed, 12) * (1 - prog(f, K8.warmed + 80, 20))} />
+			<BathRig t={T8} run={run} id="r8" therm={f < K8.warmed + 30 ? '20 °C' : '60 °C'} tC={lerp(20, 60, smooth((f - K8.warmed) / 60))} glow={prog(f, K8.warmed, 12) * (1 - prog(f, K8.warmed + 80, 20))} />
 			<Sx x={rp(T8, 160, 0)[0]} y={seal[1] + 12} text={lab} size={36} color={V_T} anchor="end" weight={800} at={-1000} />
 			<g opacity={1 - prog(f, K8.convert - 10, 12)}><Rich x={1100} y={560} segs={[{t: 'V_2 = ?', c: V_T}]} size={96} /><Sx x={1100} y={640} text="T: 20 °C → 60 °C at constant P" size={36} color={C_T} weight={800} at={-1000} /></g>
 			<Rich x={940} y={340} segs={[{t: 'T_1 = 20 + 273.15 = ', c: C_T}, {t: '293.15 K', c: K_T, at: K8.t1}]} size={44} at={K8.convert} />
@@ -99,7 +99,8 @@ export const SceneCalc: React.FC = () => {
 
 // ---------- 9. Gay-Lussac's law ----------
 const K9 = K('gay-lussac-law', {fix: 'fix the volume', seal: 'Seal some air', connect: 'connect the pressure', warm: 'warm the flask', walls: "walls can't move", expand: "can't expand", faster: 'Its faster particles', harder: 'harder and more', rises: 'pressure rises', gl: "That's Gay-Lussac's law", prop: 'pressure is proportional', two: 'over T two'});
-const temp9 = (f: number) => lerp(GL.T1, GL.T2, smooth((f - K9.faster) / Math.max(30, K9.rises - K9.faster + 30)));
+/** The bath starts warming the flask on "warm the flask" (review 5, V18-6: T and P no longer sit still while it heats). */
+const temp9 = (f: number) => lerp(GL.T1, GL.T2, smooth((f - K9.warm - 20) / Math.max(30, K9.rises - K9.warm + 10)));
 const FB = flBox(FLR_G);
 const CFG9: BoxConfig = {
 	seed: 189, frames: dur('gay-lussac-law'), w: FB.w, h: FB.h, species: [{id: 'g', r: 3, mass: 32}], initial: [{species: 'g', count: 14}], speed: 26, thermostat: 0.5,
@@ -115,7 +116,7 @@ export const SceneGL: React.FC = () => {
 		<SVG>
 			<HeadS />
 			<CondStrip text="V fixed" />
-			<FlaskRig id="fr9" run={run} reading={pGL(T).toFixed(1) + ' kPa'} therm={T.toFixed(0) + ' °C'} log={LOG9} port={[860, 250]} flash={flash} trails={f >= K9.faster} glow={prog(f, K9.warm, 12)} />
+			<FlaskRig id="fr9" run={run} reading={pGL(T).toFixed(1) + ' kPa'} therm={T.toFixed(0) + ' °C'} tC={T} log={LOG9} port={[860, 250]} flash={flash} trails={f >= K9.faster} glow={prog(f, K9.warm, 12)} />
 			<Tag x={830} y={610} t="rigid: V fixed" at={K9.walls} color={NAVY_T} size={40} />
 			<Tag x={1150} y={610} t="harder and more often" at={K9.harder} color={P_T} size={40} />
 			<PenRing cx={LOG9.x + 180} cy={LOG9.y + 85} rx={160} ry={56} at={K9.rises} color={P_T} />
