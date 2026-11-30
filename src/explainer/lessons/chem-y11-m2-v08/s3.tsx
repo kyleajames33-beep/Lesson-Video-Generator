@@ -78,7 +78,7 @@ export const SceneFeedback2: React.FC = () => (
 		<BridgeIcon lit={[0, 1, 2]} />
 		<Givens segs={[{t: '8.00 g CH_4   |   24.0 g O_2   |   CH_4 + 2O_2 → CO_2 + 2H_2O   |   C 12.01, H 1.008, O 16.00'}]} />
 		<Sx x={96} y={300} text="(a) which reagent limits?   (b) mass of the excess reagent left" size={38} color={INK} weight={800} at={-1000} />
-		<Rich x={96} y={360} segs={[{t: 'MM(CH_4) = 16.042 g mol^{−1} (shown 16.04)'}]} size={40} at={-1000} />
+		<Rich x={96} y={360} segs={[{t: 'MM(CH_4) = 12.01 + 4(1.008) = 16.042 g mol^{−1}'}]} size={40} at={-1000} />
 		<Rich x={96} y={425} segs={[{t: 'n(CH_4) = 8.00 ÷ 16.042 = '}, {t: '0.4987 mol', c: TEAL_T}, {t: ';  ÷ 1 = '}, {t: '0.4987', c: VIO}]} size={44} at={K14.methane} />
 		<Rich x={96} y={490} segs={[{t: 'n(O_2) = 24.0 ÷ 32.00 = '}, {t: '0.750 mol', c: TEAL_T}, {t: ';  ÷ 2 = '}, {t: '0.375', c: VIO}]} size={44} at={K14.oxygen} />
 		<RunsMeter x={96} y={555} k={900} lw={130} size={32} gap={46} at={K14.so - 10} tagAt={K14.so} rows={[

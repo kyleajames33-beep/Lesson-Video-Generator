@@ -67,9 +67,11 @@ export const SceneFeedback1: React.FC = () => {
 			<Rich x={720} y={700} segs={[{t: '→ × 2 →  ', c: AMB_T}, {t: '2 : 3', c: AMB_T}]} size={48} at={K12.mult} />
 			<Framed x={96} y={850} segs={[{t: 'Fe_2O_3'}]} at={K12.three} size={60} />
 			<Write x={400} y={840} text="× 2: atoms come whole" at={K12.three + 10} size={46} color={AMB_T} />
-			<Sx x={1260} y={400} text="the atom ratio" size={34} color={INK} weight={800} at={-1000} />
-			<FeTiles dup={dup} />
-			<Rich x={1260} y={680} segs={[{t: 'Fe 1 : O 1.5', c: AMB_T}]} size={44} opacity={1 - dup} />
+			<Fade at={K12.divide}>
+				<Sx x={1260} y={400} text="the atom ratio" size={34} color={INK} weight={800} at={-1000} />
+				<FeTiles dup={dup} />
+				<Rich x={1260} y={680} segs={[{t: 'Fe 1 : O 1.5', c: AMB_T}]} size={44} opacity={1 - dup} />
+			</Fade>
 			<Rich x={1260} y={680} segs={[{t: 'Fe 2 : O 3', c: AMB_T}]} size={44} opacity={dup} />
 			<Chip x={1260} y={740} segs={[{t: 'FeO_2'}]} at={K12.rounding} size={48} color={RED_T} strike={K12.slip - 4} />
 			<Write x={1260} y={900} text="1.5 rounded up" at={K12.slip} size={48} color={RED_T} />
@@ -110,8 +112,8 @@ export const SceneFeedback2: React.FC = () => {
 			<Framed x={96} y={870} segs={[{t: 'x = 7', c: AMB_T}, {t: '   (MgSO_4·7H_2O)'}]} at={K14.seven} size={56} />
 			{/* the model: seven waters gather round one magnesium sulfate unit */}
 			<Plate p={OPEN_CRU} x={1824 - pw(OPEN_CRU, 330)} y={280} h={330} />
-			<HydrateUnit cx={1370} cy={480} s={160} n={7} w={w} R={180} mg />
-			<Sx x={1370} y={730} text="7 waters per MgSO₄" size={36} color={WAT_T} anchor="middle" weight={800} at={K14.seven} />
+			<HydrateUnit cx={1330} cy={480} s={160} n={7} w={w} R={180} mg />
+			<Sx x={1330} y={730} text="7 waters per MgSO₄" size={36} color={WAT_T} anchor="middle" weight={800} at={K14.seven} />
 			<Chip x={1140} y={760} segs={[{t: 'x = 1: 2.56 g ≈ 2.44 g'}]} at={K14.saying} size={42} color={RED_T} strike={K14.slip} />
 			<Write x={1140} y={915} text="compare moles, not masses" at={K14.compare - 8} size={48} color={RED_T} />
 			{void AMB_S}
@@ -225,8 +227,8 @@ export const NOTES: Seg[][] = [
 	[{t: 'Empirical: ', c: AMB_T}, {t: 'simplest whole-number ratio. '}, {t: 'Molecular: ', c: TEAL_T}, {t: 'actual atoms per molecule.'}],
 	[{t: "Equal masses aren't equal counts: compare "}, {t: 'moles', c: TEAL_T}, {t: ' (n = m ÷ MM).'}],
 	[{t: 'Assume 100 g; g → mol; ÷ smallest; '}, {t: '.5, .33, .25 → × 2, 3, 4', c: AMB_T}, {t: '.'}],
-	[{t: 'Round only if within about 0.05 of a whole number.'}],
-	[{t: 'Molecular ÷ empirical molar mass = whole n; multiply subscripts by n.'}],
+	[{t: 'Round only when within 0.05 of a whole number.'}],
+	[{t: 'Molecular MM ÷ empirical MM = whole-number multiplier for each subscript.'}],
 ];
 export const SceneNotes: React.FC = () => {
 	const f = useCurrentFrame();

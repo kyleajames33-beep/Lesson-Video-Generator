@@ -72,7 +72,7 @@ export const SceneWe1Ratio: React.FC = () => {
 					{lab: 'C 40.00%', v: 40.0, fill: ELC.C.f, tc: '#ffffff'}, {lab: 'H', v: 6.72, fill: '#ffffff'}, {lab: 'O 53.28%', v: 53.28, fill: ELC.O.f, tc: '#ffffff'},
 				]} />
 			</Fade>
-			<Rich x={RX} y={330} segs={[{t: '100 g:  '}, {t: 'C 40.00 g,  H 6.72 g,  O 53.28 g', c: NAVY_T}]} size={lerp(44, 34, shrink0)} />
+			<Rich x={RX} y={330} segs={[{t: '100 g:  '}, {t: 'C 40.00 g,  H 6.72 g,  O 53.28 g', c: NAVY_T}]} size={lerp(44, 34, shrink0)} opacity={1 - 0.5 * gold} />
 			{ROWS.map(([el, m, mm, n], i) => <Rich key={el} x={RX} y={ROW_Y[i]} segs={nRow(el, m, mm, n, i === 2 && gold > 0.5 ? GOLD : TEAL_T)} size={48} />)}
 			<PenRing cx={RX + richW(nRow('O', '53.28', '16.00', ''), 48) + 110} cy={ROW_Y[2] - 16} rx={130} ry={40} at={K7.divide + 4} color={GOLD} seed={6} />
 			<Sx x={1720} y={ROW_Y[2] - 2} text="smallest" size={34} color={GOLD} weight={800} at={K7.divide + 10} />
@@ -234,8 +234,8 @@ export const SceneMolecular: React.FC = () => {
 			<Rich x={920} y={560} segs={[{t: '180.16 ÷ 30.03 = '}, {t: '6.00', c: TEAL_T}]} size={52} at={K10.six} />
 			<Framed x={920} y={690} segs={[{t: 'Molecular formula: '}, {t: 'C_6H_12O_6', c: TEAL_T}]} at={K10.c6} size={56} />
 			<Write x={1600} y={560} text="6 units" at={K10.units} size={50} color={TEAL_T} />
-			<Chip x={920} y={770} segs={[{t: 'n must be whole: 6.00'}]} at={K10.mult} size={38} color={GREEN_INK} />
-			<Chip x={1460} y={770} segs={[{t: 'n = 5.5?'}]} at={K10.mult + 20} size={38} color={RED_T} strike={K10.go - 6} />
+			<Chip x={920} y={770} segs={[{t: 'multiplier must be whole: 6.00'}]} at={K10.mult} size={38} color={GREEN_INK} />
+			<Chip x={1540} y={770} segs={[{t: '× 5.5?'}]} at={K10.mult + 20} size={38} color={RED_T} strike={K10.go - 6} />
 			<Write x={1460} y={910} text="go back and check" at={K10.go} size={46} color={RED_T} />
 			{void K10.how}{void K10.only}{void AMB_S}{void GOLD}{void PenRing}
 		</SVG>

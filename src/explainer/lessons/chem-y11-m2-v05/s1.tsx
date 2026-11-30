@@ -7,7 +7,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Wisps} from '../chem-y11-m2-v01/parts';
-import {CRUCIBLE, CS_N, K, perCu, pw, waterN} from './common';
+import {CRUCIBLE, CS_N, K, dur, perCu, waterN} from './common';
 import {
 	AMB_S, AMB_T, BalanceRead, Bracket, BoxCard, CuTile, CU_T, Chip, ELC, ETile, Fade, Framed, GOLD, GOLD_F, GREY_F, HydrateUnit, INK, MassBar, NAVY_T, PAPER, PenArrow,
 	PenRing, Plate, RED_T, Rich, STEPS, SVG, Sx, TEAL_S, TEAL_T, ThinStrip, WAT_S, WAT_T, WaterIcon, WaterSlider, Write, Ball, clamp01, kf, lerp, lerpG, prog, segX, smooth, tw,
@@ -123,7 +123,7 @@ export const SceneRatio: React.FC = () => {
 		<SVG>
 			<Write x={96} y={150} text="Count the particles" at={0} size={60} color={INK} cps={40} />
 			<Plate p={CRUCIBLE} x={96} y={210} h={330} />
-			<Sx x={96 + pw(CRUCIBLE, 330) / 2} y={590} text="1.60 g CuSO₄ + 0.90 g water" size={30} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={96} y={590} text="1.60 g CuSO₄ + 0.90 g water" size={30} color={INK} anchor="start" weight={800} at={-1000} />
 			<Formula cx={300} y={700} size={60} o={1 - flip} />
 			<Formula cx={300} y={700} size={60} q="5" o={flip * (1 - prog(f, K3.fiveW, 10))} />
 			<Framed x={300} y={710} segs={[{t: 'CuSO_4 · 5H_2O'}]} at={K3.fiveW} size={56} anchor="middle" />
@@ -238,7 +238,7 @@ const STEP_LINES: string[][] = [['1. assume 100 g', '% → g'], ['2. g → mol',
 const PCT: [string, string, string][] = [['C', '40.00%', '40.00 g'], ['H', '6.72%', '6.72 g'], ['O', '53.28%', '53.28 g']];
 export const SceneMethod: React.FC = () => {
 	const f = useCurrentFrame();
-	const D = 1085;
+	const D = dur('method');
 	const shrink = smooth(prog(f, D - 26, 22));
 	const ats = [K5.imagine, K5.convert, K5.divide, K5.multiply];
 	const toG = smooth(prog(f, K5.grams, 24));

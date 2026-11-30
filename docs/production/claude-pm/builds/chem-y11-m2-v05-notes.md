@@ -35,3 +35,12 @@ Design: `docs/production/claude-pm/lessons/chem-y11-m2-v05.md` (Revision 4).
 
 ## Grade
 `npm run grade:explainer -- Explainer-chem-y11-m2-v05`: PASS WITH WARNINGS, 0 failures, 1 warning (feedback 2 at its first second, 56% bare, before the rows arrive). Builder's honest grade: A. Report: `out/explainer/Explainer-chem-y11-m2-v05/grade/Explainer-chem-y11-m2-v05-grade.md`.
+
+## Review 1 fixes (1 Dec 2026, `work/visual-review-2026-11-30/chem-m2-review-1.md`)
+- Scene 5 shrink keyed to `dur('method')` (was a fixed 1085), so the cards shrink at the measured scene end.
+- Scene 3 plate caption "1.60 g CuSO₄ + 0.90 g water" set `anchor="start"` at x 96 (it was clipped at the left edge).
+- The whole-number multiplier is called "multiplier", never n (root ruling): scene 10 chips "multiplier must be whole: 6.00" and "× 5.5?" (moved to x 1540 to clear the wider first chip); key note 5 "Molecular MM ÷ empirical MM = whole-number multiplier for each subscript." Note 4 shortened to "Round only when within 0.05 of a whole number." to keep the notes screen under 480 characters.
+- Feedback 1: the atom ratio label, the Fe/O tiles and "Fe 1 : O 1.5" now fade in on "Divide by the smaller".
+- Feedback 2: the hydrate model moved to cx 1330, so the gathering waters no longer cross the crucible plate.
+- Scene 7: the "100 g:" gram line dims to half as step 3 lights (design).
+- Grade (run 2): PASS WITH WARNINGS, 0 failures, 1 warning (feedback 2 first second, 56% bare, unchanged from the build). Sheet checked by eye. Honest grade: A.

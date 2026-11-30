@@ -4,10 +4,10 @@
 // lift out, the share-bar check, the crossed skipped-ratio slip), the bridge read backwards (MgO to Mg) and the
 // condition behind every answer (in plenty; theoretical mass; real results a little less).
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
-import {AR, DISH, GASJAR, K, RIBBON, mgoFor, o2For, ph, pw} from './common';
+import {interpolateColors, useCurrentFrame} from 'remotion';
+import {AR, DISH, GASJAR, K, RIBBON, dur, mgoFor, o2For, ph, pw} from './common';
 import {
-	AMB_S, AMB_T, Bridge, BridgeIcon, Chip, ELC, ETile, Fade, Framed, GOLD, INK, MBar, NAVY_T, PAPER, PenRing, Plate, RED_T, Rich, SVG, ShareBar, StrikeLine, Sx, TEAL_S,
+	AMB_S, AMB_T, Bridge, BridgeIcon, Chip, ELC, ETile, Fade, Framed, GOLD, INK, MBar, NAVY_T, PAPER, PenRing, Plate, RED_T, Rich, SVG, ShareBar, Sx, TEAL_S,
 	TEAL_T, TaskStrip, TickMark, ValBox, WaterSlider, Write, kf, lerp, prog, richW, smooth,
 } from './parts';
 import type {Seg} from './parts';
@@ -27,7 +27,7 @@ const K6 = K('conservation-check', {so: 'So where did', from: 'From oxygen', hal
 const BK = 46, BX = 1010;
 export const SceneConservation: React.FC = () => {
 	const f = useCurrentFrame();
-	const D6 = 880;
+	const D6 = dur('conservation-check');
 	const m = f < K6.cons ? 10 : kf(f, [[K6.cons, 10], [K6.cons + 24, 0], [D6 - 12, 10]]);
 	const o2 = o2For(m), mgo = mgoFor(m);
 	const o2In = f >= K6.cons ? 1 : smooth(prog(f, K6.thats, 24));
@@ -61,7 +61,7 @@ export const SceneConservation: React.FC = () => {
 			<ValBox x={1010} y={600} w={260} title={[{t: 'n(Mg)', c: TEAL_T}]} value={`${(m / AR.Mg).toFixed(3)} mol`} color={TEAL_T} stroke={TEAL_S} size={44} />
 			<ValBox x={1286} y={600} w={260} title={[{t: 'O_2 used', c: AMB_T}]} value={`${o2.toFixed(2)} g`} color={AMB_T} stroke={AMB_S} />
 			<ValBox x={1562} y={600} w={262} title={[{t: 'MgO formed', c: AMB_T}]} value={`${mgo.toFixed(2)} g`} color={AMB_T} stroke={AMB_S} />
-			<Rich x={1010} y={790} segs={[{t: 'magnesium burnt: '}, {t: `${m.toFixed(2)} g`, c: AMB_T}]} size={44} />
+			<Rich x={1010} y={790} segs={[{t: 'magnesium burnt: '}, {t: `${m.toFixed(1)} g`, c: AMB_T}]} size={44} />
 			<Write x={1010} y={940} text="try any mass: the bars always match" at={K6.cons + 10} size={40} color={TEAL_T} />
 			<WaterSlider x0={1040} x1={1760} y={840} g={m} max={10} ticks={[0, 2.5, 5, 7.5, 10]} dp={1} />
 			{void K6.so}{void K6.from}{void K6.changes}{void GOLD}
@@ -72,24 +72,27 @@ export const SceneConservation: React.FC = () => {
 // ---------- 7. a ratio that isn't one to one ----------
 const K7 = K('we2-moles', {now: 'Now a ratio', blast: 'blast furnace', eq: 'F e two O three plus', how: 'How much iron', oxide: 'grams of iron oxide', two: 'two substances in the question', plenty: 'plenty of carbon monoxide', molar: "oxide's molar mass", moles: 'five zero one moles'});
 export const TASK2 = 'Find the mass of Fe formed from 80.0 g of Fe₂O₃.';
-const EQ2: Seg[] = [{t: 'Fe_2O_3'}, {t: ' + 3CO → '}, {t: '2', c: TEAL_T}, {t: 'Fe'}, {t: ' + 3CO_2'}];
+/** The equation; the CO pair (not in the question) fades to a lighter solid ink as `dim` goes 0 to 1 (no strike, no ghost). */
+const eq2 = (dim: number): Seg[] => {
+	const c = interpolateColors(dim, [0, 1], [INK, CO_DIM]);
+	return [{t: 'Fe_2O_3 + '}, {t: '3CO', c}, {t: ' → '}, {t: '2', c: TEAL_T}, {t: 'Fe + '}, {t: '3CO_2', c}];
+};
+const CO_DIM = '#8a8478';
 const EqFe: React.FC<{x: number; y: number; size: number; ring?: number; co?: number}> = ({x, y, size, ring, co}) => {
 	const f = useCurrentFrame();
 	const w = (t: string) => richW([{t}], size);
 	const xFe2 = x + w('Fe_2O_3') / 2, xFe = x + w('Fe_2O_3 + 3CO → ') + w('2Fe') / 2;
-	const xCO = x + w('Fe_2O_3 + '), xCO2 = x + w('Fe_2O_3 + 3CO → 2Fe + ');
 	return (
 		<g>
-			<Rich x={x} y={y} segs={EQ2} size={size} weight={800} />
+			<Rich x={x} y={y} segs={eq2(co === undefined ? 0 : prog(f, co, 14))} size={size} weight={800} />
 			{ring !== undefined ? <><PenRing cx={xFe2} cy={y - size * 0.34} rx={w('Fe_2O_3') / 2 + 14} ry={size * 0.6} at={ring} color={AMB_S} seed={3} /><PenRing cx={xFe} cy={y - size * 0.34} rx={w('2Fe') / 2 + 14} ry={size * 0.6} at={ring + 6} color={AMB_S} seed={5} /></> : null}
-			{co !== undefined && f >= co ? <><StrikeLine x1={xCO + w(' ') - 4} y1={y - size * 0.3} x2={xCO + w('3CO') + 4} y2={y - size * 0.36} at={co} color={INK} width={4} /><StrikeLine x1={xCO2 + w(' ') - 4} y1={y - size * 0.3} x2={xCO2 + w('3CO_2') + 4} y2={y - size * 0.36} at={co + 6} color={INK} width={4} /></> : null}
 		</g>
 	);
 };
 const FeUnit: React.FC<{x: number; y: number; s: number; lift?: number}> = ({x, y, s, lift = 0}) => (
 	<g>
 		<rect x={x - 14} y={y - 14} width={5 * s + 4 * 8 + 28} height={s + 28} rx={16} fill="none" stroke="rgba(60,45,20,0.45)" strokeWidth={3} strokeDasharray="10 8" />
-		{[0, 1].map(i => <ETile key={i} el="Fe" x={x + i * (s + 8)} y={y + lift * (s + 60)} s={s} />)}
+		{[0, 1].map(i => <ETile key={i} el="Fe" x={x + i * (s + 8)} y={y + lift * (s + 30)} s={s} />)}
 		{[2, 3, 4].map(i => <ETile key={i} el="O" x={x + i * (s + 8)} y={y} s={s} />)}
 	</g>
 );
@@ -111,6 +114,9 @@ export const SceneWe2Moles: React.FC = () => {
 			<FeUnit x={FE_R.x} y={FE_R.y} s={100} />
 			<Rich x={1500} y={FE_R.y + 76} segs={[{t: '→ '}, {t: '2', c: TEAL_T}, {t: ' Fe'}]} size={56} at={K7.oxide + 10} />
 			<Sx x={FE_R.x - 14} y={FE_R.y + 170} text="the pair in the question: Fe₂O₃ and Fe" size={40} color={AMB_T} weight={800} at={K7.two} />
+			{/* "a ratio that isn't one to one": the magnesium example's 1 : 1 beside this one, cleared before the molar-mass rows */}
+			<Rich x={RX} y={720} segs={[{t: 'magnesium example:  '}, {t: 'Mg : MgO = 1 : 1', c: TEAL_T}]} size={46} at={K7.now + 6} out={K7.molar - 16} />
+			<Rich x={RX} y={810} segs={[{t: 'this one:  '}, {t: 'not 1 : 1', c: AMB_T}]} size={52} at={K7.now + 12} out={K7.molar - 16} />
 			<Rich x={RX} y={680} segs={[{t: 'MM(Fe_2O_3) = 2(55.85) + 3(16.00)'}]} size={48} at={K7.molar} />
 			<Rich x={RX + 260} y={745} segs={[{t: '= 159.70 g mol^{−1}', c: NAVY_T}]} size={48} at={K7.molar + 20} />
 			<Rich x={RX} y={850} segs={NFE2O3} size={46} at={K7.moles - 30} />
@@ -146,7 +152,7 @@ export const SceneWe2Ratio: React.FC = () => {
 			<Rich x={RX} y={300} segs={NFE2O3} size={36} />
 			<Rich x={RX} y={390} segs={[{t: 'Fe_2O_3 : Fe = '}, {t: '1 : 2', c: TEAL_T}]} size={48} at={K8.one - 6} />
 			<Rich x={RX} y={480} segs={[{t: 'n(Fe) = 0.5009 '}, {t: '× 2', c: TEAL_T}, {t: ' = '}, {t: '1.002 mol', c: TEAL_T}]} size={48} at={K8.so} />
-			<Write x={RX + 760} y={480} text="× 2: two Fe per unit" at={K8.so + 14} size={42} color={AMB_T} />
+			<Write x={RX + 720} y={480} text="× 2: two Fe per unit" at={K8.so + 14} size={38} color={AMB_T} />
 			<Rich x={RX} y={580} segs={[{t: 'm(Fe) = 1.002 × 55.85 = '}, {t: '55.96 g', c: AMB_T}]} size={48} at={K8.times} />
 			<Framed x={RX} y={700} segs={[{t: 'm(Fe) = '}, {t: '56.0 g', c: AMB_T}]} at={K8.iron} size={56} />
 			<Chip x={RX} y={770} segs={[{t: 'skip the ratio: 0.5009 × 55.85 = 28.0 g'}]} at={K8.skip} size={38} color={RED_T} strike={K8.slip} />
@@ -177,7 +183,7 @@ export const SceneReverse: React.FC = () => {
 			<Rich x={RX} y={690} segs={[{t: 'Mg : MgO = 1 : 1 → n(Mg) = '}, {t: '0.4962 mol', c: TEAL_T}]} size={46} at={K9.one} />
 			<Rich x={RX} y={780} segs={[{t: 'm(Mg) = 0.4962 × 24.31 = '}, {t: '12.06 g', c: AMB_T}]} size={48} at={K9.twelve - 20} />
 			<Framed x={RX} y={900} segs={[{t: 'm(Mg) = '}, {t: '12.1 g', c: AMB_T}]} at={K9.twelve} size={56} />
-			<Write x={RX + 470} y={895} text="same four steps, other end" at={K9.same} size={44} color={TEAL_T} />
+			<Write x={RX + 520} y={895} text="same four steps, other end" at={K9.same} size={44} color={TEAL_T} />
 			{void K9.back}{void K9.what}{void K9.start}{void K9.end}{void glow}{void pw}{void lerp}{void NMG}
 		</SVG>
 	);

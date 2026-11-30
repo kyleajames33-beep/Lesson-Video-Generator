@@ -8,7 +8,7 @@ import {useCurrentFrame} from 'remotion';
 import {CL_JAR, DISH, GASJAR, K, N_MG, RIBBON, SODIUM, mgoFromO2, ph, pw} from './common';
 import {
 	AMB_S, AMB_T, BridgeIcon, Chip, ELC, Fade, Framed, INK, MBar, NAVY_T, PAPER, PenRing, Plate, RED_T, Rich, RunsMeter, SVG, Sx, TEAL_S, TEAL_T, TaskStrip, TickMark,
-	VIO, VIO_F, ValBox, Write, clamp01, kf, lerp, prog, smooth,
+	VIO, VIO_F, ValBox, Write, clamp01, kf, lerp, prog, richW, smooth,
 } from './parts';
 import {MG_ROWS, TASK5} from './s1';
 
@@ -42,7 +42,7 @@ export const SceneMgProduct: React.FC = () => {
 			<Plate p={GASJAR} x={JAR6.x} y={JAR6.y} h={JAR6.h} />
 			<Plate p={DISH} x={1360} y={340} h={ph(DISH, 440)} />
 			<path d="M1190,450 L1340,450 M1316,432 L1342,450 L1316,468" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-			<ValBox x={1010} y={630} w={380} title={[{t: 'm(O_2) available', c: AMB_T}]} value={`${m.toFixed(2)} g`} color={AMB_T} stroke={AMB_S} size={48} />
+			<ValBox x={1010} y={630} w={380} title={[{t: 'm(O_2) available', c: AMB_T}]} value={`${m >= 6.575 ? m.toFixed(2) : m.toFixed(1)} g`} color={AMB_T} stroke={AMB_S} size={48} />
 			<ValBox x={1410} y={630} w={414} title={[{t: 'MgO formed', c: AMB_T}]} value={`${mgo.toFixed(1)} g`} color={AMB_T} stroke={AMB_S} size={48} />
 			<RunsMeter x={1010} y={800} k={k} lw={110} size={32} gap={50} rows={[
 				{label: [{t: 'Mg'}], runs: N_MG / 2, value: (N_MG / 2).toFixed(3)},
@@ -63,7 +63,7 @@ export const SceneMgProduct: React.FC = () => {
 
 // ---------- 7. what's left over ----------
 const K7 = K('mg-left', {how: 'How much magnesium', uses: 'The equation uses', mol: 'two five zero moles', six: 'six point zero eight grams', ten: 'Ten point zero minus', un: 'magnesium unreacted', check: 'Check it with', fourteen: 'Fourteen point zero grams', out: 'Out come', is: 'which is fourteen'});
-const SK = 34;
+const SK = 40;
 export const SceneMgLeft: React.FC = () => {
 	const f = useCurrentFrame();
 	const outG = smooth(prog(f, K7.out, 60));
@@ -75,8 +75,8 @@ export const SceneMgLeft: React.FC = () => {
 			<Rich x={96} y={260} segs={[{t: 'n(Mg used) = 0.125 '}, {t: '× 2', c: TEAL_T}, {t: ' = '}, {t: '0.250 mol', c: TEAL_T}]} size={46} at={K7.uses} />
 			<Rich x={96} y={340} segs={[{t: 'm(Mg used) = 0.250 × 24.31 = '}, {t: '6.08 g', c: AMB_T}]} size={46} at={K7.six - 20} />
 			<Framed x={96} y={460} segs={[{t: 'm(Mg left) = 10.0 − 6.08 = '}, {t: '3.92 g', c: AMB_T}]} at={K7.ten} size={52} />
-			<Chip x={980} y={404} segs={[{t: 'excess'}]} at={K7.un} size={40} color={AMB_T} fill="#fdf1dc" />
-			<Write x={1180} y={448} text="start − used" at={K7.ten + 20} size={48} color={AMB_T} />
+			<Chip x={1030} y={404} segs={[{t: 'excess'}]} at={K7.un} size={40} color={AMB_T} fill="#fdf1dc" />
+			<Write x={1230} y={448} text="start − used" at={K7.ten + 20} size={48} color={AMB_T} />
 			<Sx x={1130} y={270} text="10.0 g Mg, 4.0 g O₂: O₂ limiting" size={36} color={NAVY_T} weight={800} at={-1000} />
 			{/* the conservation stage */}
 			<line x1={96} x2={1824} y1={520} y2={520} stroke="rgba(60,45,20,0.25)" strokeWidth={3} />
@@ -91,7 +91,7 @@ export const SceneMgLeft: React.FC = () => {
 			<Plate p={RIBBON} x={1310} y={620} h={ph(RIBBON, 200)} o={prog(f, K7.out + 30, 12)} />
 			<MBar x={1000} y={800} w={10.08 * SK * outG} h={60} fill="#f1efe9" label="MgO 10.08 g" />
 			<MBar x={1000 + 10.08 * SK * outG} y={800} w={3.92 * SK * clamp01(outG * 2 - 1)} h={60} fill={ELC.Mg.f} label="3.92" />
-			<Rich x={1000} y={920} segs={[{t: 'out: '}, {t: `${tot.toFixed(2)} g`, c: AMB_T}]} size={52} at={K7.out} />
+			<Rich x={1000} y={920} segs={[{t: 'out: '}, {t: `${tot.toFixed(1)} g`, c: AMB_T}]} size={52} at={K7.out} />
 			<Sx x={1560} y={720} text="10.08: before rounding" size={28} color={INK} weight={700} at={K7.out + 10} />
 			<TickMark x={1360} y={900} at={K7.is} s={1.4} />
 			<Write x={1400} y={920} text="nothing lost" at={K7.is + 6} size={48} color={TEAL_T} />
@@ -150,7 +150,7 @@ export const SceneNaClLeft: React.FC = () => (
 		<TaskStrip text="10.0 g Na with 20.0 g Cl₂ (Na limiting): mass of NaCl, and Cl₂ left over?" />
 		<NaPlates s={0.9} x={1390} y={290} tags={false} />
 		<Sx x={96} y={300} text="Na limiting: n(Na) = 0.435 mol;  n(Cl₂) at the start = 0.2821 mol" size={36} color={NAVY_T} weight={800} at={-1000} />
-		<Rich x={96} y={370} segs={[{t: 'n(NaCl) = 0.435 × 2 ÷ 2 = '}, {t: '0.435 mol', c: TEAL_T}]} size={46} at={0} />
+		<Rich x={96} y={370} segs={[{t: 'n(NaCl) = 0.435 × 2 ÷ 2 = '}, {t: '0.435 mol', c: TEAL_T}]} size={46} at={K9.one} />
 		<Rich x={96} y={445} segs={[{t: 'm(NaCl) = 0.435 × 58.44 = '}, {t: '25.4 g', c: AMB_T}]} size={46} at={K9.times} />
 		<Framed x={880} y={445} segs={[{t: 'NaCl: '}, {t: '25.4 g', c: AMB_T}]} at={K9.grams} size={52} />
 		<Rich x={96} y={540} segs={[{t: 'n(Cl_2 used) = 0.435 × 1 ÷ 2 = '}, {t: '0.2175 mol', c: TEAL_T}]} size={46} at={K9.used} />
@@ -168,6 +168,9 @@ export const SceneNaClLeft: React.FC = () => (
 const K10 = K('why-excess', {so: 'So why add', because: 'Because the limiting', adding: 'Adding plenty', completely: 'reacts completely', words: 'words like excess', tell: 'They tell you', other: 'from the other'});
 export const SceneWhyExcess: React.FC = () => {
 	const f = useCurrentFrame();
+	// centre of "plenty" inside the chip (Chip centres its weight-800 text in a box sized from weight-700 widths)
+	const chipSegs = [{t: 'assumes: the other reactant is in '}, {t: 'plenty'}];
+	const plentyX = 96 + (richW(chipSegs, 44, false, 700) + 44 * 1.1) / 2 - richW(chipSegs, 44) / 2 + richW([chipSegs[0]], 44) + richW([chipSegs[1]], 44) / 2;
 	const empty = 1 - smooth(prog(f, K10.completely, 40));
 	return (
 		<SVG>
@@ -185,7 +188,7 @@ export const SceneWhyExcess: React.FC = () => {
 			<Write x={1500} y={570} text="all used" at={K10.completely + 46} size={48} color={TEAL_T} />
 			<Write x={700} y={660} text="plenty of the cheap one, so all the valuable one reacts" at={K10.adding} size={44} color={INK} />
 			<Chip x={96} y={740} segs={[{t: 'assumes: the other reactant is in '}, {t: 'plenty', c: AMB_T}]} at={K10.words} size={44} color={NAVY_T} fill="#eef2fa" />
-			<PenRing cx={96 + 860} cy={774} rx={90} ry={40} at={K10.words + 12} color={AMB_S} seed={3} />
+			<PenRing cx={plentyX} cy={774} rx={90} ry={40} at={K10.words + 12} color={AMB_S} seed={3} />
 			<Write x={96} y={900} text="excess or plenty: calculate from the other one" at={K10.other - 20} size={52} color={TEAL_T} />
 			<PenRing cx={950} cy={553} rx={280} ry={48} at={K10.other} color={TEAL_S} seed={8} />
 			{void K10.so}{void K10.tell}{void VIO}{void VIO_F}{void lerp}

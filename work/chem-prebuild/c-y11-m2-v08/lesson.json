@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's where we left off. Ten point zero grams of magnesium, but only four point zero grams of oxygen. Last time, there was always plenty of the other reactant. Now one of them will run out first, and the reaction stops when it does. Make a prediction. Which runs out first, the magnesium or the oxygen?",
     "audioFile": null,
@@ -412,7 +412,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 648
+   "durationInFrames": 738,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 648,
+    "endFrame": 738
+   }
   },
   {
    "id": "counting-runs",

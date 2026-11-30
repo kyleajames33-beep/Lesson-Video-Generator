@@ -25,7 +25,7 @@ const SPANS: Seg[][] = [[{t: '2. ÷ MM'}, {t: ' (given)', w: 700}], [{t: '3. × 
 export const Bridge: React.FC<{g: BridgeG; banks: [Seg[], Seg[]]; piers?: [string, string]; spans?: number[]; lit?: number; banner?: number; rev?: boolean; children?: React.ReactNode}> = ({g, banks, piers = ['moles of given', 'moles of wanted'], spans = [-1000, -1000, -1000], lit = -1, banner, rev = false, children}) => {
 	const f = useCurrentFrame();
 	const X = bridgeNodes(g);
-	const W = 300 * g.s, H = 130 * g.s;
+	const W = 360 * g.s, H = 130 * g.s;
 	const node = (i: number) => {
 		const bank = i === 0 || i === 3;
 		return (

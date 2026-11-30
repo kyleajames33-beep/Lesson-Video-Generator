@@ -39,3 +39,13 @@ Scratch `cuecheck.py`: 0 missing.
 
 ## Grade
 `npm run grade:explainer -- Explainer-chem-y11-m2-v08`: PASS WITH WARNINGS, 0 failures, 1 warning (mg-compare at its sample, 54% bare, before the rows). Builder's honest grade: A. Report: `out/explainer/Explainer-chem-y11-m2-v08/grade/Explainer-chem-y11-m2-v08-grade.md`.
+
+## Review 1 fixes (1 Dec 2026, `work/visual-review-2026-11-30/chem-m2-review-1.md`)
+- Provisional lesson file: `hook-prediction` now has a 3 s countdown hold (holdSeconds 3, holdKind countdown, planningResponseInterval, responseHold 648 to 738, duration 738); `RingPred` is keyed to `hold('hook-prediction')`. Codex must carry this into `docs/production/claude-pm/lessons/c-y11-m2-v08/lesson.json` before voicing.
+- Scene 7 conservation stack `SK = 40`, so the "O₂ 4.0" and "3.92" bar labels draw; the "out" total reads "14.0 g" (one decimal place, as "in"). The "excess" chip moved to x 1030 and "start − used" to x 1230, off the framed tick.
+- Feedback 2: the builder note "(shown 16.04)" removed; the line reads "MM(CH₄) = 12.01 + 4(1.008) = 16.042 g mol⁻¹" (16.042 used throughout; the existing rounding tag stays).
+- Pen rings centred from measured widths: scene 5 on the result "0.125"; scene 10 on "plenty" inside the chip.
+- Scene 5 "oxygen" chip at y 880 and its red tag at y 915 (out of the bottom 12%).
+- Scene 9 "n(NaCl) = 0.435 × 2 ÷ 2" appears on "one to one", not at frame 0. Scene 6 m(O₂) readout shows one decimal place (4.0 g as given) and 6.58 g at the top of the sweep.
+- Exports `FinalBoard8`, `HF8`, `flaskBox` and the final frame are unchanged.
+- Grade (run 1): PASS WITH WARNINGS, 0 failures, 1 warning (counting-runs at its first second, 52% bare, before the runs group; the +90 frame hook moved the sample). Sheet and the hook hold still checked by eye. Honest grade: A.

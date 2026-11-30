@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's the question from last time. Ten point zero grams of magnesium burns in oxygen, and makes magnesium oxide. Make a quick prediction. Do you get more than ten grams of oxide, less, or exactly the same?",
     "audioFile": null,
@@ -279,7 +279,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 445
+   "durationInFrames": 535,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 445,
+    "endFrame": 535
+   }
   },
   {
    "id": "why-more",
@@ -6122,10 +6129,10 @@
    "holdSeconds": 10.0,
    "holdKind": "countdown",
    "voiceover": {
-    "text": "Last one, backwards. Copper reacts with silver nitrate solution: C u plus two A g N O three makes C u N O three twice, plus two A g. What mass of copper is needed to deposit ten point eight grams of silver? Use copper sixty-three point five five and silver one hundred and seven point nine. Pause here to answer.",
+    "text": "Last one, backwards. Copper reacts with silver nitrate solution: C u plus two A g N O three makes copper nitrate plus two A g. What mass of copper is needed to deposit ten point eight grams of silver? Use copper sixty-three point five five and silver one hundred and seven point nine. Pause here to answer.",
     "audioFile": null,
     "startFrame": 0,
-    "endFrame": 658
+    "endFrame": 643
    },
    "captions": [
     {
@@ -6262,307 +6269,279 @@
      "confidence": null
     },
     {
-     "text": " C",
+     "text": " copper",
      "startMs": 7184,
-     "endMs": 7299,
-     "timestampMs": 7246.4,
+     "endMs": 7589,
+     "timestampMs": 7404.5,
      "confidence": null
     },
     {
-     "text": " u",
-     "startMs": 7309,
-     "endMs": 7425,
-     "timestampMs": 7372.2,
-     "confidence": null
-    },
-    {
-     "text": " N",
-     "startMs": 7435,
-     "endMs": 7551,
-     "timestampMs": 7498.0,
-     "confidence": null
-    },
-    {
-     "text": " O",
-     "startMs": 7561,
-     "endMs": 7677,
-     "timestampMs": 7623.8,
-     "confidence": null
-    },
-    {
-     "text": " three",
-     "startMs": 7687,
-     "endMs": 8034,
-     "timestampMs": 7875.3,
-     "confidence": null
-    },
-    {
-     "text": " twice,",
-     "startMs": 8064,
-     "endMs": 8469,
-     "timestampMs": 8284.2,
+     "text": " nitrate",
+     "startMs": 7624,
+     "endMs": 8087,
+     "timestampMs": 7875.5,
      "confidence": null
     },
     {
      "text": " plus",
-     "startMs": 8614,
-     "endMs": 8904,
-     "timestampMs": 8771.5,
+     "startMs": 8117,
+     "endMs": 8407,
+     "timestampMs": 8274.5,
      "confidence": null
     },
     {
      "text": " two",
-     "startMs": 8929,
-     "endMs": 9160,
-     "timestampMs": 9054.5,
+     "startMs": 8432,
+     "endMs": 8663,
+     "timestampMs": 8557.5,
      "confidence": null
     },
     {
      "text": " A",
-     "startMs": 9180,
-     "endMs": 9296,
-     "timestampMs": 9243.2,
+     "startMs": 8683,
+     "endMs": 8799,
+     "timestampMs": 8746.2,
      "confidence": null
     },
     {
      "text": " g.",
-     "startMs": 9306,
-     "endMs": 9480,
-     "timestampMs": 9400.4,
+     "startMs": 8809,
+     "endMs": 8983,
+     "timestampMs": 8903.4,
      "confidence": null
     },
     {
      "text": " What",
-     "startMs": 9775,
-     "endMs": 10064,
-     "timestampMs": 9932.0,
+     "startMs": 9278,
+     "endMs": 9567,
+     "timestampMs": 9435.0,
      "confidence": null
     },
     {
      "text": " mass",
-     "startMs": 10089,
-     "endMs": 10379,
-     "timestampMs": 10246.5,
+     "startMs": 9592,
+     "endMs": 9882,
+     "timestampMs": 9749.5,
      "confidence": null
     },
     {
      "text": " of",
-     "startMs": 10404,
-     "endMs": 10577,
-     "timestampMs": 10498.1,
+     "startMs": 9907,
+     "endMs": 10080,
+     "timestampMs": 10001.1,
      "confidence": null
     },
     {
      "text": " copper",
-     "startMs": 10592,
-     "endMs": 10997,
-     "timestampMs": 10812.5,
+     "startMs": 10095,
+     "endMs": 10500,
+     "timestampMs": 10315.5,
      "confidence": null
     },
     {
      "text": " is",
-     "startMs": 11033,
-     "endMs": 11206,
-     "timestampMs": 11127.0,
+     "startMs": 10536,
+     "endMs": 10709,
+     "timestampMs": 10630.0,
      "confidence": null
     },
     {
      "text": " needed",
-     "startMs": 11221,
-     "endMs": 11626,
-     "timestampMs": 11441.4,
+     "startMs": 10724,
+     "endMs": 11129,
+     "timestampMs": 10944.4,
      "confidence": null
     },
     {
      "text": " to",
-     "startMs": 11662,
-     "endMs": 11835,
-     "timestampMs": 11755.9,
+     "startMs": 11165,
+     "endMs": 11338,
+     "timestampMs": 11258.9,
      "confidence": null
     },
     {
      "text": " deposit",
-     "startMs": 11850,
-     "endMs": 12313,
-     "timestampMs": 12101.8,
+     "startMs": 11353,
+     "endMs": 11816,
+     "timestampMs": 11604.8,
      "confidence": null
     },
     {
      "text": " ten",
-     "startMs": 12353,
-     "endMs": 12585,
-     "timestampMs": 12479.2,
+     "startMs": 11856,
+     "endMs": 12088,
+     "timestampMs": 11982.2,
      "confidence": null
     },
     {
      "text": " point",
-     "startMs": 12605,
-     "endMs": 12952,
-     "timestampMs": 12793.6,
+     "startMs": 12108,
+     "endMs": 12455,
+     "timestampMs": 12296.6,
      "confidence": null
     },
     {
      "text": " eight",
-     "startMs": 12982,
-     "endMs": 13329,
-     "timestampMs": 13171.0,
+     "startMs": 12485,
+     "endMs": 12832,
+     "timestampMs": 12674.0,
      "confidence": null
     },
     {
      "text": " grams",
-     "startMs": 13360,
-     "endMs": 13707,
-     "timestampMs": 13548.4,
+     "startMs": 12863,
+     "endMs": 13210,
+     "timestampMs": 13051.4,
      "confidence": null
     },
     {
      "text": " of",
-     "startMs": 13737,
-     "endMs": 13911,
-     "timestampMs": 13831.4,
+     "startMs": 13240,
+     "endMs": 13414,
+     "timestampMs": 13334.4,
      "confidence": null
     },
     {
      "text": " silver?",
-     "startMs": 13926,
-     "endMs": 14389,
-     "timestampMs": 14177.3,
+     "startMs": 13429,
+     "endMs": 13892,
+     "timestampMs": 13680.3,
      "confidence": null
     },
     {
      "text": " Use",
-     "startMs": 14709,
-     "endMs": 14940,
-     "timestampMs": 14834.7,
+     "startMs": 14212,
+     "endMs": 14443,
+     "timestampMs": 14337.7,
      "confidence": null
     },
     {
      "text": " copper",
-     "startMs": 14960,
-     "endMs": 15365,
-     "timestampMs": 15180.6,
+     "startMs": 14463,
+     "endMs": 14868,
+     "timestampMs": 14683.6,
      "confidence": null
     },
     {
      "text": " sixty-three",
-     "startMs": 15401,
-     "endMs": 16095,
-     "timestampMs": 15778.1,
+     "startMs": 14904,
+     "endMs": 15598,
+     "timestampMs": 15281.1,
      "confidence": null
     },
     {
      "text": " point",
-     "startMs": 16155,
-     "endMs": 16503,
-     "timestampMs": 16344.1,
+     "startMs": 15658,
+     "endMs": 16006,
+     "timestampMs": 15847.1,
      "confidence": null
     },
     {
      "text": " five",
-     "startMs": 16533,
-     "endMs": 16822,
-     "timestampMs": 16690.0,
+     "startMs": 16036,
+     "endMs": 16325,
+     "timestampMs": 16193.0,
      "confidence": null
     },
     {
      "text": " five",
-     "startMs": 16847,
-     "endMs": 17137,
-     "timestampMs": 17004.5,
+     "startMs": 16350,
+     "endMs": 16640,
+     "timestampMs": 16507.5,
      "confidence": null
     },
     {
      "text": " and",
-     "startMs": 17162,
-     "endMs": 17393,
-     "timestampMs": 17287.5,
+     "startMs": 16665,
+     "endMs": 16896,
+     "timestampMs": 16790.5,
      "confidence": null
     },
     {
      "text": " silver",
-     "startMs": 17413,
-     "endMs": 17818,
-     "timestampMs": 17633.4,
+     "startMs": 16916,
+     "endMs": 17321,
+     "timestampMs": 17136.4,
      "confidence": null
     },
     {
      "text": " one",
-     "startMs": 17854,
-     "endMs": 18085,
-     "timestampMs": 17979.3,
+     "startMs": 17357,
+     "endMs": 17588,
+     "timestampMs": 17482.3,
      "confidence": null
     },
     {
      "text": " hundred",
-     "startMs": 18105,
-     "endMs": 18568,
-     "timestampMs": 18356.7,
+     "startMs": 17608,
+     "endMs": 18071,
+     "timestampMs": 17859.7,
      "confidence": null
     },
     {
      "text": " and",
-     "startMs": 18608,
-     "endMs": 18840,
-     "timestampMs": 18734.0,
+     "startMs": 18111,
+     "endMs": 18343,
+     "timestampMs": 18237.0,
      "confidence": null
     },
     {
      "text": " seven",
-     "startMs": 18860,
-     "endMs": 19207,
-     "timestampMs": 19048.5,
+     "startMs": 18363,
+     "endMs": 18710,
+     "timestampMs": 18551.5,
      "confidence": null
     },
     {
      "text": " point",
-     "startMs": 19237,
-     "endMs": 19584,
-     "timestampMs": 19425.8,
+     "startMs": 18740,
+     "endMs": 19087,
+     "timestampMs": 18928.8,
      "confidence": null
     },
     {
      "text": " nine.",
-     "startMs": 19615,
-     "endMs": 19962,
-     "timestampMs": 19803.2,
+     "startMs": 19118,
+     "endMs": 19465,
+     "timestampMs": 19306.2,
      "confidence": null
     },
     {
      "text": " Pause",
-     "startMs": 20272,
-     "endMs": 20619,
-     "timestampMs": 20460.6,
+     "startMs": 19775,
+     "endMs": 20122,
+     "timestampMs": 19963.6,
      "confidence": null
     },
     {
      "text": " here",
-     "startMs": 20649,
-     "endMs": 20939,
-     "timestampMs": 20806.5,
+     "startMs": 20152,
+     "endMs": 20442,
+     "timestampMs": 20309.5,
      "confidence": null
     },
     {
      "text": " to",
-     "startMs": 20964,
-     "endMs": 21137,
-     "timestampMs": 21058.1,
+     "startMs": 20467,
+     "endMs": 20640,
+     "timestampMs": 20561.1,
      "confidence": null
     },
     {
      "text": " answer.",
-     "startMs": 21152,
-     "endMs": 21615,
-     "timestampMs": 21404.0,
+     "startMs": 20655,
+     "endMs": 21118,
+     "timestampMs": 20907.0,
      "confidence": null
     }
    ],
-   "durationInFrames": 958,
+   "durationInFrames": 943,
    "planningResponseInterval": {
     "countdownSeconds": 10.0
    },
    "responseHold": {
-    "startFrame": 658,
-    "endFrame": 958
+    "startFrame": 643,
+    "endFrame": 943
    }
   },
   {

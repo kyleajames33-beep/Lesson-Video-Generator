@@ -35,3 +35,12 @@ Scratch `cuecheck.py`: every `K(...)` phrase found in its scene's provisional ca
 
 ## Grade
 `npm run grade:explainer -- Explainer-chem-y11-m2-v07`: PASS WITH WARNINGS, 0 failures, 3 warnings (we2-moles 52% bare at its 16-frame sample, attempt 2 card 56%, conclusion memory board 56%). Builder's honest grade: A-, borderline A: every frame passes; three frames sit just above half bare. Report: `out/explainer/Explainer-chem-y11-m2-v07/grade/Explainer-chem-y11-m2-v07-grade.md`.
+
+## Review 1 fixes (1 Dec 2026, `work/visual-review-2026-11-30/chem-m2-review-1.md`)
+- Provisional lesson file: `hook-prediction` now has a 3 s countdown hold (holdSeconds 3, holdKind countdown, planningResponseInterval, responseHold 445 to 535, duration 535); the hook ring is keyed to `hold('hook-prediction')`. Attempt 2 narration now reads "makes copper nitrate plus two A g." (captions rebuilt for the two new words; later words shifted 497 ms earlier; scene 15 frames shorter, hold 643 to 943). Codex must carry both changes into `docs/production/claude-pm/lessons/c-y11-m2-v07/lesson.json` before voicing.
+- Scene 6 slider keyed to `dur('conservation-check')` (was a fixed 880); the readout shows "magnesium burnt: 10.0 g" (one decimal place, as given).
+- Scene 7: "3CO" and "3CO₂" fade to a lighter solid ink (#8a8478) on "two substances in the question", no strike lines (root ruling: dim, not strike).
+- Bridge banks widened to 360·s, so "mass of wanted (g)" and the scene 9 labels sit inside their boxes.
+- Scene 8: the lifted Fe tiles drop 130 px (not 160), clear of the givens box; "× 2: two Fe per unit" at x RX + 720, 38 px, inside the margin. Scene 9 tag moved to x RX + 520, clear of the tick. Scene 3 "wanted" caption end-anchored at x 1824.
+- Sparse warnings cleared with content the narration speaks: scene 7 opens with "magnesium example: Mg : MgO = 1 : 1" and "this one: not 1 : 1" ("a ratio that isn't one to one"), cleared before the molar-mass rows; the conclusion draws the bridge spans on "mass to moles", "the mole ratio", "then moles to mass", cleared before the "in plenty" chip (the final frame and `FinalBoard7` are unchanged).
+- Grade (run 2): PASS WITH WARNINGS, 0 failures, 1 warning (attempt 2 card at its first second, 56% bare; the shared question-card layout). Sheet checked by eye. Honest grade: A.

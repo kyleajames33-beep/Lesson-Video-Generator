@@ -6,7 +6,7 @@
 // chem-y11-ws-v06 is not built yet, so the opening frame is drawn here from its design's "Final frame" line.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {CRU_WHITE, DISH, K, OPEN_CRU, RIBBON, dur, ph, pw} from './common';
+import {CRU_WHITE, DISH, K, OPEN_CRU, RIBBON, dur, hold, ph, pw} from './common';
 import {
 	AMB_S, AMB_T, BalanceRead, Bridge, BridgeIcon, Chip, Countdown, ELC, ETile, Fade, Framed, INK, NAVY_T, PAPER, PenArrow, PenRing, Plate, Rich, SVG, Sx, TEAL_S, TEAL_T,
 	TaskStrip, TickMark, Write, lerp, prog, richW, smooth,
@@ -58,7 +58,6 @@ export const OpeningBoard: React.FC<{chipOut?: number; dishLabel?: React.ReactNo
 const K1 = K('hook-prediction', {here: "Here's the question", burns: 'burns in oxygen', make: 'Make a quick', more: 'more than ten', less: 'less', same: 'same'});
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
-	const D = dur('hook-prediction');
 	const glare = prog(f, K1.burns, 8) * (1 - prog(f, K1.burns + 40, 20));
 	return (
 		<SVGC>
@@ -67,7 +66,7 @@ export const SceneHook: React.FC = () => {
 			<Chip x={1460} y={470} segs={[{t: 'more'}]} at={K1.more} size={48} color={INK} hand />
 			<Chip x={1460} y={570} segs={[{t: 'less'}]} at={K1.less} size={48} color={INK} hand />
 			<Chip x={1460} y={670} segs={[{t: 'same'}]} at={K1.same - 4} size={48} color={INK} hand />
-			<Countdown start={D - 90} end={D} x={1720} y={800} r={56} ringFrom={K1.make} />
+			<Countdown start={hold('hook-prediction').startFrame} end={hold('hook-prediction').endFrame} x={1720} y={800} r={56} ringFrom={K1.make} />
 			<Write x={780} y={900} text="10.0 g in → ?" at={K1.make + 20} size={50} color={AMB_T} />
 			<PenArrow a={[400, 790]} b={[770, 880]} at={K1.make + 30} color={AMB_S} bend={0.15} />
 			<Head at={K1.same - 30} />
@@ -151,7 +150,7 @@ export const SceneBridge: React.FC = () => {
 				<Plate p={RIBBON} x={BR3.x - pW / 2} y={650} h={ph(RIBBON, pW)} />
 				<Plate p={DISH} x={BR3.x + BR3.w - pW / 2} y={640} h={ph(DISH, pW)} />
 				<Sx x={BR3.x} y={880} text="given: its mass is known" size={32} color={INK} anchor="middle" weight={800} at={K3.s2} />
-				<Sx x={BR3.x + BR3.w} y={880} text="wanted: the one asked about" size={32} color={INK} anchor="middle" weight={800} at={K3.s3} />
+				<Sx x={1824} y={880} text="wanted: the one asked about" size={32} color={INK} anchor="end" weight={800} at={K3.s3} />
 				<Rich x={960} y={690} segs={[{t: 'n = m ÷ MM', c: TEAL_T}, {t: '      '}, {t: 'm = n × MM', c: AMB_T, at: K3.mm}]} size={44} anchor="middle" at={K3.s2 + 60} />
 				<Fade at={K3.mass}><MemCard x={560} y={720} w={800} size={48} at={[K3.mass, K3.across, K3.back]} /></Fade>
 			</g>

@@ -6,10 +6,10 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {FinalBoard7, HF7, jarCx} from '../chem-y11-m2-v07/s3';
-import {GASJAR, K, RIBBON, dur, ph, pw} from './common';
+import {GASJAR, K, RIBBON, hold, ph, pw} from './common';
 import {
 	AMB_S, AMB_T, BridgeIcon, Chip, Countdown, DrawPath, Di6, Fade, Framed, H_FILL, INK, MASS_F, MOLE_F, NAVY_T, O_FILL, PAPER, PenArrow, PenRing, Plate, RED_T, Rich, RunBox, RunsMeter,
-	SVG, Sx, TEAL_S, TEAL_T, TaskStrip, VIO, VIO_F, Water6, Write, clamp01, lerp, prog, smooth,
+	SVG, Sx, TEAL_S, TEAL_T, TaskStrip, VIO, VIO_F, Water6, Write, clamp01, lerp, prog, richW, smooth,
 } from './parts';
 import type {Seg} from './parts';
 
@@ -19,7 +19,6 @@ export const HEAD8 = 'Limiting and excess reagents';
 const K1 = K('hook-prediction', {here: "Here's where", ten: 'Ten point zero grams', four: 'four point zero grams', last: 'Last time', run: 'run out first', stops: 'reaction stops', make: 'Make a prediction', mg: 'the magnesium or', oxygen: 'oxygen'});
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
-	const D = dur('hook-prediction');
 	const jx = jarCx();
 	return (
 		<SVG>
@@ -34,7 +33,7 @@ export const SceneHook: React.FC = () => {
 			</Fade>
 			<Chip x={1580} y={640} segs={[{t: 'magnesium'}]} at={K1.mg} size={44} color="#3f7a2f" fill="#eef7e6" />
 			<Chip x={1580} y={730} segs={[{t: 'oxygen'}]} at={K1.mg + 10} size={44} color={RED_T} fill="#fbeceb" />
-			<g transform="translate(0,0)"><RingPred start={D - 90} end={D} from={K1.make} /></g>
+			<g transform="translate(0,0)"><RingPred start={hold('hook-prediction').startFrame} end={hold('hook-prediction').endFrame} from={K1.make} /></g>
 			<Write x={96} y={150} text={HEAD8} at={K1.mg} size={60} color={INK} cps={40} />
 			{void K1.here}{void K1.last}{void K1.oxygen}
 		</SVG>
@@ -234,13 +233,13 @@ export const SceneMgCompare: React.FC = () => {
 			<Rich x={RX} y={530} segs={MG_ROWS.rMg} size={48} at={K5.mgs} />
 			<Rich x={RX} y={610} segs={MG_ROWS.rO2} size={48} at={K5.stays} />
 			<Write x={RX + 640} y={570} text="÷ coefficient = runs" at={K5.mgs + 20} size={44} color={VIO} />
-			<PenRing cx={RX + 470} cy={594} rx={86} ry={38} at={K5.smaller} color={TEAL_S} seed={5} />
+			<PenRing cx={RX + richW([{t: 'O_2: 0.125 ÷ 1 = '}], 48) + richW([{t: '0.125'}], 48) / 2} cy={594} rx={86} ry={38} at={K5.smaller} color={TEAL_S} seed={5} />
 			<MgMeter x={RX} y={690} at={K5.smaller - 10} tagAt={K5.reagent} />
 			<Framed x={RX} y={890} segs={[{t: 'O_2', c: TEAL_T}, {t: ' is the limiting reagent'}]} at={K5.reagent} size={52} />
 			<Fade at={K5.luck - 30}>
-				<Chip x={96} y={900} segs={[{t: 'oxygen'}]} at={-1000} size={36} color={RED_T} fill="#fbeceb" />
+				<Chip x={96} y={880} segs={[{t: 'oxygen'}]} at={-1000} size={36} color={RED_T} fill="#fbeceb" />
 			</Fade>
-			<Write x={260} y={930} text="right answer, wrong reason: grams can't decide" at={K5.luck - 20} size={36} color={RED_T} />
+			<Write x={260} y={915} text="right answer, wrong reason: grams can't decide" at={K5.luck - 20} size={36} color={RED_T} />
 			{void K5.back}{void K5.predicted}{void pw}{void PAPER}{void PenArrow}{void Framed}
 		</SVG>
 	);

@@ -8,7 +8,7 @@ import React from 'react';
 import {Freeze, useCurrentFrame} from 'remotion';
 import {AL, CU_FOIL, DISH, GASJAR, K, RIBBON, dur, hold, ph, pw} from './common';
 import {
-	AMB_S, AMB_T, BridgeIcon, Card, Chip, Fade, Framed, Givens, INK, NAVY_T, PauseHoldR, Plate, QTag, RED_T, Rich, SVG, StrikeLine, Sx, TEAL_T, Write, prog,
+	AMB_S, AMB_T, Bridge, BridgeIcon, Card, Chip, Fade, Framed, Givens, INK, NAVY_T, PauseHoldR, Plate, QTag, RED_T, Rich, SVG, StrikeLine, Sx, TEAL_T, Write, prog,
 } from './parts';
 import type {Seg} from './parts';
 import {EqMg, MemCard} from './s1';
@@ -113,7 +113,7 @@ export const FinalBoard7: React.FC<{rib?: number; jar?: number; jarChip?: number
 		<g opacity={next}><Chip x={960} y={860} segs={[{t: NEXT7}]} at={-1000} size={38} color={NAVY_T} anchor="middle" /></g>
 	</>
 );
-const K15 = K('conclusion-handoff', {cross: 'cross through moles', mass: 'mass to moles', each: 'each answer assumed', plenty: 'came in plenty', doesnt: "if it doesn't", ten: 'Ten point zero grams', four: 'four point zero grams', run: 'run out first', which: 'Which reactant limits', form: 'product can form'});
+const K15 = K('conclusion-handoff', {cross: 'cross through moles', mass: 'mass to moles', ratio: 'the mole ratio', back: 'then moles to mass', each: 'each answer assumed', plenty: 'came in plenty', doesnt: "if it doesn't", ten: 'Ten point zero grams', four: 'four point zero grams', run: 'run out first', which: 'Which reactant limits', form: 'product can form'});
 export const SceneConclusion: React.FC = () => {
 	const f = useCurrentFrame();
 	const clear = K15.ten - 6;
@@ -124,6 +124,9 @@ export const SceneConclusion: React.FC = () => {
 				<Write x={96} y={150} text="Through moles, every time" at={-1000} size={60} color={INK} cps={40} />
 				<MemCard x={96} y={200} w={1728} size={72} at={[K15.mass, K15.mass + 20, K15.mass + 40]} />
 				<Rich x={96} y={560} segs={[{t: 'g ÷ g mol^{−1} = mol', c: TEAL_T}, {t: '        '}, {t: 'mol × g mol^{−1} = g', c: AMB_T}]} size={52} at={K15.cross + 20} />
+				<Fade at={K15.mass - 6} out={K15.each - 14}>
+					<Bridge g={{x: 240, y: 820, w: 1400, s: 0.74}} banks={[[{t: 'mass of given (g)'}], [{t: 'mass of wanted (g)'}]]} spans={[K15.mass, K15.ratio, K15.back]} lit={f >= K15.back ? 2 : f >= K15.ratio ? 1 : f >= K15.mass ? 0 : -1} />
+				</Fade>
 				<Chip x={96} y={620} segs={[{t: 'assumes: the other reactant is in plenty'}]} at={K15.each} size={56} color={NAVY_T} fill="#eef2fa" />
 				<path d="M820,618 L800,664 L832,688 L806,736" fill="none" stroke={RED_T} strokeWidth={7} strokeLinecap="round" opacity={crack} />
 				<Write x={96} y={850} text="but what if it doesn't?" at={K15.doesnt} size={72} color={RED_T} />
