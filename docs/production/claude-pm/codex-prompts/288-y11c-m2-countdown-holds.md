@@ -21,7 +21,6 @@ Added after the second review (same night):
 | --- | --- | --- |
 | c-y11-m2-v07 | `hook-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
 | c-y11-m2-v08 | `hook-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} |
-
 | c-y11-m2-v13 | `hook-prediction` | `holdSeconds` 3, `holdKind` "countdown", `planningResponseInterval` {"countdownSeconds": 3} (if the design asks for a prediction countdown) |
 | c-y11-m2-v14 | `hook-prediction` | same as v13 |
 
