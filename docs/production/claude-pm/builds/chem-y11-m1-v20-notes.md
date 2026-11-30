@@ -48,3 +48,15 @@ The server-side render harness (`work/tsc-scope/c18/ssr/`) rendered every scene 
 - Scene 6: dial turns, card drops and plate rings against the spoken charges.
 - Scene 17 into V21: confirm the seam (V20's last handoff frame against V21's first frame).
 - Frame fullness: scenes 10 (two covalent names), 13 (attempt 1, short card text with a large plate) and the feedback boards.
+
+## Grade fix pass (30 November 2026, Claude build agent)
+The first grade run failed (2 failures: stock-numeral 69% bare; run-through 60% bare). Chemistry and names are unchanged.
+- Scene 5 (stock-numeral): the red Cu₂O and black CuO powders now arrive large (260 px) on "But copper", with 44 px "red" and "black" labels. On "could mean either" a red chip asks "'copper oxide': which powder?" Just before "The fix is" both plates step up to the top right (112 px) as "copper(   ) oxide" writes. The red numeral bracket box was on screen, empty, from the first frame. It now appears with its line.
+- Scene 12 (run-through): the "named" column was an empty panel. It now holds the work list from the first frame: FeSO₄, PCl₅ and Al(OH)₃ at 56 px, each with "name?". The current formula is highlighted in amber. Each framed name lands under its formula on its cue, and the "name?" goes. Fixed a defect: the hand tag "Fe^{2+}: numeral" was plain text, so the markup showed. It is now rich text (Fe²⁺: numeral, 44 px).
+- Scene 9 (covalent-prefixes): the CO and CO₂ sketches are bigger (atom radius 40, formulae 56 px), and "same elements, two ratios" is 48 px.
+- Scene 14 (feedback-1): the PbO₂ plate is 170 px with a "PbO₂" label, and an SF₆ sketch (six F around S) with its "SF₆" label arrives on "S F six is".
+- Grade runs: 2 of 4.
+
+Final grade: `Result: PASS WITH WARNINGS (0 failures, 2 warnings). Checked 2026-11-30 12:13 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
+
+Remaining (warnings only): sparse frames in covalent-prefixes (54%) and run-through (54%). The "contrast" board's two lane panels are mostly empty at the sampled moment (44%, not flagged), and need a look at playback speed. Not yet done: the dense 3 s sweep.

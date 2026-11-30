@@ -7,9 +7,9 @@ import {Freeze, useCurrentFrame} from 'remotion';
 import {Givens, QTag} from '../chem-y11-m1-v01/s3';
 import {CU2O, CUO, HEAD, ION, MGRIB, NEXT18, cuesOf, dur, hold, il} from './common';
 import {
-	AMB_SUB, AMB_T, Card, Chip, Fade, Framed, Heading, INK, NAVY, NEG, PAPER, POS, PauseHoldR, PenArrow, RED_T, Rich, Sx, TEAL_Q, Write, fmW, fseg, prog,
+	AMB_SUB, AMB_T, Card, Chip, Counter, Fade, Framed, Heading, INK, NAVY, NEG, PAPER, POS, PauseHoldR, PenArrow, RED_T, Rich, Sx, TEAL_Q, Write, fmW, fseg, prog,
 } from './parts';
-import type {Seg} from './parts';
+import type {CS, Seg} from './parts';
 import {PB} from './s1';
 
 const GREEN = '#2f8a5b';
@@ -40,18 +40,27 @@ export const SceneAttempt1: React.FC = () => (
 
 // ---------- 15. feedback 1 ----------
 const K15 = cuesOf('feedback-1', {mg: 'Magnesium is plus', target: 'Six is the target', n2: 'm g three n two', al: 'Aluminium is plus', six: 'six again', three: 'close bracket three', leaving: 'Leaving out', slip: 'the slip'});
+const ST15: CS[] = [
+	{at: -1000, c: ION.Mg, nc: 1, a: ION.N, na: 1},
+	{at: K15.target + 20, c: ION.Mg, nc: 3, a: ION.N, na: 1},
+	{at: K15.target + 60, c: ION.Mg, nc: 3, a: ION.N, na: 2},
+	{at: K15.al, c: ION.Al, nc: 1, a: ION.SO4, na: 1},
+	{at: K15.six, c: ION.Al, nc: 2, a: ION.SO4, na: 1},
+	{at: K15.six + 30, c: ION.Al, nc: 2, a: ION.SO4, na: 3},
+];
 export const SceneFeedback1: React.FC = () => (
 	<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 		<Heading text="Your turn" at={-1000} />
 		<Givens segs={[{t: '(a) '}, ...fseg(il(ION.Mg)), {t: ' (group 2), '}, ...fseg(il(ION.N)), {t: ' (group 15)    |    (b) '}, ...fseg(il(ION.Al)), {t: ' (group 13), '}, ...fseg(il(ION.SO4))] as Seg[]} />
-		<PB p={MGRIB} cx={1690} bottom={420} h={140} />
+		{/* the ion counter re-levels for each answer: (a) Mg3N2, then (b) Al2(SO4)3 */}
+		<Counter g={{cx: 1470, cy: 560, L: 280, hang: 230}} st={ST15} readY={320} tick={K15.n2} />
 		<Rich x={96} y={350} segs={[{t: '(a)  '}, {t: '3 × (+2) = +6', c: POS}, {t: ',   '}, {t: '2 × (−3) = −6', c: NEG}]} size={44} at={K15.target} />
 		<Framed x={130} y={460} segs={fseg('Mg_3N_2')} at={K15.n2} size={64} stroke={GREEN} />
 		<Rich x={96} y={590} segs={[{t: '(b)  '}, {t: '2 × (+3) = +6', c: POS}, {t: ',   '}, {t: '3 × (−2) = −6', c: NEG}]} size={44} at={K15.six} />
 		<Framed x={130} y={700} segs={fseg('Al_2(SO_4)_3')} at={K15.three} size={64} stroke={GREEN} />
-		<Write x={130 + fmW('Al_2(SO_4)_3', 64) + 110} y={700} text="brackets: 3 of the whole ion" at={K15.three + 10} size={40} color={AMB_SUB} />
+		<Write x={130 + fmW('Al_2(SO_4)_3', 64) + 90} y={700} text="3 of the whole ion" at={K15.three + 10} size={42} color={AMB_SUB} />
 		<Slip x={130} y={790} f="Al_2SO_4_3" at={K15.leaving} strike={K15.slip} />
-		<Write x={560} y={840} text="brackets around the whole ion" at={K15.slip + 8} size={42} color={RED_T} />
+		<Write x={130} y={910} text="brackets around the whole ion" at={K15.slip + 8} size={44} color={RED_T} />
 		{void K15.mg}{void K15.al}
 	</svg>
 );
@@ -68,10 +77,10 @@ export const SceneAttempt2: React.FC = () => (
 		<QL y={402} t="(b) Explain why copper can form two different compounds" />
 		<QL y={456} t="      with the oxide ion, while sodium forms only one, Na_2O." />
 		<QL y={530} t="(3 marks)" />
-		<PB p={CUO} cx={1270} bottom={700} h={130} />
-		<PB p={CU2O} cx={1650} bottom={700} h={130} />
-		<Rich x={1270} y={740} segs={[...fseg('CuO'), {t: ' (black)'}]} size={32} anchor="middle" />
-		<Rich x={1650} y={740} segs={[...fseg('Cu_2O'), {t: ' (red)'}]} size={32} anchor="middle" />
+		<PB p={CUO} cx={1090} bottom={705} h={180} />
+		<PB p={CU2O} cx={1580} bottom={705} h={180} />
+		<Rich x={1090} y={748} segs={[...fseg('CuO'), {t: ' (black)'}]} size={36} anchor="middle" />
+		<Rich x={1580} y={748} segs={[...fseg('Cu_2O'), {t: ' (red)'}]} size={36} anchor="middle" />
 		<PauseHoldR h={hold('attempt-2')} at={K16.pause} x={140} y={880} cx={900} cy={800} />
 		{void K16.last}
 	</svg>

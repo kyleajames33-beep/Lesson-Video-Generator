@@ -6,7 +6,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {HEAD, ION, RUST, cuesOf, il} from './common';
 import {
-	AMB_SUB, Chip, Counter, Fade, Fm, Framed, GT0, GroupTable, Heading, INK, IonCard, NEG, PAPER, POS, PenArrow, PenRing, RED_T, Rich, StrikeLine, Sx, TEAL_Q, Tile, VIO,
+	AMB_SUB, Chip, Counter, Fade, Fm, Framed, GroupTable, Heading, INK, IonCard, NEG, PAPER, POS, PenArrow, PenRing, RED_T, Rich, StrikeLine, Sx, TEAL_Q, Tile, VIO,
 	Write, fmW, fseg, gtX, prog,
 } from './parts';
 import type {CS} from './parts';
@@ -25,7 +25,10 @@ export const SceneVariable: React.FC = () => {
 	const f = useCurrentFrame();
 	const B = K8.back;
 	const sA = 1 - prog(f, B, 14), sB = prog(f, B + 6, 14);
-	const tbX = gtX(GT0, 2) - GT0.gap / 2;
+	const GT8 = {x: 96, y: 290, cw: 112, rh: 96, gap: 190};
+	const tbX = gtX(GT8, 2) - GT8.gap / 2;
+	const tbY = GT8.y + 2 * GT8.rh + GT8.rh / 2;
+	const BX = 96, BY = 650;
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 			<Heading text={HEAD} at={-1000} />
@@ -36,24 +39,27 @@ export const SceneVariable: React.FC = () => {
 				<Framed x={110} y={640} segs={fseg('CaCl_2')} at={K8.ions1} size={64} />
 			</g>
 			{sB > 0.005 ? <g opacity={sB}>
-				<GroupTable g={{...GT0, y: 300, rh: 92}} tb={prog(f, K8.iron, 14)} />
-				<PB p={RUST} cx={tbX} bottom={240} h={70} />
-				{/* iron's two ions */}
-				<Fade at={K8.lose}>
-					<rect x={1000} y={640} width={824} height={230} rx={20} fill={PAPER} stroke={INK} strokeWidth={4} />
-					<Sx x={1030} y={700} text="iron (Fe)" size={44} color={INK} weight={800} at={-1000} />
-					<PenArrow a={[1250, 690]} b={[1460, 700]} at={K8.lose + 6} color={POS} bend={-0.15} />
-					<PenArrow a={[1250, 720]} b={[1460, 810]} at={K8.lose + 14} color={POS} bend={0.15} />
-					<Sx x={1270} y={670} text="lose 2" size={32} color={POS} weight={800} at={K8.lose + 10} />
-					<Sx x={1270} y={830} text="lose 3" size={32} color={POS} weight={800} at={K8.lose + 18} />
-					<IonCard x={1600} y={700} i={ION.Fe2} o={prog(f, K8.ions2 - 30, 10)} w={190} h={70} size={44} />
-					<IonCard x={1600} y={810} i={ION.Fe3} o={prog(f, K8.ions2, 10)} w={190} h={70} size={44} />
+				<GroupTable g={GT8} tb={prog(f, K8.iron, 14)} />
+				{/* the rusty nail: iron's own example, solid from the board's first frame */}
+				<PB p={RUST} cx={1550} bottom={500} h={195} />
+				<Sx x={1550} y={560} text="iron oxide in rust" size={44} color={INK} anchor="middle" weight={800} at={-1000} />
+				{/* iron's card arrives on "Iron is a transition metal"; its two arrows and ions arrive on cue */}
+				<Fade at={K8.iron}>
+					<rect x={BX} y={BY} width={824} height={250} rx={20} fill={PAPER} stroke={INK} strokeWidth={4} />
+					<Sx x={BX + 30} y={BY + 130} text="iron (Fe)" size={52} color={INK} weight={800} at={-1000} />
+					<Sx x={BX + 30} y={BY + 180} text="transition metal" size={34} color={INK} weight={800} at={-1000} />
 				</Fade>
-				<Write x={96} y={700} text="outer subshells close in energy" at={K8.because} size={40} color={INK} />
-				<Chip x={96} y={760} segs={[{t: 'charge from the group?'}]} at={K8.cant} size={40} color={RED_T} strike={K8.cant + 20} />
-				<PenRing cx={tbX} cy={300 + 2 * 92 + 46} rx={130} ry={64} at={K8.cant + 10} color={RED_T} seed={6} />
-				<Chip x={96} y={850} segs={[{t: 'from the name (next video)'}]} at={K8.name} size={38} color={NEG} />
-				<Chip x={620} y={850} segs={[{t: 'from the formula'}]} at={K8.formula} size={38} color={NEG} />
+				<PenArrow a={[BX + 350, BY + 110]} b={[BX + 570, BY + 70]} at={K8.lose + 6} color={POS} bend={-0.15} />
+				<PenArrow a={[BX + 350, BY + 150]} b={[BX + 570, BY + 190]} at={K8.lose + 14} color={POS} bend={0.15} />
+				<Sx x={BX + 370} y={BY + 56} text="lose 2" size={36} color={POS} weight={800} at={K8.lose + 10} />
+				<Sx x={BX + 370} y={BY + 232} text="lose 3" size={36} color={POS} weight={800} at={K8.lose + 18} />
+				<IonCard x={BX + 700} y={BY + 66} i={ION.Fe2} o={prog(f, K8.ions2 - 30, 10)} w={200} h={76} size={48} />
+				<IonCard x={BX + 700} y={BY + 186} i={ION.Fe3} o={prog(f, K8.ions2, 10)} w={200} h={76} size={48} />
+				<Write x={980} y={700} text="outer subshells close in energy" at={K8.because} size={42} color={INK} />
+				<Chip x={980} y={760} segs={[{t: 'charge from the group?'}]} at={K8.cant} size={40} color={RED_T} strike={K8.cant + 20} />
+				<PenRing cx={tbX} cy={tbY} rx={110} ry={60} at={K8.cant + 10} color={RED_T} seed={6} />
+				<Chip x={980} y={850} segs={[{t: 'from the name (next video)'}]} at={K8.name} size={38} color={NEG} />
+				<Chip x={980} y={930} segs={[{t: 'from the formula'}]} at={K8.formula} size={38} color={NEG} />
 			</g> : null}
 		</svg>
 	);

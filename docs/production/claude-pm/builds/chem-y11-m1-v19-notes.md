@@ -49,3 +49,15 @@ The server-side render harness (`work/tsc-scope/c18/ssr/`) rendered every scene 
 - Scenes 4, 5, 9, 10, 12: card drops and bar tilts (16-frame ease); the 2 : 3 search pace in scene 5 (steps 10 and 50 frames after "We need the total", then "give minus six").
 - Scene 8: the stage change on "back to rust".
 - Frame fullness: scene 13 (method) and the feedback boards are text-led; check the bare-paper measure.
+
+## Grade fix pass (30 November 2026, Claude build agent)
+The first grade run failed (4 failures: hook with no 44 px line and 65% bare; variable-charge 65% bare; feedback-1 67% bare). Chemistry is unchanged, and the applied fixes from the independent science review are kept (the attempt and feedback wording, the rust closing chips).
+- Scene 1 (hook): the salt board is larger: "Na⁺ + Cl⁻ → NaCl" at 72 px, the tally at 52 px, salt plate 300 px tall, the caption at 46 px, and "1 : 1" moved under NaCl so it is clear of the tally. The rust side now writes "rust contains an iron oxide" (48 px) on "Rust is different". The rusty nail is 240 px tall (about 810 px wide), "Fe₂O₃" is at 72 px with the red pen ring round it, then "rust also holds water" and the "2 : 3, why?" chip. The closing line is centred at 48 px.
+- Scene 8 (variable-charge, rust board): the group outline is narrower (cell 112 px), so the rusty nail now stands at the top right at 195 px with "iron oxide in rust" (44 px), solid from the board's first frame (it was a 70 px sliver). The iron card ("iron (Fe)", "transition metal") sits at the lower left and arrives on "Iron is a transition metal". Its "lose 2" and "lose 3" arrows and the Fe²⁺ and Fe³⁺ cards still land on their cues. The tags and chips sit in the right column, and the red pen ring follows the new transition block.
+- Scene 15 (feedback-1): the ion counter re-levels each answer: Mg²⁺ against N³⁻ steps to 3 : 2 ("sum 0" with a tick on "M g three N two"), then Al³⁺ against SO₄²⁻ steps to 2 : 3. The 140 px magnesium ribbon was dropped because the counter's readouts need that space, and the counter is the better picture for this feedback. The amber tag is now "3 of the whole ion" (42 px), and the red tag "brackets around the whole ion" moved to y 910 (44 px) so it clears the stepper label.
+- Scene 16 (attempt-2): the two copper oxide plates are 180 px tall (were 130 px), with 36 px captions, and stay clear of the ring.
+- Grade runs: 2 of 4.
+
+Final grade: `Result: PASS WITH WARNINGS (0 failures, 4 warnings). Checked 2026-11-30 12:13 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
+
+Remaining (warnings only): sparse frames in hook (54%), shortcut (58%) and brackets (52%), plus "few pictures" (6 of 14 teaching frames). Shortcut and brackets are formula boards, and the memory card or slip in each only arrives on its late cue. Not yet done: the dense 3 s sweep, a check of the new layouts at playback speed, and timing against the measured take once it is voiced.

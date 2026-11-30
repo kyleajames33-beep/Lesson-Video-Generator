@@ -64,3 +64,18 @@ Exported read-only from `src/explainer/lessons/chem-y11-m1-v22/s3.tsx`: `SceneHa
 - Ion drift speed and the counter rate in scenes 11 and 12 (about 4 arrivals per second); ions fade at the electrodes and re-enter at the far side (a picture of continuing current, not electrolysis).
 - Water molecules gathering and lifting ions off the lattice in scene 12.
 - The dry-to-solution plate cross-fade in scene 12 (the crucible fades out as the solution beaker fades in).
+
+## Grade fix pass (30 November 2026, Claude build agent)
+The first grade run failed (8 failures). Hook: no 44 px line, 60% bare. Conducting-needs: 65% bare. Handoff: 75% bare, with 15 px charge signs. Key notes: 13 px "+" signs. Chemistry is unchanged.
+- Ion signs (`parts.tsx`, `Ion`): signs still scale with their ion. Two-character charges ("2+", "2−") now use 1.0 r (cation) and 0.8 r (anion), up from 0.62 r. A 26 px floor keeps a sign readable on small or distant ions. Only V22 draws `Ion` or `Cube` (V23 re-exports these parts but does not use them; V24 imports only `common`).
+- Scene 1 (hook): the crystal and cleaved plates are 530 px (were 460 px), and the impact, pen ring and tags moved with them. The ion layer settles at 0.85 scale (was 0.72), and its teal ring follows it. The hand tags "one salt crystal", "brittle: breaks along flat faces" and "charged ions" are 50 px (were 42 to 44 px).
+- Scene 4 (charge): the NaCl cube is larger (sp 115, s 0.8), and so is the MgO cube (sp 108, s 0.75), so its 2+ and 2− labels read. Their captions are 40 px.
+- Scene 5 (ratio-trap): "don't divide temperatures" is 56 px and the working "2850 ÷ 801 ≈ 3.56" is 72 px.
+- Scene 9 (conducting-needs): the halite crystal (320 px), captioned "salt crystal: full of ions", is solid from the first frame. Before, it arrived only on "In an ionic".
+- Scene 18 (handoff): the salt cube is much larger (sp 135, s 0.95; every sign 26 px or more), with "ions: no molecules" at 44 px. Water and carbon dioxide now arrive on "But many substances" instead of "Last time". The `HF` water and CO₂ geometry that V23 imports is unchanged. Only the cube in the frozen frame is bigger, and that frame fades in V23's opening.
+- Scene 19 (key notes): the cleaved plate is 200 px and the turning cube is larger (sp 112, s 0.92), so its signs read.
+- Grade runs: 2 of 4.
+
+Final grade: `Result: PASS WITH WARNINGS (0 failures, 5 warnings). Checked 2026-11-30 12:14 UTC.` I looked at the sheet; nothing overlaps or is clipped in the sampled frames.
+
+Remaining (warnings only): sparse frames in hook (56%), charge (54%), ratio-trap (54%), conducting-needs (54%) and feedback-2 (52%). Not yet done: the dense 3 s sweep, in particular the MgO 2+ and 2− labels (not in a sheet frame) and V23's opening seam with the larger cube.

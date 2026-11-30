@@ -9,7 +9,7 @@ import {V20, V20_NEXT} from '../chem-y11-m1-v21/opening';
 import {AMB_T as V21_AMB_T, E_BL, E_BL_T, NAVY_C, NUC, NUC_T, TEAL_C} from '../chem-y11-m1-v21/parts';
 import {CUCL2, HEAD, ION, PBO2, cuesOf, dur, hold, il} from './common';
 import {
-	AMB_T, COV_C, Card, Chip, Fade, Framed, Heading, INK, NAVY, PAPER, POS, PauseHoldR, RED_T, Rich, Sx, Write, fseg, prog, richW,
+	AMB_T, COV_C, Card, Chip, Fade, Framed, Heading, INK, Mol, NAVY, PAPER, POS, PauseHoldR, RED_T, Rich, Sx, Write, fseg, prog, richW,
 } from './parts';
 import type {Seg} from './parts';
 import {PB, nm} from './s1';
@@ -42,7 +42,10 @@ export const SceneFeedback1: React.FC = () => (
 	<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 		<Heading text="Your turn" at={-1000} />
 		<Givens segs={[...fseg(il(ION.O)), {t: ' = −2    |    '}, ...fseg(il(ION.SO4)), {t: ' = −2    |    S, F non-metals'}] as Seg[]} />
-		<PB p={PBO2} cx={1690} bottom={420} h={110} />
+		<PB p={PBO2} cx={1640} bottom={450} h={170} />
+		<Rich x={1640} y={494} segs={fseg('PbO_2')} size={40} anchor="middle" />
+		<Mol cx={1660} cy={640} centre="S" partner="F" k={6} r={28} at={K14.sf6} />
+		<Rich x={1660} y={770} segs={fseg('SF_6')} size={40} anchor="middle" at={K14.sf6} />
 		<Rich x={96} y={350} segs={[{t: '(a)  2 × (−2) = −4, so '}, ...fseg('Pb^{4+}')]} size={44} at={K14.lead} />
 		<Framed x={900} y={350} segs={nm('lead[IV] ox{ide}')} at={K14.four} size={52} stroke={GREEN} />
 		<Rich x={96} y={480} segs={[{t: '(b)  non-metals: '}, {t: '1 S, 6 F', c: COV_C}]} size={44} at={K14.sf6} />

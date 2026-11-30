@@ -98,7 +98,7 @@ export const SceneFeedback2: React.FC = () => (
 const K18 = cues(sc('handoff'), {notice: 'Notice that', but: 'But many', last: 'Last time', polar: 'A polar bond', dipole: 'bond dipole', yet: 'Yet water', shape: 'is their shape', next: 'Next time', cancel: 'dipoles cancel'});
 /** Final-frame geometry, exported for chem-y11-m1-v23's opening. */
 export const HF = {
-	cube: {cx: 330, cy: 560, sp: 82, s: 0.5},
+	cube: {cx: 360, cy: 520, sp: 135, s: 0.95},
 	water: {O: [980, 510] as [number, number], H1: [872, 596] as [number, number], H2: [1088, 596] as [number, number], rO: 54, rH: 36},
 	co2: {C: [1540, 540] as [number, number], O1: [1356, 540] as [number, number], O2: [1724, 540] as [number, number], rC: 46, rO: 54},
 	q: {water: [980, 790] as [number, number], co2: [1540, 790] as [number, number]},
@@ -115,7 +115,7 @@ const offset = (a: [number, number], b: [number, number], d: number): [[number, 
 export const SceneHandoff: React.FC = () => {
 	const f = useCurrentFrame();
 	const {water: W, co2: C2} = HF;
-	const mol = prog(f, K18.last, 14);
+	const mol = prog(f, K18.but, 14);
 	const dl = prog(f, K18.polar, 12);
 	const arr = prog(f, K18.dipole, 12);
 	const glow = prog(f, K18.shape, 14);
@@ -128,7 +128,7 @@ export const SceneHandoff: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			{/* salt: ions, no molecules */}
 			<Cube g={HF.cube} v={{th: 0.6, ph: 0.36}} />
-			<Sx x={HF.cube.cx} y={770} text="ions: no molecules" size={36} color={INK} anchor="middle" weight={800} at={K18.notice + 10} />
+			<Sx x={HF.cube.cx} y={850} text="ions: no molecules" size={44} color={INK} anchor="middle" weight={800} at={K18.notice + 10} />
 			{/* water, bent */}
 			<g opacity={mol}>
 				<line x1={W.O[0]} y1={W.O[1]} x2={W.H1[0]} y2={W.H1[1]} stroke={INK} strokeWidth={7} />
@@ -139,7 +139,7 @@ export const SceneHandoff: React.FC = () => {
 				<Sx x={W.O[0]} y={W.O[1] + 150} text="water" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 			</g>
 			{/* carbon dioxide, straight */}
-			<g opacity={prog(f, K18.last + 10, 14)}>
+			<g opacity={prog(f, K18.but + 10, 14)}>
 				{[-9, 9].map(d => <line key={d} x1={C2.O1[0]} y1={C2.O1[1] + d} x2={C2.O2[0]} y2={C2.O2[1] + d} stroke={INK} strokeWidth={6} />)}
 				<BallAtom x={C2.O1[0]} y={C2.O1[1]} r={C2.rO} sym="O" glow={glow} />
 				<BallAtom x={C2.C[0]} y={C2.C[1]} r={C2.rC} sym="C" glow={glow} />
@@ -202,9 +202,9 @@ export const SceneNotes: React.FC = () => {
 				))}
 				<MemoryCard x={96} y={690} w={1000} at={6} />
 				<Fade at={6}>
-					<PB p={CLEAVED} cx={1560} top={300} h={260} />
-					<Sx x={1560} y={600} text="breaks, not bends" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
-					<Cube g={{cx: 1560, cy: 760, sp: 70, s: 0.45}} v={{th: 0.6 + f * 0.001, ph: 0.36}} />
+					<PB p={CLEAVED} cx={1560} top={270} h={200} />
+					<Sx x={1560} y={506} text="breaks, not bends" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
+					<Cube g={{cx: 1560, cy: 765, sp: 112, s: 0.92}} v={{th: 0.6 + f * 0.001, ph: 0.36}} />
 				</Fade>
 			</Fade>
 			{f >= outA ? <Fade at={outA + 4} d={18}><Freeze frame={dur('handoff') - 1}><SceneHandoff /></Freeze></Fade> : null}

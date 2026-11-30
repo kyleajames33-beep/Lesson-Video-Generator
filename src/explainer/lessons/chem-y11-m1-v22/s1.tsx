@@ -24,9 +24,9 @@ export const PROPS = {melt: 'high melting point', dent: 'resists denting (MgO: v
 // ---------- 1. hook ----------
 const K1 = cues(sc('hook'), {neighbour: 'every neighbour', crystal: 'a single salt', blow: 'sharp blow', faces: 'flat faces', full: "it's full of", all: 'electricity at all', does: 'suddenly it does', one: 'One structure'});
 /** Halite pair through the shared canvas (box height 460). */
-const HK = 460 / HALITE.box[3];
-const HX0 = 380 - (HALITE.box[0] + HALITE.box[2] / 2) * HK, HY0 = 330 - HALITE.box[1] * HK;
-const LAYER_TO = {dx: 1290 - 640, dy: 310 - 380, s: 0.72};
+const HK = 530 / HALITE.box[3];
+const HX0 = 380 - (HALITE.box[0] + HALITE.box[2] / 2) * HK, HY0 = 300 - HALITE.box[1] * HK;
+const LAYER_TO = {dx: 1290 - 640, dy: 290 - 380, s: 0.85};
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
 	const m = smooth(prog(f, K1.crystal, 30));
@@ -40,13 +40,13 @@ export const SceneHook: React.FC = () => {
 				<Layer dx={LAYER_TO.dx * m} dy={LAYER_TO.dy * m} s={lerp(1, LAYER_TO.s, m)} pulse={bump(f, K1.neighbour, 40)} />
 				<Plate p={HALITE} x={hp.x} y={hp.y} h={hp.h} at={K1.crystal} o={1 - swap} dy={20} />
 				<Plate p={CLEAVED} x={cp.x} y={cp.y} h={cp.h} at={K1.faces} />
-				<Write x={620} y={330} text="one salt crystal" at={K1.crystal + 14} size={44} color={INK} out={K1.faces} />
-				<PenArrow a={[640, 348]} b={[560, 420]} at={K1.crystal + 20} color={INK} bend={0.25} out={K1.faces} />
-				<Impact x={540} y={400} at={K1.blow + 8} out={K1.faces} />
-				<Write x={380} y={850} text="brittle: breaks along flat faces" at={K1.faces + 8} size={42} color={RED_C} anchor="middle" />
-				<PenRing cx={385} cy={565} rx={235} ry={215} at={K1.faces + 10} color={RED_C} seed={5} />
-				<PenRing cx={1503} cy={440} rx={282} ry={172} at={K1.full} color={TEAL_C} seed={2} />
-				<Write x={1503} y={242} text="charged ions" at={K1.full + 6} size={42} color={TEAL_C} anchor="middle" out={K1.does} />
+				<Write x={680} y={320} text="one salt crystal" at={K1.crystal + 14} size={50} color={INK} out={K1.faces} />
+				<PenArrow a={[700, 338]} b={[600, 410]} at={K1.crystal + 20} color={INK} bend={0.25} out={K1.faces} />
+				<Impact x={564} y={381} at={K1.blow + 8} out={K1.faces} />
+				<Write x={380} y={910} text="brittle: breaks along flat faces" at={K1.faces + 8} size={50} color={RED_C} anchor="middle" />
+				<PenRing cx={385} cy={571} rx={270} ry={248} at={K1.faces + 10} color={RED_C} seed={5} />
+				<PenRing cx={1540} cy={440} rx={300} ry={180} at={K1.full} color={TEAL_C} seed={2} />
+				<Write x={1540} y={238} text="charged ions" at={K1.full + 6} size={50} color={TEAL_C} anchor="middle" out={K1.does} />
 				<MiniCircuit x={700} y={620} kind="solid" lit={0} label="solid: no current" o={prog(f, K1.all, 12)} />
 				<MiniCircuit x={1060} y={620} kind="molten" lit={prog(f, K1.does + 10, 10)} label="molten: lamp on" o={prog(f, K1.does, 12)} />
 				<MiniCircuit x={1420} y={620} kind="aqueous" lit={prog(f, K1.does + 16, 10)} label="dissolved: lamp on" o={prog(f, K1.does + 6, 12)} />
@@ -132,8 +132,8 @@ export const SceneMelting: React.FC = () => {
 // ---------- 4. bigger charges, stronger hold ----------
 const K4 = cues(sc('charge'), {charges: 'The charges', made: 'magnesium two plus', double: 'double the charges', bigger: 'Bigger charges', melts: 'melts at about', salt: 'far higher than', furnaces: 'line furnaces', smaller: 'Smaller ions'});
 export const TG4: ThermoG = {x: 960, top: 300, bottom: 830};
-const GN: CubeG = {cx: 460, cy: 540, sp: 100, s: 0.66};
-const GM: CubeG = {cx: 1540, cy: 580, sp: 92, s: 0.6};
+const GN: CubeG = {cx: 430, cy: 540, sp: 115, s: 0.8};
+const GM: CubeG = {cx: 1540, cy: 600, sp: 108, s: 0.75};
 const V4 = {th: 0.6, ph: 0.36};
 export const SceneCharge: React.FC = () => {
 	const f = useCurrentFrame();
@@ -145,12 +145,12 @@ export const SceneCharge: React.FC = () => {
 			<PropRow items={[{t: PROPS.melt, at: -1000}]} />
 			<Thermo g={TG4} level={kf(f, [[K4.melts, MP.NaCl], [K4.salt, MP.MgOSpoken]])} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000, side: 'l'}, {v: MP.MgOSpoken, label: `MgO: about ${MP.MgOSpoken} °C`, at: K4.salt}]} />
 			<Cube g={GN} v={{...V4, th: V4.th + f * 0.001}} />
-			<Sx x={GN.cx} y={800} text="NaCl: Na^{+} and Cl^{−}" size={38} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={GN.cx} y={830} text="NaCl: Na^{+} and Cl^{−}" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
 			<Fade at={K4.made}>
 				<Cube g={GM} v={{...V4, th: V4.th + f * 0.001}} thick={thick} qCat="2+" qAn="2−" qColor={TEAL_T} />
-				<Sx x={GM.cx} y={840} text="MgO: Mg^{2+} and O^{2−}" size={38} color={TEAL_T} anchor="middle" weight={800} at={-1000} />
+				<Sx x={GM.cx} y={862} text="MgO: Mg^{2+} and O^{2−}" size={40} color={TEAL_T} anchor="middle" weight={800} at={-1000} />
 			</Fade>
-			<Write x={GM.cx} y={895} text="×2 charges" at={K4.double} size={46} color={TEAL_C} anchor="middle" />
+			<Write x={GM.cx} y={920} text="×2 charges" at={K4.double} size={46} color={TEAL_C} anchor="middle" />
 			<PenArrow a={[GN.cx + 150, 380]} b={[GM.cx - 120, 420]} at={K4.double + 6} color={TEAL_C} bend={-0.32} />
 			<Write x={1080} y={yM + 64} text="used to line furnaces" at={K4.furnaces} size={36} color={INK} />
 			<Bracket a={[TG4.x + 30, yN]} b={[TG4.x + 30, yM + 20]} at={K4.salt + 10} color={TERRA_T} depth={26} />
@@ -178,8 +178,8 @@ export const SceneRatioTrap: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			<PropRow items={[{t: PROPS.melt, at: -1000}]} />
 			<Thermo g={g} level={MP.MgOSpoken} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000}, {v: MP.MgOSpoken, label: `MgO: about ${MP.MgOSpoken} °C`, at: -1000}]} />
-			<Write x={760} y={340} text="don't divide temperatures" at={K5.dont} size={46} color={RED_C} />
-			<Rich x={760} y={440} segs={[{t: `${MP.MgOSpoken} ÷ ${MP.NaCl} ≈ ${f2(RATIO_SPOKEN)}`}]} size={52} at={K5.two} />
+			<Write x={760} y={330} text="don't divide temperatures" at={K5.dont} size={56} color={RED_C} />
+			<Rich x={760} y={440} segs={[{t: `${MP.MgOSpoken} ÷ ${MP.NaCl} ≈ ${f2(RATIO_SPOKEN)}`}]} size={72} at={K5.two} />
 			<Chip x={760} y={480} segs={[{t: 'about 3.5 times stronger attraction'}]} at={K5.but} size={40} color={INK} strike={K5.but + 40} />
 			<Write x={780} y={610} text="Celsius ratio: means nothing" at={K5.but + 46} size={42} color={RED_C} />
 			<PenRing cx={g.x} cy={zeroY} rx={70} ry={34} at={K5.zero} color={RED_C} seed={3} />

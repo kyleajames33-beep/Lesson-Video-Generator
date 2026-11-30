@@ -46,21 +46,22 @@ export const SceneHook: React.FC = () => {
 				<Heading text="Balancing nuclear equations: make both rows match" at={-1000} out={K1.put} />
 				<Heading text={HEAD} at={K1.charges} />
 				<Fade at={K1.put}>
-					<Rich x={480} y={330} segs={[...fseg(il(ION.Na)), {t: ' + '}, ...fseg(il(ION.Cl)), {t: ' → '}]} size={64} anchor="middle" />
-					<Fm x={760} y={330} f="NaCl" size={64} at={K1.ion} />
-					<Rich x={480} y={420} segs={[{t: '+1', c: POS}, {t: '  −  '}, {t: '1', c: NEG}, {t: '  =  0'}]} size={48} anchor="middle" at={K1.ion + 8} />
-					<PB p={SALT} cx={480} bottom={760} h={230} />
-					<Sx x={480} y={810} text="salt: sodium chloride" size={36} color={INK} anchor="middle" weight={800} at={-1000} />
+					<Rich x={480} y={300} segs={[...fseg(il(ION.Na)), {t: ' + '}, ...fseg(il(ION.Cl)), {t: ' → '}]} size={72} anchor="middle" />
+					<Fm x={800} y={300} f="NaCl" size={72} at={K1.ion} />
+					<Rich x={480} y={390} segs={[{t: '+1', c: POS}, {t: '  −  '}, {t: '1', c: NEG}, {t: '  =  0'}]} size={52} anchor="middle" at={K1.ion + 8} />
+					<PB p={SALT} cx={480} bottom={740} h={300} />
+					<Sx x={480} y={810} text="salt: sodium chloride" size={46} color={INK} anchor="middle" weight={800} at={-1000} />
 				</Fade>
-				<Write x={190} y={500} text="1 : 1" at={K1.ion + 14} size={56} color={AMB_SUB} />
-				<PenArrow a={[260, 470]} b={[720, 350]} at={K1.ion + 20} color={AMB_SUB} bend={-0.15} />
+				<Write x={830} y={400} text="1 : 1" at={K1.ion + 14} size={56} color={AMB_SUB} />
+				<PenArrow a={[540, 570]} b={[790, 330]} at={K1.ion + 20} color={AMB_SUB} bend={-0.2} />
 				{/* rust */}
-				<PB p={RUST} cx={1400} bottom={560} h={200} at={K1.rust} />
-				<Rich x={1400} y={650} segs={[{t: 'iron oxide in rust: '}, ...fseg('Fe_2O_3')]} size={44} anchor="middle" at={K1.oxygens} />
-				<Sx x={1400} y={700} text="rust also holds water" size={32} color={INK} anchor="middle" weight={800} at={K1.oxygens + 10} />
-				<PenRing cx={1400 + 196} cy={660} rx={110} ry={40} at={K1.oxygens + 16} color={RED_T} seed={3} />
-				<Chip x={1400} y={750} segs={[{t: '2 : 3, why?'}]} at={K1.why} size={44} color={RED_T} anchor="middle" />
-				<Write x={1180} y={880} text="the answer: the charges on the ions" at={K1.charges + 10} size={42} color={TEAL_Q} />
+				<Sx x={1420} y={300} text="rust contains an iron oxide" size={48} color={INK} anchor="middle" weight={800} at={K1.rust + 10} />
+				<PB p={RUST} cx={1420} bottom={600} h={240} at={K1.rust} />
+				<Rich x={1420} y={700} segs={fseg('Fe_2O_3')} size={72} anchor="middle" at={K1.oxygens} />
+				<PenRing cx={1420} cy={680} rx={fmW('Fe_2O_3', 72) / 2 + 40} ry={56} at={K1.oxygens + 16} color={RED_T} seed={3} />
+				<Sx x={1420} y={770} text="rust also holds water" size={36} color={INK} anchor="middle" weight={800} at={K1.oxygens + 10} />
+				<Chip x={1420} y={830} segs={[{t: '2 : 3, why?'}]} at={K1.why} size={48} color={RED_T} anchor="middle" />
+				<Write x={960} y={960} text="the answer: the charges on the ions" at={K1.charges + 10} size={48} color={TEAL_Q} anchor="middle" />
 			</svg>
 			{old > 0.005 ? <div style={{position: 'absolute', inset: 0, opacity: old}}><Freeze frame={v18dur('handoff') - 1}><V18Handoff /></Freeze></div> : null}
 			{void K1.last}{void K1.salt}{void HO}{void f}

@@ -157,8 +157,10 @@ export const ScenePrediction: React.FC = () => {
 };
 
 // ---------- 5. a numeral for the charge ----------
-const K5 = cuesOf('stock-numeral', {k2o: "It's potassium oxide", job: 'that job', but: 'But copper', fix: 'The fix is', stock: 'a Stock numeral', state: 'oxidation state', atoms: 'number of atoms'});
+const K5 = cuesOf('stock-numeral', {k2o: "It's potassium oxide", job: 'that job', but: 'But copper', either: 'could mean either', fix: 'The fix is', stock: 'a Stock numeral', state: 'oxidation state', atoms: 'number of atoms'});
 export const SceneStock: React.FC = () => {
+	const f = useCurrentFrame();
+	const m = smooth(prog(f, K5.fix - 12, 24));
 	const bx = 300 + fmW('copper', 72);
 	return (
 		<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -167,12 +169,14 @@ export const SceneStock: React.FC = () => {
 			<Framed x={400} y={290} segs={nm('potassium ox{ide}')} at={K5.k2o} size={56} stroke={GREEN} />
 			<PenRing cx={120 + fmW('K', 72) + 12} cy={306} rx={22} ry={28} at={K5.job} color={AMB_SUB} seed={2} />
 			<Rich x={120} y={380} segs={[...fseg(il(ION.Na).replace('Na', 'K')), {t: ' only: the charges fix 2 : 1'}]} size={40} at={K5.job + 6} />
-			<PB p={CU2O} cx={1350} bottom={420} h={110} at={K5.but} />
-			<PB p={CUO} cx={1710} bottom={420} h={110} at={K5.but + 6} />
-			<Sx x={1350} y={460} text="red" size={32} color={INK} anchor="middle" weight={800} at={K5.but + 10} />
-			<Sx x={1710} y={460} text="black" size={32} color={INK} anchor="middle" weight={800} at={K5.but + 10} />
+			{/* the two copper oxide powders: large while "either powder" is the question, then they step up to the right as the name line arrives */}
+			<PB p={CU2O} cx={lerp(560, 1360, m)} bottom={lerp(760, 430, m)} h={lerp(260, 112, m)} at={K5.but} />
+			<PB p={CUO} cx={lerp(1340, 1710, m)} bottom={lerp(760, 430, m)} h={lerp(260, 112, m)} at={K5.but + 6} />
+			<Sx x={lerp(560, 1360, m)} y={lerp(820, 470, m)} text="red" size={44} color={INK} anchor="middle" weight={800} at={K5.but + 10} />
+			<Sx x={lerp(1340, 1710, m)} y={lerp(820, 470, m)} text="black" size={44} color={INK} anchor="middle" weight={800} at={K5.but + 10} />
+			<Chip x={960} y={880} segs={[{t: '"copper oxide": which powder?'}]} at={K5.either} out={K5.fix} size={48} color={RED_T} anchor="middle" />
 			<Rich x={300} y={600} segs={[{t: 'copper'}, {t: '(   )', c: POS}, {t: ' oxide'}]} size={72} at={K5.fix} />
-			<rect x={bx - 4} y={530} width={140} height={90} rx={12} fill="none" stroke={POS} strokeWidth={5} opacity={1} />
+			<rect x={bx - 4} y={530} width={140} height={90} rx={12} fill="none" stroke={POS} strokeWidth={5} opacity={prog(f, K5.fix, 12)} />
 			<Write x={300} y={700} text="Stock numeral: the metal ion's charge" at={K5.stock} size={44} color={POS} />
 			<Write x={300} y={760} text="also called its oxidation state" at={K5.state} size={40} color={INK} />
 			<Chip x={300} y={800} segs={[{t: 'numeral = charge (oxidation state), not a count'}]} at={K5.atoms} size={40} color={INK} />

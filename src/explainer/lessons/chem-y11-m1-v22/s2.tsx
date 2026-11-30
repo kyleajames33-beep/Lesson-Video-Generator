@@ -140,8 +140,9 @@ export const SceneConducting: React.FC = () => {
 			<Sx x={1170} y={wy - 54} text="−" size={56} color={AN_S} anchor="middle" weight={800} at={K9.themselves + 10} />
 			<PenArrow a={[1660, wy - 70]} b={[1760, wy - 70]} at={K9.themselves} color={AN_S} bend={0} width={6} />
 			<Sx x={1792} y={wy - 54} text="+" size={56} color={CAT_S} anchor="middle" weight={800} at={K9.themselves + 10} />
-			<PB p={HALITE} cx={1480} top={560} h={280} at={K9.ionic} />
-			<Sx x={1480} y={890} text="salt crystal" size={34} color={INK} anchor="middle" weight={800} at={K9.ionic + 6} />
+			{/* the salt crystal this scene is about, solid from the first frame */}
+			<PB p={HALITE} cx={1480} top={540} h={320} />
+			<Sx x={1480} y={910} text="salt crystal: full of ions" size={40} color={INK} anchor="middle" weight={800} at={-1000} />
 			{void K9.now}
 		</svg>
 	);

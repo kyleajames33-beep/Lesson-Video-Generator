@@ -31,7 +31,8 @@ export const Ion: React.FC<{x: number; y: number; cat: boolean; s?: number; o?: 
 	if (o <= 0.005) return null;
 	const r = ionR(cat, s);
 	const t = q ?? (cat ? '+' : '−');
-	const fs = (t.length > 1 ? 0.62 : cat ? 1.3 : 0.95) * r;
+	// the charge sign scales with its ion, with a 26 px floor so it stays readable on small or distant ions
+	const fs = Math.max(26, (t.length > 1 ? (cat ? 1.0 : 0.8) : cat ? 1.3 : 0.95) * r);
 	return (
 		<g opacity={o}>
 			{ring > 0.005 ? <circle cx={x} cy={y} r={r + 9 * s} fill="none" stroke={ringColor} strokeWidth={7 * s} opacity={ring} /> : null}

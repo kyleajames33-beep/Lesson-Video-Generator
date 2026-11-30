@@ -84,11 +84,11 @@ export const SceneCovalent: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			<Lane x={96} y={196} w={760} h={80} kind="covalent" label="covalent: non-metals only" glow={1} />
 			<Write x={900} y={250} text="no ions, no charges" at={K9.noions} size={42} color={COV_C} />
-			<Mol cx={250} cy={390} centre="C" partner="O" k={1} at={K9.co2 - 30} />
-			<Fm x={210} y={480} f="CO" size={48} at={K9.co2 - 30} />
-			<Mol cx={620} cy={390} centre="C" partner="O" k={2} at={K9.co2} />
-			<Fm x={580} y={480} f="CO_2" size={48} at={K9.co2} />
-			<Write x={860} y={410} text="same elements, two ratios" at={K9.co2 + 10} size={40} color={INK} />
+			<Mol cx={230} cy={380} centre="C" partner="O" k={1} r={40} at={K9.co2 - 30} />
+			<Fm x={200} y={495} f="CO" size={56} at={K9.co2 - 30} />
+			<Mol cx={640} cy={380} centre="C" partner="O" k={2} r={40} at={K9.co2} />
+			<Fm x={590} y={495} f="CO_2" size={56} at={K9.co2} />
+			<Write x={880} y={400} text="same elements, two ratios" at={K9.co2 + 10} size={48} color={INK} />
 			{PRE.map(([p, n], i) => (
 				<Chip key={p} x={96 + i * 290} y={540} segs={[{t: `${p} ${n}`}]} at={ats[i]} size={42} color={COV_C} />
 			))}
@@ -178,7 +178,7 @@ export const SceneRun: React.FC = () => {
 			<Fm x={300} y={560} f={fs[st]} size={110} at={ins[st]} />
 			{st === 0 ? <>
 				<Rich x={120} y={680} segs={[...fseg(il(ION.SO4)), {t: ': −2, so '}, ...fseg(il(ION.Fe2))]} size={48} at={K12.sulfate} />
-				<Write x={120} y={760} text="Fe^{2+}: numeral" at={K12.fes} size={42} color={POS} />
+				<Rich x={120} y={760} segs={[...fseg(il(ION.Fe2), POS), {t: ': numeral', c: POS}]} size={44} at={K12.fes} />
 			</> : null}
 			{st === 1 ? <>
 				<Sx x={120} y={680} text="1 P, 5 Cl" size={52} color={COV_C} weight={800} at={K12.both} />
@@ -188,16 +188,24 @@ export const SceneRun: React.FC = () => {
 				<Rich x={120} y={680} segs={[...fseg(il(ION.Al)), {t: ': group 13, one charge'}]} size={48} at={K12.al} />
 				<Write x={120} y={760} text="one charge: nothing to add" at={K12.al + 10} size={42} color={ION_C} />
 			</> : null}
-			{/* finished names column */}
-			<rect x={1200} y={290} width={624} height={560} rx={20} fill={PAPER} stroke={INK} strokeWidth={4} />
-			<Sx x={1230} y={340} text="named" size={34} color={INK} weight={800} at={-1000} />
-			<Fm x={1230} y={430} f="FeSO_4" size={44} at={K12.fes} />
-			<Framed x={1240} y={500} segs={nm('iron[II] sulf{ate}')} at={K12.fes} size={44} stroke={GREEN} />
-			<Fm x={1230} y={600} f="PCl_5" size={44} at={K12.pcl} />
-			<Framed x={1240} y={670} segs={nm('phosphorus <penta>chlor{ide}')} at={K12.pcl} size={40} stroke={GREEN} />
-			<Fm x={1230} y={760} f="Al(OH)_3" size={44} at={K12.alh} />
-			<Framed x={1240} y={826} segs={nm('aluminium hydrox{ide}')} at={K12.alh} size={44} stroke={GREEN} />
-			{void K12.lets}{void PenArrow}{void BLUE_E}{void AMB_SUB}
+			{/* the work list: all three formulas wait in the column from the first frame; each name lands, framed, on its cue */}
+			<rect x={1200} y={290} width={624} height={600} rx={20} fill={PAPER} stroke={INK} strokeWidth={4} />
+			{fs.map((fm, i) => {
+				const y0 = 380 + i * 180;
+				const done = [K12.fes, K12.pcl, K12.alh][i];
+				const cur = st === i;
+				return (
+					<g key={fm}>
+						{cur ? <rect x={1214} y={y0 - 66} width={596} height={168} rx={14} fill="#fbf3df" stroke={AMB_SUB} strokeWidth={4} /> : null}
+						<Fm x={1236} y={y0} f={fm} size={56} />
+						<Sx x={1790} y={y0} text="name?" size={40} color={INK} anchor="end" weight={800} at={-1000} out={done} />
+					</g>
+				);
+			})}
+			<Framed x={1240} y={460} segs={nm('iron[II] sulf{ate}')} at={K12.fes} size={44} stroke={GREEN} />
+			<Framed x={1240} y={640} segs={nm('phosphorus <penta>chlor{ide}')} at={K12.pcl} size={40} stroke={GREEN} />
+			<Framed x={1240} y={820} segs={nm('aluminium hydrox{ide}')} at={K12.alh} size={44} stroke={GREEN} />
+			{void K12.lets}{void PenArrow}{void BLUE_E}
 		</svg>
 	);
 };
