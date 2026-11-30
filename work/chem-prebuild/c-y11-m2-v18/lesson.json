@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's the syringe in its water bath, with the plunger free to move, so the gas pressure stays steady. At ten degrees, the air fills fifty millilitres. At twenty degrees, the Celsius number has doubled, but the volume has only crept up to fifty-one point eight. So, quick prediction. If we keep heating to eighty degrees, eight times ten, will the volume be eight times as big, about twice as big, or only a little bigger?",
     "audioFile": null,
@@ -552,7 +552,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 884
+   "durationInFrames": 974,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 884,
+    "endFrame": 974
+   }
   },
   {
    "id": "line-misses-zero",

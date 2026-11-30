@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here's the flask of marble chips in acid, joined to a gas syringe. In the mass-balance practical, we let the carbon dioxide escape and weighed what was lost. This time, we catch it. The flask holds zero point three zero zero grams of marble chips, taken as calcium carbonate, in twenty millilitres of one mole per litre hydrochloric acid, which is plenty of acid. So, quick prediction. With twice the mass of chips, would the final gas volume be the same, double, or half?",
     "audioFile": null,
@@ -608,7 +608,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 987
+   "durationInFrames": 1077,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 987,
+    "endFrame": 1077
+   }
   },
   {
    "id": "volume-counts-gas",

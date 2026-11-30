@@ -10,8 +10,8 @@
   {
    "id": "hook-prediction",
    "title": "hook and prediction (countdown, 3 seconds at the end)",
-   "holdSeconds": 0.0,
-   "holdKind": "visual",
+   "holdSeconds": 3.0,
+   "holdKind": "countdown",
    "voiceover": {
     "text": "Here are the four gas laws, and each one holds two quantities fixed. Boyle fixes temperature and amount, Charles fixes pressure and amount, Gay-Lussac fixes volume and amount, and Avogadro fixes temperature and pressure. But real changes don't always keep two things fixed. So try this. At the same pressure, double the moles of a gas, and double its kelvin temperature too. Does the volume double, quadruple, or stay the same?",
     "audioFile": null,
@@ -517,7 +517,14 @@
      "confidence": null
     }
    ],
-   "durationInFrames": 895
+   "durationInFrames": 985,
+   "planningResponseInterval": {
+    "countdownSeconds": 3.0
+   },
+   "responseHold": {
+    "startFrame": 895,
+    "endFrame": 985
+   }
   },
   {
    "id": "effects-multiply",
