@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {"noUnusedLocals": true, "noUnusedParameters": false},
+  "include": ["../../src/explainer/lessons/chem-y11-m1-v23/*.ts", "../../src/explainer/lessons/chem-y11-m1-v23/*.tsx"]
+}
