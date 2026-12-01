@@ -1,0 +1,772 @@
+{
+  "lesson": "phys-y12-m5-v15",
+  "wave": "P5",
+  "sourceSha256": "d338989116415618832760f72fd1551dc94b5811a4edbe7e66fb511c5ac01e34",
+  "measuredPath": "work/brief259/physics/P5/phys-y12-m5-v15/voiced/lesson.json",
+  "measuredSha256": "f081757ae1ccf8ea98f7c8c9a06212f53616864772718768cd865240ef81aa66",
+  "characters": 5684,
+  "totalSeconds": 446.3,
+  "under570": true,
+  "inputTokens": 1296,
+  "outputTokens": 9553,
+  "costUsd": 0.08662500000000001,
+  "cuesTimingPass": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "audio": "public/audio/phys-y12-m5-v15/hook-response-0e3e8494708a.wav",
+      "seconds": 24.87,
+      "durationInFrames": 747,
+      "cues": [
+        {
+          "text": "work",
+          "start": 19.85400000000008,
+          "end": 20.07960000000008
+        },
+        {
+          "text": "prediction",
+          "start": 21.10300000000009,
+          "end": 21.43300000000009
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7240000000000073,
+        "after": "work?",
+        "before": "Make"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 24.87,
+        "characters": 329,
+        "charactersPerSecond": 13.228789706473663,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/hook-response-0e3e8494708a.wav",
+        "audioSha256": "fa8a683901471c680422325b2443c39e4cca4ae7de0d35e56fdfa7a06e317883",
+        "evidence": "work/google-runon-checks/fa8a683901471c680422325b2443c39e4cca4ae7de0d35e56fdfa7a06e317883.json"
+      },
+      "peakFraction": 0.92041015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [
+        {
+          "start": 21.47,
+          "end": 24.46
+        }
+      ],
+      "lowScoreWords": [
+        {
+          "word": "it",
+          "start": 5.1459999999999875,
+          "end": 5.205999999999987,
+          "score": 0.462
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "what-work-means",
+      "audio": "public/audio/phys-y12-m5-v15/what-work-means.wav",
+      "seconds": 24.587,
+      "durationInFrames": 738,
+      "cues": [
+        {
+          "text": "all",
+          "start": 14.709999999999987,
+          "end": 14.870999999999988
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6430000000001002,
+        "after": "degrees.",
+        "before": "Cosine"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 24.587,
+        "characters": 387,
+        "charactersPerSecond": 15.740025216577866,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/what-work-means.wav",
+        "audioSha256": "7acf8442aaa4c5ef27b460ac4963e31e1c232f6ad7d11c7c21676047fdc45b65",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-27T10-10-39-130Z/report.json"
+      },
+      "peakFraction": 0.88323974609375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "it",
+          "start": 5.239000000000001,
+          "end": 5.32,
+          "score": 0.228
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "step-by-step",
+      "audio": "public/audio/phys-y12-m5-v15/step-by-step.wav",
+      "seconds": 24.75,
+      "durationInFrames": 743,
+      "cues": [
+        {
+          "text": "zero",
+          "start": 13.131999999999989,
+          "end": 13.437599999999989
+        },
+        {
+          "text": "does",
+          "start": 24.144000000000077,
+          "end": 24.305600000000076
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6630000000000056,
+        "after": "zero.",
+        "before": "Add"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 24.75,
+        "characters": 378,
+        "charactersPerSecond": 15.272727272727273,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/step-by-step.wav",
+        "audioSha256": "61e6c26e55c7f319df3e2922baac9899de1f8c75cc6544f776f3d7cff7d635c0",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-27T10-10-39-130Z/report.json"
+      },
+      "peakFraction": 0.873016357421875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "work-kinetic-energy",
+      "audio": "public/audio/phys-y12-m5-v15/work-kinetic-energy.wav",
+      "seconds": 29.6,
+      "durationInFrames": 888,
+      "cues": [
+        {
+          "text": "lap",
+          "start": 20.032999999999983,
+          "end": 20.272999999999985
+        },
+        {
+          "text": "lap",
+          "start": 20.732999999999986,
+          "end": 20.928749999999987
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.9419999999999966,
+        "after": "change.",
+        "before": "The"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 29.6,
+        "characters": 443,
+        "charactersPerSecond": 14.966216216216216,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/work-kinetic-energy.wav",
+        "audioSha256": "14d228f14885038a58fda43948cd9c246da65d4376b02ac6c22a82e3b9d1ee62",
+        "evidence": "work/brief282/phys-y12-m5-v15/recheck.json"
+      },
+      "peakFraction": 0.88995361328125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "after",
+          "start": 20.332999999999984,
+          "end": 20.572999999999986,
+          "score": 0.432
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "turns-velocity",
+      "audio": "public/audio/phys-y12-m5-v15/turns-velocity.wav",
+      "seconds": 23.25,
+      "durationInFrames": 698,
+      "cues": [
+        {
+          "text": "it",
+          "start": 2.692,
+          "end": 2.732
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8239999999999843,
+        "after": "energy?",
+        "before": "It"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 23.25,
+        "characters": 361,
+        "charactersPerSecond": 15.526881720430108,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/turns-velocity.wav",
+        "audioSha256": "4e960d3d707dfad314580d8b04db47d5dd6ce27af78e17dc8b2fd0a9a4ac4b07",
+        "evidence": "work/brief282/round2/phys-y12-m5-v15/fresh-1/result.json"
+      },
+      "peakFraction": 0.871551513671875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "total-energy",
+      "audio": "public/audio/phys-y12-m5-v15/total-energy.wav",
+      "seconds": 27.896,
+      "durationInFrames": 837,
+      "cues": [
+        {
+          "text": "zero",
+          "start": 27.210000000000093,
+          "end": 27.468400000000095
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.9039999999999928,
+        "after": "too.",
+        "before": "So"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 27.896,
+        "characters": 445,
+        "charactersPerSecond": 15.952107829079438,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/total-energy.wav",
+        "audioSha256": "6eb2bff4648ce50d8b8fbcd9cf31b5afc07ab77b830fe9e5e471c1ded6afadb3",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-27T23-28-28-522Z/report.json"
+      },
+      "peakFraction": 0.8748779296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 2.5820000000000007,
+          "end": 2.6230000000000007,
+          "score": 0.499
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "energy-mistake",
+      "audio": "public/audio/phys-y12-m5-v15/energy-mistake.wav",
+      "seconds": 15.93,
+      "durationInFrames": 478,
+      "cues": [
+        {
+          "text": "does",
+          "start": 15.264999999999986,
+          "end": 15.410599999999986
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7639999999999887,
+        "after": "path.",
+        "before": "In"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 15.93,
+        "characters": 230,
+        "charactersPerSecond": 14.438166980539862,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/energy-mistake.wav",
+        "audioSha256": "050fd071337fee90cb0f37f05014b0a26107be9fc8d8f794c6e564199c432cb4",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-28T23-47-30-630Z/report.json"
+      },
+      "peakFraction": 0.844970703125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "vertical-contrast",
+      "audio": "public/audio/phys-y12-m5-v15/vertical-contrast.wav",
+      "seconds": 31.29,
+      "durationInFrames": 939,
+      "cues": [
+        {
+          "text": "up",
+          "start": 24.020000000000078,
+          "end": 24.08000000000008
+        },
+        {
+          "text": "motion",
+          "start": 30.487000000000094,
+          "end": 30.76214285714295
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8840000000000003,
+        "after": "down.",
+        "before": "Except"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 31.29,
+        "characters": 475,
+        "charactersPerSecond": 15.18056887184404,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/vertical-contrast.wav",
+        "audioSha256": "bb3e69cd1751d1780dccdf1f210c05a9b6e83e8f76dd94fa5ec27111a292c717",
+        "evidence": "work/brief282/round3/phys-y12-m5-v15/fresh-2/result.json"
+      },
+      "peakFraction": 0.8436279296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 0.301,
+          "end": 0.321,
+          "score": 0
+        },
+        {
+          "word": "weight",
+          "start": 18.977999999999987,
+          "end": 19.218999999999987,
+          "score": 0.374
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "energy-two-points",
+      "audio": "public/audio/phys-y12-m5-v15/energy-two-points.wav",
+      "seconds": 31.38,
+      "durationInFrames": 942,
+      "cues": [
+        {
+          "text": "joules",
+          "start": 20.75900000000007,
+          "end": 21.017000000000074
+        },
+        {
+          "text": "second",
+          "start": 30.780000000000065,
+          "end": 31.020000000000067
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8599999999999941,
+        "after": "top.",
+        "before": "On"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 31.38,
+        "characters": 460,
+        "charactersPerSecond": 14.659018483110263,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/energy-two-points.wav",
+        "audioSha256": "69e7ac61a50aabe43c64510bf924f54e74f595c4b9ee84d35afd4280e8435cc7",
+        "evidence": "work/google-runon-checks/69e7ac61a50aabe43c64510bf924f54e74f595c4b9ee84d35afd4280e8435cc7.json"
+      },
+      "peakFraction": 0.833465576171875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 6.333999999999989,
+          "end": 6.37399999999999,
+          "score": 0.415
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "memory-aid",
+      "audio": "public/audio/phys-y12-m5-v15/memory-aid.wav",
+      "seconds": 13.015,
+      "durationInFrames": 451,
+      "cues": [
+        {
+          "text": "down",
+          "start": 12.473999999999991,
+          "end": 12.618799999999991
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6660000000000006,
+        "after": "difference.",
+        "before": "Across"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 13.015,
+        "characters": 184,
+        "charactersPerSecond": 14.137533615059546,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/memory-aid.wav",
+        "audioSha256": "6d731cdcf6dbdbc5728289b31d06df39bd08da0b1044cf38bcbd69273b4da27c",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-29T00-02-54-752Z/report.json"
+      },
+      "peakFraction": 0.840728759765625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 0.626,
+          "end": 0.646,
+          "score": 0.126
+        },
+        {
+          "word": "way",
+          "start": 0.666,
+          "end": 0.808,
+          "score": 0.485
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "audio": "public/audio/phys-y12-m5-v15/attempt-1.wav",
+      "seconds": 23,
+      "durationInFrames": 990,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 1.1110000000000007,
+        "after": "turn.",
+        "before": "A"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 23,
+        "characters": 338,
+        "charactersPerSecond": 14.695652173913043,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/attempt-1.wav",
+        "audioSha256": "d6faf343bd13acf5c84154f5384ea6ed9b97ccf18b2dfeb09840dafa4e85f324",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-29T00-06-21-838Z/report.json"
+      },
+      "peakFraction": 0.843048095703125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 4.043000000000001,
+          "end": 4.083,
+          "score": 0.497
+        },
+        {
+          "word": "a",
+          "start": 6.545,
+          "end": 6.585000000000001,
+          "score": 0.495
+        },
+        {
+          "word": "metres",
+          "start": 13.031,
+          "end": 13.351,
+          "score": 0.426
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "audio": "public/audio/phys-y12-m5-v15/feedback-1.wav",
+      "seconds": 26.03,
+      "durationInFrames": 811,
+      "cues": [
+        {
+          "text": "newtons",
+          "start": 12.112999999999992,
+          "end": 12.393874999999992
+        },
+        {
+          "text": "motion",
+          "start": 19.206999999999994,
+          "end": 19.46414285714285
+        },
+        {
+          "text": "joules",
+          "start": 25.10700000000008,
+          "end": 25.399285714285796
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 1.0620000000000012,
+        "after": "newtons.",
+        "before": "The"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 26.03,
+        "characters": 390,
+        "charactersPerSecond": 14.982712255090279,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/feedback-1.wav",
+        "audioSha256": "215b55471feb79bf32829a2dd6ffc60e8232794d721a66663f865d39af64f92f",
+        "evidence": "work/brief283/phys-y12-m5-v15/recheck.json"
+      },
+      "peakFraction": 0.863861083984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 14.437999999999994,
+          "end": 14.477999999999994,
+          "score": 0.497
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "audio": "public/audio/phys-y12-m5-v15/attempt-2.wav",
+      "seconds": 21.02,
+      "durationInFrames": 931,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.7439999999999962,
+        "after": "second.",
+        "before": "Ignoring"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 21.02,
+        "characters": 309,
+        "charactersPerSecond": 14.700285442435776,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/attempt-2.wav",
+        "audioSha256": "37cb5b6454219c6684f1ce4e84ca9066a85358cceb898aacf3869f2304645a70",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v15/2026-11-29T08-04-00-291Z/report.json"
+      },
+      "peakFraction": 0.890472412109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "A",
+          "start": 1.2210000000000005,
+          "end": 1.2410000000000005,
+          "score": 0.003
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "audio": "public/audio/phys-y12-m5-v15/feedback-2.wav",
+      "seconds": 31.6,
+      "durationInFrames": 978,
+      "cues": [
+        {
+          "text": "second",
+          "start": 16.473999999999986,
+          "end": 16.713999999999988
+        },
+        {
+          "text": "uniform",
+          "start": 23.67300000000009,
+          "end": 24.06062500000009
+        },
+        {
+          "text": "does",
+          "start": 28.81500000000008,
+          "end": 28.99500000000008
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.9020000000001112,
+        "after": "second.",
+        "before": "Gravity"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 31.6,
+        "characters": 477,
+        "charactersPerSecond": 15.094936708860759,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/feedback-2.wav",
+        "audioSha256": "1b0babb358df87f1caa744ff9a98bd608b429b1d85640b6820a705eb5971bea7",
+        "evidence": "work/brief284/phys-y12-m5-v15/fresh-3/result.json"
+      },
+      "peakFraction": 0.878021240234375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "zero",
+          "start": 4.049,
+          "end": 4.269,
+          "score": 0.44
+        },
+        {
+          "word": "metres",
+          "start": 15.882999999999988,
+          "end": 16.163999999999987,
+          "score": 0.475
+        },
+        {
+          "word": "at",
+          "start": 26.576000000000082,
+          "end": 26.65700000000008,
+          "score": 0.167
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "audio": "public/audio/phys-y12-m5-v15/handoff.wav",
+      "seconds": 26.91,
+      "durationInFrames": 868,
+      "cues": [
+        {
+          "text": "inwards",
+          "start": 21.964000000000098,
+          "end": 22.244875000000096
+        },
+        {
+          "text": "r",
+          "start": 23.430166666666743,
+          "end": 23.462000000000078
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7830000000001043,
+        "after": "masses.",
+        "before": "The"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 26.91,
+        "characters": 403,
+        "charactersPerSecond": 14.97584541062802,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/handoff.wav",
+        "audioSha256": "b0c06b6fe942f17e995544c33bb0f67c73f19b6211f5c60dbc6069a00a8e3f04",
+        "evidence": "work/brief291/phys-y12-m5-v15/handoff/saved-b0c06b6fe942f17e-result.json"
+      },
+      "peakFraction": 0.84967041015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 15.678999999999991,
+          "end": 15.71899999999999,
+          "score": 0.496
+        },
+        {
+          "word": "r?",
+          "start": 26.58800000000008,
+          "end": 26.62800000000008,
+          "score": 0.451
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "audio": "public/audio/phys-y12-m5-v15/key-notes.wav",
+      "seconds": 4.24,
+      "durationInFrames": 1350,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.5230000000000004,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 4.24,
+        "characters": 75,
+        "charactersPerSecond": 17.68867924528302,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v15/key-notes.wav",
+        "audioSha256": "d7146ecd92dba50a9529a9f6d240b9e0735062b7ec715b393b61142066b464e5",
+        "evidence": "work/google-runon-checks/d7146ecd92dba50a9529a9f6d240b9e0735062b7ec715b393b61142066b464e5.json"
+      },
+      "peakFraction": 0.82440185546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "key",
+          "start": 0.723,
+          "end": 0.903,
+          "score": 0.419
+        }
+      ],
+      "humanListening": "pending"
+    }
+  ],
+  "worstWordGap": {
+    "scene": "attempt-1",
+    "seconds": 1.1110000000000007,
+    "after": "turn.",
+    "before": "A"
+  },
+  "humanListening": "pending",
+  "builtPreview": "pending",
+  "notesFrames": 1350,
+  "machineChecks": "Source hashes, character alignment and cue bounds, hold durations and independent run-on checks. Human listening and exact built playback pending."
+}

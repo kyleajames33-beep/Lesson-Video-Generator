@@ -4,14 +4,14 @@
 // measured take re-times the whole video. Keyframe lists go through `mono`.
 // The provisional file was made from the CURRENT design narration (coherence fix of 24 November: scene 5 carries
 // "Cos is close, so the part across the field, opposite theta, takes sine."), not from the stale prepared input.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v07/lesson.json';
+// MEASURED TIMING (voiced; switched 1 Dec 2026)
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v07/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {runCircuit} from '../../sims/circuits';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};
