@@ -35,7 +35,8 @@ export const S01: React.FC = () => {
 	const c = carOn(BEND, k);
 	return (
 		<>
-			<SceneHeading text={HEAD_V14} at={-200} size={HEAD_SIZE} />
+			<SceneHeading text={HEAD_V14} at={-200} size={HEAD_SIZE} out={4} />
+			<SceneHeading text={HEAD} at={8} size={HEAD_SIZE} />
 			<FrameSvg>
 				<BendRing />
 				{drawLap > 0 ? <path d={`M${sx},${sy} A ${BEND.R} ${BEND.R} 0 ${a > 180 ? 1 : 0} 0 ${ex},${ey}`} fill="none" stroke={NAVY.stroke} strokeWidth={7} strokeLinecap="round" /> : null}
@@ -82,7 +83,7 @@ export const S02: React.FC = () => {
 	const arc = 80;
 	return (
 		<>
-			<SceneHeading text={HEAD_V14} at={-200} size={HEAD_SIZE} />
+			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<line x1={96} x2={1180} y1={FLOOR} y2={FLOOR} stroke={INK} strokeWidth={6} />
 				{Array.from({length: 36}, (_, i) => <line key={i} x1={110 + i * 30} y1={FLOOR + 4} x2={95 + i * 30} y2={FLOOR + 22} stroke={INK} strokeWidth={2.5} />)}
@@ -144,8 +145,7 @@ export const S03: React.FC = () => {
 	const len1 = ((2 * Math.PI * BEND.R) / N1) * 0.78, len2 = ((2 * Math.PI * BEND.R) / N2) * 0.8;
 	return (
 		<>
-			<SceneHeading text={HEAD_V14} at={-200} size={HEAD_SIZE} out={zero - 14} />
-			<SceneHeading text={HEAD} at={zero - 4} size={HEAD_SIZE} />
+			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<BendRing />
 				{Array.from({length: N1}, (_, i) => {
