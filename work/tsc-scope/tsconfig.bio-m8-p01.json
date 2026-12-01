@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {"noUnusedLocals": true, "noUnusedParameters": false},
+  "include": ["../../src/explainer/lessons/bio-m8-p01/*.ts", "../../src/explainer/lessons/bio-m8-p01/*.tsx"]
+}
