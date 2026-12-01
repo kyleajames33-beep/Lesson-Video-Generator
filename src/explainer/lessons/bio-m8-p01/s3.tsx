@@ -79,8 +79,8 @@ export const SceneFeedback1: React.FC = () => {
 			<Title text="Feedback: why the small beaker cools faster" />
 			<HscTag />
 			<Box x={40} y={150} w={700} h={780} />
-			<QPart blocks={Q1_STEM} marks={M_B} x={62} y={204} w={656} size={30} />
-			<QPart blocks={Q1_DEM} marks={M_B} x={62} y={500} w={656} size={30} />
+			<QPart blocks={Q1_STEM} marks={M_B} x={62} y={204} w={656} size={34} />
+			<QPart blocks={Q1_DEM} marks={M_B} x={62} y={600} w={656} size={34} />
 			<AnsBox x={780} y={160} w={1044} h={230} label="(a) rates" size={44} sizeOld={36} lines={[
 				{t: 'small: 9.0 °C ÷ 10 min = 0.90 °C per minute', at: KB1.p9},
 				{t: 'large: 3.0 ÷ 10 = 0.30 °C per minute', at: KB1.p3},
@@ -89,12 +89,12 @@ export const SceneFeedback1: React.FC = () => {
 				{t: 'small beaker: more surface for each mL (larger SA:V)', at: KB1.more},
 				{t: 'more heat lost for the heat stored, so its temperature falls faster', at: KB1.faster},
 			]} />
-			<Tag x={1440} y={414} w={384} text="HSCScience marking guide (illustrative)" size={26} color="#8d857a" ink={GREYT} fill="#f1eee7" />
+			<Tag x={1440} y={414} w={384} text="HSCScience marking guide (illustrative)" size={30} color="#8d857a" ink={GREYT} fill="#f1eee7" />
 			<Bench x={1440} w={384} y={740} />
 			<Beaker cx={1520} base={740} h={120} />
 			<Beaker cx={1710} base={740} h={240} />
 			<HeatArrows x={sm[0] - 6} y={sm[1]} w={sm[2] + 12} at={KB1.ratio} n={4} len={80} o={arr} period={36} />
-			<HeatArrows x={lg[0]} y={lg[1]} w={lg[2]} at={KB1.ratio} n={4} len={80} o={arr} period={60} />
+			<HeatArrows x={lg[0]} y={lg[1]} w={lg[2]} at={KB1.ratio} n={4} len={56} o={arr} period={60} />
 			<Sx x={1520} y={790} text="50 mL" size={36} color={INK} anchor="middle" weight={800} at={ON} />
 			<Sx x={1710} y={790} text="400 mL" size={36} color={INK} anchor="middle" weight={800} at={ON} />
 			<Mistake x={780} y={800} text="the large beaker has less surface area" size={40} at={KB1.classic} cross={KB1.has} note="more surface in total; less for each mL" noteW={1000} />
@@ -144,11 +144,11 @@ export const SceneFeedback2: React.FC = () => {
 			<Sx x={800} y={204} text="problem" size={34} color={INK} weight={800} at={ON} />
 			<Sx x={1320} y={204} text="change that fixes it" size={34} color={INK} weight={800} at={ON} />
 			{[0, 1].map(i => { const at = i ? KD.two : KD.one; const lit = prog(f, at, 12) > 0.5; return <g key={i} opacity={rowO(at)}><rect x={780} y={232 + i * 270} width={1044} height={258} rx={12} fill={CARD} stroke={lit ? BLUE : EDGE} strokeWidth={3} strokeDasharray={lit ? undefined : '10 8'} /><line x1={1300} x2={1300} y1={240 + i * 270} y2={482 + i * 270} stroke={EDGE} strokeWidth={2} /><Sx x={800} y={282 + i * 270} text={`${i + 1}`} size={34} color={BLUE} weight={800} at={ON} /></g>; })}
-			{cell(836, 284, 440, 'different starting temperatures → hotter water loses heat faster, so the drop may come from the start', KD.start, TERRA)}
+			{cell(836, 284, 440, 'different starting temperatures → hotter water loses heat faster, so the drop may come from the start', KD.hotter, TERRA)}
 			{cell(1320, 284, 484, 'prepare equal volumes at the same starting temperature, then begin both trials', KD.both, GREENC)}
 			{cell(836, 554, 440, 'different volumes → changes how fast each cools', KD.two, TERRA)}
 			{cell(1320, 554, 484, 'measure the same volume into each with a measuring cylinder', KD.measure, GREENC)}
-			<Chip x={1320} y={430} text="callback: bigger difference, faster heat loss" size={28} color={AMBER_INK} ink={INK} at={KD.hotter} out={KD.both + 20} glow={pulse(f, KD.hotter + 4, 30)} />
+			<Chip x={1320} y={430} text="callback: bigger difference, faster heat loss" size={30} color={AMBER_INK} ink={INK} at={KD.hotter} out={KD.both + 20} glow={pulse(f, KD.hotter + 4, 30)} />
 			<Mistake x={780} y={790} text="use a more accurate thermometer" size={40} at={KD.classic} cross={KD.unc} note="better readings; still an unfair comparison" noteW={1040} />
 			{void AMBER}{void KD.thermo}
 		</Svg>
@@ -167,7 +167,7 @@ export const SceneDecision: React.FC = () => {
 			<Bench x={96} w={520} y={760} />
 			<Flask x={220} base={760} k={0.26} id="p01-s14-b" />
 			<Flask x={480} base={760} k={0.26} id="p01-s14-w" wrap={1} />
-			<ItemCard x={660} y={160} w={1164} title="your plan" size={42} gap={22} faint={0.35} h={630} items={[
+			<ItemCard x={660} y={160} w={1164} title="your plan" size={42} gap={22} faint={0} items={[
 				{t: '1 Change one factor (insulation); the bare flask is the control.', at: KR.wrap},
 				{t: '2 Same flask, volume, starting temperature, lid, place.', at: KR.keep},
 				{t: '3 Read every 4 min; three trials each; use the means.', at: KR.repeat},
@@ -186,15 +186,14 @@ export const SceneDecision: React.FC = () => {
 
 // ---------- 15. key notes (this lesson's final frame) ----------
 export const NOTES_P01 = [
-	'Model: flask of warm water = body; cotton wool = fur; bare flask = control.',
-	'Change only the wrap; same flask, volume, 45.0 °C start, lid and place.',
-	'Same start matters: a bigger difference from the room means faster heat loss.',
-	'Graph time (min) across, temperature (°C) up, smooth curves; rate = drop ÷ time.',
-	"Claim only heat loss from this model: a flask makes no heat and can't regulate.",
-	'Risk: water at most about 50 °C, flasks on the bench, check glass, mop spills.',
+	'Model: flask = body; cotton wool = fur; bare flask = control.',
+	'Change only the wrap; keep the volume and 45.0 °C start the same.',
+	'Hotter water loses heat faster.',
+	'Rate = drop ÷ time; cooling curves flatten.',
+	"A flask can't regulate: claim heat loss only.",
 ];
 export const AID_P01 = "The flask can lose heat, but it can't fight back.";
 export const AID_TAG_P01 = 'Same start, same volume, change only the wrap.';
-export const SceneNotes: React.FC = () => <NotesBoard notes={NOTES_P01} aid={AID_P01} tag={AID_TAG_P01} size={40} aidTop={680} />;
+export const SceneNotes: React.FC = () => <NotesBoard notes={NOTES_P01} aid={AID_P01} tag={AID_TAG_P01} size={46} aidTop={580} />;
 /** This lesson's final frame, for the next playlist lesson (bio-m8-b03) to open on: the key-notes board. */
 export const FinalFrameP01 = SceneNotes;

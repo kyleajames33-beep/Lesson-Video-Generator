@@ -22,11 +22,11 @@ const gy = (g: G, T: number) => g.y + g.h - ((T - 20) / 30) * g.h;
 const curveD = (g: G, k: number) => 'M' + Array.from({length: 41}, (_, i) => { const t = i / 2; return `${gx(g, t)},${gy(g, temp(k, t))}`; }).join(' L');
 
 /** The cooling graph: axes solid from the first frame; tick labels and axis labels on cue; points; curves; key. */
-const Graph: React.FC<{g: G; xLab?: number; yLab?: number; units?: number; pts?: number; curves?: number; key?: number; size?: number; o?: number}> = ({g, xLab = ON, yLab = ON, units, pts = ON, curves = ON, key = ON, size = 32, o = 1}) => {
+const Graph: React.FC<{g: G; xLab?: number; yLab?: number; units?: number; pts?: number; curves?: number; keyAt?: number; size?: number; o?: number}> = ({g, xLab = ON, yLab = ON, units, pts = ON, curves = ON, keyAt = ON, size = 32, o = 1}) => {
 	const f = useCurrentFrame();
 	const xl = prog(f, xLab, 12), yl = prog(f, yLab, 12);
 	const pu = units === undefined ? 0 : pulse(f, units, 36);
-	const kv = prog(f, key, 12);
+	const kv = prog(f, keyAt, 12);
 	return (
 		<g opacity={o}>
 			<rect x={g.x} y={g.y} width={g.w} height={g.h} fill={CARD} opacity={0.85} />
@@ -50,11 +50,11 @@ const Graph: React.FC<{g: G; xLab?: number; yLab?: number; units?: number; pts?:
 			{TIMES.map((t, i) => <Dot key={'b' + i} from={pts === ON ? undefined : [1584, 285 + i * 70]} at={pts === ON ? ON : pts + i * 8} to={[gx(g, t), gy(g, BARE[i])]} filled />)}
 			{TIMES.map((t, i) => <Dot key={'w' + i} from={pts === ON ? undefined : [1739, 285 + i * 70]} at={pts === ON ? ON : pts + 4 + i * 8} to={[gx(g, t), gy(g, WRAP[i])]} />)}
 			{kv > 0.01 ? <g opacity={kv}>
-				<rect x={g.x + g.w - 430} y={g.y + 16} width={414} height={110} rx={12} fill={CARD} stroke={EDGE} strokeWidth={2.5} />
-				<circle cx={g.x + g.w - 400} cy={g.y + 50} r={11} fill={AMBER_INK} /><line x1={g.x + g.w - 380} x2={g.x + g.w - 340} y1={g.y + 50} y2={g.y + 50} stroke={AMBER_INK} strokeWidth={6} />
-				<Sx x={g.x + g.w - 326} y={g.y + 62} text="bare" size={34} color={INK} weight={700} at={ON} />
-				<circle cx={g.x + g.w - 400} cy={g.y + 98} r={11} fill={CARD} stroke={AMBER_INK} strokeWidth={4} /><line x1={g.x + g.w - 380} x2={g.x + g.w - 340} y1={g.y + 98} y2={g.y + 98} stroke={AMBER_INK} strokeWidth={6} strokeDasharray="10 6" />
-				<Sx x={g.x + g.w - 326} y={g.y + 110} text="wrapped (cotton wool)" size={34} color={INK} weight={700} at={ON} />
+				<rect x={g.x + 24} y={g.y + g.h - 136} width={414} height={110} rx={12} fill={CARD} stroke={EDGE} strokeWidth={2.5} />
+				<circle cx={g.x + 54} cy={g.y + g.h - 102} r={11} fill={AMBER_INK} /><line x1={g.x + 74} x2={g.x + 114} y1={g.y + g.h - 102} y2={g.y + g.h - 102} stroke={AMBER_INK} strokeWidth={6} />
+				<Sx x={g.x + 128} y={g.y + g.h - 90} text="bare" size={34} color={INK} weight={700} at={ON} />
+				<circle cx={g.x + 54} cy={g.y + g.h - 54} r={11} fill={CARD} stroke={AMBER_INK} strokeWidth={4} /><line x1={g.x + 74} x2={g.x + 114} y1={g.y + g.h - 54} y2={g.y + g.h - 54} stroke={AMBER_INK} strokeWidth={6} strokeDasharray="10 6" />
+				<Sx x={g.x + 128} y={g.y + g.h - 42} text="wrapped (cotton wool)" size={34} color={INK} weight={700} at={ON} />
 			</g> : null}
 		</g>
 	);
@@ -93,8 +93,8 @@ const G7: G = {x: 330, y: 190, w: 960, h: 560};
 export const SceneGraphing: React.FC = () => (
 	<Svg>
 		<Title text="Graphing the data" />
-		<GTag x={1824} y={66} text="example data" size={28} anchor="end" />
-		<Graph g={G7} xLab={K7.bottom} yLab={K7.side} units={K7.units} pts={K7.plot} curves={K7.curve} key={K7.key} />
+		<GTag x={1824} y={68} text="example data" size={30} anchor="end" />
+		<Graph g={G7} xLab={K7.bottom} yLab={K7.side} units={K7.units} pts={K7.plot} curves={K7.curve} keyAt={K7.key} />
 		<MiniTable x={1404} y={190} />
 		<T x={1404} y={714} w={420} text="a data logger can plot this; you still check the labels" size={30} color={GREYT} />
 		<GTag x={G7.x - 60} y={878} text="cooling data: a smooth curve, not a ruled straight line" size={30} at={K7.curve + 20} />
@@ -104,7 +104,7 @@ export const SceneGraphing: React.FC = () => (
 
 // ---------- 8. reading the graph ----------
 const K8 = K('reading-graph', {steeper: 'A steeper', b121: 'dropped twelve point one', avg: 'average rate', div: 'divided by twenty', six: 'point six', w62: 'dropped six point two', three: 'point three', flatten: 'curves flatten', nears: 'nears room', shrinks: 'difference shrinks', slowly: 'leaves more slowly'});
-const G8: G = {x: 250, y: 190, w: 860, h: 580};
+const G8: G = {x: 230, y: 180, w: 960, h: 600};
 const Tangent: React.FC<{g: G; k: number; t0: number; span: number; at: number; out?: number; color?: string}> = ({g, k, t0, span, at, out, color = GREYT}) => {
 	const f = useCurrentFrame();
 	const v = vis(f, at, out, 10);
@@ -125,19 +125,22 @@ export const SceneReadGraph: React.FC = () => {
 			<Graph g={G8} />
 			<Tangent g={G8} k={KB} t0={1.5} span={6} at={K8.steeper + 6} out={K8.b121} color={INK} />
 			<Tangent g={G8} k={KW} t0={1.5} span={6} at={K8.steeper + 30} out={K8.b121} color={INK} />
-			<GTag x={G8.x + 40} y={G8.y + G8.h - 70} text="steeper = cooling faster" size={32} at={K8.steeper + 10} out={K8.b121} />
-			<g opacity={vis(f, K8.b121, K8.flatten, 12)}>
+						<g opacity={vis(f, K8.b121, K8.flatten, 12)}>
 				<line x1={gx(G8, 0)} x2={X20 + 24} y1={gy(G8, 45)} y2={gy(G8, 45)} stroke={AMBER_INK} strokeWidth={3} strokeDasharray="10 8" />
 			</g>
-			<VBracket x={X20 + 22} y1={gy(G8, 45)} y2={gy(G8, 32.9)} at={K8.b121} out={K8.w62} label="12.1 °C" size={40} />
-			<VBracket x={X20 + 22} y1={gy(G8, 45)} y2={gy(G8, 38.8)} at={K8.w62} out={K8.flatten} label="6.2 °C" size={40} />
+			<VBracket x={X20 + 22} y1={gy(G8, 45)} y2={gy(G8, 32.9)} at={K8.b121} out={K8.w62} />
+			<Sx x={X20 + 30} y={gy(G8, 45) - 20} text="drop 12.1 °C" size={40} color={AMBER_INK} anchor="end" hand weight={700} at={K8.b121} out={K8.w62} />
+			<VBracket x={X20 + 22} y1={gy(G8, 45)} y2={gy(G8, 38.8)} at={K8.w62} out={K8.flatten} />
+			<Sx x={X20 + 30} y={gy(G8, 45) - 20} text="drop 6.2 °C" size={40} color={AMBER_INK} anchor="end" hand weight={700} at={K8.w62} out={K8.flatten} />
 			<rect x={1290} y={170} width={534} height={600} rx={18} fill={CARD} stroke={EDGE} strokeWidth={3} />
-			<Sx x={1310} y={240} text="rate = drop ÷ time" size={44} color={INK} weight={700} at={K8.avg} />
-			<Sx x={1310} y={320} text="bare: 12.1 ÷ 20" size={44} color={INK} weight={700} at={K8.div} />
-			<Framed x={1310} y={410} text="≈ 0.6 °C per minute" at={K8.six} size={44} color={AMBER_INK} />
-			<T x={1310} y={480} w={500} text="rate of cooling: degrees fallen each minute" size={32} color={INK} at={K8.six + 20} />
-			<Sx x={1310} y={600} text="wrapped: 6.2 ÷ 20" size={44} color={INK} weight={700} at={K8.w62} />
-			<Framed x={1310} y={700} text="≈ 0.3 °C per minute" at={K8.three} size={44} color={AMBER_INK} />
+			<Sx x={1310} y={222} text="reading a cooling curve" size={34} color={INK_SOFT} hand at={ON} />
+			<Sx x={1310} y={276} text="steeper line = faster cooling" size={38} color={INK} hand at={K8.steeper + 6} />
+			<Sx x={1310} y={344} text="rate = drop ÷ time" size={44} color={INK} weight={700} at={K8.b121} />
+			<Sx x={1310} y={410} text="bare: 12.1 ÷ 20" size={44} color={INK} weight={700} at={K8.div} />
+			<Framed x={1310} y={478} text="≈ 0.6 °C per minute" at={K8.six} size={44} color={AMBER_INK} />
+			<T x={1310} y={540} w={500} text="rate of cooling: degrees fallen each minute" size={32} color={INK} at={K8.six + 20} />
+			<Sx x={1310} y={654} text="wrapped: 6.2 ÷ 20" size={44} color={INK} weight={700} at={K8.w62} />
+			<Framed x={1310} y={740} text="≈ 0.3 °C per minute" at={K8.three} size={44} color={AMBER_INK} />
 			{/* the curves flatten: room line, slopes early and late, a difference bracket that shrinks */}
 			<g opacity={prog(f, K8.flatten, 12)}>
 				<DrawPath d={`M${G8.x},${gy(G8, ROOM)} L${G8.x + G8.w},${gy(G8, ROOM)}`} at={K8.flatten} dur={20} color={INK_SOFT} width={4} dash="14 10" />
@@ -151,7 +154,7 @@ export const SceneReadGraph: React.FC = () => {
 				<Sx x={gx(G8, tm) + (tm > 9 ? -18 : 18)} y={(gy(G8, Tm) + gy(G8, ROOM)) / 2 + 12} text={`${t1(Tm - ROOM)} °C above room`} size={34} color={AMBER_INK} weight={800} anchor={tm > 9 ? 'end' : 'start'} at={ON} />
 			</g> : null}
 			<T x={1310} y={826} w={510} text="smaller difference, slower heat loss" size={40} color={AMBER_INK} at={K8.shrinks} />
-			<GTag x={1310} y={890} text="same idea as the 60 and 45 °C prediction" size={28} at={K8.shrinks + 20} />
+			<GTag x={1310} y={890} text="same idea as the 60 and 45 °C prediction" size={30} at={K8.shrinks + 20} />
 			<StepRail cur={5} />
 			{void BLUE}{void WARM}
 		</Svg>
@@ -194,7 +197,7 @@ export const SceneRepeats: React.FC = () => {
 	return (
 		<Svg>
 			<Title text="Repeats, means and the conclusion" />
-			<GTag x={1824} y={66} text="example data" size={28} anchor="end" />
+			<GTag x={1824} y={68} text="example data" size={30} anchor="end" />
 			<PairBench id="p01-s9" geo={geo} />
 			<g opacity={prog(f, K9.three, 12)}>
 				{[0, 1, 2].map(i => <g key={i} opacity={prog(f, K9.three + i * 10, 10)}><circle cx={150 + i * 90} cy={220} r={34} fill={CARD} stroke={BLUE} strokeWidth={4} /><Sx x={150 + i * 90} y={234} text={`${i + 1}`} size={40} color={BLUE} anchor="middle" weight={800} at={ON} /></g>)}
@@ -236,7 +239,7 @@ export const SceneLimits: React.FC = () => {
 	const T0 = 41.0 - 2.2 * prog(f, 0, 860);
 	const [rx, ry] = readoutAt(geo.x, geo.base, geo.k);
 	const narrow = prog(f, K10.narrow, 14);
-	const line = (y: number, t: string, at: number) => <g opacity={0.35 + 0.65 * prog(f, at, 12)}><T x={1104} y={y} w={700} text={t} size={38} color={INK} at={ON} /></g>;
+	const line = (y: number, t: string, at: number) => <T x={1104} y={y} w={700} text={t} size={40} color={INK} at={at} />;
 	return (
 		<Svg>
 			<Title text="What the model can't show" />
@@ -247,20 +250,20 @@ export const SceneLimits: React.FC = () => {
 			<GTag x={geo.x} y={896} text="warm water, not an animal" size={30} anchor="middle" at={K10.animal} />
 			<PicH p={PL.koala} cx={640} cy={680} h={380} />
 			<LoopRing g={RK} at={K10.loop} lit={[K10.loop + 6, K10.loop + 10, K10.loop + 14, K10.loop + 18, K10.loop + 22]} />
-			<GTag x={RK.cx + RK.R + 30} y={RK.cy - 22} text="feedback loop" size={28} at={K10.loop + 10} />
+			<GTag x={RK.cx + RK.R + 30} y={RK.cy - 22} text="feedback loop" size={30} at={K10.loop + 10} />
 			<g opacity={prog(f, K10.loop + 20, 12)}>
 				<circle cx={RF.cx} cy={RF.cy} r={RF.R} fill="none" stroke={GREYT} strokeWidth={3} strokeDasharray="8 8" />
 				{[0, 1, 2, 3, 4].map(i => { const [x, y] = ringPt(RF, i); return <circle key={i} cx={x} cy={y} r={RF.r} fill={CARD} stroke={EDGE} strokeWidth={3} />; })}
 				<DrawPath d={`M${RF.cx - 52},${RF.cy - 52} L${RF.cx + 52},${RF.cy + 52} M${RF.cx + 52},${RF.cy - 52} L${RF.cx - 52},${RF.cy + 52}`} at={K10.loop + 28} dur={12} color="#8d857a" width={7} />
 			</g>
 			<StillAir cx={930} cy={600} r={120} id="p01-s10-fur" o={prog(f, K10.raised - 20, 14)} crop={{p: PL.koala, u: FL.fur[0], v: FL.fur[1], k: 1.3}} dots={ON} raise={smooth(prog(f, K10.raised, 30))} wet={prog(f, K10.wet, 50)} />
-			<GTag x={930} y={760} text="hairs raised: thicker still air" size={28} anchor="middle" at={K10.raised + 10} out={K10.wet} />
-			<GTag x={930} y={760} text="wet fur traps less still air" size={28} anchor="middle" at={K10.wet + 10} />
+			<GTag x={930} y={760} text="hairs raised: thicker still air" size={30} anchor="middle" at={K10.raised + 10} out={K10.wet} />
+			<GTag x={930} y={760} text="wet fur traps less still air" size={30} anchor="middle" at={K10.wet + 10} />
 			<rect x={1080} y={170} width={744} height={196} rx={18} fill={narrow > 0.5 ? '#eef7f7' : CARD} stroke={TEAL} strokeWidth={4} />
 			<Sx x={1104} y={216} text={narrow > 0.5 ? 'conclusion (narrow)' : 'what the model shows'} size={34} color={TEAL} hand at={ON} />
-			<g opacity={(0.35 + 0.65 * prog(f, K10.careful, 12)) * (1 - narrow)}><T x={1104} y={270} w={700} text="heat loss through a covering (same flask, volume, start)" size={38} color={INK} /></g>
+			<g opacity={prog(f, K10.careful, 12) * (1 - narrow)}><T x={1104} y={270} w={700} text="heat loss through a covering (same flask, volume, start)" size={40} color={INK} /></g>
 			<T x={1104} y={270} w={700} text="An insulating layer slowed heat loss from this model." size={42} color={INK} at={K10.layer} />
-			<rect x={1080} y={386} width={744} height={400} rx={18} fill={CARD} stroke={TERRA} strokeWidth={4} />
+			<rect x={1080} y={386} width={744} height={f >= K10.raised ? 400 : f >= K10.loop + 20 ? 290 : f >= K10.noheat ? 140 : 80} rx={18} fill={CARD} stroke={TERRA} strokeWidth={4} />
 			<Sx x={1104} y={434} text="what it can't show" size={34} color={TERRA} hand at={ON} />
 			{line(494, 'making heat (no metabolism)', K10.noheat)}
 			{line(584, 'regulation (no receptor, control centre or effector)', K10.loop + 20)}
@@ -301,7 +304,7 @@ export const SceneVRA: React.FC = () => {
 	const f = useCurrentFrame();
 	const cards = [K11.validity, K11.reliability, K11.accuracy];
 	const cur = f >= K11.accuracy ? 2 : f >= K11.reliability ? 1 : 0;
-	const pv = (i: number) => vis(f, i === 0 ? ON : cards[i] - 6, i < 2 ? cards[i + 1] - 6 : undefined, 14);
+	const pv = (i: number) => vis(f, i === 0 ? ON : cards[i], i < 2 ? cards[i + 1] - 14 : undefined, 12);
 	const reading = f < K11.touching ? 40.2 : lerp(40.2, 39.7, smooth(prog(f, K11.cooler, 20))) + 0.5 * smooth(prog(f, K11.middle + 10, 20));
 	const big = {k: 0.38, base: 900, x: 330};
 	const [rx, ry] = readoutAt(big.x, big.base, big.k);
@@ -312,7 +315,7 @@ export const SceneVRA: React.FC = () => {
 		let y = 330;
 		return (
 			<g opacity={v}>
-				<rect x={1080} y={240} width={744} height={520} rx={20} fill="#fffaf0" stroke={BLUE} strokeWidth={4} />
+				<rect x={1080} y={240} width={744} height={170 + 150 * a.filter(ln => f >= ln.at).length} rx={20} fill="#fffaf0" stroke={BLUE} strokeWidth={4} />
 				<T x={1104} y={304} w={700} text={q} size={44} color={BLUE} />
 				{a.map((ln, j) => { y += 150; return <T key={j} x={1104} y={y} w={700} text={ln.t} size={40} color={ln.color ?? INK} at={ln.at} />; })}
 			</g>
@@ -351,7 +354,7 @@ export const SceneVRA: React.FC = () => {
 				<Sx x={860} y={810} text="probe tip, close up" size={30} color={INK_SOFT} anchor="middle" hand at={ON} />
 			</g>
 			<Mistake x={1080} y={790} text="more repeats" size={40} at={K11.more} cross={K11.fix} note="repeats don't move the probe" noteW={740} />
-			<GTag x={96} y={170} text="Coming up in the Biology playlist: these three words in exam questions" size={28} at={K11.three} />
+			<GTag x={96} y={170} text="Coming up in the Biology playlist: these three words in exam questions" size={30} at={K11.three} />
 			<StepRail cur={5} />
 			{void AMBER}{void scribbleEllipse}{void mw}{void PL}
 		</Svg>
@@ -360,29 +363,29 @@ export const SceneVRA: React.FC = () => {
 
 // ---------- 12. risk assessment ----------
 const K12 = K('risk-assessment', {risk: 'risk assessment', scald: 'can scald', teacher: 'teacher prepares', fifty: 'about fifty', bench: 'stay on the bench', cut: 'break and cut', check: 'check flasks', report: 'report breakages', mop: 'Mop up', slips: 'no one slips', dry: 'connections stay'});
-const RC = [96, 600, 930, 1240], RY = 330, RH = 430;
-const BK = (() => { const h = 330, k = h / (PL.beaker.box[3] - PL.beaker.box[1]), cy = 585; return {h, k, cy, X: (u: number) => 330 + (u - (PL.beaker.box[0] + PL.beaker.box[2]) / 2) * k, Y: (v: number) => cy + (v - (PL.beaker.box[1] + PL.beaker.box[3]) / 2) * k}; })();
+const RC = [96, 640, 960, 1260], RY = 330, RH = 520;
+const BK = (() => { const h = 400, k = h / (PL.beaker.box[3] - PL.beaker.box[1]), cy = 620; return {h, k, cy, X: (u: number) => 360 + (u - (PL.beaker.box[0] + PL.beaker.box[2]) / 2) * k, Y: (v: number) => cy + (v - (PL.beaker.box[1] + PL.beaker.box[3]) / 2) * k}; })();
 export const SceneRisk: React.FC = () => {
 	const f = useCurrentFrame();
 	const starts = [ON, K12.cut, K12.mop];
 	const ends = [K12.cut, K12.mop, 1e9];
-	const geo = {k: 0.2, base: 690, x: 260};
+	const geo = {k: 0.3, base: 800, x: 300};
 	const rows = [
 		{hazard: 'warm water', harm: 'scalds', harmAt: K12.scald, control: 'teacher prepares it, no hotter than about 50 °C; flasks stay on the bench', ctlAt: K12.teacher, pic: <g>
-			<PicH p={PL.beaker} cx={330} cy={BK.cy} h={BK.h} />
+			<PicH p={PL.beaker} cx={360} cy={BK.cy} h={BK.h} />
 			<rect x={BK.X(BKR.x0) + 6} y={BK.Y(1060)} width={(BKR.x1 - BKR.x0) * BK.k - 12} height={(BKR.floor - 1060) * BK.k} rx={10} fill="#f2b58f" opacity={0.5} />
 			<EvapDots pts={[[BK.X(800), BK.Y(1040)], [BK.X(1050), BK.Y(1030)], [BK.X(1300), BK.Y(1045)]]} at={0} r={10} o={0.7} />
-			<Chip x={120} y={346} text="≤ 50 °C" size={40} color={WARM} ink={INK} at={K12.fifty} />
+			<Chip x={110} y={344} text="≤ 50 °C" size={44} color={WARM} ink={INK} at={K12.fifty} />
 		</g>},
 		{hazard: 'glassware', harm: 'cuts', harmAt: K12.cut + 10, control: "check for chips; report breaks; don't pick up broken glass", ctlAt: K12.check, pic: <g>
-			<PicH p={PL.conical} cx={330} cy={565} h={360} />
-			<DrawPath d={scribbleEllipse(330, 565 + (200 - 1023.5) * (360 / 1719), 70, 26, 4, 1.15)} at={K12.check + 10} dur={16} color={AMBER} width={5} />
+			<PicH p={PL.conical} cx={360} cy={600} h={470} />
+			<DrawPath d={scribbleEllipse(360, 600 + (200 - 1023.5) * (470 / 1719), 90, 30, 4, 1.15)} at={K12.check + 10} dur={16} color={AMBER} width={5} />
 		</g>},
 		{hazard: 'spilt water', harm: 'slips; wet electrical leads', harmAt: K12.slips, control: 'mop up at once; keep the connections and the logger dry', ctlAt: K12.mop + 20, pic: <g>
-			<Bench x={110} w={440} y={geo.base} />
+			<Bench x={110} w={500} y={geo.base} />
 			<Flask x={geo.x} base={geo.base} k={geo.k} id="p01-s12" />
-			<ellipse cx={210} cy={geo.base + 4} rx={90 * (1 - 0.8 * smooth(prog(f, K12.mop + 30, 40)))} ry={14} fill="#9fcbe6" stroke={WATER} strokeWidth={3} />
-			{(() => { const c = connectorAt(geo.x, geo.base, geo.k); return <g><Readout x={500} y={420} text="40.2 °C" size={36} lead={c} /><g opacity={prog(f, K12.dry, 12)}><path d={`M${262},${geo.base + 26} L${262},${geo.base + 40} L${c[0]},${geo.base + 40} L${c[0]},${geo.base + 26}`} fill="none" stroke={GREENC} strokeWidth={5} /><Sx x={(262 + c[0]) / 2} y={geo.base + 66} text="kept apart" size={30} color={GREENC} anchor="middle" hand at={ON} /></g></g>; })()}
+			<ellipse cx={180} cy={geo.base + 4} rx={80 * (1 - 0.8 * smooth(prog(f, K12.mop + 30, 40)))} ry={14} fill="#9fcbe6" stroke={WATER} strokeWidth={3} />
+			{(() => { const c = connectorAt(geo.x, geo.base, geo.k); return <g><Readout x={520} y={380} text="40.2 °C" size={40} lead={c} /><g opacity={prog(f, K12.dry, 12)}><path d={`M${262},${geo.base + 18} L${262},${geo.base + 30} L${c[0]},${geo.base + 30} L${c[0]},${geo.base + 18}`} fill="none" stroke={GREENC} strokeWidth={5} /><Sx x={(262 + c[0]) / 2} y={geo.base + 48} text="kept apart" size={30} color={GREENC} anchor="middle" hand at={ON} /></g></g>; })()}
 		</g>},
 	];
 	const chips = ['warm water', 'glass'];
@@ -400,13 +403,13 @@ export const SceneRisk: React.FC = () => {
 				return (
 					<g key={i} opacity={v}>
 						{r.pic}
-						<T x={RC[1] + 22} y={RY + 90} w={RC[2] - RC[1] - 40} text={r.hazard} size={46} color={TERRA} />
-						<T x={RC[2] + 22} y={RY + 90} w={RC[3] - RC[2] - 40} text={r.harm} size={44} color={INK} at={r.harmAt} />
-						<T x={RC[3] + 22} y={RY + 90} w={1824 - RC[3] - 44} text={r.control} size={42} color={INK} at={r.ctlAt} />
+						<T x={RC[1] + 22} y={RY + 100} w={RC[2] - RC[1] - 40} text={r.hazard} size={52} color={TERRA} />
+						<T x={RC[2] + 22} y={RY + 100} w={RC[3] - RC[2] - 40} text={r.harm} size={50} color={INK} at={r.harmAt} />
+						<T x={RC[3] + 22} y={RY + 100} w={1824 - RC[3] - 44} text={r.control} size={48} color={INK} at={r.ctlAt} />
 					</g>
 				);
 			})}
-			<Chip x={96} y={800} text="follow your school's risk assessment" size={40} color={TERRA} ink={INK} />
+			<Chip x={96} y={870} text="follow your school's risk assessment" size={40} color={TERRA} ink={INK} />
 			<StepRail cur={6} />
 			{void SideHeat}{void PicH}{void VIOLET}{void Readout}
 		</Svg>

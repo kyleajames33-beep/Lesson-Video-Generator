@@ -48,13 +48,24 @@ All 133 cue phrases resolve (19 scenes after the 5a/5b split) in the provisional
 - Scene 11: probe tip moving to the glass and back with the readout.
 
 ## Grade
-Grade: pending (stills lock held by the nightly voicing run). No stills, sheet or dense sweep rendered yet; root runs `npm run -s grade:explainer -- Explainer-bio-m8-p01 --no-lock` through `work/tsc-scope/withlock.sh` after voicing. Not yet an A: layout was checked from source geometry only.
+Root's run 1: FAIL (1 failure: faint set-up card rows; 5 warnings). Fixes: card rows and limit lines now write only on cue (no ghosted rows); the same-start ring moved below the question card; the reading-graph panel draws with its first spoken line ("steeper line = faster cooling") and the 12.1 °C label sits clear of the curve ends; the risk rows and pictures are larger; key notes cut to five short bullets (notes text 240 characters); the feedback-1 question copy raised to 32 px; grey tags, rail and small card text raised to 30 px or more. The open set-up flask is now the empty conical plate (no cut probe strip): it takes the pour, the wool wipes on, the lid drops on, then the complete model plate (lid, probe, cable) settles in on "temperature probe".
 
-## Look at first on the sheet
-- Scene 4: the set-up card height against the crossed thumbnails (y 784 to 922); the cylinder tilt pose; the probe-strip gap before the probe drops in.
-- Scene 2: the koala, magnifier, map card and the small flask pair for overlaps and empty space.
-- Scene 8: rate working panel width (44 px framed lines in a 534 px panel) and the marker label near the panel.
-- Attempt 2: question text at 42 px against the demands at y 680.
-- Feedback 2: 36 px table cells against row heights.
-- Scene 9: spread chips at the right edge (x to about 1824).
-- Hook frames 0 to 22: the b02 board dissolve.
+**Final grade line (run 3 of 3 for this round): PASS WITH WARNINGS: 0 failures, 1 warning** (reading-graph frame 5812, sparse, 54% bare). Sheet: `out/explainer/Explainer-bio-m8-p01/grade/Explainer-bio-m8-p01-grade-sheet.jpg`.
+
+**Honest grade: not yet A (B+).** Remaining on the sheet:
+- reading-graph: at the sampled frame the working panel holds one line; the right third is mostly empty until the rates arrive.
+- setup-control and validity-reliability: the card frames are sized for all their rows, so early frames show a large card with one line.
+- insulation-model map card and the feedback-1 question copy still read small at sheet scale.
+- The dense 3 s sweep has not been done.
+
+## Check at playback speed (additions)
+- Scene 4: conical to model-plate cross-fade on "temperature probe" (the flask shapes differ slightly).
+
+## Round 2 (root's second fix list, 1 Dec)
+- Cards grow with their written rows (ItemCard sizes to the rows written so far when nothing is faint; set-up, aim controlled row, decision plan, same-start start card, the model-limits "can't show" box, the VRA card, the scene 2 map card). No card stands large around one line.
+- reading-graph: graph widened to 960 px (half the frame); the working panel is drawn from the first frame headed "reading a cooling curve", "steeper line = faster cooling" on its cue and "rate = drop ÷ time" on "dropped twelve point one". Drop labels sit above the 45 °C line at the right, clear of the curve ends; the key moved to the lower left of the graph.
+- Bug fixed: the graph's key was passed as a `key` prop (React strips it), so the key showed from the first frame of scene 7. Renamed `keyAt`; the key now appears on "Add a key".
+- Scene 2 map card: the gloss (spoken first) sits above the rows; rows at 40 px, gloss and labels at 34 px. Feedback-1 question copy at 34 px (stem and demands, givens underlined).
+- Dense sweep: 188 stills, one every 3 s (`out/explainer/Explainer-bio-m8-p01/stills/`), read in montages. Fixed: graph key early (above); VRA pictures now swap in sequence instead of overlapping mid-fade; "kept apart" label collided with the bench and bracket (moved); feedback-2 row 1 now writes on "Hotter water" (it sat empty for 9 s); feedback-1 heat arrows shortened clear of the marking-guide tag; prediction question writes from frame 20 (no bare card); key-notes memory card moved up (aidTop 580); set-up flasks enlarged (k 0.40). No bottom-12% intrusion found; no answer on screen during any hold (same-start-prediction shows only the question, readings and the ring; the attempts show only the worded cards and plates).
+
+**Final grade line (round 2, run 2 of 3): PASS WITH WARNINGS: 0 failures, 1 warning** (reading-graph frame 5812: 52% bare; the panel holds its first three lines at that moment). Honest grade: **A- (not a confirmed A).** The one sparse sample is the reading-graph panel before the rates arrive; every other frame passes and reads as filled. Motion is still unjudged at playback speed.

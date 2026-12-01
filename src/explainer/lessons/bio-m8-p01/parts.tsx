@@ -35,17 +35,16 @@ export const PlateAt: React.FC<{p: PB; x: number; y: number; k: number; u0: numb
 
 // ---------- the model flasks ----------
 type R4 = [number, number, number, number];
-const STRIP: R4[] = [[958, 400, 1042, 1400], [958, 225, 1042, 400]];
-const CABLE: R4[] = [[1042, 225, 1730, 512], [1300, 512, 1730, 618]];
-const LID: R4[] = [[690, 505, 958, 600], [1042, 505, 1300, 600]];
-const BODY: R4[] = [[0, 600, 958, 2000], [958, 1400, 1042, 2000], [1042, 618, 2000, 2000], [1042, 600, 1300, 618]];
+/** The card lid (with its probe hole left open) cut from the bare plate. */
+const LID: R4[] = [[690, 505, 966, 600], [1034, 505, 1300, 600]];
 /** Screen mapping of the flask canvas: base centre (natural 1000, 1715) at (x, base), scale k. */
 export const flaskPt = (x: number, base: number, k: number) => natPt(x, base, k, FL.base[0], FL.base[1]);
-export type FlaskProps = {x: number; base: number; k: number; id: string; wrap?: number; lid?: number; probe?: number; o?: number; tint?: number; tintO?: number};
-/** The model flask (bare plate; the wrapped plate wipes in from the top over its body when `wrap` > 0). `lid` and `probe`
- *  (0..1) drop those parts of the plate into place; both default to fully in place. `tint` (0..1) fills a coded water tint
- *  from the floor to the painted water line. */
-export const Flask: React.FC<FlaskProps> = ({x, base, k, id, wrap = 0, lid = 1, probe = 1, o = 1, tint, tintO = 0.5}) => {
+export type FlaskProps = {x: number; base: number; k: number; id: string; wrap?: number; open?: boolean; lid?: number; probe?: number; o?: number; tint?: number; tintO?: number};
+/** The model flask. Normally the whole bare or wrapped plate (`wrap` between 0 and 1 wipes the wrapped plate on from the
+ *  top). With `open`, the set-up sequence: an empty open conical flask plate (matched to the model's body height) takes
+ *  the pour (`tint`), the wool wipes on with `wrap`, the card lid (probe hole open) drops on with `lid`, and the complete
+ *  model plate (lid, probe and cable) settles in with `probe`. */
+export const Flask: React.FC<FlaskProps> = ({x, base, k, id, wrap = 0, open = false, lid = 1, probe = 1, o = 1, tint, tintO = 0.5}) => {
 	if (o <= 0.01) return null;
 	const P = flaskPt(x, base, k);
 	const wipeV = 860 + 900 * smooth(wrap);
@@ -56,16 +55,27 @@ export const Flask: React.FC<FlaskProps> = ({x, base, k, id, wrap = 0, lid = 1, 
 		const vs: number[] = [];
 		for (let v = top; v < 1690; v += 30) vs.push(v);
 		vs.push(1690);
-		const L = vs.map(v => P(1000 - FL.innerHalf(v), v)), Rr = vs.map(v => P(1000 + FL.innerHalf(v), v)).reverse();
+		const L = vs.map(v => P(1000 - FL.innerHalf(v) * 0.92, v)), Rr = vs.map(v => P(1000 + FL.innerHalf(v) * 0.92, v)).reverse();
 		tintEl = <path d={'M' + [...L, ...Rr].map(p => p.join(',')).join(' L') + ' Z'} fill="#9fcbe6" opacity={tintO} />;
 	}
+	const whole = (
+		<g>
+			{wrap < 0.999 ? <PlateAt p={PL.bare} {...common} /> : null}
+			{wrap > 0.005 ? <PlateAt p={PL.wrap} {...common} clip={[[0, 0, 2000, wipeV]]} id={id + '-w' + Math.round(wipeV)} /> : null}
+		</g>
+	);
+	if (!open) return <g opacity={o}>{whole}{tintEl}</g>;
+	const pv = smooth(probe);
+	const km = ((FL.base[1] - FL.neck.top) * k) / (PL.conical.box[3] - PL.conical.box[1]);
 	return (
 		<g opacity={o}>
-			<PlateAt p={PL.bare} {...common} clip={BODY} id={id + '-b'} />
-			{tintEl}
-			{wrap > 0.005 ? <PlateAt p={PL.wrap} {...common} clip={BODY.map(r => [r[0], Math.max(r[1], 0), r[2], Math.min(r[3], wipeV)] as R4).filter(r => r[3] > r[1])} id={id + '-w' + Math.round(wipeV)} /> : null}
-			{lid > 0.01 ? <g transform={`translate(0,${-(1 - smooth(lid)) * 60})`}><PlateAt p={PL.bare} {...common} clip={LID} id={id + '-l'} o={Math.min(1, lid * 1.5)} /></g> : null}
-			{probe > 0.01 ? <g transform={`translate(0,${-(1 - smooth(probe)) * 90})`}><PlateAt p={PL.bare} {...common} clip={[...STRIP, ...CABLE]} id={id + '-p'} o={Math.min(1, probe * 1.5)} /></g> : null}
+			{pv < 0.999 ? <g opacity={1 - pv}>
+				<PlateAt p={PL.conical} x={x} y={base} k={km} u0={(PL.conical.box[0] + PL.conical.box[2]) / 2} v0={PL.conical.box[3]} />
+				{tintEl}
+				{wrap > 0.005 ? <PlateAt p={PL.wrap} {...common} clip={[[0, 900, 2000, Math.max(900, wipeV)]]} id={id + '-ww' + Math.round(wipeV)} /> : null}
+				{lid > 0.01 ? <g transform={`translate(0,${-(1 - smooth(lid)) * 60})`}><PlateAt p={PL.bare} {...common} clip={LID} id={id + '-l'} o={Math.min(1, lid * 1.5)} /></g> : null}
+			</g> : null}
+			{pv > 0.001 ? <g opacity={pv}>{whole}</g> : null}
 		</g>
 	);
 };
@@ -127,7 +137,7 @@ export const Bench: React.FC<{x: number; w: number; y: number}> = ({x, w, y}) =>
 
 // ---------- step rail (top right) ----------
 export const StepRail: React.FC<{cur: number}> = ({cur}) => {
-	const size = 26, gap = 8, pad = 26;
+	const size = 30, gap = 8, pad = 26;
 	const ws = STEPS.map(s => mw(s, size, true, 700) + pad);
 	let x = 1824 - ws.reduce((a, b) => a + b, 0) - gap * (STEPS.length - 1);
 	return (
@@ -136,8 +146,8 @@ export const StepRail: React.FC<{cur: number}> = ({cur}) => {
 				const on = i === cur;
 				const node = (
 					<g key={s}>
-						<rect x={x} y={12} width={ws[i]} height={42} rx={21} fill={on ? BLUE : CARD} stroke={on ? BLUE : EDGE} strokeWidth={2.5} />
-						<Sx x={x + ws[i] / 2} y={42} text={s} size={size} color={on ? CARD : GREYT} anchor="middle" hand weight={700} at={ON} />
+						<rect x={x} y={10} width={ws[i]} height={46} rx={23} fill={on ? BLUE : CARD} stroke={on ? BLUE : EDGE} strokeWidth={2.5} />
+						<Sx x={x + ws[i] / 2} y={43} text={s} size={size} color={on ? CARD : GREYT} anchor="middle" hand weight={700} at={ON} />
 					</g>
 				);
 				x += ws[i] + gap;
@@ -154,6 +164,7 @@ export const ItemCard: React.FC<{x: number; y: number; w: number; title?: string
 	const f = useCurrentFrame();
 	if (o <= 0.01) return null;
 	let yy = y + (title ? 70 : 30);
+	let litEnd = yy;
 	const live = items.filter(it => f >= it.at);
 	const newest = live.length ? live[live.length - 1] : undefined;
 	const rows = items.map((it, i) => {
@@ -164,6 +175,7 @@ export const ItemCard: React.FC<{x: number; y: number; w: number; title?: string
 		const y0 = yy + sz * 0.8;
 		const hh = lines.length * L + sub.length * 34;
 		yy += hh + gap;
+		if (f >= it.at) litEnd = yy;
 		const lit = prog(f, it.at, 12);
 		return (
 			<g key={i} opacity={faint + (1 - faint) * lit}>
@@ -175,7 +187,7 @@ export const ItemCard: React.FC<{x: number; y: number; w: number; title?: string
 	});
 	return (
 		<g opacity={o}>
-			<rect x={x} y={y} width={w} height={h ?? yy - y + 10} rx={20} fill={CARD} stroke={titleColor} strokeWidth={3.5} />
+			<rect x={x} y={y} width={w} height={h ?? (faint <= 0.01 ? Math.max(title ? 80 : 60, litEnd - y + 10) : yy - y + 10)} rx={20} fill={CARD} stroke={titleColor} strokeWidth={3.5} />
 			{title ? <Sx x={x + 24} y={y + 50} text={title} size={titleSize} color={titleColor} hand weight={700} at={ON} /> : null}
 			{rows}
 		</g>
@@ -220,7 +232,7 @@ export const Clock: React.FC<{x: number; y: number; t: number; at?: number; out?
 
 // ---------- brackets ----------
 /** A vertical bracket from y1 to y2 at x, ticks pointing left (side -1) or right (side 1), label beside it. */
-export const VBracket: React.FC<{x: number; y1: number; y2: number; at: number; out?: number; label?: string; side?: 1 | -1; size?: number; color?: string; o?: number}> = ({x, y1, y2, at, out, label, side = 1, size = 40, color = AMBER_INK, o = 1}) => {
+export const VBracket: React.FC<{x: number; y1: number; y2: number; at: number; out?: number; label?: string; side?: 1 | -1; size?: number; color?: string; o?: number; labelY?: number}> = ({x, y1, y2, at, out, label, side = 1, size = 40, color = AMBER_INK, o = 1, labelY}) => {
 	const f = useCurrentFrame();
 	const v = vis(f, at, out, 12) * o;
 	if (v <= 0.01) return null;
@@ -228,7 +240,7 @@ export const VBracket: React.FC<{x: number; y1: number; y2: number; at: number; 
 	return (
 		<g opacity={v}>
 			<path d={`M${x + d},${y1} L${x},${y1} L${x},${y2} L${x + d},${y2}`} fill="none" stroke={color} strokeWidth={5} strokeLinejoin="round" />
-			{label ? <Sx x={x + side * 16} y={(y1 + y2) / 2 + size * 0.34} text={label} size={size} color={color} anchor={side > 0 ? 'start' : 'end'} hand weight={700} at={ON} /> : null}
+			{label ? <Sx x={x + side * 16} y={labelY ?? (y1 + y2) / 2 + size * 0.34} text={label} size={size} color={color} anchor={side > 0 ? 'start' : 'end'} hand weight={700} at={ON} /> : null}
 		</g>
 	);
 };

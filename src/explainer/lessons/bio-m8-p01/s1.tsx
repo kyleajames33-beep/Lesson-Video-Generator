@@ -77,37 +77,37 @@ export const SceneModel: React.FC = () => {
 	const wool = Pw(FL.woolPt[0], FL.woolPt[1]);
 	const lidB = Pb(1000, 560);
 	const row = (y: number, a: string, b: string, at: number) => (
-		<g opacity={0.3 + 0.7 * prog(f, at, 12)}>
-			<T x={1134} y={y} w={300} text={a} size={38} color={INK} />
+		<g opacity={prog(f, at, 12)}>
+			<T x={1134} y={y} w={300} text={a} size={40} color={INK} />
 			<Sx x={1452} y={y} text="→" size={40} color={INK_SOFT} weight={800} at={ON} />
-			<T x={1500} y={y} w={310} text={b} size={38} color={BLUE} />
+			<T x={1500} y={y} w={310} text={b} size={40} color={BLUE} />
 		</g>
 	);
 	return (
 		<Svg>
 			<Title text="How fur insulates, and the model" />
-			<GTag x={1824} y={66} text="How do endotherms regulate body temperature?" size={28} anchor="end" />
+			<GTag x={1824} y={66} text="How do endotherms regulate body temperature?" size={30} anchor="end" />
 			<PicH p={PL.koala} cx={M2.kcx} cy={M2.kcy} h={M2.kh} />
 			<DrawPath d={`M${fur[0]},${fur[1]} L${M2.mx - M2.mr * 0.8},${M2.my + M2.mr * 0.6}`} at={ON} dur={1} color={INK_SOFT} width={3} dash="8 6" />
 			<circle cx={fur[0]} cy={fur[1]} r={22} fill="none" stroke={INK_SOFT} strokeWidth={4} />
 			<StillAir cx={M2.mx} cy={M2.my} r={M2.mr} id="p01-s2-mag" crop={{p: PL.koala, u: FL.fur[0], v: FL.fur[1], k: 1.3}} dots={ON} dotPulse={K2.still} arrows={K2.recall} slow={K2.passes} />
-			<Sx x={M2.mx} y={M2.my - M2.mr - 22} text="fur, magnified" size={30} color={INK_SOFT} anchor="middle" hand at={ON} />
+			<Sx x={M2.mx} y={M2.my - M2.mr - 22} text="fur, magnified" size={34} color={INK_SOFT} anchor="middle" hand at={ON} />
 			<T x={640} y={826} w={560} text="still air: passes heat slowly" size={42} color={WATER} at={K2.still} />
 			<T x={640} y={880} w={560} text="so heat leaves more slowly" size={38} color={INK} at={K2.leaves} />
-			<rect x={1110} y={170} width={714} height={440} rx={20} fill={CARD} stroke={BLUE} strokeWidth={3.5} />
+			<rect x={1110} y={170} width={714} height={f >= K2.wool ? 440 : f >= K2.flask ? 330 : f >= K2.model ? 200 : 100} rx={20} fill={CARD} stroke={BLUE} strokeWidth={3.5} />
 			<Sx x={1134} y={226} text="real" size={40} color={INK} hand weight={700} at={ON} />
 			<Sx x={1500} y={226} text="model" size={40} color={BLUE} hand weight={700} at={ON} />
 			<line x1={1130} x2={1804} y1={248} y2={248} stroke={EDGE} strokeWidth={2.5} />
-			{row(318, 'body (makes heat)', 'flask of warm water', K2.flask)}
-			{row(452, 'fur', 'cotton wool layer', K2.wool)}
-			<T x={1134} y={552} w={670} text="model: a simpler object that stands in for the real thing" size={30} color={INK} at={K2.model} />
+			{row(420, 'body (makes heat)', 'flask of warm water', K2.flask)}
+			{row(540, 'fur', 'cotton wool layer', K2.wool)}
+			<T x={1134} y={300} w={670} text="model: a simpler object that stands in for the real thing" size={34} color={INK} at={K2.model} />
 			<Bench x={1100} w={724} y={M2.base} />
 			<Flask x={M2.xb} base={M2.base} k={M2.k} id="p01-s2-b" />
 			<Flask x={M2.xw} base={M2.base} k={M2.k} id="p01-s2-w" wrap={1} />
-			<PenLink a={[kx(1060), ky(430)]} b={[1126, 300]} at={K2.flask} bow={-40} />
-			<PenLink a={[1560, 330]} b={[lidB[0] - 30, lidB[1] - 10]} at={K2.flask + 14} bow={40} color={BLUE} />
-			<PenLink a={[M2.mx + M2.mr, M2.my + 40]} b={[1126, 436]} at={K2.wool} bow={20} />
-			<PenLink a={[1640, 466]} b={[wool[0], wool[1]]} at={K2.wool + 14} bow={30} color={BLUE} />
+			<PenLink a={[kx(1060), ky(430)]} b={[1126, 404]} at={K2.flask} bow={-40} />
+			<PenLink a={[1560, 444]} b={[lidB[0] - 30, lidB[1] - 10]} at={K2.flask + 14} bow={40} color={BLUE} />
+			<PenLink a={[M2.mx + M2.mr, M2.my + 40]} b={[1126, 526]} at={K2.wool} bow={20} />
+			<PenLink a={[1640, 556]} b={[wool[0], wool[1]]} at={K2.wool + 14} bow={30} color={BLUE} />
 			<StillAir cx={1752} cy={800} r={64} id="p01-s2-wool" mode="wool" o={prog(f, K2.traps, 14)} crop={{p: PL.wrap, u: FL.woolPt[0], v: FL.woolPt[1], k: 0.9}} dots={K2.traps} />
 			<StepRail cur={0} />
 			{void VIOLET}{void TEAL}
@@ -151,8 +151,8 @@ export const SceneAim: React.FC = () => {
 			<T x={1132} y={452} w={670} text="insulation (wrapped / bare)" size={42} color={VIOLET} at={K3.ins} />
 			{row(490, 120, 'dependent', AMBER_INK, K3.dv)}
 			<T x={1132} y={584} w={670} text="temperature drop in 20 min (°C)" size={42} color={AMBER_INK} at={K3.drop} />
-			{row(622, 320, 'controlled', GREENC, K3.keep)}
-			<ItemCard x={1126} y={668} w={684} size={34} gap={4} faint={0.3} h={262} titleColor={GREENC} items={[
+			{row(622, 76 + 44 * Math.max(1, [K3.type, K3.vol, K3.start, K3.place, K3.place + 30].filter(a => f >= a).length), 'controlled', GREENC, K3.keep)}
+			<ItemCard x={1112} y={640} w={700} size={36} gap={4} faint={0} titleColor={GREENC} items={[
 				{t: 'same flask type (250 mL conical)', at: K3.type},
 				{t: 'same volume (150 mL)', at: K3.vol},
 				{t: 'same starting temperature (45.0 °C)', at: K3.start},
@@ -168,7 +168,7 @@ export const SceneAim: React.FC = () => {
 
 // ---------- 4. set-up and the control ----------
 const K4 = K('setup-control', {control: 'is the control', comparison: 'the comparison', measure: 'Measure a', wrap: 'Wrap one', lid: 'card lid', evap: 'evaporation', probe: 'temperature probe', through: 'goes through', into: 'into the water'});
-const S4 = {k: 0.33, base: 880, xb: 620, xw: 960, ck: 0.24, cx: 200};
+const S4 = {k: 0.4, base: 880, xb: 600, xw: 950, ck: 0.26, cx: 200};
 /** Pour schedule (frames), stretched to fit between "Measure a" and "Wrap one". */
 const pourPlan = (m: number, w: number) => {
 	const s = Math.max(0.6, (w - m) / 227);
@@ -192,8 +192,8 @@ export const SceneSetup: React.FC = () => {
 	const lv = CYL.floor - (CYL.floor - 700) * Math.max(0, level);
 	const streamOn = (f >= pp.pour1[0] && f < pp.pour1[1]) || (f >= pp.pour2[0] && f < pp.pour2[1]);
 	const sTarget = f < pp.refill[0] ? nb : nw;
-	const tintB = R(pp.pour1) * (1 - prog(f, pp.back1[1] + 10, 30));
-	const tintW = R(pp.pour2) * (1 - prog(f, K4.wrap, 20));
+	const tintB = R(pp.pour1);
+	const tintW = R(pp.pour2);
 	const lidV = prog(f, K4.lid, 18), probeV = prog(f, K4.probe, 20);
 	const [rbx, rby] = readoutAt(S4.xb, S4.base, S4.k), [rwx, rwy] = readoutAt(S4.xw, S4.base, S4.k);
 	const lidB = flaskPt(S4.xb, S4.base, S4.k)(1000, 556), lidW = flaskPt(S4.xw, S4.base, S4.k)(1000, 556);
@@ -203,8 +203,8 @@ export const SceneSetup: React.FC = () => {
 		<Svg>
 			<Title text="Set up, and the control" />
 			<Bench x={96} w={1000} y={S4.base} />
-			<Flask x={S4.xb} base={S4.base} k={S4.k} id="p01-s4-b" lid={lidV} probe={probeV} tint={tintB} />
-			<Flask x={S4.xw} base={S4.base} k={S4.k} id="p01-s4-w" lid={lidV} probe={probeV} tint={tintW} wrap={prog(f, K4.wrap, 40)} />
+			<Flask x={S4.xb} base={S4.base} k={S4.k} id="p01-s4-b" open lid={lidV} probe={probeV} tint={tintB} />
+			<Flask x={S4.xw} base={S4.base} k={S4.k} id="p01-s4-w" open lid={lidV} probe={probeV} tint={tintW} wrap={prog(f, K4.wrap, 40)} />
 			{/* the measuring cylinder: fill, then a coded tilt over each flask (no hands) */}
 			<g transform={`translate(${lx},${ly}) rotate(${ang}) translate(${-lipHome[0]},${-lipHome[1]})`}>
 				<PlateAt p={PL.cyl} x={S4.cx} y={S4.base} k={S4.ck} u0={CYL.base[0]} v0={CYL.base[1]} />
@@ -222,7 +222,7 @@ export const SceneSetup: React.FC = () => {
 			<g opacity={vis(f, K4.probe + 10, K4.through + 50, 10)}>
 				<circle cx={tipB[0]} cy={tipB[1] + 30} r={22} fill="none" stroke={AMBER_INK} strokeWidth={5} />
 			</g>
-			<ItemCard x={1130} y={170} w={694} title="set up" size={36} gap={12} faint={0.32} items={[
+			<ItemCard x={1130} y={170} w={694} title="set up" size={38} gap={12} faint={0} items={[
 				{t: 'control: bare flask (no insulation)', at: K4.control, color: GREENC},
 				{t: '150 mL in each, by measuring cylinder', at: K4.measure},
 				{t: 'even layer of cotton wool on one', at: K4.wrap, color: VIOLET},
@@ -276,10 +276,10 @@ const SameStartBoard: React.FC<{answer: boolean}> = ({answer}) => {
 			<Chip x={S5.xb} y={866} text="t = 0 at 45.0 °C" size={40} color={GREENC} ink={INK} anchor="middle" at={A.reads + 14} />
 			<rect x={1160} y={170} width={664} height={300} rx={20} fill={CARD} stroke={AMBER_INK} strokeWidth={3.5} />
 			<Chip x={1186} y={190} text="Predict" size={40} color={AMBER_INK} ink={INK} glow={answer ? 0 : pulse(f, K5P.ask + 20, 30)} />
-			<T x={1186} y={316} w={610} text="In a 21 °C room, which loses heat faster: water at 60 °C or at 45 °C?" size={44} at={answer ? ON : K5P.room} />
-			{answer ? null : <Countdown start={h.startFrame} end={h.endFrame} x={1700} y={260} r={46} ringFrom={K5P.ask + 24} />}
+			<T x={1186} y={316} w={610} text="In a 21 °C room, which loses heat faster: water at 60 °C or at 45 °C?" size={44} at={answer ? ON : Math.min(20, K5P.room)} />
+			{answer ? null : <Countdown start={h.startFrame} end={h.endFrame} x={1490} y={620} r={56} ringFrom={K5P.ask + 24} />}
 			<T x={1186} y={540} w={630} text="the hotter water: a bigger difference from the air, so heat flows out faster" size={42} color={AMBER_INK} at={A.hotter} />
-			{answer ? <ItemCard x={1160} y={720} w={664} size={38} faint={0.35} titleColor={GREENC} items={[
+			{answer ? <ItemCard x={1160} y={720} w={664} size={38} faint={0} titleColor={GREENC} items={[
 				{t: 'start timing each flask when its probe reads 45.0 °C', at: A.oh + 6, color: GREENC},
 			]} /> : null}
 			<StepRail cur={1} />
@@ -332,7 +332,7 @@ export const SceneReadings: React.FC = () => {
 	return (
 		<Svg>
 			<Title text="Taking readings" />
-			<GTag x={1824} y={66} text="example data" size={28} anchor="end" />
+			<GTag x={1824} y={68} text="example data" size={30} anchor="end" />
 			<PairBench id="p01-s6" geo={S6} bt={`${t1(temp(KB, t))} °C`} wt={`${t1(temp(KW, t))} °C`} glowB={pulse(f, K6.b329, 30)} glowW={pulse(f, K6.w388, 30)} />
 			<SideHeat x={S6.xb} base={S6.base} k={S6.k} at={K6.every} n={3} len={90} />
 			<SideHeat x={S6.xw} base={S6.base} k={S6.k} at={K6.every} n={2} len={40} />
