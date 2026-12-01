@@ -26,14 +26,13 @@ export const jarCfg = (i: number, frames: number, seed = 11): BoxConfig => ({see
 const GasChip: React.FC = () => <Chip x={96} y={186} segs={METHODS[3]} at={-1000} size={32} color={AMB_T} fill="#fbefd9" />;
 
 // ---------- 1. hook and prediction ----------
-const K1 = K('hook-prediction', {here: 'Here are those', twentyfive: 'at twenty-five degrees', hydrogen: 'The hydrogen has', tenth: 'less than a tenth', co2: 'The carbon dioxide is', twenty: 'more than twenty', back: 'Back in the', practical: 'molar mass practical', promised: 'and promised to', quick: 'quick prediction', fewer: 'fewer particles', more: 'more, or', same: 'the same?'});
+const K1 = K('hook-prediction', {here: 'Here are those', twentyfive: 'at twenty-five degrees', hydrogen: 'The hydrogen has', tenth: 'less than a tenth', co2: 'The carbon dioxide is', twenty: 'more than twenty', quick: 'quick prediction', fewer: 'fewer particles', more: 'more, or', same: 'the same?'});
 export const SceneHook: React.FC = () => {
 	const f = useCurrentFrame();
 	const u = smooth(prog(f, 8, 34));
 	const out = 1 - prog(f, 0, 16);
 	const h = hold('hook-prediction');
 	const jh = lerp(JAR15.h, JAR1.h, u), jb = lerp(JAR15.bottom, JAR1.bottom, u);
-	const flip = prog(f, K1.promised, 12);
 	return (
 		<SVG>
 			<g opacity={out}><Sx x={96} y={150} text={HEAD15} size={60} color={INK} hand weight={700} at={-1000} /></g>
@@ -61,8 +60,8 @@ export const SceneHook: React.FC = () => {
 			<PenRing cx={JAR1.cxs[0]} cy={JAR1.bottom - 0.35 * JAR1.h + 34} rx={120} ry={48} at={K1.tenth} color={AMB_T} />
 			<PenRing cx={JAR1.cxs[2]} cy={JAR1.bottom - 0.35 * JAR1.h + 34} rx={100} ry={48} at={K1.twenty} color={AMB_T} />
 			<Tag x={JAR1.cxs[2] + 110} y={JAR1.bottom - 0.35 * JAR1.h - 30} t="× 22" at={K1.twenty + 8} color={AMB_T} size={48} />
-			{/* the masses side by side, then the earlier video's card */}
-			<Fade at={K1.hydrogen} out={K1.practical - 14}>
+			{/* the masses side by side, until the prediction */}
+			<Fade at={K1.hydrogen} out={K1.quick - 14}>
 				<Sx x={1420} y={300} text="mass of 1.00 L" size={32} color={INK} weight={800} at={-1000} />
 				{[0.0813, 1.29, 1.78].map((m, i) => (
 					<g key={i}>
@@ -71,26 +70,18 @@ export const SceneHook: React.FC = () => {
 					</g>
 				))}
 			</Fade>
-			<Fade at={K1.practical}>
-				<rect x={1400} y={300} width={424} height={170} rx={16} fill={PAPER} stroke={INK} strokeWidth={3} />
-				<Sx x={1424} y={346} text="last time:" size={30} color={INK} weight={700} at={-1000} />
-				<Rich x={1424} y={400} segs={[{t: '24.79 L mol^{−1}', c: SLATE_T2}]} size={44} />
-				<Sx x={1424} y={446} text="at 25 °C and 100 kPa" size={30} color={INK} weight={700} at={-1000} />
-				<g opacity={1 - flip}><Sx x={1410} y={512} text="explained in a later video" size={34} color={GREY_T} hand weight={700} at={-1000} /></g>
-				<g opacity={flip}><Sx x={1410} y={512} text="explained now" size={40} color={TEAL_T} hand weight={700} at={-1000} /></g>
-			</Fade>
 			<Chip x={1440} y={580} segs={[{t: 'fewer'}]} at={K1.fewer} size={44} color={INK} />
 			<Chip x={1440} y={670} segs={[{t: 'more'}]} at={K1.more} size={44} color={INK} />
 			<Chip x={1440} y={760} segs={[{t: 'same'}]} at={K1.same} size={44} color={INK} />
 			<Sx x={1440} y={890} text="particles in the CO₂ jar?" size={32} color={INK} weight={700} at={K1.quick} />
 			{h.endFrame - h.startFrame > 6 ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={720} r={60} /> : null}
-			{void K1.hydrogen}{void K1.co2}{void K1.back}
+			{void K1.hydrogen}{void K1.co2}
 		</SVG>
 	);
 };
 
 // ---------- 2. the same, and mostly empty space ----------
-const K2 = K('empty-space', {same: 'The same', two: 'about two point', see: 'To see why', liquid: 'liquid nitrogen', fills: 'fills about thirty-five', boil: 'Let it boil', twentyfive: 'about twenty-five litres', seven: 'around seven hundred', empty: 'almost all empty', under: 'well under one', size: 'their size hardly'});
+const K2 = K('empty-space', {same: 'The same', two: 'about two point', practical: 'molar mass practical', promised: 'promised to explain', see: 'To see why', liquid: 'liquid nitrogen', fills: 'fills about thirty-five', boil: 'Let it boil', twentyfive: 'about twenty-five litres', seven: 'around seven hundred', empty: 'almost all empty', under: 'well under one', size: 'their size hardly'});
 export const JAR2S = {cxs: [150, 370, 590], bottom: 880, h: 400};
 const CFG2 = [0, 1, 2].map(i => jarCfg(i, dur('empty-space')));
 export const SceneSpace: React.FC = () => {
@@ -98,6 +89,7 @@ export const SceneSpace: React.FC = () => {
 	const runs = CFG2.map(c => useRun(c));
 	const m = smooth(prog(f, K2.liquid - 10, 30));
 	const wo = prog(f, K2.see, 16);
+	const flip = prog(f, K2.promised, 12);
 	const grow = smooth(prog(f, K2.boil + 6, 70));
 	const s0 = 47, s1 = 420;
 	const cs = lerp(s0, s1, grow);
@@ -133,6 +125,15 @@ export const SceneSpace: React.FC = () => {
 				<Rich x={1180 + s1 / 2} y={690} segs={[{t: '25 °C, 100 kPa: '}, {t: '24.8 L', c: SLATE_T2}]} size={36} anchor="middle" />
 			</Fade>
 			<Tag x={1300} y={780} t="× 700" at={K2.seven} color={SLATE_T2} size={52} />
+			{/* the molar mass practical's card: the rule it used is the one just shown */}
+			<Fade at={K2.practical} out={K2.liquid - 14}>
+				<rect x={1400} y={340} width={424} height={170} rx={16} fill={PAPER} stroke={INK} strokeWidth={3} />
+				<Sx x={1424} y={386} text="last time:" size={30} color={INK} weight={700} at={-1000} />
+				<Rich x={1424} y={440} segs={[{t: '24.79 L mol^{−1}', c: SLATE_T2}]} size={44} />
+				<Sx x={1424} y={486} text="at 25 °C and 100 kPa" size={30} color={INK} weight={700} at={-1000} />
+				<g opacity={1 - flip}><Sx x={1410} y={552} text="explained in a later video" size={34} color={GREY_T} hand weight={700} at={-1000} /></g>
+				<g opacity={flip}><Sx x={1410} y={552} text="explained now" size={40} color={TEAL_T} hand weight={700} at={-1000} /></g>
+			</Fade>
 			<Tag x={60} y={455} t="size: well under 1% of the space" at={K2.under} color={INK} size={38} />
 			<Tag x={760} y={920} t="mostly empty space" at={K2.empty} color={GREY_T} size={40} />
 			{void Block}{void CONC_T}{void LOW_T}
