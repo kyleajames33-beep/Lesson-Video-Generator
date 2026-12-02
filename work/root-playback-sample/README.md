@@ -518,3 +518,10 @@ Root 3 s playback sample, all 10 sheets: work/root-playback-sample/bio-m8-p01-v2
 - v1 is kept and not released: in aim-and-variables its controlled-variables list card drew an empty green box from the scene start, covering the row's "controlled" heading (about 18 s). v2: the card sits below the heading and fades in on "Keep everything"; confirmed at 0:48 to 1:09.
 - Same-start rule card fades in with its line (was an empty box). The 3 s prediction countdown runs before the spoken answer; attempt countdowns 10 s; key-notes 45 s hold.
 - Human listening of the ElevenLabs takes remains pending.
+
+## phys-y12-m6-v05 v2 (2 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v05-v2/ (v1 also sampled). Measured timing (brief 293 cleared the last held scene), 13,497 frames (7:29.9), timeline and master match. Grade PASS, 0 failures, 7 warnings (sparse frames, one 16 px glyph).
+- compare-circular opens with three paths, each with v along the path and an inward arrow, "what pulls it in?", and the caption "every circle: v along the path, net force toward the centre" (was three empty cards, grade FAIL).
+- v1 kept, not released: compare-electric showed an empty magnetic-field card for about 9 s; v2 fades it in on "Here".
+- Held from the queue like m6-v07: Module 6 has no playlist yet and v01 to v04 are not voiced. Human listening of the Google takes pending.

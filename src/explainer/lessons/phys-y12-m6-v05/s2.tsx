@@ -169,7 +169,8 @@ export const S09: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<CardRect x={96} y={200} w={840} h={690} />
-				<CardRect x={984} y={200} w={840} h={690} />
+				{/* the magnetic card arrives with "Here" (it was an empty card through the electric-field recap) */}
+				<g opacity={prog(f, here - 10, 14)}><CardRect x={984} y={200} w={840} h={690} /></g>
 				<FieldLines g={g} step={120} width={3} />
 				<PlatePair g={g} thick={16} signSize={28} />
 				<polyline points={pts} fill="none" stroke={TEAL.stroke} strokeWidth={4} />
