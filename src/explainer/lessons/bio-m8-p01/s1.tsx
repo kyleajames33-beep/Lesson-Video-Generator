@@ -151,14 +151,15 @@ export const SceneAim: React.FC = () => {
 			<T x={1132} y={452} w={670} text="insulation (wrapped / bare)" size={42} color={VIOLET} at={K3.ins} />
 			{row(490, 120, 'dependent', AMBER_INK, K3.dv)}
 			<T x={1132} y={584} w={670} text="temperature drop in 20 min (°C)" size={42} color={AMBER_INK} at={K3.drop} />
-			{row(622, 76 + 44 * Math.max(1, [K3.type, K3.vol, K3.start, K3.place, K3.place + 30].filter(a => f >= a).length), 'controlled', GREENC, K3.keep)}
-			<ItemCard x={1112} y={640} w={700} size={36} gap={4} faint={0} titleColor={GREENC} items={[
+			{row(622, 112 + 44 * Math.max(0, [K3.type, K3.vol, K3.start, K3.place, K3.place + 30].filter(a => f >= a).length), 'controlled', GREENC, K3.keep)}
+			{/* the list card sits below the row's "controlled" heading and arrives with "Keep everything" (it was an empty box covering the heading) */}
+			<g opacity={prog(f, K3.keep, 12)}><ItemCard x={1112} y={672} w={700} size={36} gap={4} faint={0} titleColor={GREENC} items={[
 				{t: 'same flask type (250 mL conical)', at: K3.type},
 				{t: 'same volume (150 mL)', at: K3.vol},
 				{t: 'same starting temperature (45.0 °C)', at: K3.start},
 				{t: 'same place in the room', at: K3.place},
 				{t: 'same lid, same day', at: K3.place + 30},
-			]} />
+			]} /></g>
 			<PenLink a={[1110, 430]} b={Pw(700, 1250)} at={K3.ins} bow={-90} color={VIOLET} />
 			{dropV > 0.01 ? <g opacity={dropV}><path d={`M${rbx + 150},${rby - 30} L${rbx + 150},${rby + 34} M${rbx + 136},${rby + 18} L${rbx + 150},${rby + 36} L${rbx + 164},${rby + 18}`} fill="none" stroke={AMBER_INK} strokeWidth={6} strokeLinecap="round" /></g> : null}
 			<StepRail cur={1} />

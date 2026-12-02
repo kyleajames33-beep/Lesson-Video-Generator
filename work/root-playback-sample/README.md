@@ -511,3 +511,10 @@ Root 3 s playback pass, 1 Dec 2026 (486.1 s, 11 sheets; measured brief 291 take,
 ## phys-y12-m5-v15 v2
 
 Root 3 s playback pass, 2 Dec 2026 (446.3 s, 10 sheets; measured brief 291 take, grade pass 0 failures). v1 (not queued) kept v14's heading for the first minute; v2 switches to v15's question as v14's final frame clears. Opens on v14's frame; the car laps at 12.9 m s^-1 with F_net = 2.50 x 10^3 N, the force-times-distance chip with "?", two prediction chips and a 3 s countdown. W = Fs cos theta with the live angle readout (30 degrees 17.3 J, 0 degrees 20 J, 90 degrees 0 J). The step-by-step lap (24 then 72 steps, W = 0 each step, total 0). W_net = delta K, K = 1.00 x 10^5 J, delta K = 0 every lap; the impossible 47.5 m s^-1 ghost bar. Inward force turns v only; banked car with K, U and E bars constant; "net force, so it must gain energy" struck. Vertical circle extension with live K, U and E = 11.84 J; worked energy at two points (v_bottom^2 = 47.36). Memory aid "Across steers, along speeds." Attempts with 10 s countdowns, full question visible; feedback (F_T = 8.0 N, W = 0 J per revolution, "W = 8.0 x 2 pi x 0.60 = 30 J" struck; v = 5.35 m s^-1, "v = 3.0 m s^-1" struck). Handoff rig carries v16's question; notes hold about 45 s. Human listening pending.
+
+## bio-m8-p01 v2 (2 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/bio-m8-p01-v2/. Measured timing (brief 292, ElevenLabs), 14,379 frames (7:59.3), timeline and master frame counts match. Grade PASS, 0 failures, 1 warning (graphing frame sparse while points plot).
+- v1 is kept and not released: in aim-and-variables its controlled-variables list card drew an empty green box from the scene start, covering the row's "controlled" heading (about 18 s). v2: the card sits below the heading and fades in on "Keep everything"; confirmed at 0:48 to 1:09.
+- Same-start rule card fades in with its line (was an empty box). The 3 s prediction countdown runs before the spoken answer; attempt countdowns 10 s; key-notes 45 s hold.
+- Human listening of the ElevenLabs takes remains pending.

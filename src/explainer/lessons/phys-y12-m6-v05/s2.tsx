@@ -101,6 +101,23 @@ export const S08: React.FC = () => {
 			<Strip x={96} y={176} at={every} size={36} border={INK}>real force = mv²/r</Strip>
 			<FrameSvg>
 				{P.map((p, i) => <g key={i} opacity={prog(f, lets + i * 8, 14)}><CardRect x={p.x} y={p.y} w={p.w} h={p.h} /></g>)}
+				{/* "other circular motion": each card shows a plain moving dot on its path until its own case arrives (no empty cards) */}
+				{P.map((p, i) => {
+					const r = [180, 210, 170][i], on = [ball, sat, charge][i];
+					const [gx, gy] = polar(i, r, a([0.03, 0.025, 0.03][i]));
+					const o = prog(f, lets + 10 + i * 8, 14) * (1 - prog(f, on, 14));
+					return o > 0 ? <g key={'g' + i} opacity={o}>
+						<circle cx={p.cx} cy={p.cy} r={r} fill="none" stroke={GREY.stroke} strokeWidth={2.5} strokeDasharray="8 8" />
+						{/* velocity along the path (anticlockwise tangent), at right angles to the inward pull */}
+						{(() => { const th = a([0.03, 0.025, 0.03][i]); const tx = -Math.sin(th), ty = -Math.cos(th); return <>
+							<Arrow2 from={[gx, gy]} to={[gx + tx * 120, gy + ty * 120]} color={TEAL.stroke} width={6} head={20} />
+							<text x={gx + tx * 150} y={gy + ty * 150 + 12} textAnchor="middle" fontFamily="Caveat, cursive" fontSize={40} fill={TEAL.ink}>v</text>
+						</>; })()}
+						<Arrow2 from={[gx, gy]} to={toward(i, gx, gy, 100)} color={AMBER.stroke} width={6} head={20} />
+						<circle cx={gx} cy={gy} r={18} fill={GREY.stroke} />
+						<text x={p.cx} y={p.y + p.h - 34} textAnchor="middle" fontFamily="Caveat, cursive" fontSize={40} fill={AMBER.ink}>what pulls it in?</text>
+					</g> : null;
+				})}
 				{f >= ball ? <g opacity={prog(f, ball, 14)}>
 					<circle cx={P[0].cx} cy={P[0].cy} r={180} fill="none" stroke={GREY.stroke} strokeWidth={2.5} strokeDasharray="8 8" />
 					<line x1={P[0].cx} y1={P[0].cy} x2={bx} y2={by} stroke={INK} strokeWidth={3} />
@@ -129,6 +146,8 @@ export const S08: React.FC = () => {
 			<HandTag x={P[1].x + 380} y={P[1].y + 90} text="gravity pulls" at={squared} size={30} color={AMBER.ink} />
 			<HandTag x={P[2].x + 380} y={P[2].y + 90} text="field pushes" at={bigger} size={30} color={AMBER.ink} />
 			<HandTag x={560} y={206} text="same rule: F = mv²/r" at={rule} size={34} color={INK} />
+			{/* the shared idea under all three cards, from the start (recalls this lesson's earlier circular-motion step) */}
+			<HandTag x={96} y={900} text="every circle: v along the path, net force toward the centre" at={lets + 20} size={40} color={INK} />
 		</>
 	);
 };
