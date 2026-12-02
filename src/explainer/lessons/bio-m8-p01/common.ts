@@ -2,14 +2,14 @@
 // two worded questions (stem and demands as an exam prints them) and the step rail labels. Lesson key m8p01b.
 // Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame throws if a phrase is missing), never to a
 // fixed frame, so switching the import below to the measured take re-times the whole video.
-// PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/m8p01b/measured/lesson.json when voiced
-import lessonJson from '../../../../work/bio-prebuild/m8p01b/lesson.json';
+// MEASURED TIMING (voiced by brief 292; switched 2 Dec 2026)
+import lessonJson from '../../../../docs/production/claude-pm/lessons/m8p01b/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {blk} from '../bio-m8-g01/board';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 type SceneL = CueScene & {durationInFrames: number; holdSeconds?: number; responseHold?: {startFrame: number; endFrame: number}; voiceover: {endFrame?: number}};
 const L = lessonJson as unknown as {scenes: SceneL[]};

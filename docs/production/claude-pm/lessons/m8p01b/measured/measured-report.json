@@ -1,0 +1,533 @@
+{
+  "source": "docs/production/claude-pm/lessons/m8p01b/lesson.json",
+  "sourceSha256": "6125c133254a7be18ddde4fe65f14424689dc0072309a72b954f0fbdf94c9125",
+  "manifestSha256": "e8d984e0c083b96d8dd8e47dd153e5820de863b8c2d78a402f19d9de2a742040",
+  "scope": "Measured audio lengths and exact character alignment; not listening approval.",
+  "scenes": [
+    {
+      "sceneId": "hook",
+      "seconds": 20.16,
+      "frames": 605,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.0799999999999983,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/hook.8d3c666f3196.mp3",
+          "sha256": "c2f41514dfbe068d30c6f733a9a73310bfe1246bdf88d416cdf2577d8122bf7e"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/hook.8d3c666f3196.alignment.json",
+          "sha256": "c15b9a14f97b5e73854fb869c563fa05c5747dd8689a3f11ba01debf806c42c1"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/hook.8d3c666f3196.generation.json",
+          "sha256": "94088bac96b473c9814f64da8ab39e2df8d545814fdd13a24500307de43327af"
+        }
+      ]
+    },
+    {
+      "sceneId": "insulation-model",
+      "seconds": 24.24,
+      "frames": 728,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/insulation-model.dcb00e42f39d.mp3",
+          "sha256": "d35954364e98a52ae906c25e0bd9b1a1c9d772604b2f008c4b3e690e785c142e"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/insulation-model.dcb00e42f39d.alignment.json",
+          "sha256": "c21727e872ae22e6c1e6b17b2605a1b5b2c74d52bab2cfed8e50187c0a5984de"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/insulation-model.dcb00e42f39d.generation.json",
+          "sha256": "6a2ca7eb440b21cb14e31a84cb0fe9b4bfa52e5b8e5ecc2660fb368eb6543fcd"
+        }
+      ]
+    },
+    {
+      "sceneId": "aim-variables",
+      "seconds": 22.56,
+      "frames": 677,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/aim-variables.a73b5f201dfe.mp3",
+          "sha256": "82f64d67e716cd363eb55b33da3c39eb819093f3d45a369695d66c967c182a68"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/aim-variables.a73b5f201dfe.alignment.json",
+          "sha256": "eb56ad2a10cadc3a0123af3f9dcd189819126ee499936e4bafe54cd58df3f609"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/aim-variables.a73b5f201dfe.generation.json",
+          "sha256": "f41c5f09426e29604ff6654b31064643aaf331494ba7a52027d056d913324486"
+        }
+      ]
+    },
+    {
+      "sceneId": "setup-control",
+      "seconds": 20.72,
+      "frames": 622,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/setup-control.33a4b54eebdf.mp3",
+          "sha256": "3c0d4af3653c099f4e457ea49af6f27c13a64eda7af6415b2663469c993775a6"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/setup-control.33a4b54eebdf.alignment.json",
+          "sha256": "f3c9f993f0dc2c022d3790af3bbf885e5f2206c3240a7e48cdedf4e6d0a72445"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/setup-control.33a4b54eebdf.generation.json",
+          "sha256": "be532e49d7ec980457fd62c29790c268345529fc2f7e559e9b9ce05692bbbbfb"
+        }
+      ]
+    },
+    {
+      "sceneId": "same-start-prediction",
+      "seconds": 8.8,
+      "frames": 264,
+      "cues": [],
+      "responseHold": {
+        "startFrame": 276,
+        "endFrame": 366
+      },
+      "terminalPunctuationBounded": 0.08000000000000007,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start-prediction.cba454ccd668.mp3",
+          "sha256": "0c880d28d4803a4043514ff8433009242900d7756232f28e9453e95bafc3a39c"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start-prediction.cba454ccd668.alignment.json",
+          "sha256": "32da5683fb5b826a9dc29419d1cdbe5f2714121b21e8d40cf95a03e18244df3c"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start-prediction.cba454ccd668.generation.json",
+          "sha256": "147f413fe31341943dc6c3c12c18846f001fff4309f486cee93b5c09aff404d2"
+        }
+      ]
+    },
+    {
+      "sceneId": "same-start",
+      "seconds": 10.48,
+      "frames": 315,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000007,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start.041030a0cff7.mp3",
+          "sha256": "f739aa854a30681a440c9368a9c032b81cd98a16b029016c8362f9a0f2491a49"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start.041030a0cff7.alignment.json",
+          "sha256": "4d1872974c883799289b242e9ee41b224f23daf119b35422a7bafccd0072c713"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/same-start.041030a0cff7.generation.json",
+          "sha256": "90034a5b307ff47f9836cfa54c9e3fb72db9ff92fd3899318207249b15b2693f"
+        }
+      ]
+    },
+    {
+      "sceneId": "readings",
+      "seconds": 16.08,
+      "frames": 483,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/readings.f4b04f53b30f.mp3",
+          "sha256": "18b34620982a56692eee97d83c2ed0a7f47ac10e514721583b62bd99142ef027"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/readings.f4b04f53b30f.alignment.json",
+          "sha256": "bc28454a3878fd8e5d9f8446446e5edbf22d457f2e50740a1770f5b3ee2f6e66"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/readings.f4b04f53b30f.generation.json",
+          "sha256": "b9a8c9321ea1c0511a753094347203b57c4e1ccd07c2b340d875ca0c93f92046"
+        }
+      ]
+    },
+    {
+      "sceneId": "graphing",
+      "seconds": 18.88,
+      "frames": 567,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/graphing.ef472b78449d.mp3",
+          "sha256": "7717ba710370205477f0ffe2e01e4a8934e8404ef91899a8ad0ec32faf7fb9de"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/graphing.ef472b78449d.alignment.json",
+          "sha256": "57688fdffa3b068e383a4e93b4e28cc9c461ce1af3aaa2dd9f01d265b108f4f0"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/graphing.ef472b78449d.generation.json",
+          "sha256": "254264b5f6833deddb289405e9e9b0b914a8e5ff16bf98c6fa470640a7bb5ac6"
+        }
+      ]
+    },
+    {
+      "sceneId": "reading-graph",
+      "seconds": 23.84,
+      "frames": 716,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/reading-graph.6579f0430945.mp3",
+          "sha256": "9786c2ae21bf02cbe108efe9b76d87593705546428cc9810844836189d137eca"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/reading-graph.6579f0430945.alignment.json",
+          "sha256": "c111204735c069d5ae6afbc5e116a1bc85cda2273eec23ad27364e41cd1f7b0f"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/reading-graph.6579f0430945.generation.json",
+          "sha256": "5503c694fc9604f386a1cca1317b5598973804e198e046e332a224ea5c759108"
+        }
+      ]
+    },
+    {
+      "sceneId": "repeats-means",
+      "seconds": 22.4,
+      "frames": 672,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/repeats-means.ce8dabedb48c.mp3",
+          "sha256": "27ee912adfd781dd522d1fde97e1ea38eb22805eadf1a3c398a7c8371c981103"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/repeats-means.ce8dabedb48c.alignment.json",
+          "sha256": "1fce30254643639895036eaab0d80b54e0f0988422478944d14dd817465f2be3"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/repeats-means.ce8dabedb48c.generation.json",
+          "sha256": "6cdd8f6b8e3cc1baf2e22d68dc7da168a1d72d20fd92f156ecc042bb47b0c223"
+        }
+      ]
+    },
+    {
+      "sceneId": "model-limits",
+      "seconds": 24.24,
+      "frames": 728,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/model-limits.ef2ee434b44e.mp3",
+          "sha256": "26cb97c73bdf15eb4b0cc06646309ff03ba28d065c5b5983802c80308c2ce8d0"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/model-limits.ef2ee434b44e.alignment.json",
+          "sha256": "6e9ed8ec9e33ce1fa8439a24a26cdf5b50893cf75f0d5a81acab20523baf0402"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/model-limits.ef2ee434b44e.generation.json",
+          "sha256": "a71113b5d9d31356e5238803462b9eea4114eb45070d19ff534a4d8abf11dcb5"
+        }
+      ]
+    },
+    {
+      "sceneId": "validity-reliability",
+      "seconds": 27.68,
+      "frames": 831,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/validity-reliability.7acb0760ecf0.mp3",
+          "sha256": "6793a539d2820acc15f34dbc8f86207c7bdaa23385d0227629025d288216c34d"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/validity-reliability.7acb0760ecf0.alignment.json",
+          "sha256": "4419a740451104f115e8b794ae4837170af096f235bba3269155fb573b4a1a16"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/validity-reliability.7acb0760ecf0.generation.json",
+          "sha256": "a853636112d9dca9ef97f2e3e27eed5f90549182e7c9b16778eee64e3201e86a"
+        }
+      ]
+    },
+    {
+      "sceneId": "risk-assessment",
+      "seconds": 23.12,
+      "frames": 694,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.0799999999999983,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/risk-assessment.7a98f69344f6.mp3",
+          "sha256": "ca70f0d92fc285a51a9292af3ff695227098a690fe486d20dfa5501c68ed29ae"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/risk-assessment.7a98f69344f6.alignment.json",
+          "sha256": "9fa8f0c29d847391c03ffb97492b7c612c9fa1eb90915339f767bb88d5d2168b"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/risk-assessment.7a98f69344f6.generation.json",
+          "sha256": "b7276bbb257e780a9c7352452f203134c2dfed67239493f6be38fabb764aabfe"
+        }
+      ]
+    },
+    {
+      "sceneId": "attempt-1",
+      "seconds": 30.24,
+      "frames": 908,
+      "cues": [],
+      "responseHold": {
+        "startFrame": 920,
+        "endFrame": 1220
+      },
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-1.36a302edbe1f.mp3",
+          "sha256": "7577dac540923222c8330564c79e01d977172e9f77cd2d7d24d286e759a21fb9"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-1.36a302edbe1f.alignment.json",
+          "sha256": "21add610a27b3baabf123a3381634a33b9f8d3b0a7c59ab826b319bbc9631108"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-1.36a302edbe1f.generation.json",
+          "sha256": "ffd77af8e1591b60d0595c3522a5b048091e2cfb179e858373c44348020a26d0"
+        }
+      ]
+    },
+    {
+      "sceneId": "feedback-1",
+      "seconds": 26.88,
+      "frames": 807,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-1.7f597b056c55.mp3",
+          "sha256": "fc0a5a0a8f1bf60fd7562547527f0da9a451b999ea380fd4da7b4fddbd2d6448"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-1.7f597b056c55.alignment.json",
+          "sha256": "8ccd0e2981e0a75e6dd14fe625d5487bf17a56ccdfaeabaf3acfab410e16bb25"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-1.7f597b056c55.generation.json",
+          "sha256": "9970c7a4f7af765d74c8c63f4c6c0338f1626d0e71984c0d2b3e98bcc9b4e7c3"
+        }
+      ]
+    },
+    {
+      "sceneId": "attempt-2",
+      "seconds": 25.76,
+      "frames": 773,
+      "cues": [],
+      "responseHold": {
+        "startFrame": 785,
+        "endFrame": 1085
+      },
+      "terminalPunctuationBounded": null,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-2.af0600e564e6.mp3",
+          "sha256": "dc095003a27d873e483fc50fc683c021e4489b981fb9c5f905576b68d2fbabce"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-2.af0600e564e6.alignment.json",
+          "sha256": "c410860529b415b6c699c800b38b2bb07b0404cc65629e7e8541b0b96f5a5e98"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/attempt-2.af0600e564e6.generation.json",
+          "sha256": "1ba8f17db56b52b42ac1d4bc0ba1e8a603f4e33a47f7ce847fd546902d4fec5e"
+        }
+      ]
+    },
+    {
+      "sceneId": "feedback-2",
+      "seconds": 25.28,
+      "frames": 759,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.0799999999999983,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-2.33e4db145212.mp3",
+          "sha256": "f3870c7aeba5e8db3e4fc37c3cad92f08e98260c1cbc35ce28e55c21cffdbb43"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-2.33e4db145212.alignment.json",
+          "sha256": "54c3f9767c282c194ad9c6ce78660d1a8c9c2320f8771c5d31c8198baae78b37"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/feedback-2.33e4db145212.generation.json",
+          "sha256": "04b4ff3ecd3b2794cfadaf84ff19d7436fdf93692eb5181bbf83b47bfc5cfb0e"
+        }
+      ]
+    },
+    {
+      "sceneId": "decision-rule",
+      "seconds": 16.56,
+      "frames": 497,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.08000000000000185,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/decision-rule.df0ed7ecfd15.mp3",
+          "sha256": "135c8a78f0a012288c1d19e31d6a9c94e9df1d4839ae93cc3eb88cbafbd7edaf"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/decision-rule.df0ed7ecfd15.alignment.json",
+          "sha256": "2ea65674255e05e8c5fbb9cb50caeb8d9b76f4f3e318b171f62cbb52319debb0"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/decision-rule.df0ed7ecfd15.generation.json",
+          "sha256": "b54cfe21fb587e308ba85a58c4c460ff98e800fc455352d2d13b415e9e95d4e8"
+        }
+      ]
+    },
+    {
+      "sceneId": "key-notes",
+      "seconds": 4.48,
+      "frames": 135,
+      "cues": [],
+      "responseHold": null,
+      "terminalPunctuationBounded": 0.07999999999999918,
+      "files": [
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/key-notes.231477bff795.mp3",
+          "sha256": "63f71793f5d0b9685c8e221cb8ae86af96e6ea812c0247f08e0c810726a00043"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/key-notes.231477bff795.alignment.json",
+          "sha256": "04f406c19453f28ed32ada8cd8302c9206ea5ef14c846ad8efc05348f25d2414"
+        },
+        {
+          "path": "public/audio/Biology-Y12-M8-P01-claude-2026-11-05-take01/key-notes.231477bff795.generation.json",
+          "sha256": "48b2e604e56bddf170c58a07d71d06674e84c58e821c8fc67bf20e274bb8a2ff"
+        }
+      ]
+    }
+  ],
+  "explicitHolds": [
+    {
+      "scene": "hook",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "insulation-model",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "aim-variables",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "setup-control",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "same-start-prediction",
+      "holdSeconds": 3,
+      "holdKind": "countdown"
+    },
+    {
+      "scene": "same-start",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "readings",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "graphing",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "reading-graph",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "repeats-means",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "model-limits",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "validity-reliability",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "risk-assessment",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "attempt-1",
+      "holdSeconds": 10,
+      "holdKind": "countdown"
+    },
+    {
+      "scene": "feedback-1",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "attempt-2",
+      "holdSeconds": 10,
+      "holdKind": "countdown"
+    },
+    {
+      "scene": "feedback-2",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "decision-rule",
+      "holdSeconds": 1,
+      "holdKind": "reading"
+    },
+    {
+      "scene": "key-notes",
+      "holdSeconds": 45,
+      "holdKind": "notes"
+    }
+  ],
+  "captionTimeline": "Final measured lesson, including all reading, prediction, attempt and copying holds"
+}

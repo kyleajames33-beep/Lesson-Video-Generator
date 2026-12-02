@@ -279,9 +279,10 @@ const SameStartBoard: React.FC<{answer: boolean}> = ({answer}) => {
 			<T x={1186} y={316} w={610} text="In a 21 °C room, which loses heat faster: water at 60 °C or at 45 °C?" size={44} at={answer ? ON : Math.min(20, K5P.room)} />
 			{answer ? null : <Countdown start={h.startFrame} end={h.endFrame} x={1490} y={620} r={56} ringFrom={K5P.ask + 24} />}
 			<T x={1186} y={540} w={630} text="the hotter water: a bigger difference from the air, so heat flows out faster" size={42} color={AMBER_INK} at={A.hotter} />
-			{answer ? <ItemCard x={1160} y={720} w={664} size={38} faint={0} titleColor={GREENC} items={[
+			{/* the card frame arrives with its line (it was an empty box from frame 0 of the answer scene) */}
+			{answer ? <g opacity={prog(f, A.oh, 12)}><ItemCard x={1160} y={720} w={664} size={38} faint={0} titleColor={GREENC} items={[
 				{t: 'start timing each flask when its probe reads 45.0 °C', at: A.oh + 6, color: GREENC},
-			]} /> : null}
+			]} /></g> : null}
 			<StepRail cur={1} />
 			{void BLUE}{void cue}
 		</Svg>
