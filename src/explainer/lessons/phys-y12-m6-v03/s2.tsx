@@ -149,7 +149,8 @@ export const S08: React.FC = () => {
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
-				<g opacity={prog(f, go - 10, 14)}><PathStage m={M8} slideAt={noWork} /></g>
+				{/* the uniform field is what "parallel to the field, in a uniform field" refers to: show it from the first line (was a near-blank frame for about 5 s) */}
+				<g opacity={prog(f, when, 14)}><PathStage m={M8} slideAt={noWork} /></g>
 				<Bracket x1={G8.x1} y1={G8.yBot + 80} x2={G8.x2} y2={G8.yBot + 80} color={TEAL.stroke} at={travelled} label="5.0 cm along the plates (no work)" size={30} ly={G8.yBot + 114} />
 				<Bracket x1={ex + 40} y1={M8.y0} x2={ex + 40} y2={ey} color={NAVY.stroke} at={pushed} />
 				{f >= pushed ? <VecArrow x={(G8.x1 + G8.x2) / 2} y={M8.y0 - 30} dx={0} dy={-90} color={AMBER.stroke} width={7} head={20} at={pushed} label="F" lx={(G8.x1 + G8.x2) / 2 + 14} ly={M8.y0 - 100} size={32} labelColor={AMBER.ink} /> : null}

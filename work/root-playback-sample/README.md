@@ -529,3 +529,15 @@ Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v
 ## phys-y12-m5-v10 v1 (4 December 2026)
 
 Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m5-v10-v1/. Measured timing (brief 291 day-3 run), 13,481 frames (7:29.4), timeline and master match. Grade PASS, 0 failures, 7 warnings. Crane torque comparison, rotational-equilibrium jib, seesaw signed sum, slips, memory aid, two practice questions with 10 s countdowns, key notes hold: all play on cue. Released straight from checks (owner ruling 4 Dec).
+
+## phys-y12-m5-v14 v1 (4 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m5-v14-v1/. Measured timing (brief 291 day-3 run), 13,247 frames (7:21.6), timeline and master match. Grade PASS, 0 failures, 9 warnings. Banked road forces, design-speed derivation and worked example, flat versus banked friction, three-speed cards, friction graph, block-on-ramp contrast, memory aid, two practice questions with 10 s countdowns, top-view lap, key notes: all play on cue. Released straight from checks.
+
+## phys-y12-m6-v01 v1 (4 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v01-v1/. Measured timing, 14,259 frames (7:55.3), timeline and master match. Grade PASS, 0 failures, 6 warnings. Field idea, uniform field, E = V/d build and worked example, F = qE direction contrast, constant acceleration, electron example, a/g scale, oil drop, live sim, memory aid, two practice questions with 10 s countdowns, handoff, key notes: all play on cue. Held only for Module 6 release order (no playlist yet; v02 and v04 still in fixes).
+
+## phys-y12-m6-v03 v1 (4 December 2026)
+
+Sampled; one defect: qed-limits opened on a near-blank frame for about 5 s (field picture arrived only at "Go back"). Fixed in s2.tsx (field shown from the first line); v2 grade and render queued. v1 not released.
