@@ -12,7 +12,7 @@ import {FieldLines, Particle, PlatePair, Slider} from '../../physics/electromagn
 import type {MotionPath} from '../../sims/field-motion';
 import {stateAt} from '../../sims/field-motion';
 import {FACT, HEAD, HEAD_SIZE, MAIN, RUNS, RUN_IN, RUN_MAIN, SCREEN, cap, cue} from './common';
-import {AMBER, BLUE, GREY, Lbl, NAVY, Ring, Stage, Strip, T, TEAL, VIOLET, VecArrow, Trail, RunDot, Strobes, fx, platesFor, sci, toPx} from './parts';
+import {AMBER, BLUE, GREY, Givens, Lbl, NAVY, Ring, Stage, Strip, T, TEAL, VIOLET, VecArrow, Trail, RunDot, Strobes, fx, platesFor, sci, toPx} from './parts';
 import type {Map} from './parts';
 
 // ---------- 6. the exit velocity ----------
@@ -28,6 +28,9 @@ export const S06: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
+			{/* The question, and the three earlier results the velocity triangle is built from (v_y = at needs a and t). */}
+			<Strip x={96} y={176} at={what} size={32} w={1000}>Find the velocity as it leaves: speed and angle.</Strip>
+			<Givens x={96} y={262} w={860} at={-20} size={30} lines={[<>v<Sub>x</Sub> = 3.0 × 10⁷ m s⁻¹ (no force along the plates)</>, <>a = {sci(MAIN.a)} m s⁻² (across, from the field)</>, <>t = {sci(MAIN.t)} s (time inside)</>]} />
 			<FrameSvg>
 				<Stage g={G6} step={90} />
 				<Trail m={M6} path={RUN_IN} t={MAIN.t} width={4} />
@@ -89,6 +92,8 @@ export const S07: React.FC = () => {
 				<Bracket x1={SCREEN_X + 40} y1={M7.y0} x2={SCREEN_X + 40} y2={M7.y0 - MAIN.y * M7.k} color={NAVY.stroke} at={lands + 20} />
 				<Bracket x1={SCREEN_X + 40} y1={M7.y0 - MAIN.y * M7.k} x2={SCREEN_X + 40} y2={sy} color={NAVY.stroke} at={lands + 30} />
 				<Bracket x1={SCREEN_X - 40} y1={M7.y0} x2={SCREEN_X - 40} y2={sy} color={NAVY.stroke} at={lands + 10} />
+				{/* It leaves with last scene's exit velocity; after the plates the path just follows this arrow. */}
+				<VecArrow x={xe} y={ye} dx={230 * Math.cos((MAIN.th * Math.PI) / 180)} dy={-230 * Math.sin((MAIN.th * Math.PI) / 180)} color={TEAL.stroke} width={8} head={24} at={once} />
 				{ext > 0 ? <line x1={sx} y1={sy} x2={sx + (M7.x0 + (MAIN.L / 2) * M7.k - sx) * ext} y2={sy + (M7.y0 - sy) * ext} stroke={INK} strokeWidth={3.5} strokeDasharray="12 8" /> : null}
 				{ext >= 1 ? <circle cx={M7.x0 + (MAIN.L / 2) * M7.k} cy={M7.y0} r={9} fill={INK} /> : null}
 			</FrameSvg>
@@ -100,7 +105,8 @@ export const S07: React.FC = () => {
 			<HandTag x={SCREEN_X + 60} y={sy - 60} text="most of it happens after" at={lands + 40} size={30} color={INK} />
 			<Strip x={96} y={190} at={newton} size={32} border={TEAL.stroke} color={TEAL.ink}>no force after the plates: straight (Newton's first law)</Strip>
 			<Strip x={96} y={262} at={crt} size={30}>as in an old cathode ray tube: a straight beam to the screen</Strip>
-			<HandTag x={(xe + sx) / 2 - 40} y={(ye + sy) / 2 - 50} text="no force: no curve" at={newton + 16} size={30} color={TEAL.ink} />
+			<Lbl x={xe + 20} y={ye - 96} at={once + 10} color={TEAL.ink} size={28}>exit velocity: {sci(MAIN.v)} m s⁻¹ at {fx(MAIN.th, 0)}°</Lbl>
+			<HandTag x={(xe + sx) / 2 + 40} y={(ye + sy) / 2 - 60} text="force stops: no curve" at={once + 20} size={30} color={TEAL.ink} />
 			<HandTag x={M7.x0 + 40} y={M7.y0 + 170} text="points back to L/2" at={stretch + 30} size={32} color={INK} marks={[{kind: 'arrow', from: [M7.x0 + 110, M7.y0 + 140], to: [M7.x0 + (MAIN.L / 2) * M7.k, M7.y0 + 12], bend: 0.2}]} markAt={stretch + 34} />
 			<Lbl x={G7.x1} y={G7.yTop - 80} at={once} color={INK_SOFT} size={26}>true scale: 4 px per mm</Lbl>
 		</>

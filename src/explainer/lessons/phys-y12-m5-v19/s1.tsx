@@ -175,7 +175,8 @@ export const S02: React.FC = () => {
 };
 
 // ---------- 3. the period fixes the radius ----------
-const PT = {cx: 330, cy: 690, R: 38};
+// The 24 h orbit fills the lower left (true scale), and it carries the unknown: r = ? until the answer lands.
+const PT = {cx: 330, cy: 760, R: 44};
 export const S03: React.FC = () => {
 	const id = 'period-radius';
 	const f = useCurrentFrame();
@@ -191,9 +192,10 @@ export const S03: React.FC = () => {
 				<circle cx={PT.cx} cy={PT.cy} r={rG} fill="none" stroke={INK} strokeWidth={2.5} strokeDasharray="10 8" />
 				<PolarEarth cx={PT.cx} cy={PT.cy} R={PT.R} deg={eDeg} spinArrow={false} />
 				<line x1={mx} y1={my} x2={sx} y2={sy} stroke={NAVY.stroke} strokeWidth={4} />
-				<Satellite cx={sx} cy={sy} w={40} rotate={-eDeg - 30 + 90} />
+				<Satellite cx={sx} cy={sy} w={44} rotate={-eDeg - 30 + 90} />
 			</FrameSvg>
-			<Lbl x={PT.cx} y={PT.cy - rG - 20} at={-30} color={NAVY.ink} anchor="middle" size={30}>T = 24 h</Lbl>
+			<Lbl x={PT.cx} y={PT.cy - rG - 16} at={-30} color={NAVY.ink} anchor="middle" size={30}>T = 24 h</Lbl>
+			<Lbl x={PT.cx} y={PT.cy + PT.R + 70} at={rearr} color={NAVY.ink} anchor="middle" size={32}>{f < four ? 'r = ?' : `r = ${sci(GEO.r)} m`}</Lbl>
 			<Strip x={96} y={176} at={-30} size={34}>Find the radius of a geostationary orbit.</Strip>
 			<Strip x={940} y={176} at={-30} size={40} border={NAVY.stroke} color={NAVY.ink}>r³/T² = GM/4π²</Strip>
 			<Givens x={96} y={250} w={560} at={-20} lines={[<>T = 24 h = <MarkSpan kind="circle" at={eight + 20} color={NAVY.stroke}>8.64 × 10⁴ s</MarkSpan></>, 'G = 6.67 × 10⁻¹¹ N m² kg⁻²', 'M = 6.0 × 10²⁴ kg']} />
@@ -209,7 +211,7 @@ export const S03: React.FC = () => {
 			<HandTag x={1420} y={780} text="cube root last" at={take} size={32} color={NAVY.ink} />
 			<HandTag x={1420} y={830} text="from Earth's centre" at={four + 24} size={32} color={NAVY.ink} />
 			<CrossedChip x={720} y={790} at={withT} crossAt={eight} size={32} caption="hours into seconds first: that's inside Earth">T = 24 → r = {sci(SLIP.r24)} m</CrossedChip>
-			<Lbl x={1420} y={905} at={last} color={GREY.ink} size={28}>choose T, and you've chosen r</Lbl>
+			<Chip x={1420} y={880} at={last} size={30} w={404} border={GREY.stroke} color={GREY.ink}>Last time: choose T, and you've chosen r</Chip>
 		</>
 	);
 };

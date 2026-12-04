@@ -42,15 +42,16 @@ const AnglePicture: React.FC<{split?: number}> = ({split = 0}) => {
 	);
 };
 /** Attempt 2's picture: a grid of dots (field out of the page) and an electron moving up the page. */
-const DotPicture: React.FC<{force?: number}> = ({force = 0}) => (
+/** `ts` is the label size; the feedback scene shows the picture at 0.72 scale, so it passes 37 (about 27 px on screen). */
+const DotPicture: React.FC<{force?: number; ts?: number}> = ({force = 0, ts = 30}) => (
 	<svg width={678} height={560} style={{overflow: 'visible'}}>
 		<DotRegion x={20} y={40} w={620} h={460} step={80} />
 		<Arrow2 from={[330, 300]} to={[330, 130]} color={TEAL.stroke} width={7} head={24} />
 		{force > 0 ? <Arrow2 from={[300, 330]} to={[140, 330]} color={AMBER.stroke} width={8} head={26} opacity={force} /> : null}
 		<Particle cx={330} cy={330} sign="−" r={26} />
-		<T x={350} y={150} size={30} color={TEAL.ink}>v</T>
-		<T x={330} y={540} size={30} color={GREY.ink} anchor="middle">B out of the page</T>
-		{force > 0 ? <T x={140} y={300} size={30} color={AMBER.ink} opacity={force}>F</T> : null}
+		<T x={350} y={150} size={ts} color={TEAL.ink}>v</T>
+		<T x={330} y={540} size={ts} color={GREY.ink} anchor="middle">B out of the page</T>
+		{force > 0 ? <T x={140} y={300} size={ts} color={AMBER.ink} opacity={force}>F</T> : null}
 	</svg>
 );
 export const S12: React.FC = () => <Accent color={ACCENT}><QuestionScene heading="Your turn" pauseAt={cue('attempt-1', 'Pause here')} hold={hold('attempt-1')} size={36} marks={2} picture={<AnglePicture />}><Q1 /></QuestionScene></Accent>;
@@ -109,7 +110,7 @@ export const S15: React.FC = () => {
 			<Lbl x={830} y={830} at={moving + 6} color={TEAL.ink} size={30}>v (out)</Lbl>
 			<HandTag x={300} y={680} text="flip for −" at={left + 20} size={32} color={AMBER.ink} />
 			<CrossedChip x={1230} y={860} at={slip} crossAt={cap(id, slip + 40)} size={32} caption="no flip for −">to the right</CrossedChip>
-			<Picture top={420} scale={0.72}><DotPicture force={prog(f, left, 14)} /></Picture>
+			<Picture top={420} scale={0.72}><DotPicture force={prog(f, left, 14)} ts={37} /></Picture>
 		</>
 	);
 };

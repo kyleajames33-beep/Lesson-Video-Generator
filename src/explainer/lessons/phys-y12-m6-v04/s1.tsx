@@ -188,6 +188,8 @@ export const S04: React.FC = () => {
 				<Row at={cap(id, zero + 20)} size={44}>0°: sin θ = 0, <span style={{color: AMBER.ink}}>F = 0</span></Row>
 			</div>
 			<HandTag x={1560} y={660} text="max at 90°" at={biggest + 20} size={32} color={AMBER.ink} />
+			{/* The earlier result this formula has to reproduce: the size question builds on it, and the 0° row closes it. */}
+			<Chip x={1010} y={870} at={-20} size={30} w={814} border={GREY.stroke} color={GREY.ink}>So far: still, or moving along B: no force. Moving across B: a sideways push.</Chip>
 		</>
 	);
 };

@@ -229,18 +229,19 @@ export const LawIcons: React.FC<{glow?: number}> = ({glow}) => {
 export const S10: React.FC = () => {
 	const id = 'memory-aid';
 	const f = useCurrentFrame();
-	const think = cue(id, 'think shape'), first = cue(id, 'first law gives'), second = cue(id, 'second gives'), third = cue(id, 'third links'), cubed = cue(id, 'a cubed');
+	const think = cue(id, 'think shape'), wSpeed = cue(id, 'speed'), wSize = cue(id, 'size'), first = cue(id, 'first law gives'), second = cue(id, 'second gives'), third = cue(id, 'third links'), cubed = cue(id, 'a cubed');
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
-			<Enter at={think - 20} style={{position: 'absolute', left: 96, top: 176, width: 1728}}>
+			<Enter at={-20} style={{position: 'absolute', left: 96, top: 176, width: 1728}}>
 				<div style={{background: CARD, border: `4px solid ${INK}`, borderRadius: 24, boxShadow: `inset 0 0 0 8px ${CARD}, inset 0 0 0 10.5px ${INK}, 0 10px 26px rgba(60,45,20,0.12)`, padding: '18px 40px 22px'}}>
 					<div style={{fontFamily: FONT_HAND, fontWeight: 700, fontSize: TYPE.hand, color: INK_SOFT}}>Memory aid</div>
-					<div style={{fontFamily: FONT_HAND, fontWeight: 700, fontSize: 60, lineHeight: 1.1, opacity: prog(f, think, 12)}}><span style={{color: NAVY.ink}}>Shape, </span><span style={{color: AMBER.ink}}>speed, </span><span style={{color: TEAL.ink}}>size.</span></div>
+					<div style={{fontFamily: FONT_HAND, fontWeight: 700, fontSize: 60, lineHeight: 1.1}}><span style={{color: INK_SOFT}}>Keep the three laws apart: </span><span style={{color: NAVY.ink, opacity: prog(f, think + 6, 12)}}>shape, </span><span style={{color: AMBER.ink, opacity: prog(f, wSpeed, 12)}}>speed, </span><span style={{color: TEAL.ink, opacity: prog(f, wSize, 12)}}>size.</span></div>
 				</div>
 			</Enter>
 			<svg width={1728} height={280} style={{position: 'absolute', left: 96, top: 400, overflow: 'visible'}}>
-				<g transform="translate(330,130) scale(1.7)" opacity={prog(f, first, 14)}><LawIcons glow={cubed} /></g>
+				{/* The three laws as pictures from the start: the aid sorts these three. */}
+				<g transform="translate(330,130) scale(1.7)" opacity={prog(f, 0, 14)}><LawIcons glow={cubed} /></g>
 			</svg>
 			<div style={{position: 'absolute', left: 96, top: 690, display: 'flex', flexDirection: 'column', gap: 14, width: 1728}}>
 				<LawSlotRow at={first} label="Law 1 (shape)" text="an ellipse, Sun at one focus" color={NAVY.ink} />

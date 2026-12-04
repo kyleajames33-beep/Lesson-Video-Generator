@@ -94,7 +94,8 @@ export const S01: React.FC = () => {
 };
 
 // ---------- 2. Kepler's three laws ----------
-const MV: View = {sx: 900, sy: 600, k: 230};
+// Mars's record is the scene's evidence, so it fills the middle of the frame (k 290).
+const MV: View = {sx: 960, sy: 600, k: 290};
 const ME = 0.3, MA = 1.0;
 /** Plotted "Mars" positions on an exaggerated ellipse (e = 0.3) at equal steps of time. */
 const DOTS = Array.from({length: 14}, (_, k) => {

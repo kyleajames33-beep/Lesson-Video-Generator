@@ -34,7 +34,9 @@ export const S06: React.FC = () => {
 	const id = 'negative-meaning';
 	const f = useCurrentFrame();
 	const always = cue(id, 'always negative'), rises = cue(id, 'rises towards'), steep = cue(id, 'steep near'), flat = cue(id, 'flat far'), sign = cue(id, 'The negative sign'), less = cue(id, 'less than no'), means = cue(id, 'It means'), rest = cue(id, 'from rest'), deep = cue(id, 'how deep');
-	const p = prog(f, 0, 30);
+	// The graph keeps its full width while the narration reads its shape; it narrows just before the
+	// misconception chip and, later, the well cross-section need the right side.
+	const p = prog(f, sign - 36, 30);
 	const w: Well = {...WL, w: lerp(WL.w, W6.w, p)};
 	const rM = kf(f, mono([[0, 2 * RE], [rises, 2 * RE], [rises + 60, 8 * RE], [means - 20, 8 * RE], [means + 30, RE]], 8));
 	const t1 = tangent(w, 1.25 * RE, 150), t2 = tangent(w, 9 * RE, 150);
@@ -112,7 +114,8 @@ export const S07: React.FC = () => {
 };
 
 // ---------- 8. worked example: back to the satellite ----------
-const E8 = {cx: 230, cy: 840, R: 48};
+// True scale (r₂ = 6.64 R): the tallest that fits under the givens. Each position carries its U value.
+const E8 = {cx: 230, cy: 935, R: 70};
 export const S08: React.FC = () => {
 	const id = 'worked-geo';
 	const f = useCurrentFrame();
@@ -122,14 +125,16 @@ export const S08: React.FC = () => {
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
-				<line x1={E8.cx} y1={E8.cy} x2={E8.cx} y2={yG} stroke={NAVY.stroke} strokeWidth={3} strokeDasharray="10 8" />
+				<line x1={E8.cx} y1={E8.cy} x2={E8.cx} y2={yG} stroke={NAVY.stroke} strokeWidth={5} />
 				<Earth cx={E8.cx} cy={E8.cy} d={2 * E8.R} />
-				<g opacity={1 - 0.6 * prog(f, geo, 14)}><Satellite cx={E8.cx} cy={E8.cy - E8.R - 12} w={40} /></g>
-				<g opacity={prog(f, geo, 14)}><Satellite cx={E8.cx} cy={yG} w={40} /></g>
+				<g opacity={1 - 0.6 * prog(f, geo, 14)}><Satellite cx={E8.cx} cy={E8.cy - E8.R - 12} w={44} /></g>
+				<g opacity={prog(f, geo, 14)}><Satellite cx={E8.cx} cy={yG} w={44} /></g>
 			</FrameSvg>
-			<Lbl x={E8.cx + 30} y={E8.cy - E8.R} at={surface} color={NAVY.ink} size={28}>r₁ = R</Lbl>
-			<Lbl x={E8.cx + 30} y={yG + 10} at={geo} color={NAVY.ink} size={28}>r₂ = {sci(R_GEO)} m</Lbl>
-			<Lbl x={96} y={E8.cy + 90} at={-30} color={GREY.ink} size={28}>true scale</Lbl>
+			<Lbl x={E8.cx + 34} y={E8.cy - E8.R - 4} at={surface} color={NAVY.ink} size={28}>r₁ = R</Lbl>
+			<Lbl x={E8.cx + 34} y={E8.cy - E8.R + 36} at={six} color={VIOLET.ink} size={30}>U₁ = {sci(U(RE))} J</Lbl>
+			<Lbl x={E8.cx + 34} y={yG + 10} at={geo} color={NAVY.ink} size={28}>r₂ = {sci(R_GEO)} m</Lbl>
+			<Lbl x={E8.cx + 34} y={yG + 50} at={nine} color={VIOLET.ink} size={30}>U₂ = {sci(U(R_GEO))} J</Lbl>
+			<Lbl x={E8.cx + E8.R + 20} y={E8.cy + 50} at={-30} color={GREY.ink} size={28}>true scale</Lbl>
 			<Strip x={96} y={176} at={-30} size={34}>Find ΔU for 1000 kg, surface to geostationary radius.</Strip>
 			<Strip x={1180} y={176} at={-30} size={36} border={VIOLET.stroke} color={VIOLET.ink}>U = −GMm/r; ΔU = U₂ − U₁</Strip>
 			<Givens x={96} y={256} w={470} at={-20} lines={[`GM = ${sci(GM, 3)} m³ s⁻²`, 'm = 1000 kg', `r₁ = ${sci(RE, 3)} m`, `r₂ = ${sci(R_GEO)} m`]} />
@@ -149,11 +154,13 @@ export const S08: React.FC = () => {
 
 // ---------- 9. where mgh still works ----------
 const SL9 = {x: 120, y: 650, w: 820, lo: 0, hi: 5};
+/** Scene 9's Earth with a true-scale 400 km shell, shown while the algebra drops h (it leaves before the error rows). */
+const E9 = {cx: 1460, cy: 560, R: 150, h: (150 * 4.0e5) / RE};
 const hX = (hKm: number) => SL9.x + ((Math.log10(Math.max(1, hKm)) - SL9.lo) / (SL9.hi - SL9.lo)) * SL9.w;
 export const S09: React.FC = () => {
 	const id = 'mgh-limit';
 	const f = useCurrentFrame();
-	const good = cue(id, 'good shortcut'), small = cue(id, 'For a small'), exact = cue(id, 'exact change becomes'), justG = cue(id, 'is just g'), change = cue(id, 'the change is m'), error = cue(id, 'error is roughly'), hR = cue(id, 'h over R'), tenKm = cue(id, 'Ten kilometres'), fifth = cue(id, 'fifth of a'), four = cue(id, 'Four hundred'), six = cue(id, 'about six per'), always = cue(id, 'always overestimates'), strongest = cue(id, 'strongest pull'), sats = cue(id, 'For satellites');
+	const good = cue(id, 'good shortcut'), small = cue(id, 'For a small'), exact = cue(id, 'exact change becomes'), justG = cue(id, 'is just g'), change = cue(id, 'the change is m'), error = cue(id, 'error is roughly'), hR = cue(id, 'h over R', 2), tenKm = cue(id, 'Ten kilometres'), fifth = cue(id, 'fifth of a'), four = cue(id, 'Four hundred'), six = cue(id, 'about six per'), always = cue(id, 'always overestimates'), strongest = cue(id, 'strongest pull'), sats = cue(id, 'For satellites');
 	const lh = kf(f, mono([[0, 0], [error, 0], [tenKm, 1], [four - 10, 1], [four + 20, Math.log10(400)], [always - 6, Math.log10(400)], [always + 24, Math.log10(HOOK.h / 1000)]], 6));
 	const hKm = 10 ** lh;
 	const hr = hOverR(hKm * 1000);
@@ -169,13 +176,22 @@ export const S09: React.FC = () => {
 			</div>
 			<HandTag x={1300} y={250} text="near the ground: fine" at={good} size={32} color={GREY.ink} />
 			<FrameSvg>
-				<g opacity={prog(f, error, 14)}>
+				{/* While the algebra drops h from R + h, Earth shows why: even 400 km (true scale) is a sliver of R. */}
+				{f >= small ? <g opacity={prog(f, small, 14) * (1 - prog(f, error - 24, 14))}>
+					<Earth cx={E9.cx} cy={E9.cy} d={2 * E9.R} />
+					<line x1={E9.cx} y1={E9.cy} x2={E9.cx} y2={E9.cy - E9.R} stroke={NAVY.stroke} strokeWidth={5} />
+					<circle cx={E9.cx} cy={E9.cy} r={E9.R + E9.h} fill="none" stroke={GREY.stroke} strokeWidth={3} strokeDasharray="10 7" />
+				</g> : null}
+				<g opacity={prog(f, small, 14)}>
 					<line x1={SL9.x} y1={SL9.y} x2={SL9.x + SL9.w} y2={SL9.y} stroke={INK_SOFT} strokeWidth={7} strokeLinecap="round" />
 					{[[10, '10 km'], [400, '400 km'], [36000, '36,000 km']].map(([v, l]) => <g key={l as string}><line x1={hX(v as number)} y1={SL9.y - 12} x2={hX(v as number)} y2={SL9.y + 12} stroke={INK} strokeWidth={3} /><T x={hX(v as number)} y={SL9.y + 46} size={28} anchor="middle" color={INK_SOFT} weight={700}>{l as string}</T></g>)}
 					<circle cx={hX(hKm)} cy={SL9.y} r={17} fill={GREY.stroke} stroke={CARD} strokeWidth={4} />
 					<T x={SL9.x} y={SL9.y - 30} size={28} color={INK_SOFT} weight={700}>height h (slider)</T>
 				</g>
 			</FrameSvg>
+			<Lbl x={E9.cx - 16} y={E9.cy - E9.R / 2} at={small} out={error - 24} color={NAVY.ink} anchor="end" size={34}>R</Lbl>
+			<Lbl x={E9.cx + 30} y={E9.cy - E9.R - E9.h - 16} at={small + 10} out={error - 24} color={GREY.ink} size={30}>h = 400 km (true scale)</Lbl>
+			<HandTag x={E9.cx} y={E9.cy + E9.R + 20} text="h ≪ R, so R + h ≈ R" at={exact} out={error - 24} size={32} color={NAVY.ink} anchor="middle" />
 			<Readouts x={96} y={740} w={860} size={44} at={error} rows={[
 				{label: 'h', value: `${hKm < 1.5 ? '0' : Math.round(hKm).toLocaleString('en-AU')} km`, color: GREY.ink},
 				{label: 'mgh too big by about h/R', value: hr < 1 ? `${fx(hr * 100, hr < 0.01 ? 2 : 1)} %` : `× ${fx(1 + hr, 1)}`, color: GREY.ink},

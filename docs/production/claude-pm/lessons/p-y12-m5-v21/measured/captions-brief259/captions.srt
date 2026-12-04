@@ -1,0 +1,723 @@
+1
+00:00:00,220 --> 00:00:03,126
+Here's a job: lift a one thousand kilogram
+
+2
+00:00:03,166 --> 00:00:05,590
+satellite from Earth's surface all the way up
+
+3
+00:00:05,631 --> 00:00:09,377
+to geostationary height, about thirty-six thousand kilometres.
+
+4
+00:00:10,159 --> 00:00:12,560
+Using m g h, that takes about three
+
+5
+00:00:12,621 --> 00:00:14,802
+point five times ten to the eleven joules
+
+6
+00:00:14,983 --> 00:00:16,303
+of extra potential energy.
+
+7
+00:00:17,286 --> 00:00:19,916
+Will the true answer be bigger, or smaller?
+
+8
+00:00:20,745 --> 00:00:21,213
+Have a think.
+
+9
+00:00:25,330 --> 00:00:27,398
+The true answer is about five point three
+
+10
+00:00:27,479 --> 00:00:29,126
+times ten to the ten joules.
+
+11
+00:00:29,669 --> 00:00:32,194
+So m g h overestimates it by more
+
+12
+00:00:32,235 --> 00:00:33,297
+than six times.
+
+13
+00:00:34,261 --> 00:00:36,209
+The reason is hidden in the formula.
+
+14
+00:00:36,913 --> 00:00:39,197
+m g h assumes gravity's pull stays the
+
+15
+00:00:39,259 --> 00:00:40,461
+same all the way up.
+
+16
+00:00:41,063 --> 00:00:42,731
+But gravity weakens with distance.
+
+17
+00:00:43,435 --> 00:00:45,779
+At geostationary height, g is less than a
+
+18
+00:00:45,941 --> 00:00:47,443
+fortieth of its surface value.
+
+19
+00:00:48,367 --> 00:00:50,251
+Using the surface value for the whole climb
+
+20
+00:00:50,352 --> 00:00:51,976
+counts far too much work.
+
+21
+00:00:52,579 --> 00:00:54,789
+It's like paying full price for every metre
+
+22
+00:00:54,810 --> 00:00:56,336
+of a climb that keeps getting easier.
+
+23
+00:00:57,463 --> 00:00:59,373
+So how do we add up work when
+
+24
+00:00:59,393 --> 00:01:00,539
+the force keeps changing?
+
+25
+00:01:01,302 --> 00:01:03,325
+To lift the satellite slowly, you have to
+
+26
+00:01:03,386 --> 00:01:05,490
+push it outwards with a force as big
+
+27
+00:01:05,591 --> 00:01:06,392
+as gravity's pull.
+
+28
+00:01:07,075 --> 00:01:09,787
+Work is force times distance, but only while
+
+29
+00:01:09,807 --> 00:01:11,012
+the force stays constant.
+
+30
+00:01:11,555 --> 00:01:13,808
+So split the climb into lots of thin
+
+31
+00:01:13,910 --> 00:01:14,231
+steps.
+
+32
+00:01:14,917 --> 00:01:17,524
+In each step, the lifting force barely changes,
+
+33
+00:01:17,906 --> 00:01:20,092
+so the work you supply is that force
+
+34
+00:01:20,134 --> 00:01:20,855
+times the step.
+
+35
+00:01:21,759 --> 00:01:23,264
+Add up all the steps, and you get
+
+36
+00:01:23,286 --> 00:01:25,534
+the area under the graph of force against
+
+37
+00:01:25,595 --> 00:01:25,976
+distance.
+
+38
+00:01:26,700 --> 00:01:27,967
+That's what integration does.
+
+39
+00:01:28,592 --> 00:01:30,687
+It adds up work, step by step.
+
+40
+00:01:31,348 --> 00:01:32,114
+Now the surprise.
+
+41
+00:01:32,860 --> 00:01:33,784
+Keep climbing forever.
+
+42
+00:01:34,589 --> 00:01:36,652
+Further out, the steps add less and less,
+
+43
+00:01:37,094 --> 00:01:38,857
+because the force falls with r squared.
+
+44
+00:01:39,619 --> 00:01:41,788
+From the surface out to two Earth radii,
+
+45
+00:01:42,090 --> 00:01:44,037
+the area is half of a fixed total.
+
+46
+00:01:44,782 --> 00:01:46,859
+Out to three radii, it's two thirds.
+
+47
+00:01:47,545 --> 00:01:49,618
+Out to ten radii, nine tenths.
+
+48
+00:01:50,383 --> 00:01:52,409
+The area gets closer and closer to a
+
+49
+00:01:52,551 --> 00:01:53,392
+finite amount,
+
+50
+00:01:54,036 --> 00:01:55,861
+big G M m over the radius you
+
+51
+00:01:55,882 --> 00:01:56,282
+start from.
+
+52
+00:01:57,085 --> 00:01:59,229
+So even an endless climb, right out of
+
+53
+00:01:59,271 --> 00:02:01,715
+Earth's pull, takes a finite amount of work.
+
+54
+00:02:02,380 --> 00:02:04,665
+That's why we put the zero of gravitational
+
+55
+00:02:04,685 --> 00:02:06,469
+potential energy at infinity.
+
+56
+00:02:07,271 --> 00:02:09,438
+Out there, two masses no longer pull on
+
+57
+00:02:09,479 --> 00:02:09,799
+each other,
+
+58
+00:02:10,301 --> 00:02:12,187
+and that's true for every pair of masses
+
+59
+00:02:12,328 --> 00:02:12,990
+in the universe.
+
+60
+00:02:13,914 --> 00:02:15,261
+Now run the climb backwards.
+
+61
+00:02:15,905 --> 00:02:18,413
+As an object falls in from infinity, gravity
+
+62
+00:02:18,454 --> 00:02:20,520
+does work on it, so its potential energy
+
+63
+00:02:20,580 --> 00:02:21,744
+drops below zero.
+
+64
+00:02:22,448 --> 00:02:24,897
+At distance r, the energy has dropped by
+
+65
+00:02:24,999 --> 00:02:27,167
+big G M m over r.
+
+66
+00:02:27,770 --> 00:02:30,478
+So U equals minus big G M m
+
+67
+00:02:30,700 --> 00:02:33,007
+over r, which is below zero at every
+
+68
+00:02:33,048 --> 00:02:33,388
+distance.
+
+69
+00:02:34,461 --> 00:02:37,086
+On the graph, U is always negative, and
+
+70
+00:02:37,126 --> 00:02:39,591
+it rises towards zero as r grows.
+
+71
+00:02:40,272 --> 00:02:42,602
+It's steep near Earth, where gravity is strong,
+
+72
+00:02:43,004 --> 00:02:44,671
+and almost flat far away.
+
+73
+00:02:45,595 --> 00:02:47,840
+The negative sign doesn't mean the satellite has
+
+74
+00:02:47,981 --> 00:02:49,204
+less than no energy.
+
+75
+00:02:49,766 --> 00:02:51,593
+It means you'd have to supply that much
+
+76
+00:02:51,693 --> 00:02:54,142
+energy to pull it free, from rest, all
+
+77
+00:02:54,163 --> 00:02:55,046
+the way to infinity.
+
+78
+00:02:55,810 --> 00:02:58,001
+Its size tells you how deep in Earth's
+
+79
+00:02:58,022 --> 00:02:58,967
+gravity well it sits.
+
+80
+00:02:59,835 --> 00:03:02,441
+What actually matters is the change in potential
+
+81
+00:03:02,483 --> 00:03:02,742
+energy.
+
+82
+00:03:03,325 --> 00:03:05,326
+Moving from r one out to r two,
+
+83
+00:03:05,728 --> 00:03:08,190
+the change is the final value minus the
+
+84
+00:03:08,231 --> 00:03:10,693
+starting value, which is big G
+
+85
+00:03:11,234 --> 00:03:14,237
+M m times one over r one minus
+
+86
+00:03:14,478 --> 00:03:15,378
+one over r two.
+
+87
+00:03:16,281 --> 00:03:16,982
+Moving outwards,
+
+88
+00:03:17,485 --> 00:03:20,653
+U becomes less negative, so it increases, even
+
+89
+00:03:20,695 --> 00:03:22,479
+though both values are below zero.
+
+90
+00:03:23,242 --> 00:03:25,409
+Divide U by the small mass, and you
+
+91
+00:03:25,430 --> 00:03:28,982
+get the energy per kilogram, called gravitational potential.
+
+92
+00:03:29,668 --> 00:03:30,834
+Let's check our satellite.
+
+93
+00:03:31,558 --> 00:03:32,418
+At Earth's surface,
+
+94
+00:03:32,940 --> 00:03:35,343
+U is minus four point zero zero two
+
+95
+00:03:35,465 --> 00:03:36,946
+times ten to the seventeen,
+
+96
+00:03:37,448 --> 00:03:39,851
+over six point three seven one times ten
+
+97
+00:03:39,893 --> 00:03:40,432
+to the six,
+
+98
+00:03:41,015 --> 00:03:43,338
+which is minus six point two eight times
+
+99
+00:03:43,419 --> 00:03:44,600
+ten to the ten joules.
+
+100
+00:03:45,563 --> 00:03:46,984
+At geostationary radius,
+
+101
+00:03:47,566 --> 00:03:49,910
+U is minus nine point four six times
+
+102
+00:03:49,991 --> 00:03:51,072
+ten to the nine joules.
+
+103
+00:03:51,895 --> 00:03:55,162
+The change is final minus initial, so plus
+
+104
+00:03:55,223 --> 00:03:57,107
+five point three four times ten to the
+
+105
+00:03:57,189 --> 00:03:57,829
+ten joules,
+
+106
+00:03:58,412 --> 00:04:00,055
+exactly the true answer from the start.
+
+107
+00:04:00,802 --> 00:04:03,017
+So is m g h wrong?
+
+108
+00:04:03,762 --> 00:04:05,816
+No, it's a very good shortcut near the
+
+109
+00:04:05,837 --> 00:04:06,119
+ground.
+
+110
+00:04:06,701 --> 00:04:09,104
+For a small height h, the exact change
+
+111
+00:04:09,164 --> 00:04:10,426
+becomes big G M
+
+112
+00:04:10,947 --> 00:04:12,569
+m h over R squared,
+
+113
+00:04:13,170 --> 00:04:15,493
+and big G M over R squared is
+
+114
+00:04:15,653 --> 00:04:16,234
+just g.
+
+115
+00:04:16,816 --> 00:04:18,928
+So for small heights, the change is m
+
+116
+00:04:19,270 --> 00:04:19,632
+g h.
+
+117
+00:04:20,457 --> 00:04:22,624
+Its error is roughly h over R.
+
+118
+00:04:23,469 --> 00:04:25,601
+Ten kilometres up, that's under a fifth of
+
+119
+00:04:25,662 --> 00:04:26,104
+a per cent.
+
+120
+00:04:26,909 --> 00:04:29,136
+Four hundred kilometres up, it's about six per
+
+121
+00:04:29,157 --> 00:04:29,336
+cent.
+
+122
+00:04:30,100 --> 00:04:33,171
+It always overestimates, because it uses the strongest
+
+123
+00:04:33,253 --> 00:04:34,456
+pull for the whole climb.
+
+124
+00:04:35,400 --> 00:04:37,727
+For satellites, use the exact formula.
+
+125
+00:04:38,567 --> 00:04:39,487
+Here's a picture to keep:
+
+126
+00:04:40,049 --> 00:04:41,791
+Earth sits at the bottom of a well,
+
+127
+00:04:42,212 --> 00:04:44,675
+and infinity is ground level at the top.
+
+128
+00:04:45,378 --> 00:04:48,008
+Zero at the top, negative everywhere below.
+
+129
+00:04:48,852 --> 00:04:51,922
+Climbing out makes U less negative, and that's
+
+130
+00:04:51,943 --> 00:04:52,505
+an increase.
+
+131
+00:04:55,248 --> 00:04:55,674
+Your turn.
+
+132
+00:04:56,487 --> 00:04:58,567
+A five hundred kilogram satellite moves from an
+
+133
+00:04:58,708 --> 00:05:01,249
+orbit of radius seven point zero times ten
+
+134
+00:05:01,270 --> 00:05:03,390
+to the six metres to one of radius
+
+135
+00:05:03,591 --> 00:05:05,612
+nine point zero times ten to the six
+
+136
+00:05:05,693 --> 00:05:06,012
+metres.
+
+137
+00:05:06,815 --> 00:05:09,646
+Calculate the change in its gravitational potential energy,
+
+138
+00:05:10,129 --> 00:05:11,352
+using the data sheet values.
+
+139
+00:05:12,057 --> 00:05:13,151
+Pause here to answer.
+
+140
+00:05:23,935 --> 00:05:26,145
+Use big G M m times one over
+
+141
+00:05:26,367 --> 00:05:28,054
+r one minus one over r two.
+
+142
+00:05:29,018 --> 00:05:30,942
+Big G M m is two point zero
+
+143
+00:05:30,983 --> 00:05:33,548
+zero one times ten to the seventeen, and
+
+144
+00:05:33,569 --> 00:05:35,673
+the bracket is about three point one seven
+
+145
+00:05:35,734 --> 00:05:37,116
+times ten to the minus eight.
+
+146
+00:05:37,939 --> 00:05:40,045
+So the change is about plus six point
+
+147
+00:05:40,086 --> 00:05:42,473
+three five times ten to the nine joules,
+
+148
+00:05:43,216 --> 00:05:44,639
+an increase, because it moved outwards.
+
+149
+00:05:45,604 --> 00:05:47,775
+The classic slip is subtracting the wrong way,
+
+150
+00:05:47,877 --> 00:05:48,942
+and getting a negative answer.
+
+151
+00:05:50,515 --> 00:05:50,986
+Last one.
+
+152
+00:05:51,654 --> 00:05:54,795
+A space probe's gravitational potential energy changes from
+
+153
+00:05:55,076 --> 00:05:57,376
+minus six point zero times ten to the
+
+154
+00:05:57,437 --> 00:06:00,398
+ten joules, to minus four point zero times
+
+155
+00:06:00,479 --> 00:06:01,479
+ten to the ten joules.
+
+156
+00:06:02,100 --> 00:06:03,726
+Did it move closer to the planet, or
+
+157
+00:06:03,787 --> 00:06:04,348
+further away?
+
+158
+00:06:04,991 --> 00:06:07,599
+Calculate the change, and explain why both values
+
+159
+00:06:07,640 --> 00:06:08,121
+are negative.
+
+160
+00:06:08,786 --> 00:06:09,879
+Pause here to answer.
+
+161
+00:06:20,527 --> 00:06:23,931
+The change is final minus initial: minus four,
+
+162
+00:06:24,172 --> 00:06:27,095
+minus minus six, so plus two point zero
+
+163
+00:06:27,137 --> 00:06:28,778
+times ten to the ten joules.
+
+164
+00:06:29,841 --> 00:06:32,607
+U went up, towards zero, so the probe
+
+165
+00:06:32,648 --> 00:06:33,509
+moved further away.
+
+166
+00:06:34,312 --> 00:06:36,837
+Both values are negative because the zero is
+
+167
+00:06:36,978 --> 00:06:39,002
+at infinity, and the probe is closer than
+
+168
+00:06:39,043 --> 00:06:39,182
+that.
+
+169
+00:06:40,005 --> 00:06:42,550
+The slip is reading minus four as smaller
+
+170
+00:06:42,632 --> 00:06:44,595
+than minus six, and saying it moved in.
+
+171
+00:06:46,150 --> 00:06:48,948
+A satellite in orbit doesn't just have potential
+
+172
+00:06:49,008 --> 00:06:49,310
+energy.
+
+173
+00:06:49,732 --> 00:06:52,041
+It's moving too, so it has kinetic energy.
+
+174
+00:06:52,884 --> 00:06:55,014
+In a higher orbit its potential energy is
+
+175
+00:06:55,074 --> 00:06:57,405
+greater, but we know it moves more slowly.
+
+176
+00:06:58,292 --> 00:07:00,065
+So what happens to its total energy?
+
+177
+00:07:01,009 --> 00:07:03,414
+That's next: why a higher orbit has lower
+
+178
+00:07:03,475 --> 00:07:05,499
+speed, but greater total energy.
+
+179
+00:07:08,261 --> 00:07:09,084
+Here are the key notes.
+
+180
+00:07:09,607 --> 00:07:11,155
+Pause the video if you need more time
+
+181
+00:07:11,195 --> 00:07:11,617
+to copy them.
