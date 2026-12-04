@@ -577,3 +577,11 @@ Root 3 s playback sample: work/root-playback-sample/phys-y12-m6-v04-v2/. 13,482 
 ## Physics Module 6 release (5 December 2026)
 
 Created the public playlist "Year 12 Physics: Module 6, Electromagnetism (2017 syllabus)" (PLOLAAbRDYjpI). Released in route order: v01 v1, v02 v1, v03 v2, v04 v2 (new public uploads), then v05 v2 and v07 v1 (the other session's unlisted uploads of 2 Dec, byte-identical to the current masters, set public). v06 (velocity selector) is unvoiced; it is not a prerequisite for v07 and takes its route position when ready.
+
+## phys-y12-m6-v10 v1 (5 December 2026)
+
+Root 3 s playback sample, all 11 sheets: work/root-playback-sample/phys-y12-m6-v10-v1/. Measured timing (switched today), 14,954 frames (8:18.5), timeline and master match. Grade PASS, 0 failures, 7 warnings. Galvanometer slow/fast/out prediction, cut-away field lines through the coil, N = 50 vs 100 bars, flux linkage, the law with its three arrows, the NΦ-t gradient graph (3.0 V, 0, 8.0 V; steepness not height), the 200-turn worked example (2.0 V, the 0.020 s variant 20 V), the sliding rod (0.20 V, 0.40 V at 4.0 m/s, 0 at rest), four-ways cards, memory aid, two practice questions (2.0 V and 0; 0.30 V and 0) with 10 s countdowns, Lenz handoff, key notes: all on cue. Only near-empty moment: about 3 s at the law scene's start (1:51) while the card builds. Passed; held until v09 (flux, its prerequisite) is public.
+
+## phys-y12-m6-v12 v1 (5 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v12-v1/. Measured timing (switched today), 13,539 frames (7:31.3), timeline and master match. Grade PASS, 0 failures, 3 warnings. Two-coil bench with switch flick/zero/other-way prediction, primary field reaching the secondary, the current slider with flux per turn, switch on/off opposite-flick cards, I and ε on one time axis, the 500-turn worked example (1.0 V; 0.60 V and 2.0 V variants), the moving energised coil, AC with the emf peaking where the current is steepest (code: ε ∝ cos when I ∝ sin), iron core and closed-core transformer, memory aid, two practice questions (brief/zero/opposite; 5.0 V with the 2.0 V wrong-N cross) with countdowns, transformer handoff, key notes: all on cue. Passed; held until v10 and v11 (Lenz, a prerequisite) are public.
