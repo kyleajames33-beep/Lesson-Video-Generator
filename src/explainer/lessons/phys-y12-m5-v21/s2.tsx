@@ -154,7 +154,7 @@ export const S08: React.FC = () => {
 
 // ---------- 9. where mgh still works ----------
 const SL9 = {x: 120, y: 650, w: 820, lo: 0, hi: 5};
-/** Scene 9's Earth with a true-scale 400 km shell, shown while the algebra drops h (it leaves before the error rows). */
+/** Scene 9's Earth with a true-scale 400 km shell, shown from the scene start (root fix 5 Dec: the opening was near-blank for about 6 s) and leaving before the error rows. */
 const E9 = {cx: 1460, cy: 560, R: 150, h: (150 * 4.0e5) / RE};
 const hX = (hKm: number) => SL9.x + ((Math.log10(Math.max(1, hKm)) - SL9.lo) / (SL9.hi - SL9.lo)) * SL9.w;
 export const S09: React.FC = () => {
@@ -177,12 +177,12 @@ export const S09: React.FC = () => {
 			<HandTag x={1300} y={250} text="near the ground: fine" at={good} size={32} color={GREY.ink} />
 			<FrameSvg>
 				{/* While the algebra drops h from R + h, Earth shows why: even 400 km (true scale) is a sliver of R. */}
-				{f >= small ? <g opacity={prog(f, small, 14) * (1 - prog(f, error - 24, 14))}>
+				{f < error ? <g opacity={prog(f, 0, 14) * (1 - prog(f, error - 24, 14))}>
 					<Earth cx={E9.cx} cy={E9.cy} d={2 * E9.R} />
 					<line x1={E9.cx} y1={E9.cy} x2={E9.cx} y2={E9.cy - E9.R} stroke={NAVY.stroke} strokeWidth={5} />
 					<circle cx={E9.cx} cy={E9.cy} r={E9.R + E9.h} fill="none" stroke={GREY.stroke} strokeWidth={3} strokeDasharray="10 7" />
 				</g> : null}
-				<g opacity={prog(f, small, 14)}>
+				<g opacity={prog(f, 0, 14)}>
 					<line x1={SL9.x} y1={SL9.y} x2={SL9.x + SL9.w} y2={SL9.y} stroke={INK_SOFT} strokeWidth={7} strokeLinecap="round" />
 					{[[10, '10 km'], [400, '400 km'], [36000, '36,000 km']].map(([v, l]) => <g key={l as string}><line x1={hX(v as number)} y1={SL9.y - 12} x2={hX(v as number)} y2={SL9.y + 12} stroke={INK} strokeWidth={3} /><T x={hX(v as number)} y={SL9.y + 46} size={28} anchor="middle" color={INK_SOFT} weight={700}>{l as string}</T></g>)}
 					<circle cx={hX(hKm)} cy={SL9.y} r={17} fill={GREY.stroke} stroke={CARD} strokeWidth={4} />

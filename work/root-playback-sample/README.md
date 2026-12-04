@@ -541,3 +541,23 @@ Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v
 ## phys-y12-m6-v03 v1 (4 December 2026)
 
 Sampled; one defect: qed-limits opened on a near-blank frame for about 5 s (field picture arrived only at "Go back"). Fixed in s2.tsx (field shown from the first line); v2 grade and render queued. v1 not released.
+
+## phys-y12-m5-v19 v1 (5 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m5-v19-v1/. Measured timing, 13,070 frames (7:15.7), timeline and master match. Grade PASS, 0 failures, 4 warnings. Roof-dish opening and sky clock, drift slider to T = 24 h, radius worked example with the hours-to-seconds trap, height and speed, tilted-plane geosynchronous contrast, westward and oval traps, uses and 0.24 s delay, low orbit comparison and 98 min worked example, memory aid, two practice questions with 10 s countdowns, Kepler handoff, key notes: all play on cue. One single transition frame at 4:15 only. Released straight from checks.
+
+## phys-y12-m5-v20 v1 (5 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m5-v20-v1/. Measured timing, 13,894 frames (7:43.1), timeline and master match. Grade PASS, 0 failures, 9 warnings. Halley opening with year counter and speed gauge, Mars-record ellipse fit, Law 1 string-and-foci build, equal-area sweep with live r/v/area, gravity along/against the motion, r_p v_p = r_a v_a with Earth's 1.034 ratio, Earth and Mars laps into T² ∝ a³, Halley worked example and one-end trap, memory aid, two practice questions with 10 s countdowns, potential-energy handoff, key notes: all play on cue. Law card slots fill as each law is earned (intended). Released straight from checks.
+
+## phys-y12-m5-v21 v1 (5 December 2026)
+
+Sampled; one defect: mgh-limit opened near-blank for about 6 s (one recap line; Earth and slider arrived only at "For a small"). Fixed in s2.tsx (Earth with the true-scale 400 km shell and the height slider show from the scene start). Rest of the lesson plays on cue. v2 grade and render queued; v1 not released.
+
+## phys-y12-m6-v02 v1 (5 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v02-v1/. Measured timing, 14,158 frames (7:51.9), timeline and master match. Grade PASS, 0 failures, 11 warnings. Supply-and-plates opening with cliff contrast, equal-time steps, three-differences cards, time and deflection worked examples, exit velocity triangle, straight path to the screen, live E/L/v sliders, proton contrast, memory aid, two practice questions with 10 s countdowns, handoff, key notes: all play on cue. Passed; held only for Module 6 release order.
+
+## phys-y12-m6-v04 v1 (5 December 2026)
+
+Sampled; one defect: the direction scene showed only the field grid and the triad's origin dot for about 12 s before the thumb arm. Fixed in s1.tsx (the moving charge and its v show from the scene's first line, with an "F: which way?" prompt until the force arrow). Key-notes "qv⊥B" checked: the subscript renders correctly. v2 grade and render queued; v1 not released.

@@ -217,7 +217,8 @@ export const S05: React.FC = () => {
 			<FrameSvg>
 				<CrossRegion x={GRID5.x} y={GRID5.y} w={GRID5.w} h={GRID5.h} step={80} opacity={prog(f, strange - 10, 16)} />
 				<AxisTriad cx={TRIAD.cx} cy={TRIAD.cy} len={TRIAD.len} arms={arms} ax={35 * r} ay={-55 * r} az={25 * r} />
-				{f >= pos ? <g opacity={prog(f, pos, 12)}>
+				{/* Root fix 5 Dec: the charge and its v show from the scene's first line (the opening was a bare grid and a dot for about 12 s). */}
+				{f >= strange ? <g opacity={prog(f, strange, 12)}>
 					<Arrow2 from={[P.x + 30, P.y]} to={[P.x + 190, P.y]} color={TEAL.stroke} width={7} head={24} />
 					<Particle cx={P.x} cy={P.y} sign="+" r={26} />
 				</g> : null}
@@ -227,7 +228,8 @@ export const S05: React.FC = () => {
 				</g> : null}
 			</FrameSvg>
 			<Lbl x={96} y={890} at={palm} color={INK_SOFT} size={30}>one common rule; others give the same direction</Lbl>
-			<Lbl x={P.x + 200} y={P.y + 10} at={pos} color={TEAL.ink} size={36}>v</Lbl>
+			<Lbl x={P.x + 200} y={P.y + 10} at={strange} color={TEAL.ink} size={36}>v</Lbl>
+			<Lbl x={P.x + 40} y={P.y - 120} at={both} out={up - 6} color={AMBER.ink} size={36}>F: which way?</Lbl>
 			<Lbl x={P.x + 20} y={P.y - 190} at={up} color={AMBER.ink} size={36}>F</Lbl>
 			<Lbl x={GRID5.x + GRID5.w} y={GRID5.y - 22} at={strange} color={GREY.ink} size={32} anchor="end">B into page</Lbl>
 			<Row at={up} size={48} style={{position: 'absolute', left: 1440, top: 600}}><AnswerBox at={up + 10}><span style={{color: AMBER.ink}}>F: up</span></AnswerBox></Row>

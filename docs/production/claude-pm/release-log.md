@@ -122,3 +122,5 @@ Note 25 Nov: playlist audit. Four superseded videos (kKti4nWtV24, FgAnF9QTUT0, g
 2026-12-04 | bio-m8-p01 | v2 | https://youtu.be/qrNSYscu0mE | PLWNEnRyti8uo at 2 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
 2026-12-04 | phys-y12-m5-v10 | v1 | https://youtu.be/h0LPdCF_GU0 | PLAiTrkKUKKxE at 9 | none | uploaded public (root, release from checks)
 2026-12-04 | phys-y12-m5-v14 | v1 | https://youtu.be/5arsV9eQfYA | PLAiTrkKUKKxE at 13 | none | uploaded public (root, release from checks)
+2026-12-05 | phys-y12-m5-v19 | v1 | https://youtu.be/gfYNOgUCnL4 | PLAiTrkKUKKxE at 18 | none | uploaded public (root, release from checks)
+2026-12-05 | phys-y12-m5-v20 | v1 | https://youtu.be/pEennkf6rO8 | PLAiTrkKUKKxE at 19 | none | uploaded public (root, release from checks)
