@@ -525,3 +525,7 @@ Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v
 - compare-circular opens with three paths, each with v along the path and an inward arrow, "what pulls it in?", and the caption "every circle: v along the path, net force toward the centre" (was three empty cards, grade FAIL).
 - v1 kept, not released: compare-electric showed an empty magnetic-field card for about 9 s; v2 fades it in on "Here".
 - Held from the queue like m6-v07: Module 6 has no playlist yet and v01 to v04 are not voiced. Human listening of the Google takes pending.
+
+## phys-y12-m5-v10 v1 (4 December 2026)
+
+Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m5-v10-v1/. Measured timing (brief 291 day-3 run), 13,481 frames (7:29.4), timeline and master match. Grade PASS, 0 failures, 7 warnings. Crane torque comparison, rotational-equilibrium jib, seesaw signed sum, slips, memory aid, two practice questions with 10 s countdowns, key notes hold: all play on cue. Released straight from checks (owner ruling 4 Dec).

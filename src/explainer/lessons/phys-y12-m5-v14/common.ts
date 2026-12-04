@@ -11,13 +11,13 @@
 // attempt 2 (designed for 90 km/h, a steady 60 km/h).
 // The steady-trips narration says "around the bend" after the brief 284 rewording; the provisional file (made
 // from the brief 259 source audit) still says "round". No cue in this build uses that word, so both match.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m5-v14/lesson.json';
+// MEASURED TIMING (voiced; switched 4 Dec 2026)
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

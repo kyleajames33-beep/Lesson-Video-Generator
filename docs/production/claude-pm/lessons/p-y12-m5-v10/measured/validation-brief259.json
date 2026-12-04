@@ -1,0 +1,880 @@
+{
+  "lesson": "phys-y12-m5-v10",
+  "wave": "P5",
+  "sourceSha256": "a09f871bce24bc387141b985ab236dbd576b8c7553f676be9a393f78e958342a",
+  "measuredPath": "work/brief259/physics/P5/phys-y12-m5-v10/voiced/lesson.json",
+  "measuredSha256": "358b7d74026b8e20b754b00b0652e6b93b33a48c87856d43244f50f081c622b0",
+  "characters": 5687,
+  "totalSeconds": 449.3666666666667,
+  "under570": true,
+  "inputTokens": 1452,
+  "outputTokens": 10388,
+  "costUsd": 0.094218,
+  "cuesTimingPass": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "audio": "public/audio/phys-y12-m5-v10/hook-response-ca8d7651850e.wav",
+      "seconds": 23.079,
+      "durationInFrames": 693,
+      "cues": [
+        {
+          "text": "counterweight",
+          "start": 10.889999999999986,
+          "end": 11.372857142857129
+        },
+        {
+          "text": "prediction",
+          "start": 19.031000000000095,
+          "end": 19.39736363636373
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8050000000001027,
+        "after": "backwards?",
+        "before": "Make"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 23.079,
+        "characters": 305,
+        "charactersPerSecond": 13.215477273712033,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/hook-response-ca8d7651850e.wav",
+        "audioSha256": "0e2a274ecb00e14e6a782bc720bf748709f1fef0dc646436d9d77ed30afc20e4",
+        "evidence": "work/google-runon-checks/0e2a274ecb00e14e6a782bc720bf748709f1fef0dc646436d9d77ed30afc20e4.json"
+      },
+      "peakFraction": 0.84893798828125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [
+        {
+          "start": 19.47,
+          "end": 22.46
+        }
+      ],
+      "lowScoreWords": [
+        {
+          "word": "tower",
+          "start": 0.484,
+          "end": 0.766,
+          "score": 0.425
+        },
+        {
+          "word": "counterweight",
+          "start": 12.151999999999985,
+          "end": 12.614999999999986,
+          "score": 0.434
+        },
+        {
+          "word": "Make",
+          "start": 18.669000000000093,
+          "end": 18.830000000000094,
+          "score": 0.404
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "crane-torques",
+      "audio": "public/audio/phys-y12-m5-v10/crane-torques.wav",
+      "seconds": 37.401,
+      "durationInFrames": 1123,
+      "cues": [
+        {
+          "text": "clockwise",
+          "start": 19.216999999999988,
+          "end": 19.63279999999999
+        },
+        {
+          "text": "anticlockwise",
+          "start": 30.85600000000011,
+          "end": 31.469785714285823
+        },
+        {
+          "text": "balance",
+          "start": 36.55699999999998,
+          "end": 36.89124999999998
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8419999999999916,
+        "after": "anticlockwise.",
+        "before": "The"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 37.401,
+        "characters": 576,
+        "charactersPerSecond": 15.400657736424158,
+        "rateExempt": false,
+        "insertedWords": 2,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/crane-torques.wav",
+        "audioSha256": "221fb98bbb2952ddbbcef5187161ae5e79a86ffd865885ae468826becf5ba28b",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-27T10-07-51-886Z/report.json"
+      },
+      "peakFraction": 0.849334716796875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "leave",
+          "start": 3.773,
+          "end": 4.014,
+          "score": 0.484
+        },
+        {
+          "word": "a",
+          "start": 15.201999999999988,
+          "end": 15.241999999999987,
+          "score": 0.485
+        },
+        {
+          "word": "torque",
+          "start": 15.282999999999987,
+          "end": 15.563999999999986,
+          "score": 0.339
+        },
+        {
+          "word": "torque",
+          "start": 26.229000000000106,
+          "end": 27.01100000000011,
+          "score": 0.426
+        },
+        {
+          "word": "is",
+          "start": 27.031000000000105,
+          "end": 27.071000000000108,
+          "score": 0
+        },
+        {
+          "word": "torques",
+          "start": 36.134999999999984,
+          "end": 36.45599999999998,
+          "score": 0.428
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "equilibrium-signs",
+      "audio": "public/audio/phys-y12-m5-v10/equilibrium-signs.wav",
+      "seconds": 31.84,
+      "durationInFrames": 956,
+      "cues": [
+        {
+          "text": "steadily",
+          "start": 14.366999999999994,
+          "end": 14.70566666666666
+        },
+        {
+          "text": "zero",
+          "start": 27.043000000000088,
+          "end": 27.300600000000088
+        },
+        {
+          "text": "torques",
+          "start": 29.31200000000007,
+          "end": 29.61300000000007
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8019999999999925,
+        "after": "steadily.",
+        "before": "To"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 31.84,
+        "characters": 457,
+        "charactersPerSecond": 14.353015075376884,
+        "rateExempt": false,
+        "insertedWords": 2,
+        "trailingInsertedWords": 1,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/equilibrium-signs.wav",
+        "audioSha256": "4d4462ef85cb19871114f8fb4383f61c178c61943b640a61e353541483769d34",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-27T10-07-51-886Z/report.json"
+      },
+      "peakFraction": 0.851409912109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "is",
+          "start": 3.286,
+          "end": 3.326,
+          "score": 0
+        },
+        {
+          "word": "a",
+          "start": 12.321999999999992,
+          "end": 12.361999999999993,
+          "score": 0.495
+        },
+        {
+          "word": "torques",
+          "start": 25.938000000000088,
+          "end": 26.34000000000009,
+          "score": 0.412
+        },
+        {
+          "word": "torques",
+          "start": 29.31200000000007,
+          "end": 29.61300000000007,
+          "score": 0.32
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "seesaw-pivot",
+      "audio": "public/audio/phys-y12-m5-v10/seesaw-pivot.wav",
+      "seconds": 33.89,
+      "durationInFrames": 1017,
+      "cues": [
+        {
+          "text": "it",
+          "start": 5.597,
+          "end": 5.677666666666667
+        },
+        {
+          "text": "torque",
+          "start": 17.44399999999999,
+          "end": 17.737142857142846
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.9429999999999943,
+        "after": "it?",
+        "before": "First,"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 33.89,
+        "characters": 516,
+        "charactersPerSecond": 15.225730303924461,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/seesaw-pivot.wav",
+        "audioSha256": "c8df3e7c22dda4f324bf055c7bfd0d2763cd220788b21a66dc337770ff4d85af",
+        "evidence": "work/brief283/phys-y12-m5-v10/fresh-2/result.json"
+      },
+      "peakFraction": 0.858306884765625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 0.809,
+          "end": 0.849,
+          "score": 0.493
+        },
+        {
+          "word": "torques",
+          "start": 17.323999999999987,
+          "end": 17.66599999999999,
+          "score": 0.364
+        },
+        {
+          "word": "torque.",
+          "start": 32.80600000000002,
+          "end": 33.12800000000002,
+          "score": 0.42
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "signed-sum",
+      "audio": "public/audio/phys-y12-m5-v10/signed-sum.wav",
+      "seconds": 27.63,
+      "durationInFrames": 829,
+      "cues": [
+        {
+          "text": "anticlockwise",
+          "start": 11.677999999999992,
+          "end": 12.458928571428565
+        },
+        {
+          "text": "zero",
+          "start": 26.687000000000054,
+          "end": 26.959800000000055
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8030000000000612,
+        "after": "r.",
+        "before": "For"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 27.63,
+        "characters": 425,
+        "charactersPerSecond": 15.381831342743395,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/signed-sum.wav",
+        "audioSha256": "8fe6d0955077fa37b538e64f1cb68b3916465e9cda6a5667fe91b7bdede43278",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-29T08-00-05-292Z/report.json"
+      },
+      "peakFraction": 0.9561767578125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "torque",
+          "start": 6.8660000000000005,
+          "end": 7.167000000000001,
+          "score": 0.36
+        },
+        {
+          "word": "weight.",
+          "start": 8.651,
+          "end": 8.872,
+          "score": 0.481
+        },
+        {
+          "word": "right",
+          "start": 15.986999999999991,
+          "end": 16.167999999999992,
+          "score": 0.427
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "solve-check",
+      "audio": "public/audio/phys-y12-m5-v10/solve-check.wav",
+      "seconds": 25.614,
+      "durationInFrames": 769,
+      "cues": [
+        {
+          "text": "metres",
+          "start": 12.305,
+          "end": 12.562999999999999
+        },
+        {
+          "text": "distance",
+          "start": 24.972000000000097,
+          "end": 25.275111111111205
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7680000000000007,
+        "after": "solve.",
+        "before": "Notice"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 25.614,
+        "characters": 391,
+        "charactersPerSecond": 15.26508940423206,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/solve-check.wav",
+        "audioSha256": "64ba6e027621a9ab63e32ce853cb2a571ba988cfbd6e1ad1111e127336adef2b",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-27T23-25-22-307Z/report.json"
+      },
+      "peakFraction": 0.849365234375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "r",
+          "start": 7.3469999999999995,
+          "end": 7.406999999999999,
+          "score": 0.36
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "torque-not-force",
+      "audio": "public/audio/phys-y12-m5-v10/torque-not-force.wav",
+      "seconds": 35.12,
+      "durationInFrames": 1054,
+      "cues": [
+        {
+          "text": "numbers",
+          "start": 17.89799999999999,
+          "end": 18.161374999999992
+        },
+        {
+          "text": "turn",
+          "start": 28.81300000000009,
+          "end": 29.154000000000092
+        },
+        {
+          "text": "torque",
+          "start": 34.35700000000008,
+          "end": 34.59785714285722
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8820000000000974,
+        "after": "numbers.",
+        "before": "And"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 35.12,
+        "characters": 529,
+        "charactersPerSecond": 15.062642369020502,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/torque-not-force.wav",
+        "audioSha256": "8605141f1634d229d8a4174663fcb2e6b4fc0f1ad8646fad7319e0bd291b40a8",
+        "evidence": "work/brief284/phys-y12-m5-v10/fresh-3/result.json"
+      },
+      "peakFraction": 0.843719482421875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "torques",
+          "start": 0.843,
+          "end": 1.184,
+          "score": 0.428
+        },
+        {
+          "word": "torque",
+          "start": 3.1929999999999885,
+          "end": 3.4349999999999885,
+          "score": 0.333
+        },
+        {
+          "word": "torque.",
+          "start": 34.23700000000008,
+          "end": 34.51800000000008,
+          "score": 0.325
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "two-slips",
+      "audio": "public/audio/phys-y12-m5-v10/two-slips.wav",
+      "seconds": 25.79,
+      "durationInFrames": 774,
+      "cues": [
+        {
+          "text": "down",
+          "start": 15.164999999999983,
+          "end": 15.357799999999985
+        },
+        {
+          "text": "pivot",
+          "start": 25.005000000000045,
+          "end": 25.307500000000044
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.9850000000001309,
+        "after": "weights.",
+        "before": "The"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 25.79,
+        "characters": 381,
+        "charactersPerSecond": 14.773167894532765,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/two-slips.wav",
+        "audioSha256": "478ff4c7fd3d4c6d51f402415d66eaf030dd9414fe0b55c244f34aeeaf7a45a7",
+        "evidence": "work/brief286/phys-y12-m5-v10/two-slips/fresh-2/result.json"
+      },
+      "peakFraction": 0.872955322265625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 0.305,
+          "end": 0.345,
+          "score": 0.498
+        },
+        {
+          "word": "torque",
+          "start": 7.893999999999985,
+          "end": 8.194999999999984,
+          "score": 0.414
+        },
+        {
+          "word": "Torques",
+          "start": 23.251000000000044,
+          "end": 23.574000000000044,
+          "score": 0.45
+        },
+        {
+          "word": "are",
+          "start": 23.594000000000044,
+          "end": 23.655000000000044,
+          "score": 0.485
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "memory-aid",
+      "audio": "public/audio/phys-y12-m5-v10/memory-aid.wav",
+      "seconds": 18.27,
+      "durationInFrames": 609,
+      "cues": [
+        {
+          "text": "pivot",
+          "start": 7.679999999999997,
+          "end": 7.979999999999997
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8839999999999977,
+        "after": "far.",
+        "before": "More"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 18.27,
+        "characters": 267,
+        "charactersPerSecond": 14.614121510673234,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/memory-aid.wav",
+        "audioSha256": "eb91ccb71cc4d1b2af2d266e8b8acbdd492bef4ae0950175b814559f5dde9a07",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json"
+      },
+      "peakFraction": 0.8521728515625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "a",
+          "start": 0.603,
+          "end": 0.643,
+          "score": 0.498
+        },
+        {
+          "word": "a",
+          "start": 14.687999999999994,
+          "end": 14.727999999999994,
+          "score": 0.499
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "audio": "public/audio/phys-y12-m5-v10/attempt-1.wav",
+      "seconds": 17.34,
+      "durationInFrames": 821,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.8639999999999848,
+        "after": "mark.",
+        "before": "A"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 17.34,
+        "characters": 245,
+        "charactersPerSecond": 14.129181084198386,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/attempt-1.wav",
+        "audioSha256": "8969627cf62482b316159070a43b58b5de4ef92bdaee09b14bab070b5917f5e8",
+        "evidence": "work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json"
+      },
+      "peakFraction": 0.804168701171875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [
+        {
+          "start": 15.59,
+          "end": 17.34
+        }
+      ],
+      "lowScoreWords": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "audio": "public/audio/phys-y12-m5-v10/feedback-1.wav",
+      "seconds": 32.1,
+      "durationInFrames": 993,
+      "cues": [
+        {
+          "text": "zero",
+          "start": 4.822,
+          "end": 5.122000000000001
+        },
+        {
+          "text": "mark",
+          "start": 23.92400000000009,
+          "end": 24.13280000000009
+        },
+        {
+          "text": "rule",
+          "start": 31.539000000000055,
+          "end": 31.72633333333339
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7210000000000072,
+        "after": "nothing.",
+        "before": "For"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 32.1,
+        "characters": 478,
+        "charactersPerSecond": 14.890965732087226,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/feedback-1.wav",
+        "audioSha256": "f2ebbe4e6478259579f2872df20231d860fce1b3a1b292b9b5f0f04201695c68",
+        "evidence": "work/brief291/phys-y12-m5-v10/feedback-1/fresh-1/result.json"
+      },
+      "peakFraction": 0.833648681640625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "torque",
+          "start": 4.05,
+          "end": 4.391,
+          "score": 0.334
+        },
+        {
+          "word": "weight",
+          "start": 10.14899999999999,
+          "end": 10.43099999999999,
+          "score": 0.376
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "audio": "public/audio/phys-y12-m5-v10/attempt-2.wav",
+      "seconds": 20.03,
+      "durationInFrames": 901,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.9219999999999988,
+        "after": "right.",
+        "before": "Show"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 20.03,
+        "characters": 316,
+        "charactersPerSecond": 15.776335496754866,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/attempt-2.wav",
+        "audioSha256": "5a91243ed150384549222769705a576f2c7cef983bb17c698a0ac51d653da207",
+        "evidence": "work/brief286/phys-y12-m5-v10/attempt-2/fresh-1/result.json"
+      },
+      "peakFraction": 0.896484375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "at",
+          "start": 2.2420000000000004,
+          "end": 2.2820000000000005,
+          "score": 0
+        },
+        {
+          "word": "here",
+          "start": 18.96100000000013,
+          "end": 19.08300000000013,
+          "score": 0.498
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "audio": "public/audio/phys-y12-m5-v10/feedback-2.wav",
+      "seconds": 27.69,
+      "durationInFrames": 861,
+      "cues": [
+        {
+          "text": "metres",
+          "start": 4.379,
+          "end": 4.671285714285714
+        },
+        {
+          "text": "light",
+          "start": 22.084999999999987,
+          "end": 22.302499999999988
+        },
+        {
+          "text": "cancel",
+          "start": 26.866000000000117,
+          "end": 27.227714285714402
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.8439999999999994,
+        "after": "equilibrium.",
+        "before": "For"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 27.69,
+        "characters": 398,
+        "charactersPerSecond": 14.373420007222823,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/feedback-2.wav",
+        "audioSha256": "3f2805062723c5b82c57c08c850827f6ed3c56e522ed0cce4736d61f900f7422",
+        "evidence": "work/brief291/phys-y12-m5-v10/feedback-2/fresh-2/result.json"
+      },
+      "peakFraction": 0.903594970703125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "newton",
+          "start": 8.717999999999991,
+          "end": 8.918999999999992,
+          "score": 0.381
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "audio": "public/audio/phys-y12-m5-v10/handoff.wav",
+      "seconds": 22.34,
+      "durationInFrames": 731,
+      "cues": [
+        {
+          "text": "circle",
+          "start": 16.093999999999987,
+          "end": 16.3862857142857
+        },
+        {
+          "text": "change",
+          "start": 21.47600000000006,
+          "end": 21.70057142857149
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7810000000000947,
+        "after": "circle.",
+        "before": "So"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 22.34,
+        "characters": 328,
+        "charactersPerSecond": 14.68218442256043,
+        "rateExempt": false,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/handoff.wav",
+        "audioSha256": "48e46d0c182ec719c15fc7f96caf9d9531f86bf5d9017fceadef14f97cc39a26",
+        "evidence": "work/brief286/phys-y12-m5-v10/handoff/recheck.json"
+      },
+      "peakFraction": 0.85540771484375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "torques",
+          "start": 0.943,
+          "end": 1.305,
+          "score": 0.388
+        },
+        {
+          "word": "rate",
+          "start": 6.180999999999992,
+          "end": 6.401999999999991,
+          "score": 0.468
+        },
+        {
+          "word": "it",
+          "start": 21.25600000000006,
+          "end": 21.31600000000006,
+          "score": 0.316
+        }
+      ],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "audio": "public/audio/phys-y12-m5-v10/key-notes.wav",
+      "seconds": 4.24,
+      "durationInFrames": 1350,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.5230000000000004,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "runOn": {
+        "pass": true,
+        "seconds": 4.24,
+        "characters": 75,
+        "charactersPerSecond": 17.68867924528302,
+        "rateExempt": true,
+        "insertedWords": 0,
+        "trailingInsertedWords": 0,
+        "failures": [],
+        "audio": "public/audio/phys-y12-m5-v10/key-notes.wav",
+        "audioSha256": "d7146ecd92dba50a9529a9f6d240b9e0735062b7ec715b393b61142066b464e5",
+        "evidence": "work/google-runon-checks/d7146ecd92dba50a9529a9f6d240b9e0735062b7ec715b393b61142066b464e5.json"
+      },
+      "peakFraction": 0.82440185546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "lowScoreWords": [
+        {
+          "word": "key",
+          "start": 0.723,
+          "end": 0.903,
+          "score": 0.419
+        }
+      ],
+      "humanListening": "pending"
+    }
+  ],
+  "worstWordGap": {
+    "scene": "two-slips",
+    "seconds": 0.9850000000001309,
+    "after": "weights.",
+    "before": "The"
+  },
+  "humanListening": "pending",
+  "builtPreview": "pending",
+  "notesFrames": 1350,
+  "machineChecks": "Source hashes, character alignment and cue bounds, hold durations and independent run-on checks. Human listening and exact built playback pending."
+}

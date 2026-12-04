@@ -2,12 +2,12 @@
 // Lesson lookups and the cases. Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame
 // throws if a phrase is missing), never to a fixed frame. Every torque on screen comes from the beam engine
 // (src/explainer/sims/beam.ts: solveBeam, torque), g = 9.8 m s^-2.
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m5-v10/lesson.json'; // PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json when voiced
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json'; // PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json when voiced
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {solveBeam} from '../../sims/beam';
 
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};
