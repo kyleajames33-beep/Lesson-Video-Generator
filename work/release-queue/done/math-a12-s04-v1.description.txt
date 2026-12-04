@@ -1,0 +1,15 @@
+Full lesson, notes and practice questions: https://hscscience.com.au/subjects/maths-advanced/year12/random-variables/lesson08.sa.html
+
+What's the probability a sprinter's reaction time is exactly 0.35 seconds? For a measured quantity the answer is 0, and every exact value gets 0. See why: group 200 reaction times from an athletics carnival into a histogram, estimate interval probabilities (stating the even-spread assumption when a range cuts a class), then shrink an interval until it becomes a single value. Probability 0 isn't impossible: only intervals carry probability, so including or excluding the endpoints changes nothing. Then meet the cumulative distribution function F(x) = P(X ≤ x), a running total that never decreases, find P(a ＜ X ≤ b) = F(b) − F(a), and check and graph F(x) = x²/9 by hand and with a graphing app. Two exam-style questions at the end.
+
+Mathematics Advanced 11-12 (2024 syllabus), Year 12, statistics and probability.
+Syllabus content (NSW Mathematics Advanced 11-12, 2024):
+"Estimate the probability that a continuous random variable falls in some interval using relative frequencies and histograms obtained from data"
+"Recognise that the probability of a particular value for a continuous random variable is 0 and hence that P(a＜X＜b)=P(a≤X＜b)=P(a＜X≤b)=P(a≤X≤b) since P(X=a)=P(X=b)=0 when X is a continuous random variable"
+"Define the cumulative distribution function (CDF), F(x) , as the probability of a random variable, X , having values less than or equal to x , so F(x)=P(X≤x) and P(a≤x≤b)=F(b)-F(a)"
+"Recognise that the cumulative distribution function, F(x) , is non-decreasing for all x in its domain, and graph cumulative distribution functions, given a formula for F(x) , with and without graphing applications"
+Official syllabus: https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-advanced-11-12-2024/content/year-12/fa4579cc54
+
+Builds on: Expected value and variance of a discrete random variable (previous video); relative frequency estimates. Next: The probability density function.
+
+#Year12Maths #MathsAdvanced #Probability #HSCScience

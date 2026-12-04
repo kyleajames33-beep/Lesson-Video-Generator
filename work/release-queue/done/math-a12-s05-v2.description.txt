@@ -1,0 +1,16 @@
+Full lesson, notes and practice questions: https://hscscience.com.au/subjects/maths-advanced/year12/random-variables/lesson09.sa.html
+
+A parcel tracker says your delivery will come between 9 and 12, and the chance it has arrived climbs slowly at first, then steeply. Where that cumulative distribution function climbs steeply, arrival times are packed closely. Measure the steepness and you get the probability density function, f(x) = F′(x): probability per unit of x. See why a density can be bigger than 1 (the probability is the area, not the height), why P(c ＜ X ＜ d) is the area under f, and why every density is never negative with total area 1. Then find an unknown constant, build F(x) by integrating f, and recover f by differentiating F, with "0 elsewhere". Two exam-style questions at the end.
+
+Mathematics Advanced 11-12 (2024 syllabus), Year 12, statistics and probability.
+Syllabus content (NSW Mathematics Advanced 11-12, 2024):
+"Define a probability density function (PDF), f(x) , for a random variable X with cumulative distribution function F(x) as f(x)=F'(x) and recognise that P(a＜X＜b)=∫_{a}^(b)f(x)dx"
+"Recognise the properties of a probability density function: f(x)≥0 for all x in the domain of f(x), and ∫_{a}^(b)f(x)dx=1 if the domain of f(x) is [a,b] , or ∫_{-∞}^(∞)f(x)dx=1 if the domain of f(x) is all real x"
+"Apply the properties of a probability density function to solve problems and justify conclusions"
+"Obtain the cumulative distribution function using the formula F(x)=∫_{a}^(x)f(t)dt where f(x) is a given probability density function defined on the interval (a,b]"
+"Find the probability density function from a given cumulative distribution function"
+Official syllabus: https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-advanced-11-12-2024/content/year-12/fa4579cc54
+
+Builds on: Continuous random variables and the CDF (previous video); definite integrals and the accumulation function. Next: Mode, median and quartiles of a density.
+
+#Year12Maths #MathsAdvanced #Probability #HSCScience

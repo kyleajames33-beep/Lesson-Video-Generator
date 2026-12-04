@@ -110,3 +110,13 @@ Date | Lesson | Rev | URL | Playlists (position) | Replaces | Captions
 2026-11-24 | phys-y12-m5-v08 | v2 | https://youtu.be/ZN-mMBQdCFY | PLAiTrkKUKKxE at 7 | none | uploaded
 2026-11-24 | phys-y12-m5-v16 | v2 | https://youtu.be/lGyte--VGwM | PLAiTrkKUKKxE at 8 | none | uploaded
 Note 25 Nov: playlist audit. Four superseded videos (kKti4nWtV24, FgAnF9QTUT0, gm9_OwAwG_Y, 6tD3hROvFaw) had been set private but left in playlists because the retire step ran with no playlist ids; now removed. Reordered chem-y11 v14, v15 ahead of v16, v17 and maths s03 ahead of s04 in the main playlist. Open question: bio-m8 b16 (vision) sits before b15 (hearing) in PLWNEnRyti8uo.
+2026-12-04 | phys-y12-m5-v09 | v2 | https://youtu.be/A6Yq6Q4tdII | PLAiTrkKUKKxE at 8 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v11 | v2 | https://youtu.be/90BnYBjTmlY | PLAiTrkKUKKxE at 9 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v12 | v2 | https://youtu.be/8Z2L0MOXcvk | PLAiTrkKUKKxE at 10 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v13 | v3 | https://youtu.be/qCGnZqvgDTY | PLAiTrkKUKKxE at 11 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v15 | v2 | https://youtu.be/6YdirHH6DLM | PLAiTrkKUKKxE at 12 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v17 | v2 | https://youtu.be/Colm-tyqETQ | PLAiTrkKUKKxE at 14 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v18 | v2 | https://youtu.be/JkoXfH53tAM | PLAiTrkKUKKxE at 15 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v22 | v1 | https://youtu.be/Xq-uN851_IA | PLAiTrkKUKKxE at 16 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | phys-y12-m5-v23 | v1 | https://youtu.be/cacJDzUWyZk | PLAiTrkKUKKxE at 17 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)
+2026-12-04 | bio-m8-p01 | v2 | https://youtu.be/qrNSYscu0mE | PLWNEnRyti8uo at 2 | none | unlisted review copy made public (owner ruling 4 Dec: release from checks)

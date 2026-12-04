@@ -12796,3 +12796,1870 @@ Source SHA-256 `a48ca9d30877c8a92590bc164ef2e8ce93d6bce9ce8c88b241fa110c1bcdd270
 Delivered three native 1536x1024 motor layers: red magnet, blue magnet and magnet-free base. Actual final inspection sheets viewed on paper and dark board at 400 px. Magnets are cut from original pixels. Generated wood is used only inside the removed footprints; coil, axle, ring, brushes, terminals and all pixels outside the removal masks remain byte-identical. Magnet centres: red (438.5, 443.0), blue (1094.0, 440.5). Manifest and file hashes: `assets/brief277-manifest.json`; provenance: `assets/phys-y12-m6-v17a-provenance.json`. The inherited source halo is recorded, not claimed newly corrected.
 
 Cradle not painted: the design's asset brief requires passed physics and error checks. Its anchors and pan-fit inspection wait with it. Not prepared or voiced. Candidate audit: `work/brief259/physics/candidates/phys-y12-m6-v17a/source-audit.json`. Requested position remains between v17 and v18 in P6 after source repair and re-check. Planned night held, no firm date. No speech requested. Human listening pending. Hand-in: `work/brief277/hand-in.json`.
+
+Brief280 recovery: phys-y12-m5-v18 was voiced and measured on 24 November (5727 characters, 452.6 s). Completed its interrupted mounted-Drive delivery with 63 matching file hashes. No new speech. work/brief259/physics/P5/phys-y12-m5-v18/hand-in.json. Human listening and built preview pending.
+
+### Brief 280: d13, m6-v17a and nightly-worker recovery (26 November 2026)
+
+- **math-s11-d13:** 0 blockers, 0 should fix. SHA-256 `faac8eddf68a06fec55fe690c96658ddd0e0d1ffafdace4ae281500b23f060eb`. Prepared in `lessons/math-s11-d13/`; recording gate passes. Revision 3b supplies correct sorted deviation labels. All 13 narration strings remain identical, 5751 characters. Python repeated every data-set calculation. Route position d12, d13, d14 restored in `work/brief275/preparation.json` (54 lessons), consumed by the later-Maths worker after its existing tail. Planned night: After the existing science order and earlier Maths tail, between d12 and d14. No firm night; the earlier Maths tail currently stops at unprepared math-a11-w01.
+- **phys-y12-m6-v17a:** 0 blockers, 0 should fix. SHA-256 `9c49543b9c46e499b79048f07cedc32e066423a33d9db7591c80fa3b375dd674`. Revision 2a resolves the scene 11 screen-label finding. All 40 Python arithmetic checks and site quotations pass; 18 scenes, 6609 characters. Prepared in `lessons/p-y12-m6-v17a/`, audit `work/brief259/physics/candidates/phys-y12-m6-v17a/source-audit.json`; recording gate passes. P6 order is v17, v17a, v18. Hook countdown starts immediately after "Have a think." for 3 seconds; both attempts 10 seconds, memory 2 seconds, notes 1350 frames; designed feedback and handoff holds retained. Planned night: P6 after earlier stages, between m6-v17 and m6-v18. No firm night while preceding stages remain unfinished.
+- **Plates:** `public/assets/physics/y12p-magnet-cradle-v1.png`, built-in imagegen, native 1586 x 992. Paper and dark 400 px views and pan-fit composite inspected; base sits flat, no stretch. Anchors are in native pixels and at 500 px display width. Manifest `assets/brief280-manifest.json`, provenance `assets/phys-y12-m6-v17a-provenance.json`, inspection `work/brief280/cradle-inspection.jpg`. Exact 1600 x 1000 canvas and fully empty alpha margins remain unmet after a canvas-only image edit also returned the smaller canvas with faint alpha noise. This is a delivered native candidate, not a claim of full asset compliance. Existing red magnet, blue magnet and magnet-free motor base stay in `assets/brief277-manifest.json` unchanged. d13 reuses its six existing plates; none new.
+- **Why no voicing:** 24 November P5 stopped on ENOSPC copying v18 to the mounted Drive. The saved parent safety hold then rejected later starts before the dispatcher. The 26 November 19:00 task failure and exact stderr are preserved in `work/brief280/26nov-scheduled-stderr.log`; no new Google request or billing/quota error was reached. No 25 November quota-window requests or dated dispatcher log exist. That night's overwritten stderr and absent retained scheduler event prevent proving whether it ran; stale-state rejection would stop it if it did. No retained evidence establishes PC sleep as the cause.
+- **Recovery:** completed v18's interrupted 63-file delivery with matching hashes, no new speech. Preserved its 24 November 452.6-second validation separately from root's newer 455.6-second canonical hook-hold timeline; root's release queue remains the authority for the latter. Archived the held parent state, cleared that inspected hold and restarted the existing scheduled task at 21:40 Sydney. Parent and dispatcher are running, waiting at the existing resource gate before speech. Latest check: about 450 MB RAM and 2.1 GB virtual memory free, below 0.8 GiB and 2.5 GiB. Owner step: close unused apps and keep the PC awake (WakeToRun false), connected and with storage available. I have not lowered resource guards or closed user apps. Tonight's P5 order: v19, v20, v21, v22, v23, v10, v15, v14, estimated 62 requests under the 99 cap. Next scheduled trigger 27 November, 19:00 Sydney; it resumes unfinished P5 first. Cannot promise speech begins while memory remains below the gate.
+
+Eight nightly-plan and response-hold tests pass. Both exact recording gates pass. No design edits, commits, renders or publication. Speech is left to the scheduled worker. Human listening and exact voiced previews remain pending. Hand-in `work/brief280/hand-in.json`; diagnosis `work/brief280/voicing-diagnosis.json`.
+
+Google batch fallback phys-y12-m5-v19 hook. Re-voice alone. {"scene":"hook","textSha256":"666131990b0a3443ed31a24440d3ade33d4f0128854911c2966ecf68deb30ea3","audioSha256":"8ce74915a6b66164b4fb79d06bf3d291fa1f075a9ab77b04f9eaa8e531db6468","edge":{"lead":0,"tail":0.46699999999995256,"edges":[0.14451607078614767,0.00017346599179440613],"pass":false},"recognitionEdges":[0,0.6090000000000018],"comparison":{"pass":true,"allowed":[],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":22.849,"characters":358,"charactersPerSecond":15.668081754124907,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v19. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v19 (takes retained). period-radius: "rearrange" heard as "rear", "" heard as "range", "g" heard as "gm", "m" heard as "", "g" heard as "gm", "m" heard as "", "as" heard as "is", "take" heard as "up", "the" heard as "", "cube" heard as "", "root" heard as "", "and" heard as "", "r" heard as "", "is" heard as "", "about" heard as "", "four" heard as "", "point" heard as "", "two" heard as "", "three" heard as "", "times" heard as "", "ten" heard as "", "to" heard as "", "the" heard as "", "seven" heard as "", "metres" heard as "", "from" heard as "", "earth's" heard as "", "centre" heard as "". Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-26T16-00-18-286Z/report.json.
+
+Google batch ledger phys-y12-m5-v19 stopped. 2 requests, sizes 3, 1. 1 fallbacks. Single-scene fallback failed audio checks for hook; no further retry Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-26T16-00-18-286Z/report.json.
+
+Voice continuation, 2026-11-26: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+### Brief 280 continuation: production voicing resumed (27 November 2026)
+
+The 26 November restart passed the memory gate at 03:00 Sydney on 27 November. Google returned audio, but v19's hook failed its leading-edge check twice (batch and single fallback). This stopped the worker and put the parent back on its inspection hold. It was not a quota, billing or storage failure. Receipts: `work/google-batch-voice/phys-y12-m5-v19/2026-11-26T16-00-18-286Z/report.json`. The failed hook stays held with no third request; cached good takes remain.
+
+Fixed the queue worker to hold a lesson after two failed audio-quality checks and continue later lessons in that same wave, as it already does for repeated timeouts. Audio acceptance, retry and quota checks remain. Provider errors and other failures still stop. Added `scripts/lib/google-quality-stop.mjs` and its tests; updated `scripts/voice-physics-recording-wave.mjs`, `scripts/lib/nightly-voice-plan.mjs` and the parent worker's hash-checked inspected-resume path. All 10 quality-stop, nightly-plan and response-hold tests pass.
+
+Resumed the existing parent at 07:41 Sydney using `work/brief280/science-resume-2026-11-27.json`. v20's generator is running and its first provider batch has returned (6203548 bytes); alignment is running. No new v20 public audio or measured lesson is claimed yet. Remaining P5 order is v20, v21, v22, v23, v10, v15, v14. v19 remains held for root. The regular 19:00 task remains enabled; unfinished P5 takes precedence. Do not treat the staged provider audio as approved production speech.
+
+Current source hashes unchanged: d13 `faac8eddf68a06fec55fe690c96658ddd0e0d1ffafdace4ae281500b23f060eb`, v17a `9c49543b9c46e499b79048f07cedc32e066423a33d9db7591c80fa3b375dd674`. Both re-checks have 0 blockers and 0 should fix; d13 calculations repeated and v17a's 40 arithmetic and quotation checks rerun. Both are prepared; both recording gates and route positions pass. d13 follows d12 and precedes d14 in the later Maths tail. v17a follows v17 and precedes v18 in P6. Neither has a firm voicing date until preceding work finishes. Human listening pending.
+
+Cradle plate and anchors remain in `assets/brief280-manifest.json`; existing motor layers remain in `assets/brief277-manifest.json`. Asked the owner for explicit permission to perform lossless transparent canvas/alpha cleanup, because imagegen twice returned 1586 x 992 instead of 1600 x 1000. The image tool instructions require explicit permission to use another editing method. No stretching, repainting or further plate change performed. Waiting for that choice.
+
+Evidence: `work/brief280/27nov-continuation.json`. No design edits, commits or renders.
+
+### Brief 281: waiting for an idle production gap (27 November 2026)
+
+Not started. Production voicing resumed on v20 and its generator/aligner are active. The owner's order and brief 281 forbid running the pilot during voicing, rendering or stills work. No Kokoro installation, download, pilot speech or comparison page has been made. Start only after those jobs are idle, outside 18:30 to 19:00 Sydney, and after brief 280's cradle decision. Owner listening remains pending.
+
+Google batch fallback phys-y12-m5-v20 hook. Re-voice alone. {"scene":"hook","textSha256":"97ea09c446691c6e0da9b944db11f803740f736bbfde4c795728b872954af0f8","audioSha256":"b211145440bf6dc919f90f18e70a41106a493cd79857ad17f096367cec4020dd","edge":{"lead":0.04,"tail":0.5449999999998667,"edges":[0.28863875631560315,0.00012560727085083627],"pass":false},"recognitionEdges":[0,0.6320000000000014],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"nineteen","recognised":"one","wordIndex":11},{"expected":"","recognised":"thousand","wordIndex":12},{"expected":"","recognised":"nine","wordIndex":12},{"expected":"","recognised":"hundred","wordIndex":12},{"expected":"twenty","recognised":"two","wordIndex":48},{"expected":"","recognised":"thousand","wordIndex":49}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":26.952,"characters":405,"charactersPerSecond":15.026714158504006,"rateExempt":true,"insertedWords":4,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback phys-y12-m5-v20 law-1-ellipse. Re-voice alone. {"scene":"law-1-ellipse","textSha256":"9687f9564ddd46bb03dc63f07efcdbad746d7f441493d6dcb544e02b47fa600b","audioSha256":"fc9a545d3a84e07c46953657da0bd5c0a5aaf7ea3ce32cdac999f825e90e9285","edge":{"lead":0.481,"tail":46.95699999999992,"edges":[0.0001360658542074763,0.000599372181330949],"pass":true},"recognitionEdges":[0,0.8140000000000072],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"perihelion","recognised":"a","wordIndex":72},{"expected":"","recognised":"helium","wordIndex":73},{"expected":"aphelion","recognised":"ahelion","wordIndex":78},{"expected":"","recognised":"kepler's","wordIndex":95},{"expected":"","recognised":"second","wordIndex":95},{"expected":"","recognised":"law","wordIndex":95},{"expected":"","recognised":"a","wordIndex":95},{"expected":"","recognised":"line","wordIndex":95},{"expected":"","recognised":"from","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"sun","wordIndex":95},{"expected":"","recognised":"to","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"planet","wordIndex":95},{"expected":"","recognised":"sweeps","wordIndex":95},{"expected":"","recognised":"out","wordIndex":95},{"expected":"","recognised":"equal","wordIndex":95},{"expected":"","recognised":"areas","wordIndex":95},{"expected":"","recognised":"in","wordIndex":95},{"expected":"","recognised":"equal","wordIndex":95},{"expected":"","recognised":"times","wordIndex":95},{"expected":"","recognised":"imagine","wordIndex":95},{"expected":"","recognised":"that","wordIndex":95},{"expected":"","recognised":"line","wordIndex":95},{"expected":"","recognised":"as","wordIndex":95},{"expected":"","recognised":"a","wordIndex":95},{"expected":"","recognised":"physical","wordIndex":95},{"expected":"","recognised":"arm","wordIndex":95},{"expected":"","recognised":"sweeping","wordIndex":95},{"expected":"","recognised":"across","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"orbital","wordIndex":95},{"expected":"","recognised":"plane","wordIndex":95},{"expected":"","recognised":"since","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"areas","wordIndex":95},{"expected":"","recognised":"must","wordIndex":95},{"expected":"","recognised":"match","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"planet","wordIndex":95},{"expected":"","recognised":"moves","wordIndex":95},{"expected":"","recognised":"fast","wordIndex":95},{"expected":"","recognised":"when","wordIndex":95},{"expected":"","recognised":"it's","wordIndex":95},{"expected":"","recognised":"close","wordIndex":95},{"expected":"","recognised":"to","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"sun","wordIndex":95},{"expected":"","recognised":"and","wordIndex":95},{"expected":"","recognised":"slows","wordIndex":95},{"expected":"","recognised":"down","wordIndex":95},{"expected":"","recognised":"when","wordIndex":95},{"expected":"","recognised":"its","wordIndex":95},{"expected":"","recognised":"farther","wordIndex":95},{"expected":"","recognised":"away","wordIndex":95},{"expected":"","recognised":"this","wordIndex":95},{"expected":"","recognised":"arm","wordIndex":95},{"expected":"","recognised":"covers","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"same","wordIndex":95},{"expected":"","recognised":"amount","wordIndex":95},{"expected":"","recognised":"of","wordIndex":95},{"expected":"","recognised":"space","wordIndex":95},{"expected":"","recognised":"every","wordIndex":95},{"expected":"","recognised":"month","wordIndex":95},{"expected":"","recognised":"regardless","wordIndex":95},{"expected":"","recognised":"of","wordIndex":95},{"expected":"","recognised":"where","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"planet","wordIndex":95},{"expected":"","recognised":"is","wordIndex":95},{"expected":"","recognised":"on","wordIndex":95},{"expected":"","recognised":"its","wordIndex":95},{"expected":"","recognised":"journey","wordIndex":95},{"expected":"","recognised":"kepler's","wordIndex":95},{"expected":"","recognised":"third","wordIndex":95},{"expected":"","recognised":"law","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"square","wordIndex":95},{"expected":"","recognised":"of","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"orbital","wordIndex":95},{"expected":"","recognised":"time","wordIndex":95},{"expected":"","recognised":"is","wordIndex":95},{"expected":"","recognised":"proportional","wordIndex":95},{"expected":"","recognised":"to","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"cube","wordIndex":95},{"expected":"","recognised":"of","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"semi","wordIndex":95},{"expected":"","recognised":"major","wordIndex":95},{"expected":"","recognised":"axis","wordIndex":95},{"expected":"","recognised":"essentially","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"farther","wordIndex":95},{"expected":"","recognised":"a","wordIndex":95},{"expected":"","recognised":"planet","wordIndex":95},{"expected":"","recognised":"is","wordIndex":95},{"expected":"","recognised":"from","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"sun","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"longer","wordIndex":95},{"expected":"","recognised":"its","wordIndex":95},{"expected":"","recognised":"year","wordIndex":95},{"expected":"","recognised":"lasts","wordIndex":95},{"expected":"","recognised":"this","wordIndex":95},{"expected":"","recognised":"mathematical","wordIndex":95},{"expected":"","recognised":"relationship","wordIndex":95},{"expected":"","recognised":"lets","wordIndex":95},{"expected":"","recognised":"us","wordIndex":95},{"expected":"","recognised":"predict","wordIndex":95},{"expected":"","recognised":"how","wordIndex":95},{"expected":"","recognised":"long","wordIndex":95},{"expected":"","recognised":"a","wordIndex":95},{"expected":"","recognised":"planet","wordIndex":95},{"expected":"","recognised":"it","wordIndex":95},{"expected":"","recognised":"takes","wordIndex":95},{"expected":"","recognised":"to","wordIndex":95},{"expected":"","recognised":"complete","wordIndex":95},{"expected":"","recognised":"one","wordIndex":95},{"expected":"","recognised":"trip","wordIndex":95},{"expected":"","recognised":"around","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"sun","wordIndex":95},{"expected":"","recognised":"just","wordIndex":95},{"expected":"","recognised":"by","wordIndex":95},{"expected":"","recognised":"knowing","wordIndex":95},{"expected":"","recognised":"the","wordIndex":95},{"expected":"","recognised":"average","wordIndex":95},{"expected":"","recognised":"size","wordIndex":95},{"expected":"","recognised":"of","wordIndex":95},{"expected":"","recognised":"its","wordIndex":95},{"expected":"","recognised":"orbit","wordIndex":95}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["one","|","two","|","two","|","one"],"heardNumbers":["one","|","two","|","two","|","one","|","one"]},"cueCount":3,"runOn":{"pass":false,"seconds":79.054,"characters":497,"charactersPerSecond":6.286841905532927,"rateExempt":false,"insertedWords":133,"trailingInsertedWords":132,"failures":["speech rate below 10 characters per second","more than 12 inserted words","at least 5 trailing inserted words"]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v20. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v20 (takes retained). kepler-laws: "tycho" heard as "ticobrahe", "brahe" heard as "". Evidence work/google-batch-voice/phys-y12-m5-v20/2026-11-26T20-41-21-861Z/report.json.
+
+Google batch ledger phys-y12-m5-v20 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for hook; no further retry Evidence work/google-batch-voice/phys-y12-m5-v20/2026-11-26T20-41-21-861Z/report.json.
+
+phys-y12-m5-v20: two takes failed audio checks for hook; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v20/quality-stop-2026-11-26.json.
+
+Google batch fallback phys-y12-m5-v21 hook. Re-voice alone. {"scene":"hook","textSha256":"db9cb425072d7b85595e6b03b0093fd1e10d495fa0bda6ed01392361e14cedce","audioSha256":"e14b3b1783314957000c859f2ce3db11e56189e07ebdb6897502781b65ca48c5","edge":{"lead":0.06,"tail":0.564999999999948,"edges":[0.0051656916142058685,0.00022739776977833505],"pass":false},"recognitionEdges":[0,0.6769999999999996],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"kilogram","recognised":"kg","wordIndex":7},{"expected":"kilometres","recognised":"km","wordIndex":23},{"expected":"m","recognised":"mgh","wordIndex":25},{"expected":"g","recognised":"","wordIndex":26},{"expected":"h","recognised":"","wordIndex":27}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":21.557,"characters":314,"charactersPerSecond":14.566034234819318,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v21. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v21 (takes retained). mgh-fails: "times" heard as "x", "m" heard as "mgh", "g" heard as "", "h" heard as "", "m" heard as "mgh", "g" heard as "", "h" heard as "", "pull" heard as "pool", "fortieth" heard as "forty", "" heard as "th"; work-area: "" heard as "step". Evidence work/google-batch-voice/phys-y12-m5-v21/2026-11-26T20-45-35-380Z/report.json.
+
+Google batch ledger phys-y12-m5-v21 stopped. 2 requests, sizes 3, 1. 1 fallbacks. Single-scene fallback failed audio checks for hook; no further retry Evidence work/google-batch-voice/phys-y12-m5-v21/2026-11-26T20-45-35-380Z/report.json.
+
+phys-y12-m5-v21: two takes failed audio checks for hook; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v21/quality-stop-2026-11-26.json.
+
+Google batch fallback phys-y12-m5-v22 hook. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v22/2026-11-26T20-48-26-814Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v22 kinetic. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v22/2026-11-26T20-48-26-814Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v22 potential. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v22/2026-11-26T20-48-26-814Z/01-request-guide.log
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v22. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v22 (takes retained). hook: "kilometres" heard as "kilometers", "centre" heard as "center", "kilometres" heard as "kilometers", "kilometres" heard as "kilometers", "" heard as "started". Evidence work/google-batch-voice/phys-y12-m5-v22/2026-11-26T20-48-26-814Z/report.json.
+
+Google batch ledger phys-y12-m5-v22 stopped. 3 requests, sizes 3, 1, 1. 3 fallbacks. Single-scene fallback failed audio checks for kinetic; no further retry Evidence work/google-batch-voice/phys-y12-m5-v22/2026-11-26T20-48-26-814Z/report.json.
+
+Voice continuation, 2026-11-26: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+### Brief 280: authorised cradle cleanup complete (27 November 2026)
+
+Owner explicitly approved lossless cleanup in chat. `public/assets/physics/y12p-magnet-cradle-v1.png` is now exactly 1600 x 1000, SHA-256 `11e4886332bf70f34d138475fd35849d912a847c2f3fb24f4446d81d59b2f9b6`. Padded the native canvas by (7,4), removed 18,854 alpha=1 noise pixels, and preserved every alpha>=2 pixel byte-for-byte. No resampling, stretching or repainting. Clear margins exceed 8 percent on every edge. Original preserved in `work/brief280/y12p-magnet-cradle-v1.before-cleanup.png`.
+
+Updated all anchors by (7,4), then recalculated their 500 px display positions. Viewed `work/brief280/cradle-final-inspection.jpg` on paper, dark, white and black backgrounds at 400 px; no visible fringe or halo. Base sits flat on the balance pan. Manifest `assets/brief280-manifest.json`, provenance `assets/phys-y12-m6-v17a-provenance.json`, validation `work/brief280/cradle-cleanup-validation.json`. Both source designs and narration remain unchanged. Human listening pending.
+
+The morning worker held v20 and v21 after two failed audio checks, then stopped at v22. v22's failed batch alignment produced no per-scene check; its failed fallback was recorded. Corrected the exhausted-quality detector to recognise the recorded batch failure plus failed fallback, without another request or weaker audio checks. Added a regression test; all 11 quality-stop, nightly-plan and response-hold tests pass. v19 to v22 remain held for root. Resumed the parent this evening with a hash-bound inspected-resume receipt. Remaining P5 order: v23, v10, v15, v14. No failed take is approved and no held lesson is retried.
+
+Brief 281 remains waiting for the worker to finish and all voicing, render and stills jobs to be idle. Its pilot has not started.
+
+Brief 280 evening restart: parent and dispatcher are running. Latest resource check: 770,860 KB physical memory free, below the existing 838,861 KB threshold; 2,816,804 KB virtual memory free passes its threshold. Dispatcher is waiting before starting v23. Owner step: close unused apps to free RAM and keep the PC awake. Brief 281 stays unstarted while the production worker is active.
+
+### Brief 281: stopped at administrator prerequisite (27 November 2026)
+
+Brief 280 checks, preparation and cradle cleanup are complete. Production voicing had resumed and returned new provider audio earlier today. At 21:00 Sydney the parent and dispatcher were waiting for RAM; no speech generator, render or stills process was active. Took the shared exclusive lock for this idle installation preflight so the dispatcher could not start speech over it; released the lock afterwards. No production job was interrupted.
+
+eSpeak NG is absent from PATH and both standard Program Files locations. Downloaded the official Windows installer from `https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi` into `work/brief281/espeak-ng.msi`: 12,765,862 bytes, SHA-256 `7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9`. Read its database without executing it. The release tag is 1.52.0; the MSI's internal ProductVersion says 1.51.0. ProductName is eSpeak NG Text-to-Speech 64-bit; ALLUSERS=1 means per-machine installation. This session has no administrator token. As brief 281 instructs, stopped and did not attempt installation or elevation.
+
+Owner step: run `work/brief281/espeak-ng.msi` with administrator approval, then confirm it is installed. Official release page: https://github.com/espeak-ng/espeak-ng/releases/tag/1.52.0.
+
+Install record `work/brief281/install.json`; official source metadata `work/brief281/official-sources.json`; installer properties `work/brief281/installer-properties.json`; preflight and lock/release receipts are alongside them. C: had 8.64 GB free before the roughly 12.2 MiB installer download; remains above the 5 GB floor. No Python environment or package installed, no model/voice weights downloaded. The official PyPI metadata lists Kokoro 0.9.4 and its artifact hashes, recorded without installing it.
+
+No pilot takes, speed/memory figures, pronunciation list, phoneme-fix trial, alignment or `compare.html` yet. Those wait for eSpeak and the next idle production slot. Nothing in public/audio or any measured lesson was changed by the pilot. Owner listening pending. Hand-in: `work/brief281/hand-in.json`. No sub-agents, design edits, commits or keys printed.
+
+Google batch fallback phys-y12-m5-v23 hook. Re-voice alone. {"scene":"hook","textSha256":"5fca732fabb35a762c09b4cc70595104015777ca8c51c1f1850f8bab745c17a4","audioSha256":"91f94e9691e729df9299e30795b4b9e2950455185528c0d6291ab9883bff78b2","edge":{"lead":0.04,"tail":0.5449999999999342,"edges":[0.11520327573380973,0.0001874746803897356],"pass":false},"recognitionEdges":[0,0.7010000000000005],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"kilometres","recognised":"kilometers","wordIndex":18},{"expected":"kilometres","recognised":"kilometers","wordIndex":28},{"expected":"kilometres","recognised":"kilometers","wordIndex":34},{"expected":"kilometres","recognised":"kilometers","wordIndex":43}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":23.941,"characters":408,"charactersPerSecond":17.04189465770018,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v23. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v23 (takes retained). energy-trade: "pull" heard as "pool"; threshold: "m" heard as "mv", "v" heard as "", "m" heard as "mm", "m" heard as "", "" heard as "over", "g" heard as "gm", "m" heard as "", "g" heard as "gm", "m" heard as ""; hook: "kilometres" heard as "km", "kilometres" heard as "km", "kilometres" heard as "km", "kilometres" heard as "km", "" heard as "thank", "" heard as "you". Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-27T10-03-29-285Z/report.json.
+
+Google batch ledger phys-y12-m5-v23 stopped. 4 requests, sizes 3, 1, 1, 1. 2 fallbacks. Single-scene quality retry failed audio checks for earth-value; no further retry Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-27T10-03-29-285Z/report.json.
+
+phys-y12-m5-v23: two takes failed audio checks for earth-value; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v23/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v10 hook. Re-voice alone. {"scene":"hook","textSha256":"de1c92518a02928d77c93c57f463434e4bcf3150e499bdd1b09203554e371bdf","audioSha256":"3d6656135356d79c0eb196cae8b296319839b2f4fd2aafe6784be3d50b4e9048","edge":{"lead":0.101,"tail":0.5249999999999062,"edges":[0.012447988969717235,0.00029019459601143657],"pass":false},"recognitionEdges":[0,0.8589999999999982],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"tonnes","recognised":"tons","wordIndex":8},{"expected":"tonne","recognised":"ton","wordIndex":29}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":19.839,"characters":305,"charactersPerSecond":15.373758758001916,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v10. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v10 (takes retained). crane-torques: "crane's" heard as "cranes", "kilograms" heard as "kg", "" heard as "its", "anticlockwise" heard as "anti", "" heard as "clockwise"; equilibrium-signs: "anticlockwise" heard as "anti", "" heard as "clockwise", "torques" heard as "talks", "anticlockwise" heard as "anti", "torques" heard as "clockwise", "" heard as "talks". Evidence work/google-batch-voice/phys-y12-m5-v10/2026-11-27T10-07-51-886Z/report.json.
+
+Google batch ledger phys-y12-m5-v10 stopped. 2 requests, sizes 3, 1. 1 fallbacks. Single-scene fallback failed audio checks for hook; no further retry Evidence work/google-batch-voice/phys-y12-m5-v10/2026-11-27T10-07-51-886Z/report.json.
+
+phys-y12-m5-v10: two takes failed audio checks for hook; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v10/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v15 hook. Re-voice alone. {"scene":"hook","textSha256":"7cf49455e3f126c0e45bd4e7c3a05244557ca6bb3c16c9a3fc655e2c5908829d","audioSha256":"681640886461805451d645a015b66556908967e26f2dcfbeb00c9d6cc663b4ed","edge":{"lead":0.04,"tail":0.5469999999999899,"edges":[0.004894860226202334,0.00017784018825151],"pass":false},"recognitionEdges":[0,0.6829999999999998],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":32}],"mismatches":[{"expected":"round","recognised":"around","wordIndex":4},{"expected":"and","recognised":"thousand","wordIndex":20},{"expected":"a","recognised":"five","wordIndex":21},{"expected":"half","recognised":"hundred","wordIndex":22},{"expected":"thousand","recognised":"","wordIndex":23},{"expected":"","recognised":"prediction","wordIndex":61}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","|","thousand","|","one","|","five","hundred","|","one","point","two","six","million"],"heardNumbers":["two","thousand","five","hundred","|","one","|","five","hundred","|","one","point","two","six","million"]},"cueCount":2,"runOn":{"pass":true,"seconds":20.503,"characters":329,"charactersPerSecond":16.04643222942984,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v15. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v15 (takes retained). hook: "round" heard as "around". Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-27T10-10-39-130Z/report.json.
+
+Google batch ledger phys-y12-m5-v15 stopped. 4 requests, sizes 3, 1, 1, 1. 2 fallbacks. Single-scene quality retry failed audio checks for work-kinetic-energy; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-27T10-10-39-130Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for work-kinetic-energy; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v14 resolve-horizontally. Re-voice alone. {"scene":"resolve-horizontally","textSha256":"cb4acfded7b7192c98155aa7bd5ed7163dc6799d4c9d9d4ab161f4903eeae2e0","audioSha256":"0fb7bf990c35a48c75d1444de6e8354b907a6247262800ff20173b1aa5d6555c","edge":{"lead":0.727,"tail":0.3419999999999348,"edges":[0.0002689762852087753,0],"pass":true},"recognitionEdges":[0,0.021000000000000796],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"m","recognised":"mg","wordIndex":55},{"expected":"g","recognised":"","wordIndex":56},{"expected":"","recognised":"and","wordIndex":60},{"expected":"m","recognised":"mv","wordIndex":71},{"expected":"v","recognised":"","wordIndex":72},{"expected":"road's","recognised":"roads","wordIndex":86},{"expected":"push","recognised":"pushed","wordIndex":87},{"expected":"string's","recognised":"strings","wordIndex":92},{"expected":"pull","recognised":"there","wordIndex":93},{"expected":"","recognised":"is","wordIndex":94},{"expected":"","recognised":"a","wordIndex":94},{"expected":"","recognised":"lot","wordIndex":94},{"expected":"","recognised":"of","wordIndex":94},{"expected":"","recognised":"other","wordIndex":94},{"expected":"","recognised":"things","wordIndex":94},{"expected":"","recognised":"that","wordIndex":94},{"expected":"","recognised":"are","wordIndex":94},{"expected":"","recognised":"going","wordIndex":94},{"expected":"","recognised":"on","wordIndex":94},{"expected":"","recognised":"in","wordIndex":94},{"expected":"","recognised":"the","wordIndex":94},{"expected":"","recognised":"we","wordIndex":94},{"expected":"","recognised":"are","wordIndex":94},{"expected":"","recognised":"in","wordIndex":94},{"expected":"","recognised":"the","wordIndex":94},{"expected":"","recognised":"beginning","wordIndex":94},{"expected":"","recognised":"and","wordIndex":94},{"expected":"","recognised":"this","wordIndex":94},{"expected":"","recognised":"is","wordIndex":94},{"expected":"","recognised":"paul","wordIndex":94},{"expected":"","recognised":"paul","wordIndex":94},{"expected":"","recognised":"is","wordIndex":94},{"expected":"","recognised":"in","wordIndex":94},{"expected":"","recognised":"the","wordIndex":94},{"expected":"","recognised":"beginning","wordIndex":94}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":false,"seconds":34.461,"characters":538,"charactersPerSecond":15.611851078030238,"rateExempt":false,"insertedWords":27,"trailingInsertedWords":26,"failures":["more than 12 inserted words","at least 5 trailing inserted words"]},"pass":false,"review":false}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v14. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m5-v14 (takes retained). hook: "that" heard as "that'd", "would" heard as ""; tilted-normal: "n" heard as "and", "n" heard as "and", "" heard as "end". Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-27T10-14-13-482Z/report.json.
+
+Google batch ledger phys-y12-m5-v14 stopped. 2 requests, sizes 3, 1. 1 fallbacks. Single-scene fallback failed audio checks for resolve-horizontally; no further retry Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-27T10-14-13-482Z/report.json.
+
+phys-y12-m5-v14: two takes failed audio checks for resolve-horizontally; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v14/quality-stop-2026-11-27.json.
+
+Voice continuation, 2026-11-27: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+### Brief 282: all eight original scene holds resolved (28 November 2026)
+
+Applied the root rulings in the checker, with dated "root ruling, brief 282" comments. Spelling and symbol equivalences are listed in `work/brief282/equivalences.json`; used pairs are also in each take's comparison record. This includes tonnes/tons, metre/meter forms, explicit ise/ize and our/or stems, centre/center, apostrophe-s, unit abbreviations and the listed joined equation symbols. The existing numeric-value rule now follows an equivalent numeric rendering through the word comparison too (1919 for nineteen nineteen, for example). Actual wrong values, missing words, added speech and a lead under 0.08 s still fail. The full-check regression explicitly rejects an added "thank you" even when the earlier run-on tolerance alone would allow it.
+
+Saved takes were checked before new requests. A qualifying edge cleanup fades only outside aligned words, finishes 30 ms before the first word and starts 30 ms after the last, then adds 120 ms digital silence at both ends. Every word sample stays identical. Full edge, words/numbers/pause, run-on and cue checks were repeated; originals are preserved beside the cleaned takes. Reports identify "edge clean-up, brief 282".
+
+| Lesson | Original held scene | Result | Fresh requests |
+| --- | --- | --- | --- |
+| phys-y12-m5-v10 | hook | edge clean-up, brief 282; all checks pass | 0 |
+| phys-y12-m5-v14 | resolve-horizontally | freshly voiced and edge-cleaned; all checks pass | 2 |
+| phys-y12-m5-v15 | work-kinetic-energy | edge clean-up, brief 282; all checks pass | 0 |
+| phys-y12-m5-v19 | hook | freshly voiced; all checks pass | 3 |
+| phys-y12-m5-v20 | hook | fresh take 2, numeric rendering recheck and edge cleanup; all checks pass | 3 |
+| phys-y12-m5-v21 | hook | edge clean-up, brief 282; all checks pass | 0 |
+| phys-y12-m5-v22 | kinetic | freshly voiced and edge-cleaned; all checks pass | 1 |
+| phys-y12-m5-v23 | earth-value | edge clean-up, brief 282; all checks pass | 0 |
+
+All eight originally held scenes pass. Four were recovered from existing takes; four needed fresh speech. Nine new requests in total, at most three per scene. v20 take 2 was recovered on the final numeric-rendering recheck; take 3 remains preserved as failed and no fourth request was made. All 258 baseline cache entries remain byte-identical. No design or narration changed. Original stop files were moved intact to `work/brief282/holds/`; none of their failed audio is approved.
+
+The inventory differs from the brief: most later scenes have never been voiced, because the old worker stopped early in each lesson. Their list is in `work/brief282/inventory.json`. They cannot be assembled into complete measured lessons from the held scene repair alone. Resumed the normal P5 worker at 07:26 Sydney, keeping the existing nightly order and caches. It is waiting for free RAM before recording those remaining scenes. The 820 MB threshold is unchanged. Latest observed free RAM was about 366 MB. Largest processes, names and working-set MB only: Code 1156, ChatGPT 794, claude 301, ChatGPT 220, Code 200, MsMpEng 186, Code 183, Code 153. Owner step: close unused app windows; the waiting worker will continue automatically. No process was killed.
+
+Measured paths for all eight lessons and their current null SHA-256 values are explicitly recorded in `work/brief282/hand-in.json`. They are pending, not passed. Do not treat recovered scene caches as completed measured lessons. The worker will produce and validate those files after the never-voiced scenes exist. Human listening and voiced-preview review remain pending.
+
+Tests: all 17 targeted checker, quality-stop, response-hold, run-on and timeout tests pass (`work/brief282/tests.txt`). Historical brief 261 has 4 passes and 2 failures: both are the old measured-file hash dd5eee... versus frozen-plan cc1e3c...; no old plan or evidence was rewritten. Log: `work/brief282/historical-brief261-tests.txt`.
+
+Files: `scripts/lib/google-edge-cleanup.mjs`, `scripts/lib/google-take-check.mjs`, `scripts/brief282-unblock.test.mjs`, checker updates in `scripts/lib/google-batch-checks.mjs` and `scripts/lib/google-batch-voice.mjs`, `scripts/unblock-p5-brief282.mjs`, and the hash-checked brief 282 parent-resume path. Per-take results, original/cleaned audio, equivalence list, inventory, request counts, cache hashes and released-hold records are under `work/brief282/`. Main hand-in: `work/brief282/hand-in.json`.
+
+### Brief 281 continuation: eSpeak confirmed, waiting for production (28 November 2026)
+
+Confirmed eSpeak NG 1.52.0 on the refreshed machine/user PATH at `C:/Program Files/eSpeak NG/espeak-ng.exe`. Records: `work/brief281/espeak-installed.json`, `espeak-installed-version.txt`. The administrator prerequisite is resolved. Production parent/dispatcher are active and waiting for RAM, so Kokoro installation and pilot generation remain unstarted. Continue after production jobs are idle, outside 18:30 to 19:00 Sydney. No pilot output has touched public/audio or a measured lesson. Owner listening pending.
+
+Brief 282 memory update, 28 November 2026, 10:13 Sydney: free RAM reached 1,023,568 KB, above the unchanged threshold, and the waiting P5 dispatcher started v19 generation and alignment. Confirmed production lock owned by the dispatcher and active generator/aligner processes. No user application was closed, no process killed and no threshold changed. Lower free RAM after start includes the active alignment workload. Brief 281 continues to wait for production idle.
+
+Google batch fallback phys-y12-m5-v19 height-speed. Re-voice alone. {"scene":"height-speed","textSha256":"b9993a547632b065086f040c66d493e695007f5ec7e82e25d6508101796c90c1","audioSha256":"1fd33af2c49180b43d487d2bcb246183eff540d3f63758575520ce1bec4f7bc4","edge":{"lead":0.18,"tail":0.5009999999999906,"edges":[0.005770465709295756,0.0020102204700778166],"pass":false},"recognitionEdges":[0,0.5510000000000019],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":17},{"expected":"kilometres","recognised":"km","wordIndex":22},{"expected":"kilometres","recognised":"km","wordIndex":45}],"mismatches":[{"expected":"times","recognised":"x","wordIndex":12},{"expected":"and","recognised":"point","wordIndex":27},{"expected":"a","recognised":"five","wordIndex":28},{"expected":"half","recognised":"earth's","wordIndex":29},{"expected":"earth","recognised":"radius","wordIndex":30},{"expected":"radii","recognised":"","wordIndex":31},{"expected":"pi","recognised":"pir","wordIndex":36},{"expected":"r","recognised":"","wordIndex":37}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["three","point","five","nine","|","ten","|","seven","|","thirty","six","thousand","|","five","|","two","|","three","point","zero","eight","|","seven","point","seven"],"heardNumbers":["three","point","five","nine","|","ten","|","seven","|","thirty","six","thousand","|","five","point","five","|","two","|","three","point","zero","eight","|","seven","point","seven"]},"cueCount":2,"runOn":{"pass":true,"seconds":23.131,"characters":358,"charactersPerSecond":15.477065410055769,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v19 equatorial-plane. Re-voice alone. {"scene":"equatorial-plane","textSha256":"f4da90678240eece8470271ddc62aa257e38d65d8aed7c4cce971193838cc1b4","audioSha256":"6f261e13803b3641e4f663d01501133b81652985d17ec428f66b8001c609b1df","edge":{"lead":0.523,"tail":0.401999999999898,"edges":[0.00013114645886278336,0.00011751909495653051],"pass":true},"recognitionEdges":[0,0.03300000000000125],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"blind","wordIndex":81},{"expected":"","recognised":"eight","wordIndex":81}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["one","|","one"],"heardNumbers":["one","|","one","|","eight"]},"cueCount":2,"runOn":{"pass":true,"seconds":27.573,"characters":458,"charactersPerSecond":16.61045225401661,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":2,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v19. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v19 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for height-speed; no further retry Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-27T23-12-30-692Z/report.json.
+
+phys-y12-m5-v19: two takes failed audio checks for height-speed; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v19/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v20 law-1-ellipse. Re-voice alone. {"scene":"law-1-ellipse","textSha256":"9687f9564ddd46bb03dc63f07efcdbad746d7f441493d6dcb544e02b47fa600b","audioSha256":"a2357c4389601ccc99374802d0d173e45619d864c4fec779972bc32ba4535221","edge":{"lead":0.06,"tail":0.5219999999999132,"edges":[0.02562019153351778,0.00016228985315065793],"pass":false},"recognitionEdges":[0,0.6660000000000039],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"perihelion","recognised":"perahelion","wordIndex":72},{"expected":"aphelion","recognised":"afhelion","wordIndex":78}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":32.526,"characters":497,"charactersPerSecond":15.280083625407364,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v20 law-2-areas. Re-voice alone. {"scene":"law-2-areas","textSha256":"575d5651e33e02787c0daba41c79b4946012aa91534e8dbc0c71445f24bfeadb","audioSha256":"579987e6e66af1e7f14ceda391477ce18331147d3f7d585e61917cd9a1ebfa80","edge":{"lead":0.522,"tail":0.5019999999999136,"edges":[0.00020134230912350335,0.00017093079124462908],"pass":true},"recognitionEdges":[0,0.615000000000002],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"and","recognised":"then","wordIndex":51},{"expected":"","recognised":"crop","wordIndex":58}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":24.175,"characters":347,"charactersPerSecond":14.353671147880041,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v20. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v20 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for law-1-ellipse; no further retry Evidence work/google-batch-voice/phys-y12-m5-v20/2026-11-27T23-15-40-700Z/report.json.
+
+phys-y12-m5-v20: two takes failed audio checks for law-1-ellipse; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v20/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v21 finite-total. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-27T23-18-37-564Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v21 zero-at-infinity. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-27T23-18-37-564Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v21 negative-meaning. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-27T23-18-37-564Z/01-request-guide.log
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v21. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v21 stopped. 2 requests, sizes 3, 1. 3 fallbacks. Single-scene fallback failed audio checks for finite-total; no further retry Evidence work/google-batch-voice/phys-y12-m5-v21/2026-11-27T23-18-37-564Z/report.json.
+
+phys-y12-m5-v21: two takes failed audio checks for finite-total; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v21/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v22 potential. Re-voice alone. {"scene":"potential","textSha256":"ab30d8a45e0aed589391795f7efb94eb653fc4650a7d51397cc7ee2ce8ddbf08","audioSha256":"1d2a144978fb697eedcb1f5e2ecd547bf9547b756ff75719d4777208fdb80f61","edge":{"lead":0.04,"tail":0.5210000000000115,"edges":[0.045532165263955426,0.0004632535858107298],"pass":false},"recognitionEdges":[0,0.8000000000000007],"comparison":{"pass":true,"allowed":[{"expected":"g m m","recognised":"gmm","wordIndex":10}],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":20.76,"characters":247,"charactersPerSecond":11.897880539499036,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v22 three-curves. Re-voice alone. {"scene":"three-curves","textSha256":"065d8c2819541d3c5ebc28c83b48ae1e197dae15d04ca6707fa6e1d256b3fc4d","audioSha256":"9d2c9978b5f22cb656e7ef7a9c30185522cfe1572f337167dac63375aa949849","edge":{"lead":0.542,"tail":0.3419999999999561,"edges":[0.0004810714908214982,0.0001113734822148428],"pass":true},"recognitionEdges":[0,0.6359999999999992],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"halfway","recognised":"half","wordIndex":25},{"expected":"","recognised":"way","wordIndex":26}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":21.516,"characters":335,"charactersPerSecond":15.569808514593792,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v22. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v22 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for potential; no further retry Evidence work/google-batch-voice/phys-y12-m5-v22/2026-11-27T23-20-03-297Z/report.json.
+
+phys-y12-m5-v22: two takes failed audio checks for potential; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v22/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v23 classify. Re-voice alone. {"scene":"classify","textSha256":"4a5df42f9a6c69d64d06b59ee307a3af7051663992db49815a8aa2148d3e4f07","audioSha256":"52bccfec5b10f5181721ef6cb5e899aff6a0c62ce132c2494bd56d8d14f1f9f9","edge":{"lead":0.543,"tail":0.5009999999999231,"edges":[0.00012043009941153538,0.00024502514508007963],"pass":true},"recognitionEdges":[0,0.6030000000000015],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"km","wordIndex":70},{"expected":"kilometres","recognised":"km","wordIndex":83}],"mismatches":[{"expected":"","recognised":"air","wordIndex":67}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":31.303,"characters":492,"charactersPerSecond":15.717343385617992,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v23. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v23 stopped. 2 requests, sizes 3, 1. 1 fallbacks. Single-scene fallback failed audio checks for classify; no further retry Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-27T23-22-25-893Z/report.json.
+
+phys-y12-m5-v23: two takes failed audio checks for classify; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v23/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v10 seesaw-pivot. Re-voice alone. {"scene":"seesaw-pivot","textSha256":"81e0bd092e2f026a27093557f688e354c857ede554c3509ca7fe85afc4e187a9","audioSha256":"24e3d60069c86269b582f0526df6c6341682b4fc79535f14025c4502479bc584","edge":{"lead":0.02,"tail":0.2819999999999041,"edges":[0.11952587657243757,0.00018618953403641518],"pass":false},"recognitionEdges":[0,0.4510000000000005],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"torques","recognised":"talks","wordIndex":52},{"expected":"","recognised":"uniform","wordIndex":80},{"expected":"torque","recognised":"talk","wordIndex":92}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.411,"characters":506,"charactersPerSecond":15.611983585819628,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v10 signed-sum. Re-voice alone. {"scene":"signed-sum","textSha256":"a7d4eece6e0504a1d66e1b0db0652cccd4ebac7c92665b6e5d0b1968be03bbe4","audioSha256":"ad98c041243fb2d8063368451cd125f6c8fef7b6b1a996c1e6add3f4f6d0b8e2","edge":{"lead":0.302,"tail":0.11999999999991573,"edges":[0.00013597313470491525,0.00012498398270902904],"pass":true},"recognitionEdges":[0,0.2049999999999983],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"anticlockwise","recognised":"anti","wordIndex":34},{"expected":"","recognised":"clockwise","wordIndex":35},{"expected":"","recognised":"right","wordIndex":75}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":27.845,"characters":425,"charactersPerSecond":15.263063386604419,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v10. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v10 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for seesaw-pivot; no further retry Evidence work/google-batch-voice/phys-y12-m5-v10/2026-11-27T23-25-22-307Z/report.json.
+
+phys-y12-m5-v10: two takes failed audio checks for seesaw-pivot; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v10/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v15 turns-velocity. Re-voice alone. {"scene":"turns-velocity","textSha256":"d6e3f6f6633289cfd64873ca9498a07102bb7c8af4486e1e22056c60c22807b3","audioSha256":"d9d28e22dd9f93a382135296d98e228750cc5c3b99ac0d395fd8e6a11199d4ce","edge":{"lead":0.08,"tail":0.44100000000001316,"edges":[0.0035134430412418686,0.00017258852900695648],"pass":false},"recognitionEdges":[0,0.48100000000000165],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"but","wordIndex":0},{"expected":"inward","recognised":"in","wordIndex":4},{"expected":"","recognised":"wood","wordIndex":5},{"expected":"","recognised":"without","wordIndex":60}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":22.861,"characters":361,"charactersPerSecond":15.791085254363326,"rateExempt":false,"insertedWords":3,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v15 energy-mistake. Re-voice alone. {"scene":"energy-mistake","textSha256":"267912bf1434031e3d3ecfbca1959aba528a887c3aff06c9511ffae14ba8d107","audioSha256":"0320b0d7ac0a36b938f5006b4bb57323c98d614aca443714fa69569d96489261","edge":{"lead":0.362,"tail":0.4230000000000107,"edges":[0.00010138773553698861,0.00007562342682494739],"pass":true},"recognitionEdges":[0,0.5329999999999995],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"a","recognised":"the","wordIndex":14}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":14.993,"characters":230,"charactersPerSecond":15.340492229707197,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v15. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v15 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for turns-velocity; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-27T23-28-28-522Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for turns-velocity; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-27.json.
+
+Google batch fallback phys-y12-m5-v14 design-speed. Re-voice alone. {"scene":"design-speed","textSha256":"751808d44fbc9d99a96a0061e341268a9d2b293922d6adabaeb30f6cecd7a679","audioSha256":"8ba661185c08187a90d15466b2ebffcfe7ea52682d2a4a7bc5690b45599c6173","edge":{"lead":0.02,"tail":0.32099999999995177,"edges":[0.0046137342290503034,0.00008901141936855521],"pass":false},"recognitionEdges":[0,0.4150000000000027],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"r","recognised":"rg","wordIndex":18},{"expected":"g","recognised":"","wordIndex":19},{"expected":"r","recognised":"rg","wordIndex":50},{"expected":"g","recognised":"","wordIndex":51},{"expected":"cancelled","recognised":"cancel","wordIndex":65},{"expected":"","recognised":"out","wordIndex":80}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":28.495,"characters":394,"charactersPerSecond":13.826987190735217,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v14 worked-design-speed. Re-voice alone. {"scene":"worked-design-speed","textSha256":"a738905b203065927d521bd26c01c7b9faeef925f482bc71b4019a05fbbefdc2","audioSha256":"6e3747dc280e167f33f4c22f1ecf5b18bc03ddbd663211033ffbe84e93a20c3c","edge":{"lead":0.401,"tail":0.42099999999991766,"edges":[0.00009070106252099105,0.00012140490052288597],"pass":true},"recognitionEdges":[0,0.597999999999999],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":10},{"expected":"twelve","recognised":"point one two","wordIndex":28},{"expected":"metres","recognised":"meters","wordIndex":46},{"expected":"kilometres","recognised":"kilometers","wordIndex":52}],"mismatches":[{"expected":"tan","recognised":"ten","wordIndex":27}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["eighty","|","twelve","|","eighty","|","nine","point","eight","|","twelve","|","one","hundred","sixty","six","point","six","|","twelve","point","nine","|","forty","six"],"heardNumbers":["eighty","|","twelve","|","eighty","|","nine","point","eight","|","ten","point","one","two","|","one","hundred","sixty","six","point","six","|","twelve","point","nine","|","forty","six"]},"cueCount":3,"runOn":{"pass":true,"seconds":24.878,"characters":391,"charactersPerSecond":15.716697483720557,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v14 friction-saved. Re-voice alone. {"scene":"friction-saved","textSha256":"d722d5d130703de8912eafa404f373cf709c6e8c094c81ede15b392e4e3ee51e","audioSha256":"55a2fa8051d2e8a608e80bd714f56e62f14328b50cb56b53260aec158e8a949e","edge":{"lead":0.424,"tail":0.40299999999996317,"edges":[0.00012032533201509616,0],"pass":true},"recognitionEdges":[0,0.6270000000000024],"comparison":{"pass":false,"allowed":[{"expected":"twelve hundred","recognised":"one thousand two hundred","wordIndex":8},{"expected":"kilogram","recognised":"kg","wordIndex":10},{"expected":"m v","recognised":"mv","wordIndex":36}],"mismatches":[{"expected":"metres","recognised":"m","wordIndex":18},{"expected":"metre","recognised":"m","wordIndex":24},{"expected":"squared","recognised":"two","wordIndex":38},{"expected":"","recognised":"that's","wordIndex":61}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["one","thousand","two","hundred","|","twelve","point","nine","|","eighty","|","two","thousand","five","hundred"],"heardNumbers":["one","thousand","two","hundred","|","twelve","point","nine","|","eighty","|","two","|","two","thousand","five","hundred"]},"cueCount":2,"runOn":{"pass":true,"seconds":22.667,"characters":367,"charactersPerSecond":16.190938368553404,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v14. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v14 stopped. 2 requests, sizes 3, 1. 3 fallbacks. Single-scene fallback failed audio checks for design-speed; no further retry Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-27T23-30-58-380Z/report.json.
+
+phys-y12-m5-v14: two takes failed audio checks for design-speed; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v14/quality-stop-2026-11-27.json.
+
+Voice continuation, 2026-11-27: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+Voice continuation, 2026-11-28: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+### Brief 282 continuation, 29 November 2026: later scene holds
+
+The first eight held scenes passed on 28 November, but the worker then stopped at different, later scenes in all eight lessons. None had a complete measured lesson at today's check. The owner reissued brief 282, so the same saved-take checks and maximum three extra fresh takes are now being applied to these current holds. Passing caches are preserved. Current inventory and results: `work/brief282/round2/`.
+
+Safely reclaimed Code editor working sets through Windows EmptyWorkingSet after the owner's request to free memory. No editor was closed, no document discarded, no process killed and no threshold lowered. Free RAM reached about 1.3 GB. Per-process names and working-set sizes are in `work/brief282/round2/editor-memory-reclaim.json`.
+
+Found an empty stills lock with no owner. The existing explainer-grade process was waiting on it and had not created its frame entry. Paused our waiting speech process, preserved the empty folder at `work/brief282/round2/orphan-stills-lock-29nov`, and let the existing requested v17a grade acquire its own recorded lock and finish. The speech retries then started. Recovery record: `work/brief282/round2/orphan-lock-recovery.json`. No new render was launched by Codex.
+
+Added anticlockwise/anti clockwise, torque/talk and torques/talks (non-rhotic Australian homophones), cancelled/canceled, cancelling/canceling, and r g/rg to the explicit equivalences. Corrected a numeric-span bug that could discard a leading decimal marker, with regression tests that reject twelve versus point one two and one point two. The accepted-cache audit found zero suspect accepted caches: `work/brief282/round2/numeric-cache-audit.json`. All 21 targeted checker, timing, quota-plan and timeout tests pass: `work/brief282/round2/tests.txt`.
+
+Current recovery is running under the existing locks and RAM thresholds. v10 seesaw-pivot has failed all three permitted fresh takes; it remains held for root. The extra word uniform persists in the takes. No fourth take will be requested and no narration will be rewritten. Other current holds are still being processed. The continuation worker preserves successful repairs, resumes the normal P5 assembly, and reports any scene still failing after three extra takes or any quota stop. No complete lesson or new measured hash is claimed until the actual measured files and validation exist.
+
+Kokoro's lightweight installation preflight was paused for the reissued brief 282. Its isolated venv exists, but no Kokoro package, model, voice or pilot take has been installed/generated. Production remains first. The pilot will run only once production is idle, outside 18:30 to 19:00. eSpeak 1.52.0 is verified. Human listening remains pending.
+
+Google batch ledger phys-y12-m5-v19 stopped. 2 requests, sizes 1, 1. 1 fallbacks. Single-scene quality retry failed audio checks for equatorial-plane; no further retry Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-28T23-43-27-341Z/report.json.
+
+phys-y12-m5-v19: two takes failed audio checks for equatorial-plane; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v19/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v23 assumptions. Re-voice alone. {"scene":"assumptions","textSha256":"ecf1d5fb19a4573a9f1904c2f24cf7eaa76623d1e0f15b0cfb676b5e9ef0f24f","audioSha256":"2fde981b53c46dd28f39ae89370486bfe21e5b8bbcffabdec5c1708388125e7c","edge":{"lead":0.08,"tail":0.3809999999999292,"edges":[0.07125343689727687,0.00011840318885489793],"pass":false},"recognitionEdges":[0,0.3880000000000017],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"kilometers","wordIndex":39}],"mismatches":[{"expected":"pull","recognised":"pool","wordIndex":63},{"expected":"","recognised":"that's","wordIndex":78},{"expected":"","recognised":"all","wordIndex":78},{"expected":"","recognised":"i've","wordIndex":78},{"expected":"","recognised":"got","wordIndex":78}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":26.728,"characters":434,"charactersPerSecond":16.23765339718647,"rateExempt":false,"insertedWords":4,"trailingInsertedWords":4,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v23 memory-aid. Re-voice alone. {"scene":"memory-aid","textSha256":"d8b23827140f06fa95872828dcb896f749b223bbed40211dc466539db27e49b2","audioSha256":"9aeffedac767aca347889aa737a76c22f04cf451a00024dbc2f61bbc3cd38663","edge":{"lead":0.361,"tail":0.3810000000000038,"edges":[0.0001322220516984967,0.0001296810061866526],"pass":true},"recognitionEdges":[0,0.532],"comparison":{"pass":false,"allowed":[{"expected":"g m","recognised":"gm","wordIndex":7},{"expected":"g m","recognised":"gm","wordIndex":17}],"mismatches":[{"expected":"","recognised":"behind","wordIndex":41}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":19.152,"characters":269,"charactersPerSecond":14.045530492898914,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v23. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v23 stopped. 2 requests, sizes 2, 1. 2 fallbacks. Single-scene fallback failed audio checks for assumptions; no further retry Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-28T23-45-07-126Z/report.json.
+
+phys-y12-m5-v23: two takes failed audio checks for assumptions; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v23/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v15 energy-mistake. Re-voice alone. {"scene":"energy-mistake","textSha256":"267912bf1434031e3d3ecfbca1959aba528a887c3aff06c9511ffae14ba8d107","audioSha256":"5cabec709975965301867ebd25c9d7447eb4f4c9436e3087a8a0e27b7ae30156","edge":{"lead":0.04,"tail":0.4810000000000123,"edges":[0.004700499628781776,0.00012679111095269182],"pass":false},"recognitionEdges":[0,0.6210000000000004],"comparison":{"pass":true,"allowed":[],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":15.401,"characters":230,"charactersPerSecond":14.934095188624115,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v15 vertical-contrast. Re-voice alone. {"scene":"vertical-contrast","textSha256":"a5bc3cdc180a99b48ab3b30cb54ba6bab9462f6d23e3abb8afcc6c177cb5ba90","audioSha256":"97336d9ddceb23e3165b1c64c3017371a5241d9a1f4b44931512f92f34c4e9bf","edge":{"lead":0.501,"tail":0.4009999999999785,"edges":[0.00014612498170546892,0.00013606941908045353],"pass":true},"recognitionEdges":[0,0.6430000000000007],"comparison":{"pass":false,"allowed":[{"expected":"its","recognised":"it's","wordIndex":81}],"mismatches":[{"expected":"","recognised":"a","wordIndex":7},{"expected":"round","recognised":"around","wordIndex":18}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":30.663,"characters":475,"charactersPerSecond":15.490982617486873,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v15 energy-two-points. Re-voice alone. {"scene":"energy-two-points","textSha256":"734298db07d4e8f7a895961f6e4fc550931a21fb90f1198070089bca8bed168c","audioSha256":"e4b5a0fac9e012fd152af3aacdaab2a01686222624a9a4abc12c1ee04558914a","edge":{"lead":0.442,"tail":13.589999999999996,"edges":[0.00013979360508984233,0.00006023518515180975],"pass":true},"recognitionEdges":[0,0.42600000000000193],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":29},{"expected":"metres","recognised":"meters","wordIndex":49},{"expected":"m g h","recognised":"mgh","wordIndex":52},{"expected":"metres","recognised":"meters","wordIndex":89}],"mismatches":[{"expected":"metre","recognised":"m","wordIndex":22},{"expected":"","recognised":"on","wordIndex":32},{"expected":"","recognised":"the","wordIndex":32},{"expected":"","recognised":"way","wordIndex":32},{"expected":"","recognised":"down","wordIndex":32},{"expected":"","recognised":"to","wordIndex":32},{"expected":"","recognised":"the","wordIndex":32},{"expected":"","recognised":"bottom","wordIndex":32},{"expected":"","recognised":"it","wordIndex":32},{"expected":"","recognised":"falls","wordIndex":32},{"expected":"","recognised":"two","wordIndex":32},{"expected":"","recognised":"radii","wordIndex":32},{"expected":"","recognised":"one","wordIndex":32},{"expected":"","recognised":"point","wordIndex":32},{"expected":"","recognised":"six","wordIndex":32},{"expected":"","recognised":"meters","wordIndex":32},{"expected":"","recognised":"gravity","wordIndex":32},{"expected":"","recognised":"does","wordIndex":32},{"expected":"","recognised":"mgh","wordIndex":32},{"expected":"","recognised":"of","wordIndex":32},{"expected":"","recognised":"work","wordIndex":32},{"expected":"","recognised":"about","wordIndex":32},{"expected":"","recognised":"seven","wordIndex":32},{"expected":"","recognised":"point","wordIndex":32},{"expected":"","recognised":"eight","wordIndex":32},{"expected":"","recognised":"four","wordIndex":32},{"expected":"","recognised":"joules","wordIndex":32},{"expected":"g","recognised":"gr","wordIndex":79},{"expected":"r","recognised":"","wordIndex":80}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","zero","point","five","zero","zero","point","eight","zero","|","four","point","zero","|","two","|","one","point","six","|","seven","point","eight","four","|","sixteen","|","four","|","six","point","eight","eight"],"heardNumbers":["two","zero","point","five","zero","zero","point","eight","zero","|","four","point","zero","|","two","|","one","point","six","|","seven","point","eight","four","|","two","|","one","point","six","|","seven","point","eight","four","|","sixteen","|","four","|","six","point","eight","eight"]},"cueCount":2,"runOn":{"pass":false,"seconds":39.146,"characters":460,"charactersPerSecond":11.750881316098708,"rateExempt":false,"insertedWords":26,"trailingInsertedWords":0,"failures":["more than 12 inserted words"]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v15. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v15 stopped. 3 requests, sizes 3, 1, 1. 3 fallbacks. Single-scene fallback failed audio checks for vertical-contrast; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-28T23-47-30-630Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for vertical-contrast; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v14 worked-design-speed. Re-voice alone. {"scene":"worked-design-speed","textSha256":"a738905b203065927d521bd26c01c7b9faeef925f482bc71b4019a05fbbefdc2","audioSha256":"d5c1cc2ec7726764dc21f136a63048b0fb526e720e2d517136a6c0ea4e0aa3bf","edge":{"lead":0.04,"tail":0.46099999999998076,"edges":[0.10690243486049981,0.00008881502227358121],"pass":false},"recognitionEdges":[0,0.6119999999999983],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":10},{"expected":"metres","recognised":"meters","wordIndex":46},{"expected":"kilometres","recognised":"kilometers","wordIndex":52}],"mismatches":[{"expected":"tan","recognised":"one","wordIndex":27},{"expected":"","recognised":"thousand","wordIndex":28}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["eighty","|","twelve","|","eighty","|","nine","point","eight","|","twelve","|","one","hundred","sixty","six","point","six","|","twelve","point","nine","|","forty","six"],"heardNumbers":["eighty","|","twelve","|","eighty","|","nine","point","eight","|","one","thousand","twelve","|","one","hundred","sixty","six","point","six","|","twelve","point","nine","|","forty","six"]},"cueCount":3,"runOn":{"pass":true,"seconds":25.252,"characters":391,"charactersPerSecond":15.483922065578964,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v14 slower. Re-voice alone. {"scene":"slower","textSha256":"c2993c1101f8486e090da636238e717c6eb89f270d647fe7b2870629df292aad","audioSha256":"6d9371b6fd4d6b4767b444f18b9f43bcc679d9c19aafb41adf6d9c67ffb86dff","edge":{"lead":0.543,"tail":0.30100000000000904,"edges":[0.0003086197752581461,0.0000036853476832553707],"pass":true},"recognitionEdges":[0,0.43900000000000006],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"suppose","recognised":"to","wordIndex":10},{"expected":"","recognised":"pose","wordIndex":11}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":19.359,"characters":313,"charactersPerSecond":16.168190505707937,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v14. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v14 stopped. 3 requests, sizes 3, 1, 1. 2 fallbacks. Single-scene fallback failed audio checks for slower; no further retry Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-28T23-51-22-752Z/report.json.
+
+phys-y12-m5-v14: two takes failed audio checks for slower; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v14/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v15 energy-two-points. Re-voice alone. {"scene":"energy-two-points","textSha256":"734298db07d4e8f7a895961f6e4fc550931a21fb90f1198070089bca8bed168c","audioSha256":"cc9f280ed313ba806964ef88b7e7448ccb5762e28fd42caf80974fcb6f4652d8","edge":{"lead":0.101,"tail":0.4409999999999812,"edges":[0.008003524445324355,0.0001652340865301766],"pass":false},"recognitionEdges":[0,0.5749999999999993],"comparison":{"pass":false,"allowed":[{"expected":"metre","recognised":"meter","wordIndex":22},{"expected":"metres","recognised":"meters","wordIndex":29},{"expected":"metres","recognised":"meters","wordIndex":49},{"expected":"m g h","recognised":"mgh","wordIndex":52}],"mismatches":[{"expected":"we","recognised":"which","wordIndex":0},{"expected":"g","recognised":"gr","wordIndex":79},{"expected":"r","recognised":"","wordIndex":80}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":30.735,"characters":460,"charactersPerSecond":14.966650398568408,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v15. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v15 stopped. 2 requests, sizes 2, 1. 1 fallbacks. Single-scene fallback failed audio checks for energy-two-points; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-29T00-02-54-752Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for energy-two-points; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-28.json.
+
+Google batch ledger phys-y12-m5-v15 stopped. 3 requests, sizes 1, 1, 1. 1 fallbacks. Single-scene quality retry failed audio checks for feedback-1; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-29T00-06-21-838Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for feedback-1; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-28.json.
+
+### Brief 282 final hand-in, 29 November 2026
+
+Checker changes and the permitted scene retries are finished. Fourteen held scenes recovered across the original pass and rounds 2 to 5. The premise that all later scenes had already passed was incorrect: later scenes had not been recorded. Continuation reached eight different holds. Each has now failed three extra fresh takes and needs root to revise its wording. No fourth extra take was requested. No narration or design was changed.
+
+No complete measured lesson was produced for these eight lessons. Every measured path and its null SHA-256 are recorded below. A recovered scene is not a completed lesson. Human listening remains pending.
+
+All 21 targeted tests pass (`work/brief282/round2/final-tests.txt`). The final cache audit found no changes in the 258, 269, 276, 278 and 280 passing-cache baselines. All eight source hashes are unchanged. Historical brief261 tests remain separately reported: two assertions depend on an older frozen measured hash; that evidence was not edited.
+
+Files: `work/brief282/final-hand-in.json`, `work/brief282/continuation-hand-in.json`, per-round `recovery-results.json`, `equivalences.json`, and preserved original/fresh/cleaned audio and checks. Checker implementation: `scripts/lib/google-batch-checks.mjs`, `google-edge-cleanup.mjs`, `google-take-check.mjs`, `google-batch-voice.mjs`. Recovery scripts: `scripts/unblock-p5-brief282.mjs`, `recheck-brief282-fresh.mjs`, `continue-p5-brief282.mjs`.
+
+The explicit spelling/symbol list includes the final g r/gr addition and is recorded in the round 5 equivalences file. Numeric half/year renderings retain numeric value and original word indices; wrong decimals, signs, added words and missing words still fail. Cleanup requires every other check to pass, preserves all word PCM, fades outside the words and adds 120 ms silence at each end. Original takes stay beside cleaned takes.
+
+**phys-y12-m5-v10**
+
+- `hook`: edge clean-up, brief 282. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 0. Receipt: `work/brief282/recovery-results.json`.
+- `seesaw-pivot`: HELD after three extra takes. Last take: lead 0.081 s, tail 0.402 s; words fail, numbers pass, pause pass, cues 2, run-on pass. Recogniser differences: (added) / it. All three take reports: `work/brief282/round2/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v14**
+
+- `resolve-horizontally`: freshly voiced and edge-cleaned. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 2. Receipt: `work/brief282/recovery-results.json`.
+- `design-speed`: freshly voiced. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 3. Receipt: `work/brief282/round2/recovery-results.json`.
+- `slower`: HELD after three extra takes. Last take: lead 0.000 s, tail 0.381 s; words pass, numbers pass, pause pass, cues 2, run-on pass. Recogniser differences: none. All three take reports: `work/brief282/round3/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v15**
+
+- `work-kinetic-energy`: edge clean-up, brief 282. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 0. Receipt: `work/brief282/recovery-results.json`.
+- `turns-velocity`: freshly voiced and edge-cleaned. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 1. Receipt: `work/brief282/round2/recovery-results.json`.
+- `vertical-contrast`: freshly voiced and edge-cleaned. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 2. Receipt: `work/brief282/round3/recovery-results.json`.
+- `energy-two-points`: freshly voiced. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 1. Receipt: `work/brief282/round4/recovery-results.json`.
+- `feedback-1`: HELD after three extra takes. Last take: lead 0.060 s, tail 0.341 s; words pass, numbers pass, pause pass, cues 3, run-on pass. Recogniser differences: none. All three take reports: `work/brief282/round5/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v15/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v19**
+
+- `hook`: freshly voiced. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 3. Receipt: `work/brief282/recovery-results.json`.
+- `height-speed`: fresh saved take 2 passed on final recheck and edge cleanup. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 3. Receipt: `work/brief282/round2/recovery-results.json`.
+- `equatorial-plane`: HELD after three extra takes. Last take: lead 0.040 s, tail 0.341 s; words pass, numbers pass, pause pass, cues 2, run-on pass. Recogniser differences: none. All three take reports: `work/brief282/round3/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v19/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v20**
+
+- `hook`: fresh take 2, numeric rendering recheck and edge cleanup. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 3. Receipt: `work/brief282/recovery-results.json`.
+- `law-1-ellipse`: HELD after three extra takes. Last take: lead 0.120 s, tail 0.321 s; words fail, numbers pass, pause pass, cues 3, run-on pass. Recogniser differences: aphelion / aft; (added) / helium. All three take reports: `work/brief282/round2/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v20/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v21**
+
+- `hook`: edge clean-up, brief 282. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 0. Receipt: `work/brief282/recovery-results.json`.
+- `finite-total`: HELD after three extra takes. Last take: lead 0.061 s, tail 0.361 s; words fail, numbers pass, pause pass, cues 2, run-on pass. Recogniser differences: pull / pool. All three take reports: `work/brief282/round2/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v21/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v22**
+
+- `kinetic`: freshly voiced and edge-cleaned. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 1. Receipt: `work/brief282/recovery-results.json`.
+- `potential`: HELD after three extra takes. Last take: lead 0.061 s, tail 0.441 s; words fail, numbers pass, pause pass, cues 1, run-on pass. Recogniser differences: (added) / little. All three take reports: `work/brief282/round2/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v22/measured/lesson.json`. Not created; SHA-256: none.
+
+**phys-y12-m5-v23**
+
+- `earth-value`: edge clean-up, brief 282. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 0. Receipt: `work/brief282/recovery-results.json`.
+- `classify`: freshly voiced and edge-cleaned. Full word, number, pause, cue, run-on and final edge checks pass. Extra requests: 1. Receipt: `work/brief282/round2/recovery-results.json`.
+- `assumptions`: HELD after three extra takes. Last take: lead 0.100 s, tail 0.302 s; words fail, numbers pass, pause pass, cues 1, run-on pass. Recogniser differences: pull / pool. All three take reports: `work/brief282/round3/recovery-results.json`. Root must reword; no cleanup or further take is allowed on these failed checks.
+- Measured path: `docs/production/claude-pm/lessons/p-y12-m5-v23/measured/lesson.json`. Not created; SHA-256: none.
+
+Safely reclaimed Code editor working sets twice under the owner's request to free memory, without closing windows or discarding documents. The second reclaim recovered about 1.3 GB; records are in `work/brief282/round2/editor-memory-reclaim.json` and `work/brief282/round3/editor-memory-reclaim.json`. The 820 MB physical and 2.5 GB virtual thresholds remain unchanged. The orphan lock was preserved, and both audio/stills lock paths now prevent overlap. No new render was launched.
+
+Nightly scheduled task remains enabled and Ready: last run 28 November 19:00 returned 0; next run 29 November 19:00 Sydney. The P5 holds remain in place and prevent later modules bypassing the required order. No commits, sub-agents or keys printed. Brief 281 follows only after idle verification.
+
+### Brief 281 hand-in, 29 November 2026: stopped at launch
+
+Started the pilot preflight only after brief282 stopped and the machine was idle. At 11:12 Sydney there were zero conflicting voice/render/stills jobs and neither production lock existed. eSpeak NG 1.52.0 is installed and resolves on the refreshed PATH at `C:/Program Files/eSpeak NG/espeak-ng.exe`. The isolated `work/brief281/venv` exists with Python 3.11.15 and its seed packages.
+
+The isolated dependency-plan launch failed twice with "The system cannot find the file specified." Both failures happened before the helper produced a slot receipt or pip plan. The executable is the Volta Node launcher; Node's version command and the venv Python version command succeeded. Cause is not established. Failure occurred at command launch; Kokoro was never tested. Brief281 says "If any step fails twice, stop and report what failed", so no third launch or install was attempted.
+
+Install record: `work/brief281/install.json`. Failure record: `work/brief281/launch-failure-29nov.json`. Hand-in: `work/brief281/hand-in.json`. Historical hand-ins were preserved in `work/brief281/history-before-29nov-final/`. Disk free at stop: 6.85 GiB; pilot folder size: 213.2 MiB. The 5 GiB floor was preserved. No Kokoro dependencies or model/voice weights were installed. The earlier interrupted dry-run log remains at `work/brief281/pip-plan.log`; it was paused when the owner reissued brief282.
+
+No pilot takes were generated. Generation speed, peak RAM, characters per second, pronunciation and phoneme fixes, and aligner compatibility remain untested. `work/brief281/compare.html` was not created. Human listening remains pending. No public audio or measured lesson was changed.
+
+Reference issue also remains open: all 44 local Physics measured lesson files checked referenced Google audio, so the requested ElevenLabs Physics calculation scene was not found. Root needs to name that reference or approve the proposed current-Google-Physics plus ElevenLabs science comparison before that part can proceed. The earlier source-choice question remains unanswered.
+
+No commits, sub-agents or keys printed. Both production locks are free.
+
+### Brief 281 owner clarification, 29 November 2026
+
+ElevenLabs finishes Year 12 Chemistry and Biology. Google handles the remaining Australian videos. Kokoro is intended for videos targeted at England or America, using British or American accents. The pilot will therefore use current Google Physics and Maths Standard, plus an ElevenLabs Biology or Chemistry scene, with their exact recorded text. The earlier ElevenLabs Physics reference question is resolved.
+
+Routing record: `work/brief281/owner-routing.json`. The pilot remains stopped after the two dependency-plan launch failures. No production configuration, audio or measured lesson was changed by this clarification. No new pilot step was attempted.
+
+### Brief 281 launcher repair, 29 November 2026
+
+The owner asked how to fix the launch failure. Reproduced the original error with a harmless script: the Volta node shim failed before script startup when given the quoted argument `transformers<5`. Calling the real Node executable with the same script and argument succeeded and preserved the exact text. No package or model was involved in this diagnostic.
+
+Fixed the pilot launcher at `work/brief281/run-pilot-step.ps1` and added JSON job input to `work/brief281/idle-run.mjs`. The runner resolves the installed real Node executable. Arguments stay in the JSON file and are passed to the absolute Python executable as an argument array, without a command shell. This avoids the Volta quoting failure.
+
+Verification: `launcher-check-job.json` launched Python 3.11.15, asserted that `transformers<5` arrived unchanged and exited 0. The helper acquired and released both production locks. The PowerShell runner's first diagnostic attempt exposed multiple installed Node paths; selecting the first resolved application fixed that lookup before the successful check. Production was idle throughout. No dependency install, speech or render was run.
+
+Evidence: `work/brief281/launcher-fix.json`, `launcher-probe.json`, `launcher-check.log`, `launcher-check-slot.json` and `step-state.json`. Install and hand-in status now say the launcher is fixed. The pilot installation, metrics, alignment, pronunciation review and comparison audio remain pending. No commits or sub-agents.
+
+Google batch fallback phys-y12-m5-v19 uses-costs. Re-voice alone. {"scene":"uses-costs","textSha256":"1eaae0390d64262da516236b7dad2fb161e38921978c46b0f692b40ac9ea8be8","audioSha256":"0f5a8fb44b70d556728cf06e77186bc8ab9cda6ebdba3324423766277c4f5dc3","edge":{"lead":0,"tail":0.6819999999999276,"edges":[0.014765400437004755,0.00015808687236199353],"pass":false},"recognitionEdges":[0,0.782],"comparison":{"pass":true,"allowed":[],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":29.142,"characters":486,"charactersPerSecond":16.676961087090795,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v19 near-earth. Re-voice alone. {"scene":"near-earth","textSha256":"111a4e07fd86690cda4ecc1706182d80e3d84ea532e57014a6f353aa30d5c57a","audioSha256":"e4580c52103d64531739159eb76d822c578f022002a5632e1f381f5191111ab0","edge":{"lead":0.784,"tail":0.720999999999961,"edges":[0.00013073526494239345,0.00013922338555064895],"pass":true},"recognitionEdges":[0,0.8129999999999988],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"crewed","recognised":"crude","wordIndex":40}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":27.633,"characters":441,"charactersPerSecond":15.959179242210402,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v19 worked-low-orbit. Re-voice alone. {"scene":"worked-low-orbit","textSha256":"dd5dad26986425703f0202755e57dd7550458133ec5a86104b8a297b12fb3fcb","audioSha256":"9adc92635595a2fac5b1a91aeab0727b4fb853d01084e366d7e2433e53741ba6","edge":{"lead":0.723,"tail":0.4010000000000815,"edges":[0.00015216450763464996,0.00013313603147094597],"pass":true},"recognitionEdges":[0,0.49499999999999744],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"km","wordIndex":12},{"expected":"metres","recognised":"m","wordIndex":27},{"expected":"g m","recognised":"gm","wordIndex":42}],"mismatches":[{"expected":"times","recognised":"x","wordIndex":22}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":36.035,"characters":555,"charactersPerSecond":15.401692798667963,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v19. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v19 stopped. 2 requests, sizes 3, 1. 3 fallbacks. Single-scene fallback failed audio checks for uses-costs; no further retry Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-29T06-01-51-898Z/report.json.
+
+phys-y12-m5-v19: two takes failed audio checks for uses-costs; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v19/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v20 law-3. Re-voice alone. {"scene":"law-3","textSha256":"afd8a560efc4b69050450721e6425710b0edfeb6e30b8a1cec619210ae0511df","audioSha256":"6a58e3460b75d754453cf24530a9bbfb72df5efcccfa40dc9755a5b2c5df4743","edge":{"lead":0.461,"tail":0.40100000000011704,"edges":[0.00015348172650736066,0.00012789954250132455],"pass":true},"recognitionEdges":[0,0.7319999999999993],"comparison":{"pass":false,"allowed":[{"expected":"g m","recognised":"gm","wordIndex":34}],"mismatches":[{"expected":"other","recognised":"","wordIndex":102}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":41.302,"characters":569,"charactersPerSecond":13.776572563072007,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v20 worked-halley. Re-voice alone. {"scene":"worked-halley","textSha256":"57e6cf58e8c8c884e3601e8341d6eed990156b1911891d8e3cb492c92ef5cc1d","audioSha256":"a572bbb3df4957ddeec61b2810bc5e15fd84ec82932f94313a5d8ad9b7cf0c80","edge":{"lead":0.422,"tail":0.3419999999999561,"edges":[0.000135168097689712,0.000030833830904597325],"pass":true},"recognitionEdges":[0,0.5859999999999985],"comparison":{"pass":false,"allowed":[{"expected":"one and a half","recognised":"one point five","wordIndex":61}],"mismatches":[{"expected":"halley","recognised":"hallie","wordIndex":1}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["zero","point","five","eight","seven","|","thirty","five","point","two","five","|","one","|","seventeen","point","nine","|","seventeen","point","nine","|","one","|","seventy","six"],"heardNumbers":["zero","point","five","eight","seven","|","thirty","five","point","two","five","|","one","|","seventeen","point","nine","|","seventeen","point","nine","|","one","point","five","|","seventy","six"]},"cueCount":3,"runOn":{"pass":true,"seconds":31.866,"characters":478,"charactersPerSecond":15.000313814096529,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v20. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v20 stopped. 3 requests, sizes 1, 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for law-3; no further retry Evidence work/google-batch-voice/phys-y12-m5-v20/2026-11-29T06-05-59-070Z/report.json.
+
+phys-y12-m5-v20: two takes failed audio checks for law-3; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v20/quality-stop-2026-11-28.json.
+### Brief 283 progress, 29 November 2026
+
+All eight target scenes recovered. Rechecked 36 saved takes across the seven unchanged scenes and selected a passing take for each, with no speech requests. The exact root-reworded v10 seesaw-pivot passed fresh take 2. All 24 targeted tests pass. The 280 prior passing caches remain unchanged. Physics P5 continuation is now running; later uses-costs (v19) and law-3 (v20) have reached new quality holds after the normal fallback. These are not complete measured lessons. Human listening remains pending.
+
+Current evidence: work/brief283/recheck-results.json, recovery-results.json, tests.txt and physics-wave.log. The nightly order now follows Physics P5, P6, P7, P8; other stages retain their prior relative order after Physics. P6 v17a stays between v17 and v18. Both lock paths protect voicing, including the scheduled dispatcher. Kokoro remains paused until production stops.
+
+Google batch fallback phys-y12-m5-v21 zero-at-infinity. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v21 negative-meaning. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/01-request-guide.log
+
+Google batch fallback phys-y12-m5-v21 changes. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/01-request-guide.log
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v21. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v21 stopped. 2 requests, sizes 3, 1. 3 fallbacks. Single-scene fallback failed audio checks for zero-at-infinity; no further retry Evidence work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/report.json.
+
+phys-y12-m5-v21: two takes failed audio checks for zero-at-infinity; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v21/quality-stop-2026-11-28.json.
+
+Google batch fallback phys-y12-m5-v22 where-it-went. Re-voice alone. {"scene":"where-it-went","textSha256":"a0679be379ae059deb502b5beeff50a2758873495f0d7b9129b74f46ce705c42","audioSha256":"1ccbf0e8e28250439f04316a3c73c13ddc11b51c420ca9c373adc36fe22684b1","edge":{"lead":0.502,"tail":0.16099999999991965,"edges":[0.00018678777248934782,0],"pass":true},"recognitionEdges":[0,0.3760000000000012],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"climbed","recognised":"climbs","wordIndex":41},{"expected":"a","recognised":"the","wordIndex":60}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":22.856,"characters":372,"charactersPerSecond":16.275813790689533,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v22. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v22 stopped. 4 requests, sizes 3, 1, 1, 1. 2 fallbacks. Single-scene quality retry failed audio checks for burn-vs-state; no further retry Evidence work/google-batch-voice/phys-y12-m5-v22/2026-11-29T06-12-34-058Z/report.json.
+
+phys-y12-m5-v22: two takes failed audio checks for burn-vs-state; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v22/quality-stop-2026-11-28.json.
+
+Google batch ledger phys-y12-m5-v23 stopped. 1 requests, sizes 1. 0 fallbacks. Local audio check failed: work/google-batch-voice/phys-y12-m5-v23/2026-11-29T06-17-28-657Z/01-request.log Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-29T06-17-28-657Z/report.json.
+
+Brief283, 29 November 17:18 Sydney: P5 stopped during v23 memory-aid local alignment with a CPU memory allocation failure. Paid audio and recognition are preserved at work/google-batch-voice/phys-y12-m5-v23/2026-11-29T06-17-28-657Z/. Both locks released. Four later scene quality holds remain; v10, v15 and v14 have not yet been resumed in this pass. No complete measured lessons yet. Saved-take local recovery will request no speech. Existing memory gates remain unchanged; owner asked to close an unused large app. Kokoro has not started.
+
+### Brief 283 hand-in, 29 November 2026
+
+All eight target scenes recovered: seven unchanged scenes used saved takes, and the root-reworded v10 seesaw-pivot passed fresh take 2. All 25 targeted tests pass. 280 existing passing caches remain byte-identical. No design was edited. The v10 prepared lesson, manifest, production brief, source audit, preparation row, review evidence hash and character totals now use the exact Revision 3b text. Previous files are preserved in work/brief283/before-v10/.
+
+Rulings: 40 ms minimum lead for cleanup, unchanged 80 ms minimum tail and all other checks; pull/pool equivalence; only the six listed technical terms permit edit distance up to 3 across up to two recogniser tokens. Every accepted technical spelling is recorded. The brief explicitly requires aft helium/aphelion, whose standard Levenshtein distance is 4: that exact pair is a named exception, with its actual distance recorded. Added ordinary words and wrong numbers still fail. All original audio is preserved, and cleanup leaves word samples unchanged.
+
+Files: work/brief283/recheck-results.json, recovery-results.json, rulings.json, v10-preparation.json, v10-recording-gate.json, continuation-result.json and hand-in.json. Implemented checker changes in scripts/lib/google-batch-checks.mjs and google-edge-cleanup.mjs. Tests: scripts/brief283-last-scenes.test.mjs and work/brief283/tests.txt.
+
+**phys-y12-m5-v10**: `seesaw-pivot` passed (freshly voiced and edge-cleaned). Fresh requests: 2. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `signed-sum`, `torque-not-force`, `two-slips`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+**phys-y12-m5-v14**: `slower` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `faster`, `steady-trips`, `ramp-mistake`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+**phys-y12-m5-v15**: `feedback-1` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v15/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `attempt-2`, `feedback-2`, `handoff`.
+
+**phys-y12-m5-v19**: `equatorial-plane` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v19/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `uses-costs`, `near-earth`, `worked-low-orbit`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `uses-costs`. Report: `work/google-batch-voice/phys-y12-m5-v19/2026-11-29T06-01-51-898Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.6819999999999276, "edges": [0.014765400437004755, 0.00015808687236199353], "pass": false}, "comparison": {"pass": true, "allowed": [], "mismatches": [], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 29.142, "characters": 486, "charactersPerSecond": 16.676961087090795, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.04, "tail": 0.4219999999999118, "edges": [0.06449369945475641, 0.00010335412863211204], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "satellite", "recognised": "satellites", "wordIndex": 27}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 30.61, "characters": 486, "charactersPerSecond": 15.877164325383863, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v20**: `law-1-ellipse` passed (saved take passed under root ruling, brief 283). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "aphelion", "recognised": "athhelion", "wordIndex": 78, "rule": "root ruling, brief 283", "technicalTerm": "aphelion", "editDistance": 2}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v20/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `law-3`, `worked-halley`, `extreme-mistake`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `law-3`. Report: `work/google-batch-voice/phys-y12-m5-v20/2026-11-29T06-05-59-070Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0.461, "tail": 0.40100000000011704, "edges": [0.00015348172650736066, 0.00012789954250132455], "pass": true}, "comparison": {"pass": false, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 34}], "mismatches": [{"expected": "other", "recognised": "", "wordIndex": 102}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 41.302, "characters": 569, "charactersPerSecond": 13.776572563072007, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.08, "tail": 0.2810000000001054, "edges": [0.0249813989842504, 6.99592320937038e-05], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 34}], "mismatches": [{"expected": "eight", "recognised": "", "wordIndex": 95}, {"expected": "cube", "recognised": "q", "wordIndex": 98}], "numbersMatch": false, "pausePresent": true, "expectedNumbers": ["four", "|", "one", "|", "one", "|", "one", "point", "five", "two", "four", "|", "one", "point", "eight", "eight", "one", "|", "one", "|", "three", "point", "five", "four"], "heardNumbers": ["four", "|", "one", "|", "one", "|", "one", "point", "five", "two", "four", "|", "one", "point", "eight", "one", "|", "one", "|", "three", "point", "five", "four"]}, "runOn": {"pass": true, "seconds": 38.97, "characters": 569, "charactersPerSecond": 14.60097510905825, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v21**: `finite-total` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "pull", "recognised": "pool", "wordIndex": 79}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v21/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `zero-at-infinity`, `negative-meaning`, `changes`, `worked-geo`, `mgh-limit`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `zero-at-infinity`. Report: `work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.3819999999999446, "edges": [0.04283230910531441, 0], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "g m m", "recognised": "gmm", "wordIndex": 65}, {"expected": "g m m", "recognised": "gmm", "wordIndex": 75}], "mismatches": [{"expected": "has", "recognised": "is", "wordIndex": 61}, {"expected": "", "recognised": "eight", "wordIndex": 80}], "numbersMatch": false, "pausePresent": true, "expectedNumbers": ["zero", "|", "two", "|", "zero"], "heardNumbers": ["zero", "|", "two", "|", "zero", "|", "eight"]}, "runOn": {"pass": true, "seconds": 28.31, "characters": 403, "charactersPerSecond": 14.235252560932533, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 1, "failures": []}}.
+
+**phys-y12-m5-v22**: `potential` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v22/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `burn-vs-state`, `ellipse-energy`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `burn-vs-state`. Report: `work/google-batch-voice/phys-y12-m5-v22/2026-11-29T06-12-34-058Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.4009999999999003, "edges": [0.04210441465111504, 0], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "any", "recognised": "anymore", "wordIndex": 24}, {"expected": "more", "recognised": "", "wordIndex": 25}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 29.62, "characters": 412, "charactersPerSecond": 13.909520594193113, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.121, "tail": 0.34099999999997976, "edges": [0.07268978546612427, 0], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "any", "recognised": "anymore", "wordIndex": 24}, {"expected": "more", "recognised": "", "wordIndex": 25}, {"expected": "", "recognised": "on", "wordIndex": 76}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 26.31, "characters": 412, "charactersPerSecond": 15.659445077917143, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 1, "failures": []}}.
+
+**phys-y12-m5-v23**: `assumptions` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "pull", "recognised": "pool", "wordIndex": 63}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v23/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `module-bridge`.
+
+Local check hold: `memory-aid`. Local aligner CPU memory allocation failure; paid audio and recognition saved. Saved audio: `work/google-batch-voice/phys-y12-m5-v23/2026-11-29T06-17-28-657Z/01-request.wav`. Existing paid audio must be aligned and checked before another speech request.
+
+Complete measured lessons from these eight: 0. Scene recovery alone does not approve a whole lesson. Human listening and built playback remain pending.
+
+The continued wave reached four later quality holds, then stopped at v23 memory-aid when the local aligner ran out of CPU memory. v10, v15 and v14 were not reached in this continued pass. The already-paid v23 audio and recognition remain intact. A separate local-check hold now prevents automatic replacement speech, including in the nightly worker. work/brief283/recover-v23-memory-aid.mjs can recover alignment with zero requests once the existing memory gates are met. Closing an unused large app is needed; trimming editor and ChatGPT working sets did not restore the 2.5 GB virtual-memory gate. No threshold was lowered. The owner has been asked to close an unused window.
+
+Nightly order now follows the owner's brief283 instruction: Physics P5, P6, P7, P8, then the remaining stages in their previous relative order. P6 v17a remains between v17 and v18. Per-module nights, the 99-request cap, source readiness and memory thresholds remain enforced. The normal scheduled continuation is retained. If P5 finishes in this quota window, P6 starts on its next scheduled quota night.
+
+No commits, sub-agents or keys printed. Kokoro follows only in an idle slot and uses the venv Python directly.
+
+### Brief 281 resumed under brief 283, 29 November 2026: storage hold
+
+Called `work/brief281/venv/Scripts/python.exe` directly through PowerShell, with no Node helper. The preflight succeeded. Production was idle, both locks were held for the preflight and released afterwards, and the 18:30 to 19:00 quiet window was avoided. eSpeak NG 1.52.0 was confirmed on the refreshed PATH again; see `work/brief281/espeak-verified-brief283.json`.
+
+Stopped before installation under the brief's rule: "Stop if it would fall below 5 GB." Free C: space was 5.788 GiB. Just the cached Torch, NumPy, Misaki and Kokoro wheels unpack to 0.504 GiB, and the official model/config/four voices need another 0.307 GiB. These alone leave 4.977 GiB, below the 5 GiB floor. This excludes remaining dependencies and temporary install space. Nothing was installed or downloaded beyond small official metadata responses. No cache or production media was deleted.
+
+Verified all 28 cached wheel artifacts against official PyPI SHA-256 values. Each package's name, version, URL, compressed and unpacked size and SHA-256 are recorded in `work/brief281/storage-preflight.json` and `install.json`. Official Hugging Face model/voice metadata, pinned repository commit, sizes, URLs and available LFS SHA-256 values are recorded there too. Model and voice weights remain undownloaded. The current pilot folder is about 213.3 MiB, including the earlier cached downloads and venv.
+
+No pilot audio was generated. Speed, peak inference memory, pronunciation and phoneme fixes, alignment and comparison audio remain untested. `work/brief281/compare.html` has not been created. Human listening remains pending. Routing remains: Google Physics and Maths Standard references plus an ElevenLabs Biology/Chemistry scene; Kokoro is for England/US audiences. No public audio or measured lesson was changed by the pilot. No commits or sub-agents.
+
+Files: `work/brief281/storage-preflight.py`, `storage-preflight.ps1`, `storage-preflight.log`, `storage-preflight.json`, `install.json` and `hand-in.json`. Earlier records were preserved in `work/brief281/history-before-brief283-storage-stop/`. More disk space is required before another install attempt; production also awaits the existing memory gate.
+
+### Brief 283 memory resumption, 29 November 2026, 18:54 Sydney
+
+The owner said to continue when memory was available. At 18:51 the gates were met: about 1.5 GiB physical and 6.2 GiB virtual memory free, with about 17 GiB disk free. Recovered the already-paid v23 memory-aid alignment with zero speech requests. Words, numbers, cues and run-on checks passed, but the lead was 20 ms, below 40 ms. Its one remaining normal fallback also had a 20 ms lead, with words and numbers passing. No further take is allowed. The memory-only hold was archived and replaced by a separate quality hold, preserving all audio and reports.
+
+Evidence: work/brief283/v23-memory-recovery/ and work/brief283/v23-local-fallback/. Updated work/brief283/hand-in.json and pending-scene-inventory.json. Four earlier later-scene quality holds remain, plus v23 memory-aid. The normal nightly task is Ready for 19:00 Sydney and will continue the remaining P5 lessons. Neither production lock is left behind. Kokoro remains pending until outside its 18:30 to 19:00 quiet window and production is idle. No commits or sub-agents.
+
+Google batch fallback phys-y12-m5-v10 torque-not-force. Re-voice alone. {"scene":"torque-not-force","textSha256":"31fc954caf40e4449c39304d8746ca515abb3ba6f6960bc0ba849c783a711c56","audioSha256":"155e25f2b807bed71bd68416f6bfe9531c85fed6cee6c685cc33ffde1d5ec6a1","edge":{"lead":0,"tail":0.4219999999999047,"edges":[0.1592917754375579,0.00016178394499276655],"pass":false},"recognitionEdges":[0,0.5730000000000004],"comparison":{"pass":false,"allowed":[{"expected":"torques","recognised":"talks","wordIndex":2},{"expected":"torque","recognised":"talk","wordIndex":8}],"mismatches":[{"expected":"","recognised":"turn","wordIndex":82}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":33.513,"characters":516,"charactersPerSecond":15.397010115477578,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v10 two-slips. Re-voice alone. {"scene":"two-slips","textSha256":"a7ca26a16cc5972bdd53851531a3255e8ad94bd49b1f251649465b05a8854241","audioSha256":"4e780ea226c2cafadf9667aed25171dfdaf8d20458e091e3cae41bbb96629434","edge":{"lead":0.423,"tail":0.4439999999999422,"edges":[0.00015598644937785868,0.00010672520373877804],"pass":true},"recognitionEdges":[0,0.6340000000000003],"comparison":{"pass":false,"allowed":[{"expected":"anticlockwise","recognised":"anti clockwise","wordIndex":20},{"expected":"torques","recognised":"talks","wordIndex":60}],"mismatches":[{"expected":"g","recognised":"ge","wordIndex":26}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":24.134,"characters":381,"charactersPerSecond":15.786856716665286,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v10 memory-aid. Re-voice alone. {"scene":"memory-aid","textSha256":"4f4edf54ae9df0d98ed30a0cb7bd88d052a028948b3cec57fcc79b1cea4d256b","audioSha256":"f457b07e759a0a03f393325d2c2c58ea4dd04575bb77b260c96afac7d5ec50c7","edge":{"lead":0.445,"tail":0.30000000000001137,"edges":[0.00011823510433052905,0],"pass":true},"recognitionEdges":[0,0.38300000000000267],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"bit","wordIndex":50}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":17.763,"characters":267,"charactersPerSecond":15.031244722175307,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v10. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v10 stopped. 3 requests, sizes 1, 3, 1. 3 fallbacks. Single-scene fallback failed audio checks for torque-not-force; no further retry Evidence work/google-batch-voice/phys-y12-m5-v10/2026-11-29T08-00-05-292Z/report.json.
+
+phys-y12-m5-v10: two takes failed audio checks for torque-not-force; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v10/quality-stop-2026-11-29.json.
+
+Google batch fallback phys-y12-m5-v15 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"f1faf252db470c495d403dd4293d2b7ef35d238004be51b85934fb0c112bab91","audioSha256":"981deb2e0a92689ed28da042aace8b6e76f41830ed9041f04bb9dfa92fbdeaae","edge":{"lead":0.04,"tail":0.5229999999999819,"edges":[0.0024720450948474957,0.0001554132198239368],"pass":false},"recognitionEdges":[0,0.639999999999997],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":47}],"mismatches":[{"expected":"metre","recognised":"meters","wordIndex":14}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":32.4,"characters":476,"charactersPerSecond":14.69135802469136,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v15 handoff. Re-voice alone. {"scene":"handoff","textSha256":"79ab2a0a9398304ebe014efe0898ad6dac84af86b184b59ff80ab270682bee5d","audioSha256":"b0c06b6fe942f17e995544c33bb0f67c73f19b6211f5c60dbc6069a00a8e3f04","edge":{"lead":0.522,"tail":0.28199999999992187,"edges":[0.00014851539642567898,0.000013789308381882689],"pass":true},"recognitionEdges":[0,0.39000000000000057],"comparison":{"pass":false,"allowed":[{"expected":"m v","recognised":"mv","wordIndex":3},{"expected":"m v","recognised":"mv","wordIndex":76}],"mismatches":[{"expected":"","recognised":"measurements","wordIndex":70}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":26.91,"characters":403,"charactersPerSecond":14.97584541062802,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v15. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v15 stopped. 3 requests, sizes 1, 2, 1. 2 fallbacks. Single-scene fallback failed audio checks for feedback-2; no further retry Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-29T08-04-00-291Z/report.json.
+
+phys-y12-m5-v15: two takes failed audio checks for feedback-2; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-29.json.
+
+Google batch fallback phys-y12-m5-v14 steady-trips. Re-voice alone. {"scene":"steady-trips","textSha256":"1467817c9aad144cde8ac39d59459f752d96c718aec92d6bc220c871b25c20e0","audioSha256":"f30f40c5cd220573f2d37316ae8a3db7036a8ab6dea508926f5b1d9c7c06e588","edge":{"lead":0.482,"tail":0.5219999999999381,"edges":[0.00020808815188166866,0.0001716359437539406],"pass":true},"recognitionEdges":[0,0.6159999999999997],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"round","recognised":"around","wordIndex":5},{"expected":"too","recognised":"to","wordIndex":61}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":24.216,"characters":387,"charactersPerSecond":15.981169474727452,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v14 ramp-mistake. Re-voice alone. {"scene":"ramp-mistake","textSha256":"3e94643d61c358a5aa8a2cf0b27b82546492fe424172addc2f64720702335df7","audioSha256":"cbb2c1ea2fe233ba399be2c856e70d73160e2d31e0db3247ae0802182a4c0250","edge":{"lead":0.523,"tail":0.30099999999994154,"edges":[0.00017047898725090513,0.00012404904389053952],"pass":true},"recognitionEdges":[0,0.35999999999999943],"comparison":{"pass":false,"allowed":[{"expected":"m g","recognised":"mg","wordIndex":18},{"expected":"m g","recognised":"mg","wordIndex":46},{"expected":"m g","recognised":"mg","wordIndex":50}],"mismatches":[{"expected":"bend","recognised":"band","wordIndex":31},{"expected":"way","recognised":"eye","wordIndex":39}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":29.4,"characters":419,"charactersPerSecond":14.25170068027211,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v14. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v14 stopped. 2 requests, sizes 3, 1. 2 fallbacks. Single-scene fallback failed audio checks for steady-trips; no further retry Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-29T08-07-18-686Z/report.json.
+
+phys-y12-m5-v14: two takes failed audio checks for steady-trips; held without another retry. Continuing later P5 lessons. Evidence: work/brief259/physics/P5/phys-y12-m5-v14/quality-stop-2026-11-29.json.
+
+Voice continuation, 2026-11-29: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+### Brief 283 hand-in, 29 November 2026
+
+All eight target scenes recovered: seven unchanged scenes used saved takes, and the root-reworded v10 seesaw-pivot passed fresh take 2. All 25 targeted tests pass. 280 existing passing caches remain byte-identical. No design was edited. The v10 prepared lesson, manifest, production brief, source audit, preparation row, review evidence hash and character totals now use the exact Revision 3b text. Previous files are preserved in work/brief283/before-v10/.
+
+Rulings: 40 ms minimum lead for cleanup, unchanged 80 ms minimum tail and all other checks; pull/pool equivalence; only the six listed technical terms permit edit distance up to 3 across up to two recogniser tokens. Every accepted technical spelling is recorded. The brief explicitly requires aft helium/aphelion, whose standard Levenshtein distance is 4: that exact pair is a named exception, with its actual distance recorded. Added ordinary words and wrong numbers still fail. All original audio is preserved, and cleanup leaves word samples unchanged.
+
+Files: work/brief283/recheck-results.json, recovery-results.json, rulings.json, v10-preparation.json, v10-recording-gate.json, continuation-result.json and hand-in.json. Implemented checker changes in scripts/lib/google-batch-checks.mjs and google-edge-cleanup.mjs. Tests: scripts/brief283-last-scenes.test.mjs and work/brief283/tests.txt.
+
+**phys-y12-m5-v10**: `seesaw-pivot` passed (freshly voiced and edge-cleaned). Fresh requests: 2. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `torque-not-force`, `two-slips`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `torque-not-force`. Report: `work/google-batch-voice/phys-y12-m5-v10/2026-11-29T08-00-05-292Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.4219999999999047, "edges": [0.1592917754375579, 0.00016178394499276655], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "torques", "recognised": "talks", "wordIndex": 2}, {"expected": "torque", "recognised": "talk", "wordIndex": 8}], "mismatches": [{"expected": "", "recognised": "turn", "wordIndex": 82}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 33.513, "characters": 516, "charactersPerSecond": 15.397010115477578, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.06, "tail": 0.3409999999999016, "edges": [0.006773424631778083, 0], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "torques", "recognised": "talks", "wordIndex": 2}, {"expected": "torque", "recognised": "talk", "wordIndex": 8}], "mismatches": [{"expected": "weren't", "recognised": "won't", "wordIndex": 37}, {"expected": "", "recognised": "learn", "wordIndex": 82}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 33.13, "characters": 516, "charactersPerSecond": 15.575007546030786, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v14**: `slower` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `steady-trips`, `ramp-mistake`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `steady-trips`. Report: `work/google-batch-voice/phys-y12-m5-v14/2026-11-29T08-07-18-686Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0.482, "tail": 0.5219999999999381, "edges": [0.00020808815188166866, 0.0001716359437539406], "pass": true}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "round", "recognised": "around", "wordIndex": 5}, {"expected": "too", "recognised": "to", "wordIndex": 61}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 24.216, "characters": 387, "charactersPerSecond": 15.981169474727452, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.06, "tail": 0.3809999999999292, "edges": [0.11502195252894906, 7.948862555206805e-05], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "round", "recognised": "around", "wordIndex": 5}, {"expected": "at", "recognised": "had", "wordIndex": 9}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 23.61, "characters": 387, "charactersPerSecond": 16.391359593392632, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v15**: `feedback-1` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v15/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `feedback-2`, `handoff`.
+
+Later hold: `feedback-2`. Report: `work/google-batch-voice/phys-y12-m5-v15/2026-11-29T08-04-00-291Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0.04, "tail": 0.5229999999999819, "edges": [0.0024720450948474957, 0.0001554132198239368], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "metres", "recognised": "meters", "wordIndex": 47}], "mismatches": [{"expected": "metre", "recognised": "meters", "wordIndex": 14}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 32.4, "characters": 476, "charactersPerSecond": 14.69135802469136, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.301, "tail": 0.3419999999999703, "edges": [0.0031217241253399157, 8.289984619115237e-05], "pass": true}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "metre", "recognised": "metres", "wordIndex": 14}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 30.13, "characters": 476, "charactersPerSecond": 15.798207766345834, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v19**: `equatorial-plane` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v19/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `uses-costs`, `near-earth`, `worked-low-orbit`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `uses-costs`. Report: `work/google-batch-voice/phys-y12-m5-v19/2026-11-29T06-01-51-898Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.6819999999999276, "edges": [0.014765400437004755, 0.00015808687236199353], "pass": false}, "comparison": {"pass": true, "allowed": [], "mismatches": [], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 29.142, "characters": 486, "charactersPerSecond": 16.676961087090795, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.04, "tail": 0.4219999999999118, "edges": [0.06449369945475641, 0.00010335412863211204], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "satellite", "recognised": "satellites", "wordIndex": 27}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 30.61, "characters": 486, "charactersPerSecond": 15.877164325383863, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v20**: `law-1-ellipse` passed (saved take passed under root ruling, brief 283). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "aphelion", "recognised": "athhelion", "wordIndex": 78, "rule": "root ruling, brief 283", "technicalTerm": "aphelion", "editDistance": 2}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v20/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `law-3`, `worked-halley`, `extreme-mistake`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `law-3`. Report: `work/google-batch-voice/phys-y12-m5-v20/2026-11-29T06-05-59-070Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0.461, "tail": 0.40100000000011704, "edges": [0.00015348172650736066, 0.00012789954250132455], "pass": true}, "comparison": {"pass": false, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 34}], "mismatches": [{"expected": "other", "recognised": "", "wordIndex": 102}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 41.302, "characters": 569, "charactersPerSecond": 13.776572563072007, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.08, "tail": 0.2810000000001054, "edges": [0.0249813989842504, 6.99592320937038e-05], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 34}], "mismatches": [{"expected": "eight", "recognised": "", "wordIndex": 95}, {"expected": "cube", "recognised": "q", "wordIndex": 98}], "numbersMatch": false, "pausePresent": true, "expectedNumbers": ["four", "|", "one", "|", "one", "|", "one", "point", "five", "two", "four", "|", "one", "point", "eight", "eight", "one", "|", "one", "|", "three", "point", "five", "four"], "heardNumbers": ["four", "|", "one", "|", "one", "|", "one", "point", "five", "two", "four", "|", "one", "point", "eight", "one", "|", "one", "|", "three", "point", "five", "four"]}, "runOn": {"pass": true, "seconds": 38.97, "characters": 569, "charactersPerSecond": 14.60097510905825, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+**phys-y12-m5-v21**: `finite-total` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "pull", "recognised": "pool", "wordIndex": 79}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v21/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `zero-at-infinity`, `negative-meaning`, `changes`, `worked-geo`, `mgh-limit`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `zero-at-infinity`. Report: `work/google-batch-voice/phys-y12-m5-v21/2026-11-29T06-10-49-152Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.3819999999999446, "edges": [0.04283230910531441, 0], "pass": false}, "comparison": {"pass": false, "allowed": [{"expected": "g m m", "recognised": "gmm", "wordIndex": 65}, {"expected": "g m m", "recognised": "gmm", "wordIndex": 75}], "mismatches": [{"expected": "has", "recognised": "is", "wordIndex": 61}, {"expected": "", "recognised": "eight", "wordIndex": 80}], "numbersMatch": false, "pausePresent": true, "expectedNumbers": ["zero", "|", "two", "|", "zero"], "heardNumbers": ["zero", "|", "two", "|", "zero", "|", "eight"]}, "runOn": {"pass": true, "seconds": 28.31, "characters": 403, "charactersPerSecond": 14.235252560932533, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 1, "failures": []}}.
+
+**phys-y12-m5-v22**: `potential` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v22/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `burn-vs-state`, `ellipse-energy`, `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `handoff`.
+
+Later hold: `burn-vs-state`. Report: `work/google-batch-voice/phys-y12-m5-v22/2026-11-29T06-12-34-058Z/report.json`.
+
+Checker differences: {"edge": {"lead": 0, "tail": 0.4009999999999003, "edges": [0.04210441465111504, 0], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "any", "recognised": "anymore", "wordIndex": 24}, {"expected": "more", "recognised": "", "wordIndex": 25}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 29.62, "characters": 412, "charactersPerSecond": 13.909520594193113, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.121, "tail": 0.34099999999997976, "edges": [0.07268978546612427, 0], "pass": false}, "comparison": {"pass": false, "allowed": [], "mismatches": [{"expected": "any", "recognised": "anymore", "wordIndex": 24}, {"expected": "more", "recognised": "", "wordIndex": 25}, {"expected": "", "recognised": "on", "wordIndex": 76}], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 26.31, "characters": 412, "charactersPerSecond": 15.659445077917143, "rateExempt": false, "insertedWords": 1, "trailingInsertedWords": 1, "failures": []}}.
+
+**phys-y12-m5-v23**: `assumptions` passed (saved take passed under root ruling, brief 283 with edge cleanup). Fresh requests: 0. Full word, number, pause, cue, run-on and final edge checks pass.
+
+Accepted technical/homophone matches: [{"expected": "pull", "recognised": "pool", "wordIndex": 63}].
+
+Measured: `docs/production/claude-pm/lessons/p-y12-m5-v23/measured/lesson.json` not yet completed. SHA-256: none.
+
+Scenes still without a passing take: `memory-aid`, `attempt-1`, `feedback-1`, `attempt-2`, `feedback-2`, `module-bridge`.
+
+Later hold: `memory-aid`. Report: `work/brief283/v23-local-fallback/normal-two-take-report.json`.
+
+Checker differences: {"edge": {"lead": 0.02, "tail": 0.3610000000000042, "edges": [0.07352831505471144, 0.00010420944904896693], "pass": false}, "comparison": {"pass": true, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 7}, {"expected": "g m", "recognised": "gm", "wordIndex": 17}], "mismatches": [], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 18.47, "characters": 269, "charactersPerSecond": 14.564158094206823, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Checker differences: {"edge": {"lead": 0.02, "tail": 0.4819999999999993, "edges": [0.08290026082977525, 0.00011040237404730061], "pass": false}, "comparison": {"pass": true, "allowed": [{"expected": "g m", "recognised": "gm", "wordIndex": 7}, {"expected": "g m", "recognised": "gm", "wordIndex": 17}], "mismatches": [], "numbersMatch": true, "pausePresent": true}, "runOn": {"pass": true, "seconds": 20.2, "characters": 269, "charactersPerSecond": 13.316831683168317, "rateExempt": false, "insertedWords": 0, "trailingInsertedWords": 0, "failures": []}}.
+
+Complete measured lessons from these eight: 0. Scene recovery alone does not approve a whole lesson. Human listening and built playback remain pending.
+
+The earlier pass stopped at v23 memory-aid when the local aligner ran out of CPU memory. After the owner said to continue when memory was available, the gates recovered at 18:51. Its already-paid audio was aligned with zero requests; it failed a 20 ms lead. Its one remaining normal fallback also failed a 20 ms lead, with words and numbers passing. The memory hold was archived and replaced by a quality hold. The scheduled 19:00 task then resumed v10, v15 and v14 and reached later quality holds in all three. Eight later quality holds now remain. No extra take beyond the normal fallback was requested for these later scenes. No threshold was lowered.
+
+Nightly order now follows the owner's brief283 instruction: Physics P5, P6, P7, P8, then the remaining stages in their previous relative order. P6 v17a remains between v17 and v18. Per-module nights, the 99-request cap, source readiness and memory thresholds remain enforced. The normal scheduled continuation is retained. If P5 finishes in this quota window, P6 starts on its next scheduled quota night.
+
+No commits, sub-agents or keys printed. Kokoro follows only in an idle slot and uses the venv Python directly.
+
+### Brief 281 final pilot hand-in, 29 November 2026
+
+Pilot samples and machine checks are complete. Owner listening remains pending. Comparison page: `work/brief281/compare.html`. Twelve baseline takes cover the three exact recorded scenes in bf_emma, bf_isabella, bm_george and af_heart at speed 1.0. One Heart Biology take at 0.95 and three Emma phoneme-comparison takes bring the total to 16. No sample was placed in a lesson or release.
+
+References: Google Physics v09 moment-arm (512 characters); ElevenLabs Biology b9 gametes (523 characters); Google Maths Advanced f05 scene-04 (626 characters). The owner explicitly approved Maths Advanced because no recorded local Maths Standard reference was available. Each recorded text is verified against its generation hash or exact alignment characters. Reference audio copies and original source files are SHA-256 checked and unchanged.
+
+Machine: Intel Core i5-8350U, 8 GB RAM, CPU only, two inference threads. Baseline generation/audio real-time factors: 0.853 to 1.106. Sampled peak process RSS: 1.56 to 1.73 GiB, including loaded model and dependencies. Baseline rates: 15.32 to 17.88 characters/s against the stated 13.3 reference. Timing covers phonemisation and inference with a loaded model; it excludes model loading and WAV writing. Memory was sampled every 20 ms. These are observed figures on this CPU, not a listening score.
+
+The provisional slower comparison uses Heart, which had the fewest normalized ASR word differences across these scenes. This is a pronunciation-screen choice; the owner chooses the preferred voice by listening. Its 0.95 take is 30.900 s, generated in 27.340 s, RTF 0.885, 16.93 characters/s.
+
+Pronunciation findings: mathematical sin used the ordinary short-i pronunciation; the six Maths variable-a occurrences used the weak article vowel. Custom input sets the intended sine and letter-A phonemes. The corrected Physics ASR now writes sine, and corrected Maths has zero normalized recognition differences. The five genuine article-a occurrences stay unchanged. British allele/alleles stress and homozygous vowels were also compared against dictionary targets in a separate sample. Its requested phonemes are verified, but tall/taller recognition boundaries remain. Human listening must decide audible acceptance. The George Physics and Biology transcripts omit substantial phrases despite complete model-input grapheme coverage; those passages are flagged for listening, not accepted as spoken omissions solely from ASR.
+
+Complete pronunciation list, dictionary links, native phonemes, custom strings and recognition outcomes: `work/brief281/pronunciation-review.md`, `phoneme-tests.json`, `phoneme-input-validation.json` and `pronunciation.json`. Every original take is preserved. Custom markup changes pronunciation controls while retaining every narration word.
+
+The existing aligner succeeded on physics-bf_emma-1.00: all 94 words and seven sentence boundaries have ordered timings inside its 29.775 s audio. Low-score words and the unchanged existing aligner-model SHA-256 are recorded in `work/brief281/alignment/validation.json`. Human timing review remains pending.
+
+Install: Kokoro 0.9.4, Transformers 4.48.3 and official dependencies in work/brief281/venv (Python 3.11.15). All 92 installed package records include version, source URL, size and SHA-256; PyPI hashes match the pip download reports. Model/config/four voice files came from the pinned official hexgrad/Kokoro-82M repository and match the recorded hashes. The required English NLP model came from the official spaCy model release. eSpeak NG 1.52.0 from the owner's installation is active. `pip check` passes. Install record: `work/brief281/install.json`. Pilot folder: 1.445 GiB; C: free at hand-in: 15.74 GiB, above the 5 GiB floor.
+
+Used the venv Python directly. All pilot work ran outside the 18:30 to 19:00 quiet window and only with production idle, under both production locks. The prior launcher failure, PowerShell status-array error, version-property call and Windows text-encoding issue were resolved; original audio was not regenerated to fix reporting. Generation, checking and artifacts are recorded in direct-step-state.json.
+
+Files: compare.html; references.json; maths-source-approval.json; install.json; downloaded-assets.json; takes.json; metrics.csv; benchmark.json; voice-screen.json; pronunciation-review.md; phoneme-tests.json; alignment/validation.json; artifact-validation.json; hand-in.json; audio/ and reference/ (all under work/brief281). No production narration, measured lesson, public audio, release or voice routing was changed by the pilot. No commits, sub-agents or keys printed.
+
+Brief283 remains separate: all eight requested scene repairs passed, but the continued P5 run reached eight different later quality holds. No complete measured lesson was produced. The exact new holds, remaining unvoiced scene inventory and per-lesson output paths are in work/brief283/hand-in.json and pending-scene-inventory.json. The scheduled task ran successfully at 19:00; P5 needs root decisions on those new faults before Physics can advance to P6, P7 and P8.
+
+Brief 284: brief 281 is closed. Owner listened and rejected Kokoro. Files and venv are preserved. Kokoro will not be used for production or future planning. Records: work/brief281/hand-in.json and owner-routing.json.
+
+Google remaining normal fallback phys-y12-m5-v19 near-earth. Re-voice alone; no further quality retry.
+
+Google remaining normal fallback phys-y12-m5-v19 worked-low-orbit. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m5-v19 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"807a81cff16b7264bdfee8112187516611c31a2469e68ba1bbc3d8c210596cc0","audioSha256":"78fb503592b574ea93e9ff000e8247f34dd4dc1093daa8b9841f396d98780035","edge":{"lead":0.161,"tail":0.662999999999915,"edges":[0.018204332753835123,0.00018597317545038702],"pass":false},"recognitionEdges":[0,0.8719999999999999],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"enough","wordIndex":59}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":22.932,"characters":354,"charactersPerSecond":15.436944008372581,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v19. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v19 stopped. 10 requests, sizes 1, 1, 1, 1, 1, 1, 1, 1, 2, 1. 3 fallbacks. GOOGLE_TTS_SCENE_HOLDS: near-earth, memory-aid, feedback-1, feedback-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json.
+
+phys-y12-m5-v19: held scenes near-earth, memory-aid, feedback-1, feedback-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v19/quality-stop-2026-11-29.json.
+
+Google remaining normal fallback phys-y12-m5-v20 worked-halley. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m5-v20 extreme-mistake. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/02-request-guide.log
+
+Google batch fallback phys-y12-m5-v20 memory-aid. Re-voice alone. Local audio check failed: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/02-request-guide.log
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v20. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v20 stopped. 10 requests, sizes 1, 2, 1, 1, 1, 1, 1, 1, 1, 1. 3 fallbacks. GOOGLE_TTS_SCENE_HOLDS: worked-halley; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/report.json.
+
+phys-y12-m5-v20: held scenes worked-halley. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v20/quality-stop-2026-11-29.json.
+
+Google remaining normal fallback phys-y12-m5-v21 changes. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m5-v21 worked-geo. Re-voice alone. {"scene":"worked-geo","textSha256":"460b03d04008d14545d904b9a46d6005335adc576edff6b2db348a374b6fa2a2","audioSha256":"e41dfd2a287d8f9a7deddf41c81be7fdb75cd9ade1a421d9c10ac76a997b978a","edge":{"lead":0.081,"tail":0.3409999999999407,"edges":[0.010565394791195424,0.00023410972510436002],"pass":false},"recognitionEdges":[0,0.5430000000000028],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"true","recognised":"","wordIndex":80},{"expected":"answer","recognised":"","wordIndex":81}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":31.123,"characters":447,"charactersPerSecond":14.362368666259679,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v21 mgh-limit. Re-voice alone. {"scene":"mgh-limit","textSha256":"780347aad0d86b2328e8e3d5403149a52c9bfae46099036dda5beee4755880cb","audioSha256":"164a73af404a8f6f0b7df66d8a8e7fc019366355558a9d747c2ba85617c84de6","edge":{"lead":0.342,"tail":0.46200000000007435,"edges":[0.0002330319015103673,0.0005945977980909682],"pass":true},"recognitionEdges":[0,0.6910000000000025],"comparison":{"pass":false,"allowed":[{"expected":"m g h","recognised":"mgh","wordIndex":2},{"expected":"m g h","recognised":"mgh","wordIndex":49},{"expected":"kilometres","recognised":"km","wordIndex":60},{"expected":"per cent","recognised":"percent","wordIndex":68,"rule":"root ruling, brief 284","compound":true},{"expected":"hundred","recognised":"one hundred","wordIndex":71},{"expected":"kilometres","recognised":"km","wordIndex":72}],"mismatches":[{"expected":"four","recognised":"for","wordIndex":70}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["ten","|","four","hundred","|","six","per","cent"],"heardNumbers":["ten","|","one","hundred","|","six","per","cent"]},"cueCount":2,"runOn":{"pass":true,"seconds":37.011,"characters":480,"charactersPerSecond":12.969117289454486,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v21 memory-aid. Re-voice alone. {"scene":"memory-aid","textSha256":"7228c5a19b84d17db5b4812a941bfee1c25c49f2c0a9f96111a54c0177725f0a","audioSha256":"0a57685c3e8098bee8b4b9de9d4ca052e930d54b0c16978dd436874d60f97725","edge":{"lead":0.501,"tail":0.3010000000000126,"edges":[0.000562849931296039,0.00007040157900773071],"pass":true},"recognitionEdges":[0,0.5960000000000001],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"u","recognised":"you","wordIndex":31},{"expected":"","recognised":"less","wordIndex":33}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":14.416,"characters":206,"charactersPerSecond":14.289678135405104,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v21. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v21 stopped. 12 requests, sizes 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 5 fallbacks. GOOGLE_TTS_SCENE_HOLDS: negative-meaning, mgh-limit, memory-aid, feedback-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json.
+
+phys-y12-m5-v21: held scenes negative-meaning, mgh-limit, memory-aid, feedback-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v21/quality-stop-2026-11-29.json.
+
+Google batch fallback phys-y12-m5-v22 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"114b03f96eabf028ef31f53a1ba797865ec4d2b292ed835c7b2104464a640be0","audioSha256":"7034b4048a0b29b39ffa13391bcfa7c70df917ef4af1476ea860686fbb404bb1","edge":{"lead":0,"tail":0.4019999999999051,"edges":[0.13024635759853292,0.0002318047282619264],"pass":false},"recognitionEdges":[0,0.5],"comparison":{"pass":false,"allowed":[{"expected":"g m m","recognised":"gmm","wordIndex":15},{"expected":"g m","recognised":"gm","wordIndex":45,"rule":"root ruling, brief 284","compound":true}],"mismatches":[{"expected":"","recognised":"the","wordIndex":0}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":25.14,"characters":366,"charactersPerSecond":14.558472553699284,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch ledger phys-y12-m5-v22 all new takes accepted. 6 requests, sizes 2, 1, 1, 1, 2, 1. 1 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v22/2026-11-29T11-43-07-443Z/report.json.
+
+Brief259 P5: phys-y12-m5-v22, 5554 characters, 457.800 s; docs/production/claude-pm/lessons/p-y12-m5-v22/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v22/hand-in.json.
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v23. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v23 all new takes accepted. 5 requests, sizes 1, 1, 1, 1, 2. 1 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v23/2026-11-29T11-48-30-195Z/report.json.
+
+Brief259 P5: phys-y12-m5-v23, 5561 characters, 439.333 s; docs/production/claude-pm/lessons/p-y12-m5-v23/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v23/hand-in.json.
+
+Google remaining normal fallback phys-y12-m5-v10 two-slips. Re-voice alone; no further quality retry.
+
+Google remaining normal fallback phys-y12-m5-v10 memory-aid. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m5-v10 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"005229593522b3ac3e2ffad15c8a722820d4c2e9800e7c2f025b5fab2922adc1","audioSha256":"b6728e8369d83b7825d1eed804901b70cc6444db47c86b668b4864fb583e44a3","edge":{"lead":0.301,"tail":0.5629999999999775,"edges":[0.003871564050315875,0.00019276366481210563],"pass":true},"recognitionEdges":[0,0.6389999999999993],"comparison":{"pass":false,"allowed":[{"expected":"anticlockwise","recognised":"anti clockwise","wordIndex":0}],"mismatches":[{"expected":"too","recognised":"two","wordIndex":38}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["twenty","|","one","point","five","|","thirty","|","thirty","|","one","point","zero","|","thirty","|","zero","|","twenty","|","thirty","fifty","|","zero"],"heardNumbers":["twenty","|","one","point","five","|","thirty","|","thirty","|","one","point","zero","|","thirty","|","zero","|","two","|","twenty","|","thirty","fifty","|","zero"]},"cueCount":3,"runOn":{"pass":true,"seconds":28.579,"characters":394,"charactersPerSecond":13.78634661814619,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v10 handoff. Re-voice alone. {"scene":"handoff","textSha256":"3de7526b5a410364cb36d185bb3ec66a3db27ec8b7953bb1f2f5e4e6913466a6","audioSha256":"b59293ddf6921b9d7b1c352ce9e8a693a821568433d70ca1b93dd11351af3f6b","edge":{"lead":0.562,"tail":0.3629999999999214,"edges":[0.00018496365238038112,0.00006422602979634548],"pass":true},"recognitionEdges":[0,0.6009999999999991],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"jib","recognised":"jibbit","wordIndex":30},{"expected":"round","recognised":"around","wordIndex":47}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":22.601,"characters":328,"charactersPerSecond":14.512632184416619,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v10. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v10 stopped. 11 requests, sizes 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1. 5 fallbacks. GOOGLE_TTS_SCENE_HOLDS: two-slips, feedback-1, attempt-2, feedback-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json.
+
+phys-y12-m5-v10: held scenes two-slips, feedback-1, attempt-2, feedback-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v10/quality-stop-2026-11-29.json.
+
+Google remaining normal fallback phys-y12-m5-v15 handoff. Re-voice alone; no further quality retry.
+
+Google batch ledger phys-y12-m5-v15 stopped. 1 requests, sizes 1. 0 fallbacks. GOOGLE_TTS_SCENE_HOLDS: handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v15/2026-11-29T12-00-14-808Z/report.json.
+
+phys-y12-m5-v15: held scenes handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v15/2026-11-29T12-00-14-808Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v15/quality-stop-2026-11-29.json.
+
+Google remaining normal fallback phys-y12-m5-v14 ramp-mistake. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m5-v14 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"c82ba0de775ee34ba58b3c4ea7d9ef7815623d09fa3c81e92891e54595887cb2","audioSha256":"b3ab27c87a5339938b5427d104a98f01248fc6bcb6f0c808d4e884a52a2623c8","edge":{"lead":0.1,"tail":0.42099999999994253,"edges":[0.013787189449634923,0.00017683909586333098],"pass":false},"recognitionEdges":[0,0.5550000000000033],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"km","wordIndex":58}],"mismatches":[{"expected":"inward","recognised":"in","wordIndex":12},{"expected":"","recognised":"wood","wordIndex":13},{"expected":"","recognised":"the","wordIndex":29}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":23.795,"characters":339,"charactersPerSecond":14.246690481193527,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m5-v14 handoff. Re-voice alone. {"scene":"handoff","textSha256":"fde63420846b650e58e582900d84afd7462260af7cbde87b61e189456ffdd012","audioSha256":"68498e7db3268cc674e9b9c0a8d241fa2c239b3a59b6c5e535e92b7d7a7f4236","edge":{"lead":0.422,"tail":0.34199999999993835,"edges":[0.00017224248790560488,0],"pass":true},"recognitionEdges":[0,0.45500000000000185],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"round","recognised":"around","wordIndex":15}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":20.335,"characters":281,"charactersPerSecond":13.818539463978361,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m5-v14. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m5-v14 stopped. 10 requests, sizes 1, 1, 1, 1, 1, 1, 1, 2, 1, 1. 4 fallbacks. GOOGLE_TTS_SCENE_HOLDS: ramp-mistake, feedback-1, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m5-v14/2026-11-29T12-00-54-286Z/report.json.
+
+phys-y12-m5-v14: held scenes ramp-mistake, feedback-1, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m5-v14/2026-11-29T12-00-54-286Z/report.json. Evidence: work/brief259/physics/P5/phys-y12-m5-v14/quality-stop-2026-11-29.json.
+
+### Brief 284: P5 batch holds (29 November 2026)
+
+2/8 affected lessons complete. 84/99 requests used in quota day 2026-11-29. 296 original passing caches unchanged. 31 tests pass, 0 fail. Human listening pending.
+
+All eight target scenes passed. All 53 later scenes were processed. Eighteen scenes remain held across six lessons for root review. P5 waits on these holds; P6 with v17a, P7 and P8 remain queued.
+
+## phys-y12-m5-v19
+
+- Held: near-earth. Exact recogniser differences: [{"expected":"crewed","recognised":"crude","wordIndex":40}]. Numbers match: true. Edge: {"lead":0.101,"tail":0.8429999999998614,"edges":[0.29168049119124234,0.00030950025413548456],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json
+- Held: memory-aid. Exact recogniser differences: [{"expected":"conditions","recognised":"reconditions","wordIndex":7}]. Numbers match: true. Edge: {"lead":0.08,"tail":0.3820000000000121,"edges":[0.003788526663465565,0.000055271439914979126],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json
+- Held: feedback-1. Exact recogniser differences: [{"expected":"g","recognised":"gmt","wordIndex":19},{"expected":"m","recognised":"","wordIndex":20},{"expected":"t","recognised":"","wordIndex":21}]. Numbers match: true. Edge: {"lead":0.02,"tail":0.28099999999988867,"edges":[0.07795878635925342,0.000024859029212031706],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json
+- Held: feedback-2. Exact recogniser differences: [{"expected":"dish","recognised":"ish","wordIndex":42}]. Numbers match: true. Edge: {"lead":0.04,"tail":0.3629999999999285,"edges":[0.13832173763665692,0.00031088261479330314],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v20
+
+- Held: worked-halley. Exact recogniser differences: [{"expected":"","recognised":"years","wordIndex":69},{"expected":"comet's","recognised":"comments","wordIndex":72},{"expected":"","recognised":"of","wordIndex":73}]. Numbers match: false. Edge: {"lead":0.061,"tail":0.281999999999897,"edges":[0.00989328092215382,0.00007164457805644426],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v21
+
+- Held: negative-meaning. No recognised transcript: historical batches failed boundary alignment before a scene check. No extra request authorised. Report: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json
+- Held: mgh-limit. Exact recogniser differences: [{"expected":"","recognised":"little","wordIndex":27}]. Numbers match: true. Edge: {"lead":0.302,"tail":0.6220000000001278,"edges":[0.002208796462670854,0.00021940755645784245],"pass":true}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json
+- Held: memory-aid. Exact recogniser differences: [{"expected":"u","recognised":"you","wordIndex":31}]. Numbers match: true. Edge: {"lead":0.08,"tail":0.4210000000000047,"edges":[0.007825681560748001,0.00011179514714782276],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json
+- Held: feedback-2. Exact recogniser differences: [{"expected":"u","recognised":"you","wordIndex":22}]. Numbers match: true. Edge: {"lead":0.04,"tail":0.26099999999988555,"edges":[0.12062798826662229,0.00017061550698229354],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v22
+
+Measured: docs/production/claude-pm/lessons/p-y12-m5-v22/measured/lesson.json
+SHA-256: 46dfe4af9fe95743791febce969b2a82aa3c416e22cb7d9ad3a11b983328d039
+
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v23
+
+Measured: docs/production/claude-pm/lessons/p-y12-m5-v23/measured/lesson.json
+SHA-256: 72488e081db2d146c947987b2ca36902ccc53111d829cd3f76e40b70f0a09f62
+
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v10
+
+- Held: two-slips. Exact recogniser differences: [{"expected":"","recognised":"but","wordIndex":0},{"expected":"slip","recognised":"flip","wordIndex":50}]. Numbers match: true. Edge: {"lead":0.081,"tail":0.360999999999958,"edges":[0.014292709634558866,0],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json
+- Held: feedback-1. Exact recogniser differences: [{"expected":"gram","recognised":"g","wordIndex":3},{"expected":"the","recognised":"","wordIndex":84},{"expected":"rule","recognised":"roll","wordIndex":88}]. Numbers match: true. Edge: {"lead":0.241,"tail":0.32099999999996953,"edges":[0.0027460989703897063,0.000051726319670509314],"pass":true}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json
+- Held: attempt-2. Exact recogniser differences: [{"expected":"metre","recognised":"metres","wordIndex":36},{"expected":"","recognised":"you","wordIndex":57}]. Numbers match: true. Edge: {"lead":0.081,"tail":0.5229999999999642,"edges":[0.03774290013402994,0.000022046178095702955],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json
+- Held: feedback-2. Exact recogniser differences: [{"expected":"too","recognised":"two","wordIndex":38},{"expected":"","recognised":"so","wordIndex":68}]. Numbers match: false. Edge: {"lead":0.08,"tail":0.26099999999996015,"edges":[0.15921397614785604,0],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json
+- Held: handoff. Exact recogniser differences: [{"expected":"round","recognised":"around","wordIndex":11},{"expected":"round","recognised":"around","wordIndex":47}]. Numbers match: true. Edge: {"lead":0.08,"tail":0.4819999999999425,"edges":[0.09230422756073516,0.00000557172197982957],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v10/2026-11-29T11-52-39-875Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v15
+
+- Held: handoff. Exact recogniser differences: [{"expected":"","recognised":"measurements","wordIndex":70}]. Numbers match: true. Edge: {"lead":0.08,"tail":0.3209999999999056,"edges":[0.02691477146830312,0.00006448230179347939],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v15/2026-11-29T12-00-14-808Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## phys-y12-m5-v14
+
+- Held: ramp-mistake. Exact recogniser differences: [{"expected":"a","recognised":"the","wordIndex":0}]. Numbers match: true. Edge: {"lead":0.02,"tail":0.3219999999999281,"edges":[0.1553835026642843,0.00011299062037924735],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v14/2026-11-29T12-00-54-286Z/report.json
+- Held: feedback-1. Exact recogniser differences: [{"expected":"tan","recognised":"ten","wordIndex":4},{"expected":"tan","recognised":"ten","wordIndex":27},{"expected":"","recognised":"point","wordIndex":28},{"expected":"tan","recognised":"ten","wordIndex":59},{"expected":"of","recognised":"to","wordIndex":60},{"expected":"","recognised":"good","wordIndex":72},{"expected":"","recognised":"good","wordIndex":72}]. Numbers match: false. Edge: {"lead":0.08,"tail":0.3209999999999411,"edges":[0.15707190741204036,0.00003821049805022359],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v14/2026-11-29T12-00-54-286Z/report.json
+- Held: handoff. Exact recogniser differences: [{"expected":"round","recognised":"around","wordIndex":15}]. Numbers match: true. Edge: {"lead":0.12,"tail":0.3219999999999068,"edges":[0.03352738634810167,0.000029301245681261474],"pass":false}. Run-on failures: []. Report: work/google-batch-voice/phys-y12-m5-v14/2026-11-29T12-00-54-286Z/report.json
+Unprocessed scenes outside the holds: none.
+
+## Short-lead clean-up: listen to onset
+
+- phys-y12-m5-v19 / uses-costs: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T06-01-51-898Z/01-request-uses-costs.wav. Cleaned: work/brief284/phys-y12-m5-v19/saved-1-edge-cleaned.wav.
+- phys-y12-m5-v19 / worked-low-orbit: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/02-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v19/2026-11-29T11-20-23-574Z/02-request-edge-cleaned.wav.
+- phys-y12-m5-v20 / memory-aid: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/04-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/04-request-edge-cleaned.wav.
+- phys-y12-m5-v20 / attempt-1: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/06-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/06-request-edge-cleaned.wav.
+- phys-y12-m5-v20 / feedback-1: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/07-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v20/2026-11-29T11-27-17-373Z/07-request-edge-cleaned.wav.
+- phys-y12-m5-v21 / handoff: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/12-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v21/2026-11-29T11-34-32-777Z/12-request-edge-cleaned.wav.
+- phys-y12-m5-v22 / burn-vs-state: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v22/2026-11-29T06-12-34-058Z/03-request.wav. Cleaned: work/brief284/phys-y12-m5-v22/saved-1-edge-cleaned.wav.
+- phys-y12-m5-v22 / attempt-1: short-lead clean-up, brief 284, listen to onset. Original: work/google-batch-voice/phys-y12-m5-v22/2026-11-29T11-43-07-443Z/02-request.wav. Cleaned: work/google-batch-voice/phys-y12-m5-v22/2026-11-29T11-43-07-443Z/02-request-edge-cleaned.wav.
+- phys-y12-m5-v23 / memory-aid: short-lead clean-up, brief 284, listen to onset. Original: work/brief283/v23-local-fallback/phys-y12-m5-v23/fresh-1/cache/memory-aid-d8b23827140f06fa95872828dcb896f749b223bbed40211dc466539db27e49b2/whole-scene.wav. Cleaned: work/brief284/phys-y12-m5-v23/saved-2-edge-cleaned.wav.
+- phys-y12-m5-v15 / feedback-2: short-lead clean-up, brief 284, listen to onset. Original: work/brief284/phys-y12-m5-v15/fresh-3/cache/feedback-2-3c1e3d9435669563b37b4aa3d0e4adf56d1d2c141375d1edefa874a415bc88be/whole-scene.wav. Cleaned: work/brief284/phys-y12-m5-v15/fresh-3/checked-edge-cleaned.wav.
+
+Kokoro is closed as rejected. Pilot records remain. The recorded work/brief281/venv path is absent at the final check; this run performed no Kokoro deletion or installation. Physics order stays P5, P6 with v17a, P7, P8. P5 waits for root to review the listed holds.
+
+Files: work/brief284/hand-in.json, work/brief284/hand-in.md, work/brief284/preparation.json, work/brief284/recovery-results.json, work/brief284/tests.txt.
+
+### Brief 285 preparation: waiting for production slot (30 November 2026)
+
+Authoritative voice list saved: 18 en-AU voices, including 3 HD voices; no named styles returned. Four voices chosen and the same three recorded reference scenes verified. The owner approved supported HD style instructions. The 12 plain SSML strings parse and preserve the exact recorded text. No Azure speech has been requested yet.
+
+The other stills queue prevents the idle-production and both-locks requirement in brief285. No production process was stopped. The prepared continuation waits for the slot, then generates the samples, runs every check, builds compare.html and appends the final hand-in here. Until then, audio generation and checks are incomplete.
+
+Files: work/brief285/en-au-voices.json, voice-choice.json, references.json, plain-plan.json, waiting-hand-in.json, continuation.json and compare.html. The current comparison page contains the production references only.
+
+### Brief 285: Azure Australian voice pilot (30 November 2026)
+
+
+Pilot ready for owner listening.
+Voices returned: 18 en-AU, including 15 neural and 3 HD. No named styles were listed.
+Voices tried: en-AU-NatashaNeural, en-AU-WilliamMultilingualNeural, en-au-andrew:DragonHDOmniLatestNeural, en-au-cyanspark:DragonHDOmniLatestNeural.
+Takes: 24/24. Narration characters submitted: 13288. Conservative total including SSML: 20993/30000.
+Comparison: work/brief285/compare.html. Human listening pending.
+
+Rate observations: standard tuned voices 13.16 to 13.42 characters/s; HD tuned voices 14.64 to 18.45 characters/s. Target: 13.3.
+The documented HD slow style did not consistently reach the target pace. Numeric rate control is unavailable for HD Omni.
+
+Pronunciation controls applied to standard tuned takes:
+- Physics: mathematical sin uses /saɪn/ and tau uses /taʊ/. The recorded text is unchanged.
+- Biology: allele and alleles receive second-syllable stress; homozygous and heterozygous have explicit IPA targets.
+- Maths: six variable-name a tokens per take use /eɪ/; article occurrences are unchanged.
+- HD: slow style only. No phoneme, numeric rate, pause or word-level emphasis control is claimed.
+These are pronunciation experiments. Human confirmation is pending.
+
+Checks per take:
+
+- physics-en-au-natashaneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (13.71 characters/s). Differences: [{"expected":"","recognised":"meters","wordIndex":62},{"expected":"r","recognised":"a","wordIndex":80},{"expected":"sin","recognised":"syntheta","wordIndex":82},{"expected":"theta","recognised":"","wordIndex":83},{"expected":"r","recognised":"a","wordIndex":90},{"expected":"","recognised":"particular","wordIndex":92}].
+- science-en-au-natashaneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (13.78 characters/s). Differences: [{"expected":"they're","recognised":"they","wordIndex":84},{"expected":"","recognised":"are","wordIndex":85}].
+- maths-en-au-natashaneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (12.55 characters/s). Differences: [{"expected":"times","recognised":"","wordIndex":25},{"expected":"r","recognised":"","wordIndex":26},{"expected":"r","recognised":"a","wordIndex":37},{"expected":"","recognised":"one","wordIndex":69},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93}].
+- physics-en-au-williammultilingualneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (16.66 characters/s). Differences: [{"expected":"sin","recognised":"in","wordIndex":55},{"expected":"","recognised":"n","wordIndex":76},{"expected":"sin","recognised":"syntheda","wordIndex":82},{"expected":"theta","recognised":"","wordIndex":83},{"expected":"r","recognised":"a","wordIndex":90}].
+- science-en-au-williammultilingualneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (16.23 characters/s). Differences: [{"expected":"gamete","recognised":"gamate","wordIndex":20},{"expected":"gamete","recognised":"gamate","wordIndex":32},{"expected":"gamete","recognised":"gamate","wordIndex":47},{"expected":"each","recognised":"","wordIndex":83},{"expected":"short","recognised":"shorter","wordIndex":92},{"expected":"allele","recognised":"leo","wordIndex":93}].
+- maths-en-au-williammultilingualneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (15.24 characters/s). Differences: [{"expected":"by","recognised":"buyer","wordIndex":36},{"expected":"r","recognised":"","wordIndex":37},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93}].
+- physics-en-au-andrew-dragonhdomnilatestneural-plain: alignment Pass, words Flag, edges Flag, rate Pass (16.08 characters/s). Differences: [{"expected":"tau","recognised":"tor","wordIndex":78},{"expected":"r","recognised":"af","wordIndex":80},{"expected":"f","recognised":"","wordIndex":81}].
+- science-en-au-andrew-dragonhdomnilatestneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (16.95 characters/s). Differences: [{"expected":"alleles","recognised":"allele","wordIndex":16},{"expected":"go","recognised":"is","wordIndex":17},{"expected":"into","recognised":"going","wordIndex":18},{"expected":"","recognised":"to","wordIndex":19},{"expected":"short","recognised":"shorter","wordIndex":92},{"expected":"allele","recognised":"lail","wordIndex":93}].
+- maths-en-au-andrew-dragonhdomnilatestneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (16.58 characters/s). Differences: [{"expected":"a","recognised":"","wordIndex":8},{"expected":"times","recognised":"","wordIndex":25},{"expected":"r","recognised":"","wordIndex":26},{"expected":"a","recognised":"","wordIndex":29},{"expected":"nth","recognised":"ninth","wordIndex":45},{"expected":"folds","recognised":"fold","wordIndex":88},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93},{"expected":"tenth","recognised":"ten","wordIndex":95},{"expected":"","recognised":"th","wordIndex":96},{"expected":"","recognised":"parameters","wordIndex":125}].
+- physics-en-au-cyanspark-dragonhdomnilatestneural-plain: alignment Pass, words Pass, edges Pass, rate Pass (17.44 characters/s). Differences: [].
+- science-en-au-cyanspark-dragonhdomnilatestneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (14.88 characters/s). Differences: [{"expected":"allele","recognised":"allel","wordIndex":4},{"expected":"alleles","recognised":"allel","wordIndex":16},{"expected":"go","recognised":"is","wordIndex":17},{"expected":"into","recognised":"going","wordIndex":18},{"expected":"","recognised":"to","wordIndex":19},{"expected":"allele","recognised":"allel","wordIndex":36},{"expected":"gene","recognised":"chain","wordIndex":39},{"expected":"","recognised":"a","wordIndex":48},{"expected":"allele","recognised":"allel","wordIndex":52}].
+- maths-en-au-cyanspark-dragonhdomnilatestneural-plain: alignment Pass, words Flag, edges Pass, rate Pass (14.41 characters/s). Differences: [{"expected":"","recognised":"the","wordIndex":25},{"expected":"","recognised":"third","wordIndex":25},{"expected":"","recognised":"is","wordIndex":25},{"expected":"","recognised":"a","wordIndex":25},{"expected":"","recognised":"times","wordIndex":27},{"expected":"","recognised":"r","wordIndex":27},{"expected":"nth","recognised":"neat","wordIndex":45},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93}].
+- physics-en-au-natashaneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.28 characters/s). Differences: [{"expected":"sin","recognised":"sine","wordIndex":55},{"expected":"","recognised":"meters","wordIndex":62},{"expected":"r","recognised":"a","wordIndex":80},{"expected":"sin","recognised":"sine","wordIndex":82},{"expected":"r","recognised":"a","wordIndex":90}].
+- science-en-au-natashaneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.42 characters/s). Differences: [{"expected":"they're","recognised":"they","wordIndex":84},{"expected":"","recognised":"are","wordIndex":85}].
+- maths-en-au-natashaneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.29 characters/s). Differences: [{"expected":"r","recognised":"a","wordIndex":37},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93}].
+- physics-en-au-williammultilingualneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.30 characters/s). Differences: [{"expected":"sin","recognised":"sine","wordIndex":55},{"expected":"r","recognised":"our","wordIndex":80},{"expected":"sin","recognised":"sine","wordIndex":82},{"expected":"r","recognised":"a","wordIndex":90}].
+- science-en-au-williammultilingualneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.38 characters/s). Differences: [{"expected":"each","recognised":"h","wordIndex":11},{"expected":"gamete","recognised":"gamate","wordIndex":20},{"expected":"each","recognised":"h","wordIndex":27},{"expected":"gamete","recognised":"gamate","wordIndex":32},{"expected":"each","recognised":"h","wordIndex":38},{"expected":"gene","recognised":"chain","wordIndex":39},{"expected":"gamete","recognised":"gamate","wordIndex":47},{"expected":"","recognised":"all","wordIndex":66},{"expected":"tall","recognised":"taller","wordIndex":69},{"expected":"alleles","recognised":"leals","wordIndex":70},{"expected":"short","recognised":"shorter","wordIndex":92},{"expected":"allele","recognised":"leal","wordIndex":93}].
+- maths-en-au-williammultilingualneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (13.16 characters/s). Differences: [{"expected":"a","recognised":"as","wordIndex":29},{"expected":"r","recognised":"","wordIndex":30},{"expected":"by","recognised":"bio","wordIndex":36},{"expected":"r","recognised":"","wordIndex":37},{"expected":"","recognised":"paper","wordIndex":73},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93}].
+- physics-en-au-andrew-dragonhdomnilatestneural-tuned: alignment Pass, words Flag, edges Flag, rate Pass (18.45 characters/s). Differences: [{"expected":"it's","recognised":"at","wordIndex":49},{"expected":"tau","recognised":"tor","wordIndex":78}].
+- science-en-au-andrew-dragonhdomnilatestneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (15.31 characters/s). Differences: [{"expected":"allele","recognised":"allel","wordIndex":4},{"expected":"alleles","recognised":"allel","wordIndex":16},{"expected":"go","recognised":"is","wordIndex":17},{"expected":"","recognised":"going","wordIndex":18},{"expected":"allele","recognised":"allel","wordIndex":36},{"expected":"gene","recognised":"jane","wordIndex":39},{"expected":"allele","recognised":"allel","wordIndex":52}].
+- maths-en-au-andrew-dragonhdomnilatestneural-tuned: alignment Flag, words Flag, edges Unavailable, rate Flag (17.01 characters/s). Differences: [{"expected":"a","recognised":"","wordIndex":29},{"expected":"power","recognised":"","wordIndex":65},{"expected":"n","recognised":"","wordIndex":66},{"expected":"minus","recognised":"","wordIndex":67},{"expected":"one","recognised":"","wordIndex":68},{"expected":"back","recognised":"","wordIndex":69},{"expected":"to","recognised":"","wordIndex":70},{"expected":"the","recognised":"","wordIndex":71},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93},{"expected":"","recognised":"thanks","wordIndex":125},{"expected":"","recognised":"for","wordIndex":125},{"expected":"","recognised":"watching","wordIndex":125},{"expected":"","recognised":"and","wordIndex":125},{"expected":"","recognised":"i'll","wordIndex":125},{"expected":"","recognised":"see","wordIndex":125},{"expected":"","recognised":"you","wordIndex":125},{"expected":"","recognised":"in","wordIndex":125},{"expected":"","recognised":"the","wordIndex":125},{"expected":"","recognised":"next","wordIndex":125},{"expected":"","recognised":"video","wordIndex":125}].
+- physics-en-au-cyanspark-dragonhdomnilatestneural-tuned: alignment Flag, words Flag, edges Unavailable, rate Pass (17.21 characters/s). Differences: [{"expected":"is","recognised":"","wordIndex":71},{"expected":"ten","recognised":"","wordIndex":72},{"expected":"newton","recognised":"","wordIndex":73},{"expected":"metres","recognised":"","wordIndex":74},{"expected":"sin","recognised":"in","wordIndex":82}].
+- science-en-au-cyanspark-dragonhdomnilatestneural-tuned: alignment Pass, words Flag, edges Pass, rate Pass (16.55 characters/s). Differences: [{"expected":"allele","recognised":"allure","wordIndex":4},{"expected":"alleles","recognised":"allurels","wordIndex":16},{"expected":"allele","recognised":"allurel","wordIndex":36},{"expected":"allele","recognised":"allurel","wordIndex":52},{"expected":"alleles","recognised":"allurels","wordIndex":70},{"expected":"allele","recognised":"allow","wordIndex":93}].
+- maths-en-au-cyanspark-dragonhdomnilatestneural-tuned: alignment Flag, words Flag, edges Unavailable, rate Pass (14.64 characters/s). Differences: [{"expected":"a","recognised":"","wordIndex":8},{"expected":"a","recognised":"","wordIndex":29},{"expected":"third","recognised":"three","wordIndex":92},{"expected":"","recognised":"rd","wordIndex":93},{"expected":"is","recognised":"two","wordIndex":110},{"expected":"more","recognised":"to","wordIndex":111},{"expected":"than","recognised":"the","wordIndex":112},{"expected":"","recognised":"forty","wordIndex":113},{"expected":"trillion","recognised":"to","wordIndex":114},{"expected":"","recognised":"the","wordIndex":115},{"expected":"","recognised":"forty","wordIndex":115},{"expected":"","recognised":"two","wordIndex":115}].
+
+Pronunciation: work/brief285/pronunciation-plan.json. All narration words were kept unchanged. Targeted phonemes and HD style instructions are comparison experiments, not confirmed baseline errors.
+Unsupported controls: HD Omni omits prosody, break, emphasis and phoneme tags as approved by the owner. Standard en-AU emphasis tags are retained as requested, but are not documented as effective for these voices.
+Official REST API used. No package installed; Node version and executable SHA-256 are in api.json.
+No production, routing, pricing-tier, resource or release change.
+
+Files: work/brief285/compare.html, en-au-voices.json, voice-choice.json, takes.json, checks.json, character-ledger.json, pronunciation-plan.json, api.json, artifact-validation.json and hand-in.json.
+
+### Brief 285 final verification (30 November 2026)
+
+All 24 samples are generated and have recorded check outcomes. Narration characters submitted: 13,288. Complete SSML counted conservatively: 20,993, below the 30,000 ceiling. Every SSML text body matches the exact recorded narration; this is input-text proof, not a claim that the generated speech passed word accuracy. There are three strict timing-mapping flags in HD tuned samples, with edge results marked unavailable for those samples. The rate/run-on result combines the existing minimum-speed and excess-speech guards. The page and checks.json retain all flags. Owner listening is pending.
+
+Tuned standard voices measured 13.16 to 13.42 characters/s; tuned HD voices measured 14.64 to 18.45 characters/s. The HD slow style did not reliably produce the target pace. Details: work/brief285/hand-in.md, hand-in.json, checks.json, pronunciation-plan.json, ssml-validation.json and artifact-validation.json. Comparison: work/brief285/compare.html. No extra speech requests or model runs were made for these report clarifications.
+
+Root (30 Nov): queued phys-y12-m5-v22 v1; work/release-queue/phys-y12-m5-v22-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 15 (route order).
+
+Root (30 Nov): queued phys-y12-m5-v23 v1; work/release-queue/phys-y12-m5-v23-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 16 (route order).
+
+### Brief 286: P5 round-three recovery and independent P6 nightly order (30 November 2026)
+
+Nine of the 18 unique held scenes now pass: seven saved-take recoveries and two fresh takes (v10 two-slips take 2 and attempt-2 take 1). Nine remain held. No additional complete measured lesson could be assembled. Human listening remains pending. v14 ramp-mistake used brief 284 ruling 2 short-lead cleanup and needs onset listening.
+
+The revised v10 feedback-1 and feedback-2 exhausted three fresh takes each. The last differences are an inserted "it" (feedback-1, word 79) and "signed" heard as "sign" (feedback-2, word 22). Every failed take and check is preserved. Six other scenes await further requests. Google returned HTTP 429 at about 18:03 Sydney, saying its 100-request daily provider limit was reached; the local ledger is 94/99. Nine new audio takes were generated, plus one rejected HTTP 429 request. No retry followed the limit response. Both production locks were released.
+
+v20 worked-halley remains a source-cue hold. Its approved new sentence removes "return", but the source still cues "return". Permission to use "comes back" at the same point was requested. Its prepared inputs and speech were left held. Detail: work/brief286/source-cue-hold.json.
+
+Prepared and checked 31 lessons: the seven other P5 scene rewordings across v10, v14 and v19, plus all 32 P6 to P8 rewordings across 28 designs. Exact root edits, source/manifest/audit/brief hashes, recording gates and cue occurrences pass. All 398 existing passing cache WAVs retain their hashes. Tests: 91 passed, 0 failed.
+
+Nightly order now selects P6 independently of P5, then P7 and P8; v17a remains between v17 and v18. The existing daily scheduled task is enabled, with next run 30 November 19:00 Sydney and previous result 0. The 99-request cap, 19:00 reset and memory gates are unchanged. The first P6 acronym encounter is pending; the dispatcher now writes actual accepted acronym and slip/tan substitutions to work/brief286/recognition-review.json. No listening pass is inferred.
+
+Files: work/brief286/hand-in.md and hand-in.json (per-scene results, differences and measured status), recovery-results.json, recheck-results.json, negative-meaning-saved-batches.json, provider-stop.json, preparation.json, verification.json, tests.txt, nightly-plan.json, recognition-review.json, assembly-result.json and archived original holds under work/brief286/before/holds. Recovery tools: prepare.mjs, recheck.mjs, fresh.mjs, assemble.mjs, verify.mjs and hand-in.mjs in work/brief286. No design edits, commits, full renders or bundles. No key printed.
+
+Voice continuation, 2026-11-30: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+### Brief 286 follow-up: owner-approved comes back cue and P6 resumed (30 November 2026, 21:09 Sydney)
+
+Owner approved "comes back" for v20 worked-halley. Updated the exact approved sentence and bold cue in docs/production/claude-pm/lessons/phys-y12-m5-v20.md, its matching visual cue, and the existing build cue in src/explainer/lessons/phys-y12-m5-v20/s2.tsx. Applied the root rewording to the prepared lesson, voice manifest, production brief, source audit and evidence. Recording gate, hashes and cue occurrences pass. All 32 affected lessons are now prepared; all 398 original passing cache WAVs remain unchanged. Tests: 92 passed, 0 failed. Original source and build cue preserved under work/brief286/before. Approval and resolution: work/brief286/source-cue-hold.json. The v20 active hold now references its current source hash and awaits fresh speech, rather than a cue decision.
+
+Inspected the 19:00 P6 stop. It made zero speech requests: designCues compared the old source paragraphs against the root-revised prepared text without applying the appended brief 286 revisions. Fixed the parser to apply only the source's exact named scene substitutions before retaining strict equality and source-hash checks. Added a positive and negative regression test. All P6 source checks pass. Later P7/P8 preflight also exposed 22 existing source-hash mismatches outside the revised inputs; those remain gated and are listed in work/brief286/source-parser-preflight.json. No hash check was waived.
+
+Resumed the inspected P6 failure through work/brief286/resume-p6.mjs, with prior daily state and failure evidence preserved. Freed Code working-set memory without closing apps; thresholds remain unchanged. P6 generated its first batch at work/google-batch-voice/phys-y12-m6-v01/2026-11-30T10-08-46-118Z/01-request.wav and is aligning it. Both locks belong to the active voice job. The current quota window had one request at verification. V20 fresh speech waits until production is idle, so P5 does not delay P6. Human listening remains pending.
+
+Updated hand-in: work/brief286/hand-in.md, hand-in.json, verification.json and tests.txt. Resume evidence and logs: work/brief286/p6-resume-evidence.json, daily-state-before-p6-resume.json and p6-resume.log. The wrapper records its eventual result and restores the daily continuation state on completion. No commits, full renders or bundles; no key printed. The only source/build change beyond the brief is the owner's approved cue correction.
+
+Google batch fallback phys-y12-m6-v01 hook. Re-voice alone. {"scene":"hook","textSha256":"d65157604be441f9e633514c08bc7d172784f008d6846b44c2b7de469231241a","audioSha256":"47ec3d8d881fa2e2992ca70227227a28ce31bb2ebbbf16726934f01f597e5908","edge":{"lead":0.1,"tail":0.5429999999999708,"edges":[0.006470329103662149,0.00014986469218418794],"pass":false},"recognitionEdges":[0,0.5249999999999986],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"now","wordIndex":70}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":23.825,"characters":399,"charactersPerSecond":16.747114375655823,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v01 e-equals-v-over-d. Re-voice alone. {"scene":"e-equals-v-over-d","textSha256":"c82da1fd39ef95df47af0579cce30a4c50e8b19d1d72f1276d71be94f9b8fa22","audioSha256":"4dd2685d113c5d002ed9ac19e1629c8d43daa7306fd438256bb7546955ffc02d","edge":{"lead":0.422,"tail":0.30099999999991667,"edges":[0.0001117604308525527,0],"pass":true},"recognitionEdges":[0,0.5379999999999967],"comparison":{"pass":false,"allowed":[{"expected":"e d","recognised":"ed","wordIndex":72,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"joule","recognised":"dual","wordIndex":17},{"expected":"joules","recognised":"duels","wordIndex":40}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":30.458,"characters":464,"charactersPerSecond":15.234092849169349,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v01. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v01 stopped. 20 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, e-equals-v-over-d, worked-electron, gravity-check; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v01/2026-11-30T10-08-46-118Z/report.json.
+
+phys-y12-m6-v01: held scenes hook, e-equals-v-over-d, worked-electron, gravity-check. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v01/2026-11-30T10-08-46-118Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v01/quality-stop-2026-11-30.json.
+
+Google batch fallback phys-y12-m6-v02 comparison. Re-voice alone. {"scene":"comparison","textSha256":"1a1eb2a4fadc44517ff24a7b04d84538dfb967e18eb8d11eadd83aad5dd8b8a6","audioSha256":"7887db5cf32e106976eed0e4659903ba58a0d47678c359a18220e4d7f8bd74a6","edge":{"lead":0.362,"tail":0.44099999999995987,"edges":[0.00013977972497214046,0],"pass":true},"recognitionEdges":[0,0.5450000000000017],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"paths","recognised":"parts","wordIndex":59},{"expected":"fired","recognised":"fighting","wordIndex":81},{"expected":"in","recognised":"","wordIndex":82}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.905,"characters":524,"charactersPerSecond":15.924631514967329,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v02. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v02 stopped. 22 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 9 fallbacks. GOOGLE_TTS_SCENE_HOLDS: comparison, deflection, exit-velocity, factors, plate-hit, attempt-1, feedback-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v02/2026-11-30T10-25-51-590Z/report.json.
+
+phys-y12-m6-v02: held scenes comparison, deflection, exit-velocity, factors, plate-hit, attempt-1, feedback-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v02/2026-11-30T10-25-51-590Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v02/quality-stop-2026-11-30.json.
+
+Google batch fallback phys-y12-m6-v03 electronvolt. Re-voice alone. {"scene":"electronvolt","textSha256":"0457d97ec6ed79064184072a244da8fa54e87eab52d6dcd5d3eb7ddefe6438b1","audioSha256":"f45b89854659ff12935b9ff6f810abd19d3734aecca40401e12041e1d55e35b0","edge":{"lead":0.02,"tail":0.5219999999999345,"edges":[0.1505582580153793,0.00039903508202181155],"pass":false},"recognitionEdges":[0,0.03900000000000148],"comparison":{"pass":false,"allowed":[{"expected":"electronvolt","recognised":"electron volt","wordIndex":7,"rule":"root ruling, brief 286","recognitionClass":"split compound"},{"expected":"electronvolts","recognised":"electron volts","wordIndex":41,"rule":"root ruling, brief 286","recognitionClass":"split compound"},{"expected":"electronvolts","recognised":"electron volts","wordIndex":60,"rule":"root ruling, brief 286","recognitionClass":"split compound"}],"mismatches":[{"expected":"oh","recognised":"zero","wordIndex":21},{"expected":"oh","recognised":"zero","wordIndex":47},{"expected":"","recognised":"good","wordIndex":65},{"expected":"","recognised":"good","wordIndex":65}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["one","|","one","|","one","|","one","point","six","|","two","|","ten","minus","nineteen","|","five","thousand","|","five","thousand","|","eight","|","one","|","ten","minus","sixteen"],"heardNumbers":["one","|","one","|","one","|","one","point","six","zero","two","|","ten","minus","nineteen","|","five","thousand","|","five","thousand","|","eight","point","zero","one","|","ten","minus","sixteen"]},"cueCount":2,"runOn":{"pass":true,"seconds":24.259,"characters":393,"charactersPerSecond":16.200173131621252,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":2,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v03 speed-from-rest. Re-voice alone. {"scene":"speed-from-rest","textSha256":"49c7862c3499a9a86096dacc554d895e0e590c5e56b9aa16cd5afd9ed6682c44","audioSha256":"5cb6ac5821ac81b9619493a50932d3b8c0542d78b0171f27719c20cb8c45626f","edge":{"lead":0.527,"tail":0.48199999999992116,"edges":[0.00028601581538052593,0.00015374066098984787],"pass":true},"recognitionEdges":[0,0.536999999999999],"comparison":{"pass":false,"allowed":[{"expected":"m v","recognised":"mv","wordIndex":15,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"q v","recognised":"qv","wordIndex":19,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"q v","recognised":"qv","wordIndex":38,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"metres","recognised":"meters","wordIndex":91},{"expected":"percent","recognised":"per cent","wordIndex":97,"rule":"root ruling, brief 286","recognitionClass":"split compound"}],"mismatches":[{"expected":"oh","recognised":"zero","wordIndex":58},{"expected":"oh","recognised":"zero","wordIndex":71}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","|","five","thousand","|","two","|","eight","|","one","|","ten","minus","sixteen","|","nine","point","one","|","nine","|","ten","minus","thirty","one","|","four","point","one","nine","|","ten","|","seven","|","fourteen","per","cent"],"heardNumbers":["two","|","five","thousand","|","two","|","eight","point","zero","one","|","ten","minus","sixteen","|","nine","point","one","zero","nine","|","ten","minus","thirty","one","|","four","point","one","nine","|","ten","|","seven","|","fourteen","per","cent"]},"cueCount":3,"runOn":{"pass":true,"seconds":37.157,"characters":636,"charactersPerSecond":17.11655946389644,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v03. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v03 stopped. 19 requests, sizes 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 8 fallbacks. GOOGLE_TTS_SCENE_HOLDS: electronvolt, speed-from-rest, qed-limits, initial-energy, memory-aid, feedback-1, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v03/2026-11-30T10-43-57-292Z/report.json.
+
+phys-y12-m6-v03: held scenes electronvolt, speed-from-rest, qed-limits, initial-energy, memory-aid, feedback-1, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v03/2026-11-30T10-43-57-292Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v03/quality-stop-2026-11-30.json.
+
+Google batch fallback phys-y12-m6-v04 hook. Re-voice alone. {"scene":"hook","textSha256":"e5a546f82617fb9b47857b9c588ee0192081ba17a572cea23dfff6166fdeb37a","audioSha256":"a981ca18b4914228eceaea215264ae156a37217393af5fcca2e523a7d8966fc3","edge":{"lead":0.1,"tail":0.3829999999999565,"edges":[0.009096606850737739,0.0001769186240296233],"pass":false},"recognitionEdges":[0,0.5749999999999993],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"your","recognised":"and","wordIndex":50},{"expected":"","recognised":"i","wordIndex":51},{"expected":"","recognised":"keep","wordIndex":51}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":20.715,"characters":297,"charactersPerSecond":14.337436640115858,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v04. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v04 stopped. 21 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, worked-electron, angle, aurora, feedback-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v04/2026-11-30T11-00-54-711Z/report.json.
+
+phys-y12-m6-v04: held scenes hook, worked-electron, angle, aurora, feedback-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v04/2026-11-30T11-00-54-711Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v04/quality-stop-2026-11-30.json.
+
+Google batch fallback phys-y12-m6-v05 why-circle. Re-voice alone. {"scene":"why-circle","textSha256":"05cf9af559a108b80b3661cb28ee2de41619e31a201ae1f3ee1f60e730bba800","audioSha256":"f763c301808ad61e59a821885efbfc3f02cfdd8e1c5d5831aab89b25905875a5","edge":{"lead":0.542,"tail":0.46199999999994645,"edges":[0.00016431266958767958,0.0000806036294817104],"pass":true},"recognitionEdges":[0,0.6179999999999986],"comparison":{"pass":false,"allowed":[{"expected":"q v b","recognised":"qvb","wordIndex":9,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"centripetal","recognised":"central","wordIndex":59},{"expected":"","recognised":"force","wordIndex":61}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":23.598,"characters":385,"charactersPerSecond":16.31494194423256,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v05. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v05 stopped. 17 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. Google speech failure HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 20h30m56s or upgrade your tier at https://ai.dev/rate-limit. Evidence work/google-batch-voice/phys-y12-m6-v05/2026-11-30T11-16-48-057Z/report.json.
+
+phys-y12-m6-v05: held scenes worked-orbits, period, compare-circular. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v05/2026-11-30T11-16-48-057Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v05/quality-stop-2026-11-30.json.
+
+
+### Brief 287: prepared wording corrections (1 December 2026)
+
+Applied the six exact rewordings across m6-v04, m6-v19, m7-v02, m7-v14 and m8-v13. Added m7-v16 fusion's missing nuclear-notation sentence from the current design. Prepared lessons, production briefs, manifests, source audits, review evidence and P6/P7/P8 registries now agree. Every revised prepared narration matches brief 287. All six recording gates and all 99 Physics source comparisons pass. Independent review found no issues (work/brief287/review.json). The 106 existing cached WAVs remain byte-identical. Combined parser and nightly-planning checks: 89 pass, 0 fail (work/brief287/tests.txt).
+
+No fresh speech requested: current quota has 99 requests and the final provider response was HTTP 429. Only m6-v04 angle had old-text requests (two); removed only that obsolete angle hold and preserved its history and all other failed-scene holds. The replacement is first in the P6 dry-run plan. Both m6-v19 feedback scenes are still unvoiced and will use the new text on their first run. Inspected the final v05 error and classified the prior generic continuation failure as a quota stop, preserving the old state. The enabled existing task next runs 1 December at 19:00 Sydney; no request is retried before reset. Details: work/brief287/queue.json, next-window-resume.json and nightly-plan.json.
+
+Human listening and exact voiced preview remain pending, including the m8-v13 A and L line. Unrelated P7/P8 stale source hashes already listed in work/brief286/source-parser-preflight.json remain gated. No design or scene implementation changes, commits, renders or publication.
+
+Current source design SHA256:
+
+- `docs/production/claude-pm/lessons/phys-y12-m6-v04.md`: `f8a43bd57b4cc71d3103d2ab78b7c7c1531ede301904e1130264e68319cae13e`
+- `docs/production/claude-pm/lessons/phys-y12-m6-v19.md`: `be73e96101e9788e67881b50a2b3897241144f7679d7ad78076baf594ac6f8d9`
+- `docs/production/claude-pm/lessons/phys-y12-m7-v14.md`: `d1fed5484d37cc0bfbcc266cef5d6a9119e44b39e343eb510b2dc650d431ea22`
+- `docs/production/claude-pm/lessons/phys-y12-m7-v16.md`: `95cebee20361bf691dde090f23213eec5c53ad333776442de00b05c10bc15c78`
+- `docs/production/claude-pm/lessons/phys-y12-m7-v02.md`: `9471a2b51460846aeaebd4dc2c4a52ad6519d3702c0eac8d903f6f715adc783e`
+- `docs/production/claude-pm/lessons/phys-y12-m8-v13.md`: `f034487a85f6a01b0e71bbe62eaabc3105c9d5a823ba87a5b968f895c88a2384`
+
+Changed files and SHA256:
+
+- `docs/production/claude-pm/lessons/p-y12-m6-v04/lesson.json`: `b5e547770a10d7f7531e15af57fb94a446eccbd5327ef0feada5de41bcbf8693`
+- `docs/production/claude-pm/lessons/p-y12-m6-v04/voice-manifest.json`: `75fbaa916d9a9ef0451c99fe5ea69d7f479138923d6fc51ca784e56698b1c997`
+- `docs/production/claude-pm/lessons/p-y12-m6-v04/lesson.production-brief.json`: `4d4c7bb943043e4c5ef360d634228ca86b2e9c1326534647ad9b2a933c3ac7b7`
+- `work/brief259/physics/P6/phys-y12-m6-v04/source-audit.json`: `bf2ee3d73e3598bb4e18b16c637a35f3cf5dd53a937710c7430d31182a33dbe8`
+- `work/brief259/physics/P6/phys-y12-m6-v04/recording-source-check.json`: `317be7880dc3ac9da804dd92add4893ebfe4bf12c473c83509c96ffaf8212346`
+- `docs/production/claude-pm/lessons/p-y12-m6-v19/lesson.json`: `424bd02981e10276084bef706e08c593f9891f5597e12d55f9da31c55834408f`
+- `docs/production/claude-pm/lessons/p-y12-m6-v19/voice-manifest.json`: `18ea7495c8732a2f0e95cf31281e38b7986d35414a2dfe3d92f0b1f03232e76e`
+- `docs/production/claude-pm/lessons/p-y12-m6-v19/lesson.production-brief.json`: `d1839796e016fbd085496017844d5fbfc5c9db378cfa54cf5b64421556783a85`
+- `work/brief259/physics/P6/phys-y12-m6-v19/source-audit.json`: `98b9032b544f3353a95dd2f9966236fd7ec5859829a88b24da979050982f9931`
+- `work/brief259/physics/P6/phys-y12-m6-v19/recording-source-check.json`: `69b976850724975d05e42ae7ebbd85c385d70231f30dc97ec8bd3a20a18b16d8`
+- `docs/production/claude-pm/lessons/p-y12-m7-v14/lesson.json`: `a1b3b28b7b126d69d4b94777135f9ef5534c887c04c206c8387f08948af47ee1`
+- `docs/production/claude-pm/lessons/p-y12-m7-v14/voice-manifest.json`: `81ecbdf92aa651e29ccbfb40b72f1d40b7c91c32f82282a3969b0084dfca5026`
+- `docs/production/claude-pm/lessons/p-y12-m7-v14/lesson.production-brief.json`: `568cfdfc55b653d7ca8f2e058ab8126a21e493ea529c347b5aba1d325599195c`
+- `work/brief259/physics/P7/phys-y12-m7-v14/source-audit.json`: `fa669765947618073bb0299f0a49e3310d19529b0af46a69eb2d0783c684e8e5`
+- `work/brief259/physics/P7/phys-y12-m7-v14/recording-source-check.json`: `82089ac762ef08be555041992555ca6a31a6db2ca60f7eb7f41044621b6f161a`
+- `docs/production/claude-pm/lessons/p-y12-m7-v16/lesson.json`: `910f9168a64ce4144c81c10bc7bdaa6fcb1cdf119f7add6d7480965ae8dfeb8b`
+- `docs/production/claude-pm/lessons/p-y12-m7-v16/voice-manifest.json`: `15ae324be7f9d2dc532d3ce78f0ce9d9d04a9dfb4a8677244edc170e4bf3e8c6`
+- `docs/production/claude-pm/lessons/p-y12-m7-v16/lesson.production-brief.json`: `b8490c5376ee1d1f93faad193d0237674a7348db7aaf4718e00081da32934e9f`
+- `work/brief259/physics/P7/phys-y12-m7-v16/source-audit.json`: `d634ddbc64299d960bd96362213becf429e73f0a6f4c5429cb69c0f0de8f655f`
+- `work/brief259/physics/P7/phys-y12-m7-v16/recording-source-check.json`: `9e1ed3b466242fb5c782f4698faabbaf81b876c7f0a877f18e0cc4cfe28cb1be`
+- `docs/production/claude-pm/lessons/p-y12-m7-v02/lesson.json`: `a2547b41c73b2c9f68c73da786e1b003160e20fb9defb8debcd1f38471438214`
+- `docs/production/claude-pm/lessons/p-y12-m7-v02/voice-manifest.json`: `859ff588dff236d48805688d5a540ba5f17b15ad8aa1a0ef95d3c7800468b8f2`
+- `docs/production/claude-pm/lessons/p-y12-m7-v02/lesson.production-brief.json`: `311b2ee805f23f808842d08df7b9e09619299054041363d2ff44d59968f540e2`
+- `work/brief259/physics/P7/phys-y12-m7-v02/source-audit.json`: `6f41a160b332df17ff95b9e4415b19e101707bee4f58d3471073d1a78da05aac`
+- `work/brief259/physics/P7/phys-y12-m7-v02/recording-source-check.json`: `ed6076ddde40364157c06e5ee5a36ed5f44ae673afc077d091a7081bad7ed2bf`
+- `docs/production/claude-pm/lessons/p-y12-m8-v13/lesson.json`: `967571229f96ec428600e396309d2b7b1517ef4a8bf6fa7af62b82773cdbe0ba`
+- `docs/production/claude-pm/lessons/p-y12-m8-v13/voice-manifest.json`: `d0a9687f8b9c861ea0832cd7a7b00dba26775f336ed74142d33ee51f2c3c46fc`
+- `docs/production/claude-pm/lessons/p-y12-m8-v13/lesson.production-brief.json`: `b4d21213335f9a3f7a582e2ae030a6644287c4e2c6d7295cfc99caec265971ba`
+- `work/brief259/physics/P8/phys-y12-m8-v13/source-audit.json`: `65e4835c786f59beed0383a8f4562ef934621a8b65e00dc96f3055908f7dd5d8`
+- `work/brief259/physics/P8/phys-y12-m8-v13/recording-source-check.json`: `345d2dfd92819435a6f18b09b4dbbe88861d26286b7813dcd2e8c7886f28121c`
+- `work/brief259/physics/P6-preparation.json`: `6745c1e1d7e9e4547b5a3a8b84095b4c933e59a36207de5502f514e24d328825`
+- `work/brief259/physics/P6-candidates.json`: `b8e2fabecc6b7089a1fb5d5c361f6e1cee5aedb3882d986dc7da12fceb2ca9d3`
+- `work/brief259/physics/P6-status.json`: `ce25ced454f9d3910ee4529f15c61cf4b6d5ee12a271fca9e81c9bcfe5a4f423`
+- `work/brief259/physics/P7-preparation.json`: `6c1bd43ff3d312aeb463d0f52aebf4fb5fbb6328d4009eccd5e7ea241425f745`
+- `work/brief259/physics/P7-candidates.json`: `a2c1c522cd64d3c1c901f3002e9ede7d33162e96ba1840f5970b28cb81d56242`
+- `work/brief259/physics/P7-status.json`: `9c1028ea2f8f646984143c10d630f8da3f96c18c8796a40e6c2d2693257f1b7d`
+- `work/brief259/physics/P8-preparation.json`: `32dbd95270aae996dddf80faa7c22dbbb68ecc19f10478a26ce9bfc2a0534b8a`
+- `work/brief259/physics/P8-candidates.json`: `cee08271ff3495b21e68d0208ed04cbfd58356c863dd961c47eb12526954e3bd`
+- `work/brief259/physics/P8-status.json`: `3d50b6b70273c46698dc4e1e01deb23204135990258183da7c3e5a5e6cd8ee95`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `fc8f1df567679de1fcc60ed4c71f2ffbaf1a79707f2572172998b07b851dd24a`
+- `scripts/lib/google-batch-voice.mjs`: `9c185b1eaf32fa7f7831ab08ae29de2436632550e427e1b17dbdc063b2c348de`
+- `scripts/brief287-prevoicing.test.mjs`: `907ca959e12c03303019ef6462ab23bed308e8281764650ce061395263e72fdd`
+- `work/brief259/physics/P6/phys-y12-m6-v04/quality-stop-2026-11-30.json`: `8bc5c10f88a444417db301f0ee74a96029ea2c18d97ee9df7978a0faf98dcf8c`
+- `work/brief240/daily-voice-state.json`: `99059428b1bbb6fef36a0f9c8c5e670ad6763074f84b7bad5067e09be60fb4fc`
+
+
+### Brief 288: prepared prediction holds and wording corrections (1 December 2026)
+
+
+Applied the requested prediction holds in v07, v08, v09, v10, v11, v13, v14, v16 and v17. The v13 and v14 designs explicitly call for the countdown; v16 and v17 use hook-prediction as scene 1. Removed the hold from v09 prediction and put it on runs-prediction. Added Countdown to the matching production brief motion tools. Applied only the two authorised narration rewordings in v07 attempt-2 and v15 feedback-2.
+
+All ten current designs had stale prepared hashes. Their extracted narration exactly matched the previous prepared scene text, so design hashes were refreshed without editing designs. Updated audit text, counts, hold records, review evidence hashes and wave3/wave4 preparation and source-audit registries. Historical readiness rows remain historical; the brief 288 authority records the corrections.
+
+Checks: 10 recording gates pass; 191 bold cues occur in spoken order; all lesson, manifest and audit text matches; all file and review evidence hashes match. No speech, render, commit or publication. Human listening and built preview remain pending. Root still needs to confirm v15 build cues against the reworded feedback. Optional key-notes title changes were left out.
+
+Changed files and SHA256:
+
+- `docs/production/claude-pm/lessons/c-y11-m2-v10/lesson.json`: `edd1b565d89e57df35cdc8803159149b7b7068054be16d8009bae00c3da7a1d2`
+- `docs/production/claude-pm/lessons/c-y11-m2-v10/voice-manifest.json`: `798fb65fb38920f53c94ab38646e4b1fa3d002aedc9c10a0d11afaecd17edcb9`
+- `work/brief236/wave3/chem-y11-m2-v10/source-audit.json`: `8e02bc5fdefc6f40c277fad59c4e2223d4e71e515dff9ec74a5e890f0b21e926`
+- `work/brief236/wave3/chem-y11-m2-v10/recording-source-check.json`: `7fe792516314c2c012bf8076fab9dfd86ce827db8410f13e105567b4ebb4902c`
+- `docs/production/claude-pm/lessons/c-y11-m2-v10/lesson.production-brief.json`: `775a849c15ccd44ef1f79653f2958da956be5030a0e6ed79f0e62c3ca5cb84a5`
+- `docs/production/claude-pm/lessons/c-y11-m2-v11/lesson.json`: `7e1dbb38cd82f9a614e129d49ce6ccdb5fa58cf943c999e1d4437d4c0daa9717`
+- `docs/production/claude-pm/lessons/c-y11-m2-v11/voice-manifest.json`: `9e7ce1b1e52c81c75681936ca2f660ac0bd5b75f7f043aec0a3ca9c9be2d70ed`
+- `work/brief236/wave3/chem-y11-m2-v11/source-audit.json`: `9f72285c8f29b151e5b40669438daf4092b2550ab680960a479024502e8176c6`
+- `work/brief236/wave3/chem-y11-m2-v11/recording-source-check.json`: `0f0a837c67616d34bdb66ba3ec1e122d38c420e1dc5a2396b4573dc7fbedcf23`
+- `docs/production/claude-pm/lessons/c-y11-m2-v11/lesson.production-brief.json`: `7db3cf08c06eed7aedf1cb7b2027a673bd59c6540e851121204eb323f63a58bb`
+- `docs/production/claude-pm/lessons/c-y11-m2-v13/lesson.json`: `4aa00fc8f74fcc50d035c8d54dd3bf4ccaa7b86270afe06c17291a4c8765d47f`
+- `docs/production/claude-pm/lessons/c-y11-m2-v13/voice-manifest.json`: `bcbf261e28ab9e4f8fd821536ffb070d185b5d31f8fe91b75415e652ac91d73f`
+- `work/brief236/wave3/chem-y11-m2-v13/source-audit.json`: `b4982d72c4eff9f045252da81c00760fc97e5993f66c130f7ef0e340b344f6eb`
+- `work/brief236/wave3/chem-y11-m2-v13/recording-source-check.json`: `4f253980b3679d75a84bc7bee5127b6f30582be170aab557f783148a262e1081`
+- `docs/production/claude-pm/lessons/c-y11-m2-v13/lesson.production-brief.json`: `72a3fab1e6ada990be19a1d9ee00b9b03d07ccc1b62799b70546781ded504f61`
+- `docs/production/claude-pm/lessons/c-y11-m2-v14/lesson.json`: `bf79d5dd5c54b359af15610dd2b170a1e674caca2e80e8bbf37b5f3ad9ea1cad`
+- `docs/production/claude-pm/lessons/c-y11-m2-v14/voice-manifest.json`: `75c72c4824362c2f2261e126b16ec8d40c10cbe67fa2f13dd0c8770c3a9f9a49`
+- `work/brief236/wave4/chem-y11-m2-v14/source-audit.json`: `025bd4c3e03d78a30152c2ddae5c8cae2bf67a6db02832bbc22d435cad11646b`
+- `work/brief236/wave4/chem-y11-m2-v14/recording-source-check.json`: `455ba1f054cff0986dc2862b4f1b7019960d2a3216e24fffffa4f969d9171ca4`
+- `docs/production/claude-pm/lessons/c-y11-m2-v14/lesson.production-brief.json`: `afefa096af7aa56d6e7b7505204919a1f5ab90fb13246f18e0b02bc30f87ce8a`
+- `docs/production/claude-pm/lessons/c-y11-m2-v15/lesson.json`: `19c35b51b7f387d2d05429167b488ba0359ad31c16f3ccc86dd388a604f8cc33`
+- `docs/production/claude-pm/lessons/c-y11-m2-v15/voice-manifest.json`: `cc1c9dd13b21134dd27f55be1ce7f75183082da6dc53e8625bbdd775a452ed49`
+- `work/brief236/wave4/chem-y11-m2-v15/source-audit.json`: `c856352ceecd8c439c7c32de9543edea3cebb6c503fc961497bb72336834fec0`
+- `work/brief236/wave4/chem-y11-m2-v15/recording-source-check.json`: `0b66476423615b8f3761d48b6e4be457f4838f20a3b658fe2a54b0430209c4fc`
+- `docs/production/claude-pm/lessons/c-y11-m2-v15/lesson.production-brief.json`: `1b5d9cbed1ed23d243266243fae3481061449f9b545bacbf4fd336cc974ad64f`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/lesson.json`: `495eedacccce5e54f29bf6227ff6ca987aba61afb2756400d889f8e0f00b4650`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/voice-manifest.json`: `0befed969e4eb3fe288a7356b1517435f43c544838b6aa9db7cc8a9bf08b7230`
+- `work/brief236/wave4/chem-y11-m2-v16/source-audit.json`: `aa999304720d0985cf09f49bb2e52f002327997430b73b8dee15e0a28f939522`
+- `work/brief236/wave4/chem-y11-m2-v16/recording-source-check.json`: `42e7a0227fcdc70f49771fbd89a554a686b516b2dfd90be52f193f056c0528e9`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/lesson.production-brief.json`: `8ef2a8d339d4f78c0dad56a74ae58dea23bf0d0f7a0ddf902c30607dd8156cae`
+- `docs/production/claude-pm/lessons/c-y11-m2-v17/lesson.json`: `a06a7ce3adbea9b73be86abf8e33e339f15630f7d9f44665b285c3b8e221d114`
+- `docs/production/claude-pm/lessons/c-y11-m2-v17/voice-manifest.json`: `86e2684b0caa6e3a13ede6a954041c09922747d0a61655ff08ef1a93279e5f01`
+- `work/brief236/wave4/chem-y11-m2-v17/source-audit.json`: `faf4e2c81c5c6e07674646e1b4b03cee2e77032e74eb28b5b8650c30c01fe5c3`
+- `work/brief236/wave4/chem-y11-m2-v17/recording-source-check.json`: `c27ca2ad0db9bf11ff3403baa95fbf508a84e603042c6864d52b66d904d2292d`
+- `docs/production/claude-pm/lessons/c-y11-m2-v17/lesson.production-brief.json`: `a6fd2ec64f86597ee7f1b58363c444e8077722db4472622c78d5a62d0a662c13`
+- `docs/production/claude-pm/lessons/c-y11-m2-v07/lesson.json`: `285ef24d372a37823de9ec58503a9c701aa00e688dcee79540d1dac686bdaa3d`
+- `docs/production/claude-pm/lessons/c-y11-m2-v07/voice-manifest.json`: `d880152b9e760d4c8f0b99d9b9f6ebc09220ba769c6a47faffbd234e9489d655`
+- `work/brief236/wave3/chem-y11-m2-v07/source-audit.json`: `292035f4a982f927c4cb7940bfc6b00012bdd3d3aa5bb260ad84533e804961e2`
+- `work/brief236/wave3/chem-y11-m2-v07/recording-source-check.json`: `29a022f2abe4b9c78841144a7e5d54eb8f8c2e697eb289a4a53f103abd9175ec`
+- `docs/production/claude-pm/lessons/c-y11-m2-v07/lesson.production-brief.json`: `0685772dddcc98f49819da4fdd752c7ee3152fcb3a640954a67826641da74367`
+- `docs/production/claude-pm/lessons/c-y11-m2-v08/lesson.json`: `2562435b4700ff9a728686b185ee7ec380fb4326128f327da9d4303caa4e8b5d`
+- `docs/production/claude-pm/lessons/c-y11-m2-v08/voice-manifest.json`: `f6b092b4fc6b7d2193015af7bac89f0522b620d8c7c169ef72ccf1add39b81f2`
+- `work/brief236/wave3/chem-y11-m2-v08/source-audit.json`: `f2f6c973f4ee36bd4d4e1dee4fb821526a688139722f128a4ae8af6176617973`
+- `work/brief236/wave3/chem-y11-m2-v08/recording-source-check.json`: `10b7ea5af5296e07fce7c772702f1599f270dba74ca5aca3a25ba9291328b3b2`
+- `docs/production/claude-pm/lessons/c-y11-m2-v08/lesson.production-brief.json`: `1216b66c75eb7b08f6687325d709b28a8fdbb28060b80997aeb3dca15ac2eea7`
+- `docs/production/claude-pm/lessons/c-y11-m2-v09/lesson.json`: `00e7738ad15b1bfc7a4422c07be0a67d6821383770b845078c2a7758e5b869ce`
+- `docs/production/claude-pm/lessons/c-y11-m2-v09/voice-manifest.json`: `c527db0a4f4ee867dbc82de3036ba5097f800635a873b847692987dc52a4a632`
+- `work/brief236/wave3/chem-y11-m2-v09/source-audit.json`: `fb58a035d3a9989b85389c006f64e5b45f237809a625e6bb22bcc1fe4e8e2efa`
+- `work/brief236/wave3/chem-y11-m2-v09/recording-source-check.json`: `c40ab2db4c6d564e4eb0dda70187d3691a41c09877463a599a00c91f5fb1cbce`
+- `docs/production/claude-pm/lessons/c-y11-m2-v09/lesson.production-brief.json`: `5d1d786d24df484d0460cc58ad649e010fd99405556b41d0e0ed956ce907127a`
+- `work/brief236/wave3-preparation.json`: `ba1543cab337cf0f550e0acd7418669655dd8cea499dcacba44748d964207679`
+- `work/brief236/wave4-preparation.json`: `d99dd8effbb3a50aa2984d2d6784f01f9c643d8293182c550381da700d3d5539`
+- `work/brief236/wave3-source-audit.json`: `672ee3b58ec5f3ecb7194ffe8896301a580fa76ae306c57807617b5f4751b334`
+- `work/brief236/wave4-source-audit.json`: `55ece614dfd519c2b582ff7a1966f59952e3944a9d266cfd5910ccf006f69fd8`
+
+Root checked all ten Chemistry lessons through the strict recording source parser. All pass. The seven feedback-2 build cue phrases in chem-y11-m2-v15/s3.tsx remain present and ordered in the revised narration; no cue edit is required. Evidence: work/brief288/root-check.json.
+
+
+### Brief 289: v16 prediction before the rule (1 December 2026)
+
+Moved only the approved callback sentence from hook-prediction to empty-space in the design, prepared lesson, production brief, voice manifest and source audit. Updated recording evidence and wave4 registries. The opening now runs directly from the carbon dioxide being heavier to the prediction. The next scene gives the answer, recalls the rule, then explains why. Both read naturally in that order. The 3 s countdown remains; the other 13 scenes are unchanged. Source parser and recording gate pass. No existing v16 speech requests were found, so no old takes need replacing. No speech, render or commit. Root still needs to move the on-screen card and cues, as the brief specifies. Human listening and voiced preview remain pending. Brief 288 v16 hashes are superseded by this hand-in.
+
+Exact narration:
+
+**hook-prediction**
+
+Here are those three jars, each holding one litre of gas at twenty-five degrees and a hundred kilopascals. The hydrogen has a mass of less than a tenth of a gram. The carbon dioxide is more than twenty times heavier. So, quick prediction. Does the heavy carbon dioxide jar hold fewer particles than the hydrogen jar, more, or the same?
+
+**empty-space**
+
+The same, about two point four times ten to the twenty-two particles in each. That's the rule we used in the molar mass practical: equal volumes of gases hold equal numbers of particles, and we promised to explain it. To see why, think about how much room the particles themselves take up. A mole of liquid nitrogen fills about thirty-five millilitres. Let it boil, and at room conditions the same particles fill about twenty-five litres, around seven hundred times the space. So a gas is almost all empty space, and the particles take up well under one percent of the jar. That's why their size hardly matters.
+
+Files and SHA256:
+
+- `docs/production/claude-pm/lessons/chem-y11-m2-v16.md`: `b84903f17086f340d57060c544f498788bd74c01b373546657f56cc67c737537`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/lesson.json`: `d0a950b42fabad5ea47a8aa3e64d1f0f353375853d261793dab20ec8a3ef8517`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/voice-manifest.json`: `00b533bbbbc9516dbf897b9b0a0b1130b4876e5e4bfded11a48ae3b0f559ffee`
+- `work/brief236/wave4/chem-y11-m2-v16/source-audit.json`: `19d83a6ff5804002bc72cabc6e728bbd48e4700d5bb45ee37c918b63c50c2ac0`
+- `work/brief236/wave4/chem-y11-m2-v16/recording-source-check.json`: `46f36fa199defebeac5afce1fb6ae9099f9e161c9cf89d2511b0ff7cd50dfa4a`
+- `docs/production/claude-pm/lessons/c-y11-m2-v16/lesson.production-brief.json`: `dc155d9e6b5d02e26973954fc3412be14e1f0a257915666116cb141d8bde136c`
+- `work/brief236/wave4-preparation.json`: `ec8ac650faeeff85e014ecb4ac093080711ed8339144abbfcf362ff3d18281fb`
+- `work/brief236/wave4-source-audit.json`: `99f28e7ec21ead0d72bb5cefd1ab09e18ef92f4eecffc208fcdbc033e2e9cfae`
+
+
+### Briefs 289 and 290: prediction timing and v19 wording (1 December 2026)
+
+Brief 289 was already applied. Rechecked the exact sentence move, design and prepared text, 3 s countdown, file hashes and recording gate. Its existing exact-scene hand-in remains current. Root still needs to move the matching on-screen card and cues. The shared wave4 registry hashes in the earlier hand-in are superseded below.
+
+Brief 290: added the design-requested 3 s countdown to hook-prediction in v18, v19 and v20. Updated production brief hold purposes and Countdown tools. Manifests have no hold fields; they continue to take holds from lesson.json. Applied the exact v19 conclusion-handoff first sentence: "So P V equals n R T combines the simple laws, because each simple law links two quantities, and those effects multiply." Updated its manifest, production brief and source audit. The exact brief 290 wording is registered in google-prevoicing-revisions.mjs so strict source comparison accepts this authorised change while rejecting other text changes. Designs are unchanged by brief 290.
+
+Refreshed current design hashes, recording evidence hashes and wave4 preparation/source-audit registries. Checked all 42 bold cues in order; all other scene content is preserved. Four recording gates pass, including v16. The existing prevoicing suite passes 17 tests, including the new revision and cached-audio preservation. No speech requests, renders, commits or publication. Human listening and exact voiced previews remain pending.
+
+Files changed and SHA256:
+
+- `docs/production/claude-pm/lessons/c-y11-m2-v18/lesson.json`: `fe53ca3c5ac1171b2f14a00eb3bd6dd0c294b68a6c3d88a112bfe37ac19f7662`
+- `docs/production/claude-pm/lessons/c-y11-m2-v18/voice-manifest.json`: `1782c6f486772bfac75fef2a0a6007686005ffe2c3e32e74dbe4683cfed644b7`
+- `work/brief236/wave4/chem-y11-m2-v18/source-audit.json`: `d5f6a9bbe264c377b8e5da205fffb494feaaee2b2d1f717195f3d377053dfbcd`
+- `work/brief236/wave4/chem-y11-m2-v18/recording-source-check.json`: `4136f59943b1bb38cdb15203541735fe4993973dabf6af9e0b80e1fab22020f5`
+- `docs/production/claude-pm/lessons/c-y11-m2-v18/lesson.production-brief.json`: `8013d36f11debdd470fc3f25ea72a9e5b3fdf59261d7d3b75078818915800aec`
+- `docs/production/claude-pm/lessons/c-y11-m2-v19/lesson.json`: `571459c3b66a7b69a02bd18046e119846d2e38257534a06602a8b5f42379eb13`
+- `docs/production/claude-pm/lessons/c-y11-m2-v19/voice-manifest.json`: `e428870ca0f8dde992203bfb3628954dfc95c9ed8a6052f08d0278ecebcdde07`
+- `work/brief236/wave4/chem-y11-m2-v19/source-audit.json`: `3afc7d951686c0dc92eec2ead1746a66349092210317b092bb49574b9304cbe7`
+- `work/brief236/wave4/chem-y11-m2-v19/recording-source-check.json`: `27e853100e813e9d713691888f4655497237ae8b31eba1f7848cab96d2687173`
+- `docs/production/claude-pm/lessons/c-y11-m2-v19/lesson.production-brief.json`: `feab8135116ab4e2191205ea66fdde09b7fa17bcf54743b2f53545e2dfce6cf5`
+- `docs/production/claude-pm/lessons/c-y11-m2-v20/lesson.json`: `924a88cdb3da9582311f97837293d7d9f91a7baba485cf770223d5d283819b5b`
+- `docs/production/claude-pm/lessons/c-y11-m2-v20/voice-manifest.json`: `4ed81c16f5797537d244f286894867d751c3c77e210792dd39b27738e97ca3fa`
+- `work/brief236/wave4/chem-y11-m2-v20/source-audit.json`: `2933c0aabb08170d4cfd9c90262980432a469629ccfbbf23f1fd7d5cc80d80e0`
+- `work/brief236/wave4/chem-y11-m2-v20/recording-source-check.json`: `2531a5d3999bafa332e7de5854fd1216e62d9b950738379cdf1041a3a3deea8d`
+- `docs/production/claude-pm/lessons/c-y11-m2-v20/lesson.production-brief.json`: `3dc38e8c8419cb58ce997343edb710270226e14c01459a7d0a1381192faf468a`
+- `work/brief236/wave4-preparation.json`: `420b62c26f29828b771e89ce472f5894fcbb10af0eefdf3ebec834e8eb044f14`
+- `work/brief236/wave4-source-audit.json`: `4482e9e65609a988c458739d61d887f8fa57ec3fe043692b3e7a5942d3c0d6e3`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `e84a8b2beb51050f58a3923db17f13c4e651db1778f97af0963a82c4ed540b04`
+
+Google batch ledger phys-y12-m6-v04 stopped. 2 requests, sizes 1, 1. 1 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, worked-electron, aurora, feedback-1, angle; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v04/2026-12-01T08-00-06-871Z/report.json.
+
+phys-y12-m6-v04: held scenes hook, worked-electron, aurora, feedback-1, angle. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v04/2026-12-01T08-00-06-871Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v04/quality-stop-2026-12-01.json.
+
+Google remaining normal fallback phys-y12-m6-v05 feedback-1. Re-voice alone; no further quality retry.
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v05. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v05 stopped. 4 requests, sizes 1, 1, 1, 2. 1 fallbacks. GOOGLE_TTS_SCENE_HOLDS: worked-orbits, period, compare-circular, attempt-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v05/2026-12-01T08-02-07-498Z/report.json.
+
+phys-y12-m6-v05: held scenes worked-orbits, period, compare-circular, attempt-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v05/2026-12-01T08-02-07-498Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v05/quality-stop-2026-12-01.json.
+
+Google batch fallback phys-y12-m6-v06 compare-forces. Re-voice alone. {"scene":"compare-forces","textSha256":"faf0c9c15e4c60519816aba1560eead21feba6d9007d540242e25d277d5faf60","audioSha256":"1fbfa0741293d2d85b388e9fdf73c34840db37625349d8e47eedd74f4ff106fe","edge":{"lead":0.464,"tail":0.42099999999995674,"edges":[0.0001370179218203116,0.00011413108421789444],"pass":true},"recognitionEdges":[0,0.5890000000000057],"comparison":{"pass":false,"allowed":[{"expected":"q e","recognised":"qe","wordIndex":10,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"q v b","recognised":"qvb","wordIndex":37,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"","recognised":"speed","wordIndex":76}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":36.889,"characters":567,"charactersPerSecond":15.370435631217976,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v06 crossed-setup. Re-voice alone. {"scene":"crossed-setup","textSha256":"5d7d4f15c02969d8138c3dc43eb5ec8ffd9de8cd4c19a2bf18166768ea6c457f","audioSha256":"ca3a9b9e2a4f33ec9df28071c7cbddd684e7f7fbf3e3395d514a0c0566965334","edge":{"lead":0.426,"tail":0.2809999999999171,"edges":[0.00011909352085335383,0.000025111411613631567],"pass":true},"recognitionEdges":[0,0.4869999999999983],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"on","wordIndex":65}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":25.467,"characters":391,"charactersPerSecond":15.353202183217498,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v06. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v06 stopped. 22 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 9 fallbacks. GOOGLE_TTS_SCENE_HOLDS: crossed-setup, balance, worked-selector, rejected-speeds, application, feedback-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v06/2026-12-01T08-05-59-755Z/report.json.
+
+phys-y12-m6-v06: held scenes crossed-setup, balance, worked-selector, rejected-speeds, application, feedback-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v06/2026-12-01T08-05-59-755Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v06/quality-stop-2026-12-01.json.
+
+Google batch fallback phys-y12-m6-v07 inside-the-wire. Re-voice alone. {"scene":"inside-the-wire","textSha256":"afa37974625cd2a5208b6895174d7e420ac84a429a6bba9b2f7e24e82db9fb1e","audioSha256":"64843161bb67ce464f9afcc65c9d90034c8f54fcf06638d7cfda1d3fdfd963f4","edge":{"lead":0.442,"tail":0.44099999999992434,"edges":[0.00008608039982646689,0.0006690301864502484],"pass":true},"recognitionEdges":[0,0.43299999999999983],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"moves","wordIndex":89}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":34.213,"characters":540,"charactersPerSecond":15.783474118025312,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v07. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v07 stopped. 15 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 4 fallbacks. GOOGLE_TTS_SCENE_HOLDS: inside-the-wire, angle; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v07/2026-12-01T08-25-00-673Z/report.json.
+
+phys-y12-m6-v07: held scenes inside-the-wire, angle. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v07/2026-12-01T08-25-00-673Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v07/quality-stop-2026-12-01.json.
+
+Google batch fallback phys-y12-m6-v08 one-wire-field. Re-voice alone. {"scene":"one-wire-field","textSha256":"eefb9637a285d70cbf32ab5b1b34493347cedb3ffd100767e6554ab439373ca1","audioSha256":"abcc6d0491bf8a680094c5d7e5e8e76eb7aece4cee848da7890ccc4bc9e99000","edge":{"lead":0.483,"tail":0.3630000000000777,"edges":[0.00018854794855129085,0.00011901610934361908],"pass":true},"recognitionEdges":[0,0.5839999999999961],"comparison":{"pass":false,"allowed":[{"expected":"its","recognised":"it's","wordIndex":22},{"expected":"anticlockwise","recognised":"anti clockwise","wordIndex":53,"rule":"root ruling, brief 286","recognitionClass":"split compound"},{"expected":"nought","recognised":"naught","wordIndex":67},{"expected":"nought","recognised":"naught","wordIndex":82}],"mismatches":[{"expected":"end","recognised":"and","wordIndex":7}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":38.004,"characters":584,"charactersPerSecond":15.366803494369014,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v08 second-wire. Re-voice alone. {"scene":"second-wire","textSha256":"15480318333c89d1fb70462bfaa0d9a4f63fcbea7fb25193d7307ec8b948360b","audioSha256":"b0be268b1678483fee97a47d8022ac32136f804b2a759d1e03d4e5aeaad0170d","edge":{"lead":0.361,"tail":0.6310000000000926,"edges":[0.00010453013001589409,0.0002583294662047063],"pass":true},"recognitionEdges":[0,0.8759999999999977],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"one's","recognised":"one","wordIndex":21},{"expected":"","recognised":"s","wordIndex":22},{"expected":"at","recognised":"that","wordIndex":48},{"expected":"motor","recognised":"motion","wordIndex":56},{"expected":"","recognised":"so","wordIndex":71},{"expected":"two's","recognised":"two","wordIndex":86},{"expected":"","recognised":"s","wordIndex":87}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","|","two","|","two","|","one","|","one","|","one","|","one","|","two"],"heardNumbers":["one","|","two","|","two","|","two","|","one","|","one","|","two","|","one","|","one","|","two"]},"cueCount":4,"runOn":{"pass":true,"seconds":40.216,"characters":549,"charactersPerSecond":13.651283071414362,"rateExempt":false,"insertedWords":3,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v08. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v08 stopped. 20 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 8 fallbacks. GOOGLE_TTS_SCENE_HOLDS: one-wire-field, second-wire, force-size, opposite-repel, ampere, memory-aid; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v08/2026-12-01T08-42-30-578Z/report.json.
+
+phys-y12-m6-v08: held scenes one-wire-field, second-wire, force-size, opposite-repel, ampere, memory-aid. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v08/2026-12-01T08-42-30-578Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v08/quality-stop-2026-12-01.json.
+
+Google batch fallback phys-y12-m6-v09 rain. Re-voice alone. {"scene":"rain","textSha256":"c45db04a16265ce0eb5a9cae9a0152bc39aea492fae3c152d83f9b3637d1c98c","audioSha256":"f1786d6dfe9052fb0e88c67325a31f1849c1f029cd92bcac2e442adcd7b86024","edge":{"lead":0.523,"tail":0.4429999999999197,"edges":[0.00012183564199615841,0.00017195781966529303],"pass":true},"recognitionEdges":[0,0.6020000000000003],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"less","recognised":"let's","wordIndex":29},{"expected":"gets","recognised":"get","wordIndex":30},{"expected":"the","recognised":"","wordIndex":66}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":25.242,"characters":369,"charactersPerSecond":14.618492987877346,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v09 flux. Re-voice alone. {"scene":"flux","textSha256":"9eaf7a692f34f10c170c619aace1529b8a74a96aaac56b6ba379f02deeae560a","audioSha256":"4b41b3c848d5aeabd4714f7ef3ad7c2455062532d4b3bba8862a12063be748e2","edge":{"lead":0.461,"tail":0.32199999999990325,"edges":[0.0001610597531541842,0],"pass":true},"recognitionEdges":[0,0.5650000000000013],"comparison":{"pass":false,"allowed":[{"expected":"b a","recognised":"ba","wordIndex":42,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"metre","recognised":"meter","wordIndex":57}],"mismatches":[{"expected":"loop's","recognised":"loop","wordIndex":28}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":23.125,"characters":318,"charactersPerSecond":13.751351351351351,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v09. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v09 stopped. 22 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 10 fallbacks. GOOGLE_TTS_SCENE_HOLDS: rain, flux, normal, turning, worked-example, angle-trap, feedback-1, feedback-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v09/2026-12-01T09-08-43-009Z/report.json.
+
+phys-y12-m6-v09: held scenes rain, flux, normal, turning, worked-example, angle-trap, feedback-1, feedback-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v09/2026-12-01T09-08-43-009Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v09/quality-stop-2026-12-01.json.
+
+Google batch fallback phys-y12-m6-v10 hook. Re-voice alone. {"scene":"hook","textSha256":"b85f91efe51fe013b7b23e9997ada726e01f06609b54a6df1c8f66ba67521a31","audioSha256":"7f0e128f5a01b293df6e2a640627d3e6553efd2bfe2277230f7d4b668d2e0cb0","edge":{"lead":0.08,"tail":0.46300000000009334,"edges":[0.11607942798518701,0.0004210015765784117],"pass":false},"recognitionEdges":[0,0.7160000000000011],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"finger","wordIndex":82},{"expected":"and","recognised":"then","wordIndex":83}],"numbersMatch":true,"pausePresent":true},"cueCount":6,"runOn":{"pass":true,"seconds":37.516,"characters":553,"charactersPerSecond":14.740377438959378,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v10 changing-flux. Re-voice alone. {"scene":"changing-flux","textSha256":"faa30c516499356152e0db2a456431cd7e52acff5384768d75abc6f499f1db37","audioSha256":"f462b505bd4ba307fd2861b0e3fcdb38c0619353659ceb48a0da776a52359ce6","edge":{"lead":0.467,"tail":0.40099999999988967,"edges":[0.00038543798829612135,0.00022688524644962437],"pass":true},"recognitionEdges":[0,0.5590000000000046],"comparison":{"pass":false,"allowed":[{"expected":"a","recognised":"the","wordIndex":24,"rule":"root ruling, brief 286","recognitionClass":"article substitution"}],"mismatches":[{"expected":"","recognised":"voltage","wordIndex":69}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":38.859,"characters":601,"charactersPerSecond":15.466172572634395,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v10 flux-linkage. Re-voice alone. {"scene":"flux-linkage","textSha256":"e0053a61123920c1afee494ed25f8d8773cdc306e9bcccde171783856996fcbf","audioSha256":"22043cba012c2c0727b168805e085dff215a0d8cf600c384f2671686fea21479","edge":{"lead":0.401,"tail":0.3609999999999687,"edges":[0.00021276984813513704,0.000021239335490532003],"pass":true},"recognitionEdges":[0,0.4450000000000003],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"flux","recognised":"flock's","wordIndex":70}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":28.405,"characters":405,"charactersPerSecond":14.25805315965499,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v10. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v10 stopped. 14 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. Google speech failure HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 22h13m42s or upgrade your tier at https://ai.dev/rate-limit. Evidence work/google-batch-voice/phys-y12-m6-v10/2026-12-01T09-30-26-688Z/report.json.
+
+phys-y12-m6-v10: held scenes changing-flux, graph, worked-example, sliding-rod. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v10/2026-12-01T09-30-26-688Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v10/quality-stop-2026-12-01.json.
+
+Voice continuation, 2026-12-01: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+Google batch ledger phys-y12-m5-v15 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v15/2026-12-01T09-47-37-989Z/report.json.
+
+Brief259 P5: phys-y12-m5-v15, 5684 characters, 446.300 s; docs/production/claude-pm/lessons/p-y12-m5-v15/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v15/hand-in.json.
+
+Google batch ledger phys-y12-m6-v07 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v07/2026-12-01T09-48-23-930Z/report.json.
+
+Brief259 P6: phys-y12-m6-v07, 6069 characters, 486.133 s; docs/production/claude-pm/lessons/p-y12-m6-v07/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v07/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-01)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-01: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m5-v14**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `feedback-1`: No saved take matches the current narration. The current wording still needs speech. Earlier wording hold: expected "", recognised "point"; expected "of", recognised "to"; expected "", recognised "good"; expected "", recognised "good". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m5-v15**
+
+Cleared from saved takes: handoff. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: handoff (joined letters; echo, brief 291).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v15/measured/lesson.json`, SHA256 `f081757ae1ccf8ea98f7c8c9a06212f53616864772718768cd865240ef81aa66`.
+
+**phys-y12-m5-v20**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-halley`: No saved take matches the current narration. The current wording still needs speech. Owner-approved comes back cue and root rewording prepared. Fresh take pending production idle after P6 priority.. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m5-v21**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `negative-meaning`: Saved batch contains older neighbouring narration. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m5-v10**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `feedback-1`: expected "", recognised "it"; lead 0.060 s, tail 0.381 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "signed", recognised "sign"; lead 0.080 s, tail 0.361 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v07**
+
+Cleared from saved takes: inside-the-wire, angle. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: inside-the-wire (echo, brief 291), angle (short-lead clean-up, brief 291, listen to onset; joined letters; echo, brief 291).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v07/measured/lesson.json`, SHA256 `7f29d96ce0acf65122407d4e1eaf4a6fa07cf2332e858f1a2d8a808cdc7c9bd7`.
+
+**phys-y12-m5-v19**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `near-earth`: No saved take matches the current narration. The current wording still needs speech. Earlier wording hold: expected "crewed", recognised "crude". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `memory-aid`: No saved take matches the current narration. The current wording still needs speech. Earlier wording hold: expected "conditions", recognised "reconditions". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: No saved take matches the current narration. The current wording still needs speech. Earlier wording hold: expected "dish", recognised "ish". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v01**
+
+Cleared from saved takes: hook, worked-electron. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: hook (edge clean-up, brief 282; echo, brief 291), worked-electron (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence).
+
+Held `e-equals-v-over-d`: expected "joule", recognised "dual"; expected "joules", recognised "duels". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `gravity-check`: expected "weight", recognised "white"; lead 0.000 s, tail 0.361 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v05**
+
+Cleared from saved takes: worked-orbits, period, compare-circular. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: worked-orbits (listed spoken equivalence), period (edge clean-up, brief 282; joined letters; echo, brief 291), compare-circular (short-lead clean-up, brief 291, listen to onset; joined letters; listed spoken equivalence; echo, brief 291).
+
+Held `attempt-2`: expected "proton's", recognised "proton"; lead 0.123 s, tail 0.383 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v10**
+
+Cleared from saved takes: changing-flux. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: changing-flux (article substitution; echo, brief 291).
+
+Held `graph`: expected "webers", recognised "webbers"; expected "webers", recognised "webbers"; expected "webers", recognised "webbers"; lead 0.020 s, tail 0.301 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `worked-example`: expected "webers", recognised "webbers"; expected "webers", recognised "webbers"; lead 0.060 s, tail 0.501 s; number sequence mismatch: {"expected":["two","hundred","|","five","point","zero","|","ten","minus","three","|","zero","point","four","zero","two","point","zero","|","ten","minus","three","|","zero","|","zero","point","two","zero","minus","two","point","zero","|","ten","minus","three","minus","two","hundred","|","zero","point","two","zero","|","two","point","zero","|","ten","|","zero","point","zero","two","zero","|","ten","|","twenty"],"recognised":["two","hundred","|","five","point","zero","|","ten","minus","three","|","zero","point","four","zero","|","two","point","zero","|","ten","minus","three","|","zero","|","zero","point","two","zero","minus","two","point","zero","|","ten","minus","three","minus","two","hundred","|","zero","point","two","zero","|","two","point","zero","|","ten","|","zero","point","zero","two","zero","|","ten","|","twenty"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `sliding-rod`: expected "webers", recognised "webbers"; lead 0.020 s, tail 0.524 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v04**
+
+Cleared from saved takes: worked-electron, aurora, feedback-1, angle. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: worked-electron (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence; joined letters; echo, brief 291), aurora (echo, brief 291), feedback-1 (edge clean-up, brief 282; joined letters; listed spoken equivalence), angle (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence).
+
+Held `hook`: expected "here's", recognised "he"; expected "", recognised "is"; lead 0.100 s, tail 0.343 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: balance, application, feedback-1. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: balance (short-lead clean-up, brief 291, listen to onset; joined letters; root ruling, brief 284; listed spoken equivalence), application (edge clean-up, brief 282; joined letters; listed spoken equivalence), feedback-1 (edge clean-up, brief 282; listed spoken equivalence).
+
+Held `crossed-setup`: expected "", recognised "on". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `worked-selector`: lead 0.000 s, tail 0.341 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `rejected-speeds`: expected "halve", recognised "half"; expected "wins", recognised "winds"; expected "wins", recognised "winds"; lead 0.141 s, tail 0.401 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v08**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `one-wire-field`: expected "end", recognised "and". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `second-wire`: expected "one's", recognised "one"; expected "", recognised "s"; expected "roles", recognised "rolls"; expected "two's", recognised "two"; expected "", recognised "s"; number sequence mismatch: {"expected":["two","|","two","|","two","|","one","|","one","|","one","|","one","|","two"],"recognised":["one","|","two","|","two","|","two","|","one","|","one","|","two","|","one","|","one","|","two"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `force-size`: expected "wire", recognised "y"; expected "wire", recognised "y"; expected "one's", recognised "one"; expected "", recognised "s"; expected "wire", recognised "y"; expected "nought", recognised "zero"; expected "wire", recognised "y"; expected "nought", recognised "zero"; expected "nought", recognised "zero"; lead 0.061 s, tail 0.421 s; number sequence mismatch: {"expected":["two","|","two","zero","|","one","|","two","|","two","zero","|","one","|","two","|","two","zero","|","two","|","one","|","two"],"recognised":["two","|","one","|","two","|","zero","|","one","|","two","|","two","|","zero","|","one","|","two","|","two","|","zero","|","two","|","one","|","two"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `opposite-repel`: expected "one's", recognised "one"; expected "", recognised "s"; expected "two's", recognised "two"; expected "", recognised "s"; lead 0.080 s, tail 0.363 s; number sequence mismatch: {"expected":["two","|","two","|","two","|","one"],"recognised":["two","|","one","|","two","|","two","|","two","|","one"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `ampere`: expected "nought", recognised "zero"; lead 0.040 s, tail 0.361 s; number sequence mismatch: {"expected":["twenty","nineteen","one","|","two","|","one","|","two","|","ten","minus","seven","|","two","|","ten","minus","seven","|","one","|","one","|","one","|","two","|","twenty","nineteen","|","one","|","one","|","six","point","two","four","|","ten","|","eighteen","zero","|","four","|","ten","minus","seven"],"recognised":["twenty","nineteen","one","|","two","|","one","|","two","|","ten","minus","seven","|","two","|","ten","minus","seven","|","one","|","one","|","one","|","two","|","twenty","nineteen","|","one","|","one","|","six","point","two","four","|","ten","|","eighteen","|","zero","|","four","|","ten","minus","seven"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `memory-aid`: expected "", recognised "but"; lead 0.060 s, tail 0.562 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v02**
+
+Cleared from saved takes: deflection, exit-velocity, factors, feedback-2. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: deflection (short-lead clean-up, brief 291, listen to onset; joined letters; listed spoken equivalence; echo, brief 291), exit-velocity (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence; joined letters; echo, brief 291; root ruling, brief 284), factors (joined letters; echo, brief 291), feedback-2 (short-lead clean-up, brief 291, listen to onset; joined letters; echo, brief 291).
+
+Held `comparison`: expected "paths", recognised "parts"; lead 0.000 s, tail 0.321 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `plate-hit`: expected "", recognised "or"; lead 0.080 s, tail 0.281 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-1`: lead 0.020 s, tail 1.009 s; number sequence mismatch: {"expected":["two","|","two","point","five","|","ten","|","seven","|","six","point","zero","|","three","point","zero","one","hundred","fifty"],"recognised":["two","|","two","point","five","|","ten","|","seven","|","six","point","zero","|","three","point","zero","|","one","hundred","fifty"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v03**
+
+Cleared from saved takes: electronvolt, speed-from-rest, qed-limits, initial-energy, feedback-1. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: electronvolt (edge clean-up, brief 282; split compound; listed spoken equivalence), speed-from-rest (joined letters; listed spoken equivalence; split compound), qed-limits (short-lead clean-up, brief 291, listen to onset; joined letters; British/American doubled l; split compound), initial-energy (short-lead clean-up, brief 291, listen to onset; split compound; listed spoken equivalence; joined letters), feedback-1 (split compound; listed spoken equivalence).
+
+Held `memory-aid`: expected "", recognised "but"; lead 0.040 s, tail 0.541 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "aim", recognised "a"; expected "our", recognised "mare"; lead 0.060 s, tail 0.523 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rain`: expected "less", recognised "let's"; expected "gets", recognised "get". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `flux`: expected "loop's", recognised "loop". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `normal`: expected "", recognised "but"; lead 0.060 s, tail 0.361 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `turning`: expected "", recognised "b"; lead 0.020 s, tail 0.321 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `worked-example`: expected "webers", recognised "webbers"; expected "ten", recognised "tan"; expected "webers", recognised "webbers"; lead 0.020 s, tail 0.442 s; number sequence mismatch: {"expected":["four","point","zero","|","zero","point","three","zero","|","five","point","zero","three","|","ten","minus","three","|","zero","|","one","point","five","|","ten","minus","three","|","forty","|","ninety","minus","forty","fifty","|","fifty","|","nine","point","seven","|","ten","minus","four"],"recognised":["four","point","zero","|","zero","point","three","zero","|","five","point","zero","three","|","ten","minus","three","|","zero","|","one","point","five","|","ten","minus","three","|","forty","|","ninety","minus","forty","fifty","|","fifty","|","nine","point","seven","minus","four"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `angle-trap`: expected "given", recognised "giving"; expected "field", recognised "fueled"; lead 0.081 s, tail 0.362 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: expected "", recognised "the"; expected "flux", recognised "flocks"; lead 0.080 s, tail 0.382 s; number sequence mismatch: {"expected":["zero","zero","point","six","zero","|","zero","point","zero","two","zero","|","zero","point","zero","one","two","|","sixty","|","sixty","|","zero","point","zero","zero","six","zero","|","sixty","|","zero","|","sixty","|","sixty"],"recognised":["zero","|","zero","point","six","zero","|","zero","point","zero","two","zero","|","zero","point","zero","one","two","|","sixty","|","sixty","|","zero","point","zero","zero","six","zero","|","sixty","|","zero","|","sixty","|","sixty"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "webers", recognised "webbers"; lead 0.040 s, tail 0.401 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m5-v14 [feedback-1: 3 takes left]; phys-y12-m5-v20 [worked-halley: 3 takes left]; phys-y12-m5-v21 [negative-meaning: 3 takes left]; phys-y12-m6-v04 [hook: 3 takes left]; phys-y12-m6-v05 [attempt-2: 3 takes left]; phys-y12-m5-v10 [feedback-1: 3 takes left, feedback-2: 3 takes left]; phys-y12-m6-v01 [e-equals-v-over-d: 3 takes left, gravity-check: 3 takes left]; phys-y12-m6-v03 [memory-aid: 3 takes left, handoff: 3 takes left]; phys-y12-m5-v19 [near-earth: 3 takes left, memory-aid: 3 takes left, feedback-2: 3 takes left]; phys-y12-m6-v02 [comparison: 3 takes left, plate-hit: 3 takes left, attempt-1: 3 takes left]; phys-y12-m6-v06 [crossed-setup: 3 takes left, worked-selector: 3 takes left, rejected-speeds: 3 takes left]; phys-y12-m6-v10 [graph: 3 takes left, worked-example: 3 takes left, sliding-rod: 3 takes left]; phys-y12-m6-v08 [one-wire-field: 3 takes left, second-wire: 3 takes left, force-size: 3 takes left, opposite-repel: 3 takes left, ampere: 3 takes left, memory-aid: 3 takes left]; phys-y12-m6-v09 [rain: 3 takes left, flux: 3 takes left, normal: 3 takes left, turning: 3 takes left, worked-example: 3 takes left, angle-trap: 3 takes left, feedback-1: 3 takes left, feedback-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-batch-checks.mjs`: `1afcf7a97a24d18b9445af65f75221e3d09cb32bee32c8c9720ead8f8dffee74`
+- `scripts/lib/google-edge-cleanup.mjs`: `c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `63331156bc67c09d9f2c15a40db903d0d3a606271164585308a37c5288b20810`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `0a44e2daa6efb13647e2936de4a302e60e81046d56f6102e9565846e08aa5522`
+- `scripts/voice-physics-recording-wave.mjs`: `dd5b04397bec83a58f1f58d9d4528d60bdaae461d110a09b69f1e870b23f01da`
+- `scripts/nightly-voice-dispatch.mjs`: `21cc5bbf70d6354df4ab9cf54990f0f6fde96d7158166dab80e23972160b9388`
+- `scripts/report-physics-held-scenes.mjs`: `39445ce029084efd73e447a7ca1b0f1a3ee2a31e324b78826fca8cf3b399cabd`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `a6f250179de7645c97d13e06f9c1512350175fdaeca031f75f975b707b3d962f`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `6e8786da595f7b5c052789758788cedb105beb3f3903f7a01164e39679438375`
+
+
+### Brief 294, part 1: built-lesson plate check (1 December 2026)
+
+Checked all 44 tier-0 names against current build assets and designs. Painted one: public/assets/biology/m5x-hair-strand-v1.png (887 x 1774; alpha >20 box 160,161,653,1614), with m5x-hair-strand-v1.anchors.json. Black/white edge QA: work/brief294/hair-edge-qa.png. Provenance and SHA256: docs/production/claude-pm/assets/brief294-manifest.json. The hair-shaft details were inferred from the optional hair specimen request. Not integrated; owner visual review pending.
+
+Skipped 43 names: existing painted objects, withdrawn requests, or optional views that the current build explicitly does not need. Exact per-plate reasons and existing-file hashes: work/brief294/tier0-decisions.json. The flower keeps its exactly registered coded tube over the painted flower; the painted heater keeps its clipped animated glow; the optical bench uses its painted slide holder and coded rotating discs. No new replacement for these was added. Old build-note files are absent for many early lessons; current assets.ts and linked scene/design decisions were checked instead.
+
+Part 2: both Year 12 Biology/Chemistry names are withdrawn in their latest revisions, so no plate is painted for them. Full 150-name resumable queue: work/brief294/plate-queue.json. Maths plates are in progress; the future apparatus library is pending. No lesson edits, renders, commits or publication under this brief.
+
+Google batch ledger phys-y12-m6-v05 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v05/2026-12-01T11-23-39-040Z/report.json.
+
+
+### Brief 292: bio-m8-p01 ElevenLabs narration (1 December 2026)
+
+Revision 4 copied exactly into the prepared lesson, brief, manifest and source audit: 5,820 characters in 19 scenes. Source comparison, declared count and recording gate pass, with no blockers. The prediction countdown precedes its answer (3 s); both attempts retain 10 s countdowns; key notes have 45 s quiet copying time. Original prepared inputs are preserved under work/brief292/before/.
+
+Generated 18 scenes with the established Simon Australian voice, eleven_v4 and existing request options. Reused the unchanged key-notes take. 18 requests, 5,745 billed characters and 2,528 reported credit cost. December tally: work/brief292/spend.json. November ledger preserved; no balance request, provider retry or provider substitution. The production lock was held for this voice run after the other session finished rendering.
+
+Measured duration: 479.3 seconds (7:59.3). Exact source/character alignment, all 44 bold cue positions, 3/10/10-second response holds, 45-second notes hold and cumulative SRT/VTT checks pass. Cue positions use the actual bold-word location, including repeated words. Validation: work/brief292/validation.json. Human listening, exact voiced preview and release approval remain pending. No render, commit or publication.
+
+Measured lesson: docs/production/claude-pm/lessons/m8p01b/measured/lesson.json; SHA256 cc754853154ec20090ddc4e3538dcbe6aa57bf125677a00954a70306f265a5b3. Files changed with hashes: work/brief292/files.json. Audio/alignment/generation hashes: docs/production/claude-pm/lessons/m8p01b/measured/measured-report.json. Full hand-in: work/brief292/hand-in.json.
+
+Brief259 P6: phys-y12-m6-v05, 5615 characters, 449.900 s; docs/production/claude-pm/lessons/p-y12-m6-v05/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v05/hand-in.json.
+
+
+### Brief 293: second Physics recogniser rulings (1 December 2026)
+
+Installed the root-listed spoken equivalents, possessive stem/split matching before number comparison, and separator-only number grouping. Changes are labelled root ruling, brief 293. Added tests for the listed cases and rejected insertions, wire/y, wins/winds, end/and and changed numbers. All 54 targeted recognition, saved-take and finish-first tests pass (work/brief293-tests.txt).
+
+Rechecked every held scene against saved takes first. Requests used: 0. No fresh speech was authorised or sent by this pass. Earlier passing caches remain byte-identical. Brief 291 reports remain preserved; new results are under work/brief293/. Human listening and exact voiced preview remain pending for every cleared scene.
+
+**phys-y12-m5-v14**: cleared none (add every cleared scene to the listening list). Remaining holds: feedback-1.
+
+**phys-y12-m5-v20**: cleared none (add every cleared scene to the listening list). Remaining holds: worked-halley.
+
+**phys-y12-m5-v21**: cleared none (add every cleared scene to the listening list). Remaining holds: negative-meaning.
+
+**phys-y12-m6-v04**: cleared none (add every cleared scene to the listening list). Remaining holds: hook.
+
+**phys-y12-m6-v05**: cleared attempt-2 (add every cleared scene to the listening list). Remaining holds: none. Measured lesson: docs/production/claude-pm/lessons/p-y12-m6-v05/measured/lesson.json; SHA256 2f52ef494528e764e38af74a6aa015304cf90b783b271f203324eccd8324be50.
+
+**phys-y12-m5-v10**: cleared none (add every cleared scene to the listening list). Remaining holds: feedback-1, feedback-2.
+
+**phys-y12-m6-v01**: cleared none (add every cleared scene to the listening list). Remaining holds: e-equals-v-over-d, gravity-check.
+
+**phys-y12-m6-v03**: cleared none (add every cleared scene to the listening list). Remaining holds: memory-aid, handoff.
+
+**phys-y12-m5-v19**: cleared none (add every cleared scene to the listening list). Remaining holds: near-earth, memory-aid, feedback-2.
+
+**phys-y12-m6-v02**: cleared attempt-1 (add every cleared scene to the listening list). Remaining holds: comparison, plate-hit.
+
+**phys-y12-m6-v06**: cleared none (add every cleared scene to the listening list). Remaining holds: crossed-setup, worked-selector, rejected-speeds.
+
+**phys-y12-m6-v10**: cleared graph, worked-example, sliding-rod (add every cleared scene to the listening list). Remaining holds: none.
+
+**phys-y12-m6-v08**: cleared second-wire, opposite-repel, ampere (add every cleared scene to the listening list). Remaining holds: one-wire-field, force-size, memory-aid.
+
+**phys-y12-m6-v09**: cleared flux, feedback-2 (add every cleared scene to the listening list). Remaining holds: rain, normal, turning, worked-example, angle-trap, feedback-1.
+
+phys-y12-m6-v10 has no recognition holds left, but five unvoiced scenes remain: attempt-1, feedback-1, attempt-2, feedback-2 and handoff. Cache-only assembly correctly declined to spend requests, so no complete measured lesson was produced for it.
+
+The existing nightly dispatcher and its finish-first request policy remain installed. Remaining hold plan: work/brief293/next-run-plan.json. Files and hashes: work/brief293/files.json. No design edits, renders, commits or publication.
+
+
+### Brief 294: Part 2 checkpoint and apparatus discovery (1 December 2026)
+
+Incomplete: 36 public plate candidates in total, 70 skipped names and 44 unfinished backlog names. Four further generated Physics drafts failed the 2400 px requirement and were moved to work/brief294/size-held. Five failed quality or geometry candidates are retained in work only. Full files, native sizes, alpha boxes, anchors, skip reasons, inferences and next actions: work/brief294/hand-in.md and hand-in.json. Provenance: docs/production/claude-pm/assets/brief294-manifest.json. All five cream/dark candidate sheets inspected; owner visual review and build fit remain pending. No source integration.
+
+Apparatus: 45 entries inventoried, 33 with existing candidates and 12 without a dedicated candidate. Three visual discovery sheets inspected; candidate presence is not reuse approval. No new lib plates painted. Library index: docs/production/claude-pm/assets/plate-library-2026-12.md. Part 3 painting follows unfinished Part 2. CLI/API fallback approval requested but not received; built-in outputs have repeated size and alpha failures. No commits, renders or publication.
+
+
+Brief 293 reporting addendum: the nightly report now checks work/brief293/code-files.json when installed, while preserving brief 291's historical fingerprints. The --check-code-only check passes. Updated files and hashes are in work/brief293/files.json. No dispatcher request policy changed and no speech request was made by this addendum.
+
+
+### Brief 294 fallback update (2 December 2026)
+
+The user approved the CLI/API fallback, then confirmed they do not have an API key. OPENAI_API_KEY is unavailable in the current process, Windows user and machine environment, and repo .env.local. No API image requests were sent. The CLI route is unavailable. The existing 36 public candidates, 70 skipped names and 44 unfinished names remain as recorded; no new plates were accepted in this follow-up.
+
+Root (2 Dec): queued phys-y12-m5-v15 v2; work/release-queue/phys-y12-m5-v15-v2.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 12 (route order).
+
+Root (2 Dec): queued bio-m8-p01 v2; work/release-queue/bio-m8-p01-v2.json. Root sampled playback pass; playlist PLWNEnRyti8uo position 2 (route order).
+
+
+Root release-blocker audit, 2 December: ten queued masters hash-match and have captions/descriptions. No live publication claim. Found 1 December P6 v10 daily HTTP 429 misclassified because dispatcher inspected the first held lesson log instead of the failing later lesson. Fixed fresh-log classification, preserved old state and fingerprint under work/release-blocker-audit, and changed inspected prior state to quota stop. 19 targeted tests pass. Next scheduled run is eligible for 3 December 19:00 Sydney. No speech, render, upload or listening approval in this audit. Another session is rendering phys-y12-m6-v05.
+
+
+Root upload continuation, 2 December: all ten queued packages passed master and caption hashes, playback-caption equality, frame totals and metadata dry runs. Uploaded nine Physics M5 videos and bio-m8-p01 as unlisted review copies using the existing YouTube API uploader. All have serving English captions. Review page: work/release-blocker-audit/review.html. Exact records: out/youtube/<lesson>-<revision>.json. Live readback: work/release-blocker-audit/review-upload-readback.json. Public visibility, playlist placement and human listening remain pending; original queue entries retained for final release.
+
+
+Root continuation, 3 December: original ten unlisted review uploads now all processed with serving English captions. Verified existing M6-v05 v2 and v07 v1 master/caption hashes, exact playback-caption equality, frame totals and metadata; independent source/still review found no blocker to unlisted owner review. Uploaded these two unlisted, preserving both public prerequisite/playlist HOLD files. Review links: https://youtu.be/FohT7yW5Q0Q and https://youtu.be/np0qhmbaQKk. Public approval and human listening pending. Scheduler dry run: 27 current held scenes, maximum 81 repair requests reserved before new lessons; 27 targeted tests pass and installed code fingerprints pass. No new speech, full render or public release. Review page: work/release-blocker-audit/review.html.
+
+
+Root continuation completion, 3 December: M6-v05 v2 and v07 v1 now both processed successfully, unlisted, with English captions serving. Twelve review videos total. Reconciled all 87 apparent unrendered measured lessons with historical upload records (78 explicit local master removals): no genuinely new render job in that list. Examined three onset/batch repair candidates; no safe recoverable boundary fix clears their current holds. Created work/release-blocker-audit/held-scene-review.html with 21 existing current-text recordings and exact expected words, plus six passages that need current speech. Source/audio hashes verified; no audio modified and no held gate cleared. Downloadable owner notes retain exact audio/text hashes and do not auto-approve anything. Independent reports and full task state are in the production board continuationDec03. Tonight 19:00 scheduled run remains the next narration action; no paid requests were made in this continuation.
+
+
+Root exact-master clearance checks, 3 December: all 12 review masters passed full decode (166,863 frames), encoded duration/format checks and 48 protected countdown/notes silence checks. No unexplained silence of 3 s or more inside narration. Independent source/calculation and sampled-still checks found zero material blockers. Local native-player tests covered a long cue per video on desktop and 390 px width: initial paused-control collisions all resolve with controls hidden. No video/audio/caption file was changed. Measured AAC loudness -15.79 to -15.46 LUFS, true peak -1.34 to -1.01 dBTP; measurement only. Formal export briefs still block on exact voiced preview and student learning exact voiced review, with actual human listening pending. Do not convert these scoped checks into full playback/listening approval. Keep existing uploads unlisted; public queue HOLD files record the existing owner-review condition, with M6 prerequisite holds preserved. Evidence: work/release-blocker-audit/clearance-summary.json.
+
+
+### Brief 295 partial continuation, 3 December 2026
+
+Released four unchanged native plates under root ruling, brief 295: phys-y11-noise-cancelling-headphones-v1.png (887 x 1774), and phys-y11-ripple-tank-dippers-v1.png, phys-y11-ripple-tank-gap-v1.png and phys-y11-ripple-tank-sheet-v1.png (each 1312 x 1199). Moved their existing anchors with them into public/assets/physics/. Inspected cream, white and dark composites; SHA256 and real alpha pass. Owner visual review and exact build fit remain pending. Updated brief294 manifest and provenance; preserved prior state in work/brief295/before/.
+
+Cleared two obsolete requests: ms12-river-tree-top-v1.png is a withdrawn alias; the Moon hammer/feather request is already delivered as three separate inspected layers. Part 2 now has 38 unfinished names. Current source references and owning brief locations are in work/brief295/ready-queue.json.
+
+The first new bread-rack request failed with HTTP 429 usage_limit_reached. No new image was generated. Built-in quota resets 3 December at 10:59 Sydney. No retry before reset and no API fallback: brief 295 explicitly requires the built-in tool, and no API key will be added. Full stop evidence and hand-in: work/brief295/generation-stop.json and hand-in.json. No lesson/design changes, speech, render, publication or commit.
+
+Google batch ledger phys-y12-m5-v14 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v14/2026-12-03T09-40-41-017Z/report.json.
+
+Brief259 P5: phys-y12-m5-v14, 5669 characters, 441.567 s; docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v14/hand-in.json.
+
+Google batch ledger phys-y12-m5-v20 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v20/2026-12-03T09-42-20-977Z/report.json.
+
+Brief259 P5: phys-y12-m5-v20, 5711 characters, 463.133 s; docs/production/claude-pm/lessons/p-y12-m5-v20/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v20/hand-in.json.
+
+Google batch ledger phys-y12-m5-v21 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v21/2026-12-03T09-45-39-376Z/report.json.
+
+Brief259 P5: phys-y12-m5-v21, 5830 characters, 472.900 s; docs/production/claude-pm/lessons/p-y12-m5-v21/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v21/hand-in.json.
+
+Google batch ledger phys-y12-m6-v04 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v04/2026-12-03T09-47-02-995Z/report.json.
+
+Brief259 P6: phys-y12-m6-v04, 5749 characters, 449.400 s; docs/production/claude-pm/lessons/p-y12-m6-v04/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v04/hand-in.json.
+
+Google batch ledger phys-y12-m5-v10 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v10/2026-12-03T09-50-12-397Z/report.json.
+
+Brief259 P5: phys-y12-m5-v10, 5687 characters, 449.367 s; docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v10/hand-in.json.
+
+Google batch ledger phys-y12-m6-v01 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v01/2026-12-03T09-53-48-734Z/report.json.
+
+Brief259 P6: phys-y12-m6-v01, 6196 characters, 475.300 s; docs/production/claude-pm/lessons/p-y12-m6-v01/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v01/hand-in.json.
+
+Google batch ledger phys-y12-m6-v02 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v02/2026-12-03T09-57-17-009Z/report.json.
+
+Brief259 P6: phys-y12-m6-v02, 6123 characters, 471.933 s; docs/production/claude-pm/lessons/p-y12-m6-v02/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v02/hand-in.json.
+
+Google batch ledger phys-y12-m6-v03 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v03/2026-12-03T09-59-08-626Z/report.json.
+
+Brief259 P6: phys-y12-m6-v03, 6040 characters, 455.933 s; docs/production/claude-pm/lessons/p-y12-m6-v03/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v03/hand-in.json.
+
+Google batch ledger phys-y12-m5-v19 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m5-v19/2026-12-03T10-03-12-628Z/report.json.
+
+Brief259 P5: phys-y12-m5-v19, 5668 characters, 435.667 s; docs/production/claude-pm/lessons/p-y12-m5-v19/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P5/phys-y12-m5-v19/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-03)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 49. Total in quota day 2026-12-03: 49 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m5-v14**
+
+Cleared from saved takes: none. Fresh takes passed: feedback-1.
+
+Human listening list for rulings 1 to 3: feedback-1 (short-lead clean-up, brief 291, listen to onset; joined letters).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v14/measured/lesson.json`, SHA256 `28070ba183a92f987aa7850692880a1115f26b791d391f089bd96c4751c7aaa9`.
+
+**phys-y12-m5-v20**
+
+Cleared from saved takes: none. Fresh takes passed: worked-halley.
+
+Human listening list for rulings 1 to 3: worked-halley (edge clean-up, brief 282; echo, brief 291).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v20/measured/lesson.json`, SHA256 `02c7a2a9c5cc9d93ce5cc49d84888044510907facf3f6273c30f6f5a12cb6144`.
+
+**phys-y12-m5-v21**
+
+Cleared from saved takes: none. Fresh takes passed: negative-meaning.
+
+Human listening list for rulings 1 to 3: negative-meaning (edge clean-up, brief 282).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v21/measured/lesson.json`, SHA256 `57917ded92290cd0795e86c76b73f72bd9f9594775307bcc1efbb07931adc5ba`.
+
+**phys-y12-m6-v04**
+
+Cleared from saved takes: none. Fresh takes passed: hook.
+
+Human listening list for rulings 1 to 3: none added.
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v04/measured/lesson.json`, SHA256 `246ee2297bf078aef5a1aba7204af9ce3e6d1e045a24e0aebbc20b8f874ae0b4`.
+
+**phys-y12-m5-v10**
+
+Cleared from saved takes: none. Fresh takes passed: feedback-1, feedback-2.
+
+Human listening list for rulings 1 to 3: feedback-1 (short-lead clean-up, brief 291, listen to onset; SI symbol after spoken number), feedback-2 (split compound).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v10/measured/lesson.json`, SHA256 `358b7d74026b8e20b754b00b0652e6b93b33a48c87856d43244f50f081c622b0`.
+
+**phys-y12-m6-v01**
+
+Cleared from saved takes: none. Fresh takes passed: e-equals-v-over-d, gravity-check.
+
+Human listening list for rulings 1 to 3: gravity-check (short-lead clean-up, brief 291, listen to onset; root ruling, brief 286).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v01/measured/lesson.json`, SHA256 `8df108e2695932b7455b1621cbb297bae17b70d9f53169bf27ae5a3bfe5656b6`.
+
+**phys-y12-m6-v02**
+
+Cleared from saved takes: none. Fresh takes passed: comparison, plate-hit.
+
+Human listening list for rulings 1 to 3: comparison (short-lead clean-up, brief 291, listen to onset), plate-hit (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v02/measured/lesson.json`, SHA256 `53e579c4704f03bee04c64a097dc47193b7102097987c7a0a07cd88286dda36b`.
+
+**phys-y12-m6-v03**
+
+Cleared from saved takes: none. Fresh takes passed: memory-aid, handoff.
+
+Human listening list for rulings 1 to 3: handoff (joined letters).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v03/measured/lesson.json`, SHA256 `d0b77cee9c1c067b3a6294da46d9fa2864944e2a2049e0ec09f7a127ee565308`.
+
+**phys-y12-m5-v19**
+
+Cleared from saved takes: none. Fresh takes passed: near-earth, memory-aid, feedback-2.
+
+Human listening list for rulings 1 to 3: near-earth (edge clean-up, brief 282).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m5-v19/measured/lesson.json`, SHA256 `a66a34bd4045b2dbe432aa474ff365c4fa0db24d364977c06caaa6abd2727061`.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: crossed-setup.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-selector`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "newtons", recognised "nunes"; lead 0.000 s, tail 0.481 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `rejected-speeds`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "ends"; lead 0.080 s, tail 0.362 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v08**
+
+Cleared from saved takes: none. Fresh takes passed: memory-aid.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `one-wire-field`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "end", recognised "and"; lead 0.101 s, tail 0.382 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `force-size`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; lead 0.101 s, tail 0.522 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v09**
+
+Cleared from saved takes: none. Fresh takes passed: rain, normal, worked-example, angle-trap.
+
+Human listening list for rulings 1 to 3: normal (short-lead clean-up, brief 291, listen to onset; echo, brief 291), worked-example (listed spoken equivalence; joined letters), angle-trap (joined letters).
+
+Held `turning`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "a", recognised ""; lead 0.020 s, tail 0.341 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "cos", recognised "caused"; lead 0.080 s, tail 0.321 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v06 [worked-selector: 0 takes left, rejected-speeds: 0 takes left]; phys-y12-m6-v08 [one-wire-field: 0 takes left, force-size: 0 takes left]; phys-y12-m6-v09 [turning: 0 takes left, feedback-1: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-batch-checks.mjs`: `1539b50670ddcb64f1eee8b4c100897521769733505a8d17a7ca9eaed60d5efe`
+- `scripts/lib/google-edge-cleanup.mjs`: `c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `63331156bc67c09d9f2c15a40db903d0d3a606271164585308a37c5288b20810`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `44f4897238d09378ec694da9a0279882a4dfc4e1b181a43fe9f7eb757be41cd2`
+- `scripts/voice-physics-recording-wave.mjs`: `dd5b04397bec83a58f1f58d9d4528d60bdaae461d110a09b69f1e870b23f01da`
+- `scripts/report-physics-held-scenes.mjs`: `25ffc1d22e8430240bfe32c91cb50afd6bc40cdce16a25c99ecb1d746f074c91`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `a6f250179de7645c97d13e06f9c1512350175fdaeca031f75f975b707b3d962f`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `6e8786da595f7b5c052789758788cedb105beb3f3903f7a01164e39679438375`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `5a65a289052077038ae5084b2b04f44bbfc05211a8fa69a7027963d54b71649d`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+
+Google remaining normal fallback phys-y12-m6-v10 attempt-1. Re-voice alone; no further quality retry.
+
+Google recognition review phys-y12-m6-v10 (takes retained). feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v10/2026-12-03T10-32-17-189Z/report.json.
+
+Google batch ledger phys-y12-m6-v10 stopped. 4 requests, sizes 1, 1, 1, 2. 0 fallbacks. GOOGLE_TTS_SCENE_HOLDS: attempt-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v10/2026-12-03T10-32-17-189Z/report.json.
+
+phys-y12-m6-v10: held scenes attempt-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v10/2026-12-03T10-32-17-189Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v10/quality-stop-2026-12-03.json.
+
+Google batch fallback phys-y12-m6-v11 hook. Re-voice alone. {"scene":"hook","textSha256":"a12317b42eccdb856d43a83f9709dd27abccb3996f4e8a4692ddf5f352e58eb8","audioSha256":"e1b03adab9fa0ad67ef40f1ee0b0085e3e690f8d9f3d810d46289a5b03a2f687","edge":{"lead":0.101,"tail":0.4869999999999557,"edges":[0.008515317359742314,0.001472595025323679],"pass":false},"recognitionEdges":[0,0.6020000000000003],"comparison":{"pass":false,"allowed":[{"expected":"round","recognised":"around","wordIndex":24,"rule":"root ruling, brief 286","recognitionClass":"aligned alias"}],"mismatches":[{"expected":"","recognised":"but","wordIndex":0},{"expected":"","recognised":"addiction","wordIndex":79}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":31.742,"characters":461,"charactersPerSecond":14.523344464747023,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v11 what-if. Re-voice alone. {"scene":"what-if","textSha256":"be47c7ef8a34d348413b500d13dc7f8ecd55afff802bcb7fa4f43849ef77192f","audioSha256":"63111741ae687585dc603457f4147bac91067605a4b8f4996e3f1b7b446b818a","edge":{"lead":0.505,"tail":0.6029999999999767,"edges":[0.0019166166835250494,0.0005412731470115209],"pass":true},"recognitionEdges":[0,0.703000000000003],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"try","recognised":"dry","wordIndex":0}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":28.263,"characters":424,"charactersPerSecond":15.001946007147152,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v11. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v11 (takes retained). pay-with-work: ; what-if: ; lenz-law: ; four-steps: ; memory-aid: ; attempt-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v11/2026-12-03T10-36-46-441Z/report.json.
+
+Google batch ledger phys-y12-m6-v11 stopped. 17 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, stop-and-pull, evidence; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v11/2026-12-03T10-36-46-441Z/report.json.
+
+phys-y12-m6-v11: held scenes hook, stop-and-pull, evidence. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v11/2026-12-03T10-36-46-441Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v11/quality-stop-2026-12-03.json.
+
+Google batch fallback phys-y12-m6-v12 hook. Re-voice alone. {"scene":"hook","textSha256":"2d4687db264396dd348487aeb2e0141c6b6fcb07b91efb9db7ef67714076108c","audioSha256":"ebc117f2f1da72d2c6a56a0f3cdfe1207f6024c4bbe19514831e963667180472","edge":{"lead":0.02,"tail":0.44199999999989714,"edges":[0.00623423047867236,0.0001158898081286733],"pass":false},"recognitionEdges":[0,0.5030000000000001],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"anywhere","recognised":"anyway","wordIndex":34},{"expected":"dropped","recognised":"drops","wordIndex":57}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":31.263,"characters":473,"charactersPerSecond":15.129706042286408,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v12 switching. Re-voice alone. {"scene":"switching","textSha256":"3b98fc30c73f37f399bd216d3e55fa1838ea99a13410f1d799bed4f394944a7e","audioSha256":"9842ebc7a2770f01cd390724fd66dbfb146cb9d9e317980c194cc668fdda2838","edge":{"lead":0.462,"tail":0.3410000000000295,"edges":[0.000924976646249619,0.00010182217114347168],"pass":true},"recognitionEdges":[0,0.4819999999999993],"comparison":{"pass":false,"allowed":[{"expected":"direction","recognised":"direction direction","wordIndex":84,"rule":"root ruling, brief 291","echo":"echo, brief 291","echoWord":"direction","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"changing","recognised":"change","wordIndex":108},{"expected":"","recognised":"in","wordIndex":109}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":39.742,"characters":623,"charactersPerSecond":15.67611091540436,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v12. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v12 (takes retained). primary-field: ; hook: ; lenz-secondary: ; size: ; moving-primary: ; iron-core: ; memory-aid: ; feedback-1: ; attempt-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m6-v12/2026-12-03T10-57-38-300Z/report.json.
+
+Google batch ledger phys-y12-m6-v12 stopped. 21 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 8 fallbacks. GOOGLE_TTS_SCENE_HOLDS: switching, attempt-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v12/2026-12-03T10-57-38-300Z/report.json.
+
+phys-y12-m6-v12: held scenes switching, attempt-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v12/2026-12-03T10-57-38-300Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v12/quality-stop-2026-12-03.json.
+
+Google batch fallback phys-y12-m6-v13 hook. Re-voice alone. {"scene":"hook","textSha256":"544029db1f822b56c2b533ce6d35ec77553c13302c259f2a09cb2faa5faf5176","audioSha256":"aed9d0a35dc2b113f9b6f6fafc33365825ba12346008244fc0faaa6b8216de22","edge":{"lead":0.04,"tail":0.42200000000013205,"edges":[0.12085254018614129,0.00013894787151056057],"pass":false},"recognitionEdges":[0,0.6039999999999992],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"memory","wordIndex":80},{"expected":"amp","recognised":"lamp","wordIndex":84}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":36.484,"characters":554,"charactersPerSecond":15.184738515513649,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v13 volts-per-turn. Re-voice alone. {"scene":"volts-per-turn","textSha256":"65999e1823aa3efc3444bf030e1116a59f23467b0f694eeecba062a677a1317b","audioSha256":"fc58323c08adfdad5baf02e380fe7dd9b3ede3fe1d15aa51574c2657cac8c821","edge":{"lead":0.405,"tail":0.4010000000000957,"edges":[0.00012879523761636654,0.00017263911098896188],"pass":true},"recognitionEdges":[0,0.5510000000000019],"comparison":{"pass":false,"allowed":[{"expected":"v p","recognised":"vp","wordIndex":119,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"n p","recognised":"np","wordIndex":125,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"n s","recognised":"ns","wordIndex":128,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"delta","recognised":"deltify","wordIndex":41},{"expected":"phi","recognised":"","wordIndex":42},{"expected":"v","recognised":"vc","wordIndex":122},{"expected":"s","recognised":"","wordIndex":123}],"numbersMatch":true,"pausePresent":true},"cueCount":6,"runOn":{"pass":true,"seconds":51.771,"characters":794,"charactersPerSecond":15.33677155164088,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v13 step-up-down. Re-voice alone. {"scene":"step-up-down","textSha256":"dfb2eb91384761e846636d2ef878426fc94d61159b6949a3d2a0cb78d5a382f5","audioSha256":"832b30f9cb4e7b8da0bebf18186fd57152887a5c0a455e684a7cc658c9c113a5","edge":{"lead":0.402,"tail":0.32099999999995177,"edges":[0.0001692682810126352,0.000008973327008248571],"pass":true},"recognitionEdges":[0,0.46499999999999986],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"and","recognised":"then","wordIndex":59}],"numbersMatch":true,"pausePresent":true},"cueCount":5,"runOn":{"pass":true,"seconds":30.385,"characters":537,"charactersPerSecond":17.6731940102024,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v13. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v13 (takes retained). hook: ; step-up-down: ; no-free-energy: ; current-ratio: . Evidence work/google-batch-voice/phys-y12-m6-v13/2026-12-03T11-19-10-467Z/report.json.
+
+Google batch ledger phys-y12-m6-v13 stopped. 8 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1. 4 fallbacks. Daily local quota exhausted; no speech requested Evidence work/google-batch-voice/phys-y12-m6-v13/2026-12-03T11-19-10-467Z/report.json.
+
+phys-y12-m6-v13: held scenes power-equal. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v13/2026-12-03T11-19-10-467Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v13/quality-stop-2026-12-03.json.
+
+Voice continuation, 2026-12-03: Science queue stopped at the request or spending limit. No retry.
+
+Root, 4 December: owner ruling, release straight from checks, no owner review. The ten unlisted review copies (Physics M5 v09, v11, v12, v13, v15, v17, v18, v22, v23; Biology m8-p01) are now public and in their playlists in course order (Module 5 PLAiTrkKUKKxE positions 8 to 17, read back in order; Module 8 PLWNEnRyti8uo position 2). Owner-review HOLD files lifted and filed in work/release-queue/done/ as *.owner-review-HOLD-lifted.txt. M6-v05 and v07 stay held only for the missing Module 6 playlist and route prerequisites. New tool: scripts/youtube-set-public.mjs. Release brief updated with the ruling.
