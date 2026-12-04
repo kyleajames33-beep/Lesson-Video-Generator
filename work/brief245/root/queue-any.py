@@ -36,7 +36,7 @@ let next,items=[];do{const u=new URL('https://www.googleapis.com/youtube/v3/play
 console.log(JSON.stringify(items.map(x=>({position:x.snippet.position,videoId:x.contentDetails.videoId,title:x.snippet.title}))));
 """
 Path('work/brief245/root/_read-playlist.mjs').write_text(js, encoding='utf8')
-live = json.loads(subprocess.run(['node', 'work/brief245/root/_read-playlist.mjs', pid], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+live = json.loads(subprocess.run(['node', 'work/brief245/root/_read-playlist.mjs', pid], check=True, capture_output=True, text=True, encoding='utf-8').stdout.strip().splitlines()[-1])
 
 # Map live videos to lessons: upload records, YouTube ledgers, then exact titles from prepared metadata.
 vid = {}
@@ -83,6 +83,6 @@ desc_file = q / f'{key}-{rev}.description.txt'; desc_file.write_text(desc, encod
 record = {'lesson': key, 'revision': rev, 'master': master.as_posix(), 'masterSha256': m['sha256'], 'captionFile': cap.as_posix(),
           'title': title, 'descriptionFile': desc_file.as_posix(), 'playlists': positions, 'replaces': (sys.argv[7] if len(sys.argv) > 7 else None), 'checks': 'pass', 'checkedAt': now}
 with Path('docs/production/claude-pm/status.md').open('a', encoding='utf8') as f:
-    f.write(f'\nRoot (15 Nov): queued {key} {rev}; {dest.as_posix()}. Root sampled playback pass; playlist {pid} position {position} (route order).\n')
+    f.write(f'\nRoot ({datetime.now().day} {datetime.now():%b}): queued {key} {rev}; {dest.as_posix()}. Root sampled playback pass; playlist {pid} position {position} (route order).\n')
 with dest.open('x', encoding='utf8') as f: json.dump(record, f, indent=2)
 print(json.dumps({'queued': dest.as_posix(), 'title': title, 'playlist': positions, 'liveBefore': current}))

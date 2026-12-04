@@ -561,3 +561,19 @@ Root 3 s playback sample, all 10 sheets: work/root-playback-sample/phys-y12-m6-v
 ## phys-y12-m6-v04 v1 (5 December 2026)
 
 Sampled; one defect: the direction scene showed only the field grid and the triad's origin dot for about 12 s before the thumb arm. Fixed in s1.tsx (the moving charge and its v show from the scene's first line, with an "F: which way?" prompt until the force arrow). Key-notes "qv⊥B" checked: the subscript renders correctly. v2 grade and render queued; v1 not released.
+
+## phys-y12-m6-v03 v2 (5 December 2026)
+
+Root 3 s playback sample: work/root-playback-sample/phys-y12-m6-v03-v2/. 13,678 frames (7:35.9), timeline and master match. Grade PASS, 0 failures, 6 warnings. The qed-limits fix holds: the field and last time's path show from the scene's first line (3:27), then equipotentials, the 4.9 mm along-the-force work and the path-length trap. Unchanged scenes were reviewed on v1. Passed; held only for Module 6 release order.
+
+## phys-y12-m5-v21 v2 (5 December 2026)
+
+Root 3 s playback sample: work/root-playback-sample/phys-y12-m5-v21-v2/. 14,187 frames (7:52.9), timeline and master match. Grade PASS, 0 failures, 13 warnings. Fix holds: mgh-limit opens on Earth with the true-scale 400 km shell and the height slider (4:03), then the algebra, the h/R error rows and the slider sweep. Unchanged scenes reviewed on v1. Released straight from checks.
+
+## phys-y12-m6-v04 v2 (5 December 2026)
+
+Root 3 s playback sample: work/root-playback-sample/phys-y12-m6-v04-v2/. 13,482 frames (7:29.4), timeline and master match. Grade PASS, 0 failures, 3 warnings. Fix holds: the direction scene opens on the moving charge with v in the field and "F: which way?" (1:48) until the palm rule gives F up. Unchanged scenes reviewed on v1. Passed; released with the Module 6 set.
+
+## Physics Module 6 release (5 December 2026)
+
+Created the public playlist "Year 12 Physics: Module 6, Electromagnetism (2017 syllabus)" (PLOLAAbRDYjpI). Released in route order: v01 v1, v02 v1, v03 v2, v04 v2 (new public uploads), then v05 v2 and v07 v1 (the other session's unlisted uploads of 2 Dec, byte-identical to the current masters, set public). v06 (velocity selector) is unvoiced; it is not a prerequisite for v07 and takes its route position when ready.
