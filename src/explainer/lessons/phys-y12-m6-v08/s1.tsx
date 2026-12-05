@@ -239,6 +239,8 @@ export const S04: React.FC = () => {
 				<Row at={divide} ageAt={form} size={44} oldSize={34}>F/l = μ₀I₁I₂ / 2πr</Row>
 				<Row at={form} size={60}><AnswerBox at={form + 12}><span style={{color: AMBER.ink}}>F/l = (μ₀/2π)(I₁I₂/r)</span></AnswerBox></Row>
 			</div>
+			{/* the short task, set before the working builds (root fix 6 Dec: frame 3300 was 60% bare while row 1 entered) */}
+			<Chip x={920} y={900} at={how + 6} size={34} w={900}>Goal: force per metre, F/l, from I₁, I₂ and r</Chip>
 			<HandTag x={1560} y={560} text="one l cancels" at={divide + 10} size={30} color={INK} />
 			<HandTag x={920} y={740} text="I₁ × I₂: a product" at={form + 30} size={32} color={ORANGE.ink} />
 			<Chip x={920} y={800} at={more + 30} size={32} w={440}>I₁ × 2 → F/l × 2</Chip>
