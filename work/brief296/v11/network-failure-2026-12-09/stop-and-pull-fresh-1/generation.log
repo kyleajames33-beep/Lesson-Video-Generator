@@ -1,0 +1,21 @@
+Lesson preflight: 1 scene requests needed; budget 1.
+(node:11872) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/deps/undici/undici:13178
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13178:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///C:/lesson-video-generator/scripts/generate-google-audio.mjs:95:18 {
+  [cause]: Error: getaddrinfo ENOTFOUND generativelanguage.googleapis.com
+      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:120:26) {
+    errno: -3008,
+    code: 'ENOTFOUND',
+    syscall: 'getaddrinfo',
+    hostname: 'generativelanguage.googleapis.com'
+  }
+}
+
+Node.js v20.16.0

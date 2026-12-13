@@ -1,0 +1,8 @@
+{
+  "inspectedBy": "root",
+  "inspectedAt": "2026-12-14",
+  "rule": "root ruling, 14 December 2026: network failure is not a quality hold",
+  "finding": "The 9 December brief 296 priority run stopped on its first fresh request (v11 stop-and-pull fresh-1) with getaddrinfo ENOTFOUND generativelanguage.googleapis.com. DNS resolution failed, so no request reached the provider and no audio exists (no result.json, no whole-scene.wav). The local ledger counted 1 request; no speech was produced.",
+  "action": "Moved the partial fresh-1 folder and provider-stop.json here as evidence, so fresh-1 is retried and the three-take allowance is unchanged. Nightly state reset through the --resume-network-failure mode of work/brief240/daily-voice-continuation.mjs.",
+  "effect": "Scheduled runs 10 to 13 December refused to start ('Previous continuation needs inspection'), so those quota windows were unused."
+}
