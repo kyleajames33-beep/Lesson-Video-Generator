@@ -52,14 +52,16 @@ export const S06: React.FC = () => {
 					<g stroke={SLATE.stroke} strokeWidth={6}><line x1={rayEnd(G6, 102, 200)[0] - 18} y1={rayEnd(G6, 102, 200)[1] - 18} x2={rayEnd(G6, 102, 200)[0] + 18} y2={rayEnd(G6, 102, 200)[1] + 18} /><line x1={rayEnd(G6, 102, 200)[0] + 18} y1={rayEnd(G6, 102, 200)[1] - 18} x2={rayEnd(G6, 102, 200)[0] - 18} y2={rayEnd(G6, 102, 200)[1] + 18} /></g>
 				</g> : null}
 				{f >= deg2 ? <Arc c={G6} r={120} a0={0} a1={TH2} opacity={prog(f, deg2, 12)} /> : null}
-				{f >= metre ? <Bracket a={[sx + 26, G6[1]]} b={[sx + 26, G6[1] - X3 * L6]} n={[-1, 0]} color={ORANGE.stroke} width={5} opacity={prog(f, metre, 10)} /> : null}
+				{f >= metre ? <Bracket a={[sx + 148, G6[1]]} b={[sx + 148, G6[1] - X3 * L6]} n={[-1, 0]} color={ORANGE.stroke} width={5} opacity={prog(f, metre, 10)} /> : null}
 			</FrameSvg>
-			<Lbl x={120} y={215} at={2} color={GREY.ink} size={26}>from above (to scale: L = 1.00 m)</Lbl>
-			<Lbl x={sx - 10} y={G6[1] + 170} at={30} color={INK} size={26} anchor="middle">bench screen</Lbl>
+			<Lbl x={120} y={215} at={2} color={GREY.ink} size={26}>to scale (L = 1.00 m)</Lbl>
+			<Lbl x={sx + 24} y={G6[1] + 126} at={30} color={INK} size={26}>bench screen</Lbl>
 			{[[o1, '+1'], [TH2, '+2'], [TH3, '+3']].map(([d, t]) => <Lbl key={t as string} x={rayEnd(G6, d as number, len(d as number))[0] + 22} y={rayEnd(G6, d as number, len(d as number))[1] + 10} at={t === '+1' ? 30 : t === '+2' ? deg2 + 10 : side + 10} color={INK} size={28}>{`m = ${t}`}</Lbl>)}
 			<Lbl x={G6[0] + 135} y={G6[1] - 30} at={deg2 + 6} color={NAVY.ink} size={28}>θ₂</Lbl>
 			<HandTag x={G6[0] - 90} y={G6[1] - 290} text="m = 4: impossible" at={side + 20} size={30} color={SLATE.ink} />
-			<Lbl x={sx + 50} y={G6[1] - (X3 * L6) / 2} at={metre} color={ORANGE.ink} size={28}>{`x₃ = ${fx(X3, 2)} m: off a small screen`}</Lbl>
+			<Lbl x={sx + 178} y={340} at={metre} color={ORANGE.ink} size={28}>{`x₃ = ${fx(X3, 2)} m`}</Lbl>
+			<Lbl x={sx + 178} y={384} at={metre} color={ORANGE.ink} size={26}>beyond the</Lbl>
+			<Lbl x={sx + 178} y={418} at={metre} color={ORANGE.ink} size={26}>bench screen</Lbl>
 			<div style={{position: 'absolute', left: 960, top: 190, display: 'flex', flexDirection: 'column', gap: 10, width: 864}}>
 				<Row at={where} ageAt={dl} size={44} oldSize={30}><span style={{whiteSpace: 'nowrap'}}>sin θ₂ = 2λ / d</span></Row>
 				<Row at={where + 30} ageAt={dl} size={40} oldSize={30}><span style={{whiteSpace: 'nowrap'}}>{`= (2 × ${sci(LAM, 2)}) / (${sci(D, 1)})`}</span></Row>

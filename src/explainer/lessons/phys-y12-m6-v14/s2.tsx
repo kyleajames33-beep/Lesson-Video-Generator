@@ -126,9 +126,9 @@ export const S08: React.FC = () => {
 export const S09: React.FC = () => {
 	const id = 'memory-aid';
 	const f = useCurrentFrame();
-	const here = cue(id, "Here's a way to remember the three"), ccc = cue(id, 'Copper, core, coupling'), cu = cue(id, 'Copper is heat in the windings'), co = cue(id, 'Core is heat in the iron'), cp = cap(id, cue(id, 'Coupling is flux that never reaches the secondary'));
+	const here = cue(id, "Here's a way to remember the three"), ccc = cue(id, 'Copper, core, coupling'), cu = ccc, co = cue(id, 'core'), cp = cue(id, 'coupling');
 	const pulse = (a: number) => (f >= a && f < a + 40 ? Math.sin((Math.PI * (f - a)) / 40) : 0);
-	const words = [{w: 'Copper', m: 'heat in the windings', at: cu}, {w: 'Core', m: 'heat in the iron', at: co}, {w: 'Coupling', m: 'flux that never reaches the secondary', at: cp}];
+	const words = [{w: 'Copper', m: 'Resistance heats the windings.', at: cu}, {w: 'Core', m: 'Eddy currents and hysteresis heat the iron.', at: co}, {w: 'Coupling', m: 'Poor coupling lets some flux miss a coil.', at: cp}];
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />

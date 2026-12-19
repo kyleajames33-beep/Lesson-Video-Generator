@@ -131,3 +131,67 @@ Note 25 Nov: playlist audit. Four superseded videos (kKti4nWtV24, FgAnF9QTUT0, g
 2026-12-05 | phys-y12-m6-v04 | v2 | https://youtu.be/d8FthLmkVc8 | PLOLAAbRDYjpI at 3 | none | uploaded public (root, release from checks)
 2026-12-05 | phys-y12-m6-v05 | v2 | https://youtu.be/FohT7yW5Q0Q | PLOLAAbRDYjpI at 4 | none | existing unlisted upload (matches current master by bytes) set public and added (root, release from checks)
 2026-12-05 | phys-y12-m6-v07 | v1 | https://youtu.be/np0qhmbaQKk | PLOLAAbRDYjpI at 5 | none | existing unlisted upload (matches current master by bytes) set public and added; v06 (velocity selector, not a prerequisite) slots in when voiced (root)
+2026-12-06 | phys-y12-m6-v08 | v1 | https://youtu.be/w6kwWNqaB1w | PLOLAAbRDYjpI at 6 | none | uploaded public (root, release from checks)
+2026-12-15 | phys-y12-m6-v09 | v1 | https://youtu.be/prWNip_l9NU | PLOLAAbRDYjpI at 7 | none | uploaded public (root, release from checks) | processed, English captions serving
+2026-12-15 | phys-y12-m6-v10 | v1 | https://youtu.be/vOBwlhwscOE | PLOLAAbRDYjpI at 8 | none | uploaded public (root, release from checks) | processed, English captions serving
+2026-12-15 | phys-y12-m6-v11 | v1 | https://youtu.be/9pfz2citalA | PLOLAAbRDYjpI at 9 | none | uploaded public (root, release from checks) | processed, English captions serving
+2026-12-15 | phys-y12-m6-v12 | v1 | https://youtu.be/bXtQzNa2Taw | PLOLAAbRDYjpI at 10 | none | uploaded public (root, release from checks) | processed, English captions serving
+2026-12-15 | phys-y12-m6-v13 | v1 | https://youtu.be/Rlizp73nGFc | PLOLAAbRDYjpI at 11 | none | uploaded public (root, release from checks) | processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v14 | v1 | https://youtu.be/KneSa_cpHHQ | PLOLAAbRDYjpI at 12 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v15 | v1 | https://youtu.be/JaWqh5asV3E | PLOLAAbRDYjpI at 13 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v16 | v1 | https://youtu.be/hN2_hgsaAVw | PLOLAAbRDYjpI at 14 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v17 | v1 | https://youtu.be/Nvk7hyn7Je8 | PLOLAAbRDYjpI at 15 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v17a | v1 | https://youtu.be/3xhYyrXsPwg | PLOLAAbRDYjpI at 16 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v18 | v1 | https://youtu.be/d_jXt2e0XH4 | PLZ0nfDo05zgg at 20 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v19 | v1 | https://youtu.be/Rutoe06DqxI | PLZ0nfDo05zgg at 21 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v20 | v1 | https://youtu.be/UffOsopcaIk | PLZ0nfDo05zgg at 22 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v21 | v1 | https://youtu.be/BnyKOFiv5Ng | PLZ0nfDo05zgg at 23 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v22 | v1 | https://youtu.be/PJ_cZ27zNYA | PLZ0nfDo05zgg at 24 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v23 | v1 | https://youtu.be/bVIOHo9OA-k | PLZ0nfDo05zgg at 25 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v24 | v1 | https://youtu.be/m8RioGN3g6E | PLZ0nfDo05zgg at 26 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v25 | v1 | https://youtu.be/95OrY3UejYU | PLZ0nfDo05zgg at 27 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v06 | v1 | https://youtu.be/ebbr6y6foLk | PLOLAAbRDYjpI at 5 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v26 | v1 | https://youtu.be/d9PKe_oclmY | PLZ0nfDo05zgg at 28 | none | public, processed, English captions serving
+
+2026-12-16 | chem-y11-m1-v27 | v1 | https://youtu.be/OkZulF-pqZg | PLZ0nfDo05zgg at 29 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v18 | v1 | https://youtu.be/thhkDx1xzNc | PLOLAAbRDYjpI at 18 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v19 | v1 | https://youtu.be/gfovNVUM2jo | PLOLAAbRDYjpI at 19 | none | public, processed, English captions serving
+
+2026-12-16 | phys-y12-m6-v20 | v1 | https://youtu.be/1mINLqKhQzg | PLOLAAbRDYjpI at 20 | none | public, processed, English captions serving
+
+2026-12-17 | phys-y12-m7-v01 | v2 | https://youtu.be/8eyefyaOg4U | PLIKCDu_o9jAs at 0 | none | public, processed, English captions serving
+
+2026-12-17 | bio-m8-b17 | v1 | https://youtu.be/IRBddwf7xw4 | PLWNEnRyti8uo at 19 | none | public, processed, English captions serving
+
+2026-12-17 | chem-m5-g02b | v2 | https://youtu.be/12DXue7efnI | PLXlgpBwz61_4 at 13 | none | public, processed, English captions serving
+
+2026-12-17 | bio-m7-b14 | v1 | https://youtu.be/qQw4d4iaDT8 | PLF46LOS0IuCo at 17 | none | public, processed, English captions serving
+
+2026-12-17 | chem-m5-c12 | v1 | https://youtu.be/724oBDEDd5s | PLXlgpBwz61_4 at 20 | none | public, processed, English captions serving
+
+2026-12-17 | bio-m7-b15 | v2 | https://youtu.be/Gc0iPa2hi7s | PLF46LOS0IuCo at 18 | none | public, processed, English captions serving
+
+2026-12-19 | phys-y12-m7-v02 | v1 | https://youtu.be/FQio7THEYZw | PLIKCDu_o9jAs at 1 | none | public, processed, English captions serving
+
+2026-12-19 | phys-y12-m7-v03 | v2 | https://youtu.be/EYp7TSYC2Bc | PLIKCDu_o9jAs at 2 | none | public, processed, English captions serving
+
+2026-12-19 | phys-y12-m7-v04 | v3 | https://youtu.be/iJa13-RuoB8 | PLIKCDu_o9jAs at 3 | none | public, processed, English captions serving
+
+2026-12-19 | phys-y12-m7-v05 | v4 | https://youtu.be/nq26xzRf_k0 | PLIKCDu_o9jAs at 4 | none | public, processed, English captions serving

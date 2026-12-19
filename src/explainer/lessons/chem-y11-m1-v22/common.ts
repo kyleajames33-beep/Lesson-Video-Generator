@@ -5,14 +5,14 @@
 // LiF 848 °C, CsI 632 °C (site, CRC); rock-salt coordination 6 : 6; the 3 x 3 x 3 cube holds 13 Na+ and 14 Cl-.
 // Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame throws if a phrase is missing), never
 // to a fixed frame, so switching the import below to the measured take re-times the whole video.
-// PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/c-y11-m1-v22/measured/lesson.json when voiced
+// Measured narration selected for playback review.
 // Plate alpha boxes measured from the alpha channel (bounding box of alpha > 8), 30 Nov 2026.
 // - Halite crystal and cleaved halite share one 1254 x 1254 canvas (same scale and angle): boxes (147, 110, 1089, 1145)
 //   and (199, 220, 1057, 1052); placed through the canvas origin so the swap does not jump.
 // - Conductivity beakers, dry and solution (1122 x 1402, same canvas): rod centres x 456 and 698, rod tips y 205.
 // - Battery holder (1536 x 1024): brass terminals at (1049, 693) and (1238, 578).
 // - Filament lamp, unlit (physics) and lit (chemistry), 1536 x 1024: the two-core lead ends at (1279, 822).
-import lessonJson from '../../../../work/chem-prebuild/c-y11-m1-v22/lesson.json';
+import lessonJson from '../../../../docs/production/claude-pm/lessons/c-y11-m1-v22/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {mkp} from '../chem-y11-m1-v01/common';

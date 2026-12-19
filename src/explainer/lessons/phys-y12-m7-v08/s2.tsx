@@ -85,18 +85,18 @@ export const S07: React.FC = () => {
 				{eo > 0.001 ? [[BX3[1], 0], [BX3[2], 30], [BX3[3], 60]].map(([x, a]) => <g key={x} opacity={eo}><circle cx={x} cy={205} r={34} fill="#cfe1f3" stroke="rgba(60,45,20,0.25)" strokeWidth={2} /><EArrow cx={x} cy={205} len={26} deg={a * Math.min(1, eo * 1.2)} color={EBLUE.stroke} width={5} head={12} /></g>) : null}
 			</FrameSvg>
 			<BarLabels b={ST3} bars={bars} barH={150} at={meets} size={30} />
-			{[['0°', 0], ['30°', 1], ['60°', 2]].map(([t, i]) => <Lbl key={t as string} x={ST3.holders[i as number] + 52} y={215} at={meets} color={NAVY.ink} size={28}>{t}</Lbl>)}
+			{[['0°', 0], ['30°', 1], ['60°', 2]].map(([t, i]) => i === 1 && mid <= 0.5 ? null : <Lbl key={t as string} x={ST3.holders[i as number] + 52} y={215} at={meets} color={NAVY.ink} size={28}>{t}</Lbl>)}
 			<Strip x={96} y={610} at={0} size={32}>Find the intensity after each filter.</Strip>
-			<Givens x={96} y={680} w={900} at={4} size={28} lines={[`I₀ = ${fx(I0, 0)} W m⁻² (unpolarised); axes 0°, 30°, 60° from vertical; ideal filters`]} />
+			<Givens x={96} y={680} w={990} at={4} size={28} lines={[`I₀ = ${fx(I0, 0)} W m⁻² (unpolarised); axes 0°, 30°, 60° from vertical; ideal filters`]} />
 			<div style={{position: 'absolute', left: 96, top: 760, display: 'flex', flexDirection: 'column', gap: 6, width: 960}}>
 				<Row at={w40} ageAt={tt} size={40} oldSize={30}><span style={{whiteSpace: 'nowrap'}}>{`I₁ = ½ × ${fx(I0, 0)} = ${fx(C1, 0)} W m⁻²`}</span></Row>
 				<Row at={t30} ageAt={tt} size={40} oldSize={30}><span style={{whiteSpace: 'nowrap'}}>{`I₂ = ${fx(C1, 0)} cos²30° = ${fx(C1, 0)} × ${fx(cos2(30), 2)} = ${fx(C2, 0)} W m⁻²`}</span></Row>
 				<Row at={tt - 6} size={48}><AnswerBox at={tt}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`I₃ = ${fx(C2, 0)} cos²30° = ${fx(C3, 1)} W m⁻²`}</span></AnswerBox></Row>
 			</div>
-			<CrossedChip x={1100} y={610} at={t30 + 20} crossAt={t30 + 36} size={28} caption="intensity: cos², not cos">{`${fx(C1, 0)} cos 30° = ${fx(C2_SLIP, 1)} W m⁻²`}</CrossedChip>
+			<div style={{opacity: 1 - prog(f, take - 10, 10)}}><CrossedChip x={1100} y={610} at={t30 + 20} crossAt={t30 + 36} size={28} caption="intensity: cos², not cos">{`${fx(C1, 0)} cos 30° = ${fx(C2_SLIP, 1)} W m⁻²`}</CrossedChip></div>
 			<div style={{position: 'absolute', left: 1100, top: 740}}><Row at={ten - 6} size={44}><AnswerBox at={ten}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`I₃′ = ${fx(C1, 0)} cos²60° = ${fx(C3_NOMID, 0)} W m⁻²`}</span></AnswerBox></Row></div>
 			<Lbl x={1110} y={720} at={take} color={GREY.ink} size={26}>middle filter out: 60° from the first</Lbl>
-			<HandTag x={1100} y={860} text="more filters, more light!" at={added} size={32} color={ORANGE.ink} />
+			<HandTag x={1100} y={860} text="here, the middle filter lets more light through" at={added} size={32} color={ORANGE.ink} />
 			<Chip x={1100} y={890} at={resets} size={26} w={720} color={EBLUE.ink} border={EBLUE.stroke}>each filter: output polarised along its own axis</Chip>
 		</>
 	);
@@ -131,8 +131,8 @@ export const S08: React.FC = () => {
 				{f >= origin ? <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(INV_GRAD)} stroke={NAVY.stroke} strokeWidth={4} opacity={prog(f, origin, 12)} strokeDasharray={`${700 * prog(f, origin, 20)} 800`} /> : null}
 				{f >= mx ? <path d={`M${X(0.5)},${Y(INV_GRAD * 0.5)} H${X(1)} V${Y(INV_GRAD)}`} fill="none" stroke={NAVY.stroke} strokeWidth={3} strokeDasharray="8 6" opacity={prog(f, mx, 12)} /> : null}
 			</FrameSvg>
-			<Lbl x={SB8.src} y={g.railY + 100} at={test} color={INK} size={26} anchor="middle">lamp</Lbl>
-			<Lbl x={SB8.holders[0]} y={g.railY + 100} at={test} color={INK} size={26} anchor="middle">polariser</Lbl>
+			<Lbl x={SB8.src} y={g.railY + 150} at={test} color={INK} size={26} anchor="middle">lamp</Lbl>
+			<Lbl x={SB8.holders[0]} y={g.railY + 150} at={test} color={INK} size={26} anchor="middle">polariser</Lbl>
 			<Lbl x={SB8.holders[1]} y={g.railY + 150} at={test} color={INK} size={26} anchor="middle">analyser on a protractor</Lbl>
 			<Lbl x={(SB8.sensor as number) + 20} y={g.railY + 150} at={test} color={INK} size={26} anchor="middle">light sensor</Lbl>
 			<Lbl x={1450} y={300} at={steps} color={NAVY.ink} size={40}>{k < 0 ? '' : `θ = ${ang}°: ${INV_LUX[k]} lux`}</Lbl>
@@ -147,7 +147,7 @@ export const S08: React.FC = () => {
 			<Lbl x={GP8.x + GP8.w / 2} y={GP8.y + GP8.h + 40} at={plot} color={NAVY.ink} size={28} anchor="middle">cos²θ (0 to 1)</Lbl>
 			<Lbl x={GP8.x - 10} y={GP8.y - 20} at={plot} color={ORANGE.ink} size={26}>sensor reading (lux), ∝ intensity for this lamp</Lbl>
 			<HandTag x={GP8.x + 60} y={GP8.y + GP8.h - 30} text="straight + through 0: Malus holds" at={origin + 10} size={28} color={NAVY.ink} marks={[{kind: 'circle', cx: GP8.x, cy: GP8.y + GP8.h, rx: 26, ry: 26}]} />
-			<div style={{position: 'absolute', left: 1200, top: 900}}><Row at={mx} size={30}><AnswerBox at={mx}><span style={{whiteSpace: 'nowrap'}}>{`gradient ≈ ${Math.round(INV_GRAD / 10) * 10} lux: the maximum reading (I_max)`}</span></AnswerBox></Row></div>
+			<div style={{position: 'absolute', left: GP8.x, top: GP8.y + GP8.h + 82}}><Row at={mx} size={30}><AnswerBox at={mx}><span style={{whiteSpace: 'nowrap'}}>{`gradient = I_max ≈ ${Math.round(INV_GRAD / 10) * 10} lux`}</span></AnswerBox></Row></div>
 		</>
 	);
 };

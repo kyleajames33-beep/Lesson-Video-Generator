@@ -152,6 +152,7 @@ export const S10: React.FC = () => {
 			<Lbl x={300} y={BAND.y - 160} at={right} color={INK} size={26} anchor="middle">affordable: shared as classical predicts</Lbl>
 			<HandTag x={800} y={BAND.y - 300} text="too big to afford" at={out} size={32} color={AMBER.ink} marks={[{kind: 'circle', cx: 720, cy: BAND.y - 240, rx: 60, ry: 60}]} />
 			<Lbl x={800} y={BAND.y - 220} at={out + 10} color={GREY.ink} size={28}>frozen out (n = 0)</Lbl>
+			<Lbl x={G10.x} y={G10.y - 50} at={2} color={INK} size={28}>intensity</Lbl>
 			<Lbl x={G10.x + G10.w - 10} y={G10.y + G10.h - 24} at={2} color={GREY.ink} size={26} anchor="end">compressed scale</Lbl>
 			<Lbl x={bbX(G10, 900)} y={G10.y - 20} at={every} color={AMBER.ink} size={30}>{"Planck's formula = measurement"}</Lbl>
 			<Lbl x={G10.x + G10.w / 2} y={G10.y + G10.h + 90} at={2} color={INK} size={28} anchor="middle">wavelength λ (nm)</Lbl>

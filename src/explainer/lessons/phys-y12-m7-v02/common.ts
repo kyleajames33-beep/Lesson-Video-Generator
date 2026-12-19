@@ -5,13 +5,13 @@
 // The prepared narration matched the current design (Revision 3, 6,123 characters, 14 scenes; checked scene by scene
 // by script against the prepared lesson.json and the brief 259 source audit), so the provisional file was made with
 // the unchanged make-provisional script from the audit.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m7-v02/lesson.json';
+// Recorded word times with a response interval after the spoken question.
+import lessonJson from '../../../../work/release-dec18/tonight/v02/playback.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

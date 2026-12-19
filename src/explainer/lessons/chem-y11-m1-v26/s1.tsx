@@ -126,7 +126,7 @@ export const SceneWhatBoils: React.FC = () => {
 			<Sx x={900} y={582} text="(overcome on boiling)" size={34} color={HB_T} weight={700} at={K2.forces} />
 			<Sx x={900} y={652} text="intramolecular: within a molecule" size={36} color={INK} weight={800} at={K2.forces} />
 			<Sx x={900} y={694} text="(covalent bonds, unchanged)" size={34} color={INK} weight={700} at={K2.forces} />
-			<PenArrow a={[890, 530]} b={[700, 650]} at={K2.forces + 4} color={HB_T} bend={0.2} />
+			<PenArrow a={[890, 530]} b={[602, 810]} at={K2.forces + 4} color={HB_T} bend={0.2} />
 			<Write x={1440} y={496} text="inter = between" at={K2.inter} size={40} color={HB_T} />
 			<Chip x={900} y={730} segs={[{t: 'stronger intermolecular forces → higher boiling point'}]} at={K2.higher} size={32} />
 			<Chip x={900} y={812} segs={[{t: 'boiling breaks O–H bonds'}]} at={K2.intact - 30} size={34} color={RED_T} strike={K2.intact + 4} />
@@ -180,7 +180,7 @@ export const SceneDispersion: React.FC = () => {
 				</g>
 			))}
 			<circle cx={96 + 460 * clamp01(sliderV)} cy={730} r={17} fill={CARD_F} stroke={DISP_S} strokeWidth={5} />
-			<Readout x={640} y={690} w={280} text={`${Math.round(eNow)}`} label="electrons" size={52} color={DISP_T} frame={DISP_S} />
+			<Readout x={640} y={690} w={280} text={`${e}`} label="electrons" size={52} color={DISP_T} frame={DISP_S} />
 			<Readout x={960} y={690} w={360} text={k < 0 ? '?' : degC(SUB[key].bp)} label="boiling point" size={52} color={TERRA_T} frame={TERRA_T} />
 			<Marks marks={HALS.map(([kk], i) => [kk, steps[i]] as [SubKey, number])} />
 			<Write x={96} y={892} text="more electrons → stronger dispersion → higher boiling point" at={K3.four + 10} size={40} color={INK} />

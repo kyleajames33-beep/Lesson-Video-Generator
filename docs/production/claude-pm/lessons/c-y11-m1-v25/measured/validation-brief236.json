@@ -1,0 +1,474 @@
+{
+  "lesson": "chem-y11-m1-v25",
+  "wave": 7,
+  "provider": "ElevenLabs",
+  "manifest": "work/release-dec16/chem/chem-y11-m1-v25/voice-manifest.json",
+  "voiceSelection": {
+    "voiceName": "Simon - Australian male",
+    "voiceId": "cOEV2DrZBBGNLpE74kQu",
+    "modelId": "eleven_v4",
+    "requiredAccent": "Australian",
+    "selectionBasis": "Established project narrator and accepted settings. Fresh take delivery requires human listening."
+  },
+  "sourceSha256": "82ac01263282b7e4e9b28c944ca6de89ef049ff3cc000dfde0dbcb6aa0066ea5",
+  "measuredPath": "work/brief236/wave7/chem-y11-m1-v25/voiced/lesson.json",
+  "measuredSha256": "49e81c506ed34d5803b8ae08c004b2582f8c180fcb41184a8d2ee031b7542cd6",
+  "characters": 5786,
+  "totalSeconds": 472.2,
+  "under570": true,
+  "newRequests": 15,
+  "cachedTakes": 1,
+  "creditCost": 2514,
+  "worstWordGap": {
+    "scene": "molecular-or-network",
+    "seconds": 0.7200000000000006,
+    "after": "molecules.",
+    "before": "A"
+  },
+  "machineFlags": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/hook.3f04eac4fba5.mp3",
+      "seconds": 24.96,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "paper",
+          "start": 5.68,
+          "end": 6
+        },
+        {
+          "text": "atoms",
+          "start": 12.16,
+          "end": 12.56
+        },
+        {
+          "text": "out",
+          "start": 21.28,
+          "end": 21.52
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "glass.",
+        "before": "Both"
+      },
+      "peakFraction": 0.385955810546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "molecular-or-network",
+      "terminalOverrun": 0.0800000000000054,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/molecular-or-network.ae68ff9eee1a.mp3",
+      "seconds": 36.8,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "molecules",
+          "start": 5.2,
+          "end": 5.84
+        },
+        {
+          "text": "crystal",
+          "start": 24,
+          "end": 24.4
+        },
+        {
+          "text": "energy",
+          "start": 32.12,
+          "end": 32.32
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7200000000000006,
+        "after": "molecules.",
+        "before": "A"
+      },
+      "peakFraction": 0.41400146484375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "diamond",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/diamond.7908411c113b.mp3",
+      "seconds": 36.08,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "tetrahedron",
+          "start": 7.6,
+          "end": 8.32
+        },
+        {
+          "text": "network",
+          "start": 15.76,
+          "end": 16.24
+        },
+        {
+          "text": "electricity",
+          "start": 35.28,
+          "end": 35.92
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.28,
+        "after": "diamond.",
+        "before": "Each"
+      },
+      "peakFraction": 0.401519775390625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "graphite",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/graphite.4e1e0ae0ac61.mp3",
+      "seconds": 31.92,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "sheet",
+          "start": 6.32,
+          "end": 6.52
+        },
+        {
+          "text": "layers",
+          "start": 19.68,
+          "end": 20.16
+        },
+        {
+          "text": "write",
+          "start": 31.6,
+          "end": 31.76
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5599999999999987,
+        "after": "sheet.",
+        "before": "So"
+      },
+      "peakFraction": 0.452667236328125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "soft-not-weak",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/soft-not-weak.e522a74460cb.mp3",
+      "seconds": 21.52,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "sheet",
+          "start": 10,
+          "end": 10.32
+        },
+        {
+          "text": "Celsius",
+          "start": 14.64,
+          "end": 15.28
+        },
+        {
+          "text": "weak",
+          "start": 21.36,
+          "end": 21.52
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5999999999999996,
+        "after": "Celsius.",
+        "before": "Soft"
+      },
+      "peakFraction": 0.38568115234375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "allotropes",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/allotropes.5da2d3ed4d10.mp3",
+      "seconds": 30.24,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "ball",
+          "start": 15.44,
+          "end": 15.76
+        },
+        {
+          "text": "solvents",
+          "start": 25.68,
+          "end": 26.16
+        },
+        {
+          "text": "properties",
+          "start": 29.44,
+          "end": 30
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "solvents.",
+        "before": "Same"
+      },
+      "peakFraction": 0.380767822265625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "prediction",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/prediction.adecb78fcd4b.mp3",
+      "seconds": 14.24,
+      "holdSeconds": 3,
+      "cues": [
+        {
+          "text": "think",
+          "start": 13.84,
+          "end": 14.08
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.3200000000000003,
+        "after": "conduct?",
+        "before": "Have"
+      },
+      "peakFraction": 0.333404541015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "silicon-dioxide",
+      "terminalOverrun": 0,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/silicon-dioxide.2b525307e4bf.mp3",
+      "seconds": 36,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "diamond",
+          "start": 9.6,
+          "end": 9.84
+        },
+        {
+          "text": "Celsius",
+          "start": 20.08,
+          "end": 20.64
+        },
+        {
+          "text": "crystal",
+          "start": 23.56,
+          "end": 23.92
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.28000000000000025,
+        "after": "conduct.",
+        "before": "Those"
+      },
+      "peakFraction": 0.392852783203125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "carbon-dioxide",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/carbon-dioxide.ca44835f2c88.mp3",
+      "seconds": 30.96,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "degrees",
+          "start": 18.88,
+          "end": 19.36
+        },
+        {
+          "text": "network",
+          "start": 23.36,
+          "end": 23.76
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7199999999999989,
+        "after": "degrees.",
+        "before": "Silicon"
+      },
+      "peakFraction": 0.38800048828125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "memory-line",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/memory-line.ead6ee280187.mp3",
+      "seconds": 16.48,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "conducts",
+          "start": 10.24,
+          "end": 10.8
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.3999999999999986,
+        "after": "conducts.",
+        "before": "And"
+      },
+      "peakFraction": 0.344940185546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/attempt-1.0e59ada3d054.mp3",
+      "seconds": 21.12,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "network.",
+        "before": "Explain"
+      },
+      "peakFraction": 0.4185791015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/feedback-1.c0db98cab7d4.mp3",
+      "seconds": 24.48,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "them",
+          "start": 11.52,
+          "end": 11.68
+        },
+        {
+          "text": "molecules",
+          "start": 19.92,
+          "end": 20.64
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "them.",
+        "before": "Heating"
+      },
+      "peakFraction": 0.44287109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/attempt-2.4d3cd39559dc.mp3",
+      "seconds": 13.36,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "bits.",
+        "before": "Explain"
+      },
+      "peakFraction": 0.495880126953125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/feedback-2.6f0f0ee1e053.mp3",
+      "seconds": 29.36,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "electrode",
+          "start": 9.76,
+          "end": 10.32
+        },
+        {
+          "text": "trap",
+          "start": 28.8,
+          "end": 29.2
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7200000000000006,
+        "after": "lubricates.",
+        "before": "Diamond"
+      },
+      "peakFraction": 0.47662353515625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/handoff.583b9c725610.mp3",
+      "seconds": 30.48,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "two",
+          "start": 0.754,
+          "end": 0.926
+        },
+        {
+          "text": "points",
+          "start": 29.92,
+          "end": 30.32
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "other.",
+        "before": "And"
+      },
+      "peakFraction": 0.4144287109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "terminalOverrun": 0.07999999999999918,
+      "audio": "public/audio/chem-y11-m1-v25-simon-dec16/key-notes.231477bff795.mp3",
+      "seconds": 4.48,
+      "holdSeconds": 40.5,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.24,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "peakFraction": 0.3280029296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    }
+  ],
+  "cuesTimingPass": true,
+  "humanListening": "pending",
+  "builtPreview": "pending"
+}

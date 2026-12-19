@@ -46,7 +46,7 @@ export const S12: React.FC = () => {
 	const id = 'feedback-1';
 	const f = useCurrentFrame();
 	const e = cue(id, 'eighteen point six degrees'), six = cue(id, 'the highest order is six'), slip = cue(id, 'The classic slip'), flip = cap(id, cue(id, 'flipping'));
-	const G: Pt = [1290, 640];
+	const G: Pt = [1290, 770];
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
@@ -59,14 +59,21 @@ export const S12: React.FC = () => {
 			</div>
 			<FrameSvg>
 				<rect x={1240} y={400} width={584} height={480} rx={14} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} opacity={prog(f, 4, 12)} />
+				<g opacity={prog(f, 6, 10) * (1 - prog(f, e - 24, 14))}>
+					<text x={1532} y={462} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontSize: 31, fontWeight: 700, fill: INK}}>Adjacent slits (magnified)</text>
+					<rect x={1300} y={492} width={464} height={108} rx={6} fill={INK} />
+					{Array.from({length: 7}, (_, i) => <line key={i} x1={1316 + i * 72} x2={1316 + i * 72} y1={496} y2={596} stroke="#fffdf8" strokeWidth={7} />)}
+					<path d="M1460 609 v18 h72 v-18" stroke={ROSE.ink} strokeWidth={4} fill="none" />
+					<text x={1496} y={670} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontSize: 32, fontWeight: 800, fill: ROSE.ink}}>d = 1 / N</text>
+				</g>
 				<line x1={G[0] - 40} y1={G[1]} x2={G[0]} y2={G[1]} stroke={GREEN} strokeWidth={5} opacity={prog(f, 4, 12)} />
-				{A1_ORDERS.filter(o => o.m >= 0).map(o => { const at = o.m === 0 ? 4 : o.m <= 2 ? e : six; return <Ray key={o.m} o={G} deg={o.deg} len={480} color={GREEN} width={o.m === 2 ? 6 : 4} draw={f < at ? 0 : prog(f, at, 18)} />; })}
+				{A1_ORDERS.filter(o => o.m >= 0).map(o => { const at = o.m === 0 ? 4 : o.m <= 2 ? e : six; return <Ray key={o.m} o={G} deg={o.deg} len={360} color={GREEN} width={o.m === 2 ? 6 : 4} draw={f < at ? 0 : prog(f, at, 18)} />; })}
 				<GratingBar x={G[0]} y0={G[1] - 50} y1={G[1] + 50} n={10} opacity={prog(f, 4, 12)} />
 				{f >= e ? <Arc c={G} r={150} a0={0} a1={A1_TH2} opacity={prog(f, e, 12)} /> : null}
 			</FrameSvg>
-			<Lbl x={1260} y={430} at={4} color={GREY.ink} size={26}>orders from above (upper half, not to scale)</Lbl>
-			<Lbl x={rayEnd(G, A1_TH2, 480)[0] - 10} y={rayEnd(G, A1_TH2, 480)[1] + 36} at={e + 10} color={INK} size={28} anchor="end">m = 2</Lbl>
-			<Lbl x={rayEnd(G, A1_ORDERS[A1_ORDERS.length - 1].deg, 480)[0] + 16} y={rayEnd(G, A1_ORDERS[A1_ORDERS.length - 1].deg, 480)[1] + 30} at={six + 10} color={INK} size={28}>{`m = ${A1_MMAX}`}</Lbl>
+			<Lbl x={1260} y={848} at={4} color={GREY.ink} size={26}>orders from above (upper half, not to scale)</Lbl>
+			<Lbl x={rayEnd(G, A1_TH2, 360)[0] - 10} y={rayEnd(G, A1_TH2, 360)[1] + 36} at={e + 10} color={INK} size={28} anchor="end">m = 2</Lbl>
+			<Lbl x={rayEnd(G, A1_ORDERS[A1_ORDERS.length - 1].deg, 360)[0] + 16} y={rayEnd(G, A1_ORDERS[A1_ORDERS.length - 1].deg, 360)[1] + 30} at={six + 10} color={INK} size={28}>{`m = ${A1_MMAX}`}</Lbl>
 			<CrossedChip x={96} y={760} at={slip} crossAt={flip - 24} size={30} caption="d = 1/N, with N per metre">d = 300 × 10⁻³ m</CrossedChip>
 		</>
 	);
@@ -75,20 +82,20 @@ export const S12: React.FC = () => {
 // ---------- 13. attempt 2 ----------
 const Q2: React.FC<{u?: boolean}> = ({u = false}) => <>Monochromatic light is incident normally on a diffraction grating with {u ? <u>500 lines per mm</u> : '500 lines per mm'}. On a screen {u ? <u>0.800 m</u> : '0.800 m'} from the grating, the two first-order maxima are each {u ? <u>0.280 m</u> : '0.280 m'} from the central maximum. Calculate the wavelength of the light.</>;
 const ScreenPic: React.FC<{w?: number; h?: number; theta?: number; red?: number}> = ({w = 678, h = 560, theta = 0, red = 0}) => {
-	const g: Pt = [110, h / 2], sx = w - 158, x = 190;
+	const g: Pt = [110, h / 2], sx = w - 182, x = h / 2 - 102;
 	const spot = red > 0.5 ? RED : '#f1ece2';
 	return (
 		<svg width={w} height={h} style={{overflow: 'visible'}}>
 			<rect x={10} y={20} width={w - 28} height={h - 40} rx={16} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
 			<GratingBar x={g[0]} y0={g[1] - 60} y1={g[1] + 60} n={10} />
-			<line x1={sx} y1={g[1] - 240} x2={sx} y2={g[1] + 240} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+			<line x1={sx} y1={g[1] - x - 20} x2={sx} y2={g[1] + x + 20} stroke={INK} strokeWidth={6} strokeLinecap="round" />
 			{[0, -x, x].map(dy => <g key={dy}><line x1={g[0]} y1={g[1]} x2={sx} y2={g[1] + dy} stroke="#b9b2a6" strokeWidth={3} strokeDasharray="8 6" /><circle cx={sx} cy={g[1] + dy} r={12} fill={spot} stroke={INK} strokeWidth={3} /></g>)}
 			<Bracket a={[sx + 30, g[1]]} b={[sx + 30, g[1] - x]} n={[-1, 0]} color={ORANGE.stroke} />
 			<Bracket a={[sx + 30, g[1]]} b={[sx + 30, g[1] + x]} n={[-1, 0]} color={ORANGE.stroke} />
-			<Bracket a={[g[0], g[1] + 230]} b={[sx, g[1] + 230]} n={[0, -1]} color={ORANGE.stroke} />
+			<Bracket a={[g[0], g[1] + x + 28]} b={[sx, g[1] + x + 28]} n={[0, -1]} color={ORANGE.stroke} />
 			<text x={sx + 46} y={g[1] - x / 2 + 10} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>0.280 m</text>
 			<text x={sx + 46} y={g[1] + x / 2 + 10} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>0.280 m</text>
-			<text x={(g[0] + sx) / 2} y={g[1] + 268} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>0.800 m</text>
+			<text x={(g[0] + sx) / 2} y={g[1] + x + 65} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>0.800 m</text>
 			<text x={30} y={60} style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: GREY.ink}}>from above, not to scale</text>
 			{theta > 0.001 ? <g opacity={theta}><Arc c={g} r={130} a0={0} a1={(Math.atan(x / (sx - g[0])) * 180) / Math.PI} width={5} /><text x={g[0] + 150} y={g[1] - 20} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, fill: NAVY.ink}}>θ</text></g> : null}
 		</svg>
@@ -113,7 +120,7 @@ export const S14: React.FC = () => {
 				<Row at={nm - 6} size={52}><AnswerBox at={nm}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`= ${sci(A2_LAM, 2)} m = ${fx(A2_LAM * 1e9, 0)} nm`}</span></AnswerBox></Row>
 			</div>
 			<div style={{position: 'absolute', left: 1240, top: 400, opacity: prog(f, 4, 12)}}><ScreenPic w={600} h={500} theta={prog(f, dg, 12)} red={prog(f, nm, 10)} /></div>
-			<CrossedChip x={1240} y={880} at={slip} crossAt={ang - 16} size={28} caption="L finds θ; d comes from the grating">d = 0.800 m</CrossedChip>
+			<CrossedChip x={96} y={841} at={slip} crossAt={ang - 16} size={28} caption="L finds θ; d comes from the grating">d = 0.800 m</CrossedChip>
 			<Lbl x={1250} y={930} at={nm} out={slip} color={GREY.ink} size={26}>{`N = ${fx(A2.N / 1e3, 0)} lines per mm`}</Lbl>
 		</>
 	);

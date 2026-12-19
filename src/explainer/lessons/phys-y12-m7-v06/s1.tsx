@@ -38,6 +38,8 @@ export const S01: React.FC = () => {
 	const bright650 = (u: number) => twoSlit(u * MM1 * 1e-3, 0.25e-3, 650e-9, 2.0);
 	const ghost = prog(f, scr, 12) * (1 - prog(f, spaced, 14));
 	const obs = 0.25 + 0.75 * prog(f, spaced, 14);
+	const reveal = prog(f, bright, 8);
+	const conceal = prog(f, pred, 8) * (1 - reveal);
 	const X = (u: number) => SV1.x + ((u + 1) / 2) * SV1.w;
 	const dx1 = (650e-9 * 2.0) / 0.25e-3 * 1e3 / MM1;
 	return (
@@ -48,7 +50,7 @@ export const S01: React.FC = () => {
 					<rect x={TS.box.x} y={TS.box.y} width={TS.box.w} height={TS.box.h} rx={14} fill="#f6fbfb" stroke={INK} strokeWidth={3} />
 					<TwoSlitWaves box={TS.box} bx={TS.bx} ya={TS_YA} yb={TS_YB} lambda={TS.lambda} phase={tsPhase(V05_END + f)} colors={[TEAL.stroke, TEAL.stroke]} incoming={TEAL.stroke} troughs={false} id="v06-hook" width={4} />
 					<Barrier box={TS.box} bx={TS.bx} gaps={[[TS_YA - 9, TS_YA + 9], [TS_YB - 9, TS_YB + 9]]} t={16} />
-					<BandScreen />
+					<BandScreen opacity={1 - conceal} />
 				</g>
 				<g opacity={tr}>
 					<OpticsBench b={B6} color={col(650)} spread={18} slide="double" gap={1.2} sep={5} beam={prog(f, c0 + 10, 30)} />
@@ -58,16 +60,20 @@ export const S01: React.FC = () => {
 				</g>
 				{ghost > 0.001 ? <g opacity={ghost}>{[-0.22, 0.22].map(u => <rect key={u} x={X(u) - 22} y={SV1.y + 6} width={44} height={SV1.h - 12} fill="#d9d3c7" opacity={0.95} />)}</g> : null}
 				{f >= spaced ? <g opacity={prog(f, spaced, 12) * (1 - prog(f, dark, 12))}>{[-0.22, 0.22].map(u => <g key={u} stroke={GREY.stroke} strokeWidth={5}><line x1={X(u) - 20} y1={SV1.y + 20} x2={X(u) + 20} y2={SV1.y + SV1.h - 20} /><line x1={X(u) + 20} y1={SV1.y + 20} x2={X(u) - 20} y2={SV1.y + SV1.h - 20} /></g>)}</g> : null}
-				{f >= dark ? <ellipse cx={X(dx1 / 2)} cy={SV1.y + SV1.h / 2} rx={26} ry={70} fill="none" stroke={INK} strokeWidth={5} opacity={prog(f, dark, 12)} /> : null}
+				{f >= dark && f < pred + 8 ? <ellipse cx={X(dx1 / 2)} cy={SV1.y + SV1.h / 2} rx={26} ry={70} fill="none" stroke={INK} strokeWidth={5} opacity={prog(f, dark, 12) * (1 - prog(f, pred, 8))} /> : null}
+				{conceal > 0 ? <g opacity={conceal}>
+					<rect x={X(0) - 74} y={SV1.y - 4} width={148} height={SV1.h + 8} rx={8} fill="#fffdf8" stroke={INK} strokeWidth={3} />
+					<text x={X(0)} y={SV1.y + SV1.h / 2} dy="0.35em" textAnchor="middle" fontSize={52} fontWeight={700} fill={INK}>?</text>
+				</g> : null}
 				{f >= bright ? <ellipse cx={X(0)} cy={SV1.y + SV1.h / 2} rx={30} ry={74} fill="none" stroke={RED_INK} strokeWidth={5} opacity={prog(f, bright, 12)} /> : null}
-				{f >= bright ? <Mark x={1215} y={915} at={bright} kind="tick" color={INK} size={34} /> : null}
-				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={900} r={42} ringFrom={h.startFrame - 30} /> : null}
+				{f >= bright ? <Mark x={1155} y={915} at={bright} kind="tick" color={INK} size={34} /> : null}
+				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={900} r={42} ringFrom={h.startFrame} /> : null}
 			</FrameSvg>
 			<Chip x={96} y={890} at={-60} out={1} size={30} w={1728} color={INK} border={INK}>Next: why do two slits produce regularly spaced bright and dark bands?</Chip>
 			<Lbl x={B6.ap - 90} y={525} at={c0 + 10} color={INK} size={26} anchor="middle">laser</Lbl>
 			<Lbl x={B6.slit} y={525} at={c0 + 10} color={INK} size={26} anchor="middle">double slit</Lbl>
 			<Lbl x={B6.scr} y={525} at={c0 + 10} color={INK} size={26} anchor="middle">screen</Lbl>
-			<Lbl x={SV1.x} y={SV1.y - 20} at={c0 + 20} color={INK} size={26}>the screen, face on (schematic)</Lbl>
+			<Lbl x={SV1.x} y={SV1.y - 48} at={c0 + 20} color={INK} size={26}>the screen, face on (schematic)</Lbl>
 			<HandTag x={SV1.x} y={SV1.y + SV1.h + 40} text="particle prediction" at={scr + 6} out={spaced} size={32} color={GREY.ink} />
 			<HandTag x={SV1.x} y={SV1.y + SV1.h + 40} text="observed" at={spaced + 10} size={34} color={INK} />
 			<HandTag x={X(dx1 / 2) + 10} y={SV1.y + SV1.h + 96} text="light + light = dark?" at={bright + 10} size={32} color={RED_INK} />
@@ -240,7 +246,7 @@ export const S05: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<rect x={96} y={180} width={1100} height={700} rx={14} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
-				<rect x={S1[0] - 14} y={200} width={14} height={S1[1] - 12 - 200} fill="#4a4643" />
+				<rect x={S1[0] - 14} y={258} width={14} height={S1[1] - 12 - 258} fill="#4a4643" />
 				<g opacity={prog(f, 4, 14)}>
 					<rect x={1240} y={640} width={580} height={240} rx={12} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
 					<rect x={1270} y={700} width={8} height={30} fill="#4a4643" /><rect x={1270} y={736} width={8} height={10} fill="#4a4643" /><rect x={1270} y={752} width={8} height={30} fill="#4a4643" />
@@ -259,7 +265,7 @@ export const S05: React.FC = () => {
 					<path d={arc(S1, 230, 0, -TH)} fill="none" stroke={NAVY.stroke} strokeWidth={4} />
 				</g> : null}
 				{f >= draw ? <line x1={S1[0]} y1={S1[1]} x2={Fd[0]} y2={Fd[1]} stroke={INK} strokeWidth={4} strokeDasharray="10 7" /> : null}
-				{f >= draw + 20 ? <path d={`M${F5[0] - 18 * U[0]},${F5[1] - 18 * U[1]} l${-18 * U[1]},${18 * U[0]} l${18 * U[0]},${18 * U[1]}`} fill="none" stroke={INK} strokeWidth={3} transform="" /> : null}
+				{f >= draw + 20 ? <path d={`M${F5[0] - 18 * U[0]},${F5[1] - 18 * U[1]} l${18 * U[1]},${-18 * U[0]} l${18 * U[0]},${18 * U[1]}`} fill="none" stroke={INK} strokeWidth={3} transform="" /> : null}
 				{f >= dd ? <line x1={S2[0]} y1={S2[1]} x2={F5[0]} y2={F5[1]} stroke={ROSE.stroke} strokeWidth={10} opacity={prog(f, dd, 12)} /> : null}
 				{f >= dd ? <line x1={S1[0] + 6} y1={S1[1]} x2={S2[0] + 6} y2={S2[1]} stroke={INK} strokeWidth={5} opacity={prog(f, dd, 12)} /> : null}
 				{f >= dd ? <path d={arc(S1, 90, Math.PI / 2, Math.PI / 2 - TH)} fill="none" stroke={NAVY.stroke} strokeWidth={4} opacity={prog(f, dd + 10, 12)} /> : null}
@@ -270,7 +276,7 @@ export const S05: React.FC = () => {
 			<Lbl x={ray(S1)[0] + 10} y={ray(S1)[1] - 20} at={0} color={INK} size={28} anchor="end">to a point on a far screen →</Lbl>
 			<Lbl x={1260} y={905} at={4} color={INK} size={26}>the far screen: two paths meet at one point</Lbl>
 			<Strip x={1240} y={240} at={4} out={th} size={40}>path difference = ?</Strip>
-			<HandTag x={ray(S2)[0] - 260} y={ray(S2)[1] + 70} text="nearly parallel" at={par + 10} size={32} color={NAVY.ink} />
+			<HandTag x={ray(S2)[0] - 260} y={ray(S2)[1] + 165} text="nearly parallel" at={par + 10} size={32} color={NAVY.ink} />
 			<Lbl x={S1[0] + 250} y={S1[1] - 40} at={dirn + 10} color={NAVY.ink} size={36}>θ</Lbl>
 			<Lbl x={S1[0] + 390} y={S1[1] + 40} at={dirn + 10} color={NAVY.ink} size={26}>straight ahead</Lbl>
 			<Lbl x={S1[0] - 30} y={(S1[1] + S2[1]) / 2 + 10} at={dd} color={INK} size={40} anchor="end">d</Lbl>

@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "source": {
     "lessonPath": "docs/production/claude-pm/lessons/p-y12-m6-v09/lesson.json",
-    "lessonSha256": "84737002db33ea17a544d1f6fb2d1f0fe399799609bd1d516b321508d476901c"
+    "lessonSha256": "50779f36d27ea84de55ff187e02efb0a8eef1aa297b13a8c88e0ab515b17d130"
   },
   "progression": {
     "planPath": "docs/production/course-progression-plan-2026-10-09.md",
@@ -92,7 +92,7 @@
       "sceneId": "turning",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v09.md#scene-5",
-      "teachingReason": "Now watch the flux as the loop turns. Facing the field square on, theta is zero, cos zero is one, and the flux is the biggest it can be, B A. At sixty degrees, cos is a half, so the flux halves. Edge on, theta is ninety degrees, cos is zero, and the flux is zero. Keep turning, and the field passes through from the other side, so we call the flux negative. Turned right round, it's minus B A. That's why orientation matters. Turning the loop changes how much of the field goes through it, even though B and A stay exactly the same.",
+      "teachingReason": "Now watch the flux as the loop turns. Facing the field square on, theta is zero, cos zero is one, and the flux is the biggest it can be, B times A. At sixty degrees, cos is a half, so the flux halves. Edge on, theta is ninety degrees, cos is zero, and the flux is zero. Keep turning, and the field passes through from the other side, so we call the flux negative. Turned right round, it's minus B times A. That's why orientation matters. Turning the loop changes how much of the field goes through it, even though B and A stay exactly the same.",
       "narrationCue": "halves / zero / negative / A / same",
       "motionPurpose": "turning the loop",
       "motionRole": "explain",
@@ -177,7 +177,7 @@
       "sceneId": "feedback-1",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v09.md#scene-11",
-      "teachingReason": "Field at right angles to the plane is along the normal, so theta is zero, and the flux is B A, zero point six zero times zero point zero two zero, which is zero point zero one two webers. Turned through sixty degrees, theta is sixty, so the flux halves to zero point zero zero six zero webers. The slip is using sine sixty. Theta starts at zero and grows to sixty, so it's cos.",
+      "teachingReason": "Field at right angles to the plane is along the normal, so theta is zero, and the flux is B A, zero point six zero times zero point zero two zero, which is zero point zero one two webers. Turned through sixty degrees, theta is sixty, so the flux halves to zero point zero zero six zero webers. The slip is using sine sixty. Theta starts at zero and grows to sixty, so it's cos sixty, which halves the flux.",
       "narrationCue": "webers / webers / cos",
       "motionPurpose": "card shrinks to the top; \"perpendicular to the plane\" and \"rotated through 60°\" underline. On \"zero point zero one two webers\" `AlignedAlgebra` \"(a) Φ = BA cos 0° = 0.60 × 0.020 = 0.012 Wb\". On \"zero point zero zero six zero webers\" \"(b) Φ = BA cos 60° = 0.012 × 0.5 = 0.0060 Wb\", with the small side view turning and its normal at 60° to B. Both results framed (audit). Answer side (Revision 2): a navy givens strip \"A = 0.020 m², B = 0.60 T, θ = 0° then 60°\" and the card's side view enlarged (about 420 px) with the navy normal. On \"cos\" a chip \"Φ = 0.012 × sin 60° = 0.010 Wb\" fades in and is crossed in red (caption \"θ is from the normal: cos θ\"). Hold about 1 second.",
       "motionRole": "explain",
@@ -250,7 +250,7 @@
     "reviewer": "Brief276 freshness and error check; prior independent science review retained",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v09/recording-source-check.json",
-      "sha256": "1984c261504250cea4aa323adba19b36e659afdd3d994ea1fc8edefa99d80c7a"
+      "sha256": "18f37e5cf140e69db8bafe5d7f78883ccc37b3d9b426c135d0a668adb3859ff7"
     }
   },
   "studentLearningReview": {
@@ -258,7 +258,7 @@
     "reviewer": "Existing independent learning review and current source readiness",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v09/recording-source-check.json",
-      "sha256": "1984c261504250cea4aa323adba19b36e659afdd3d994ea1fc8edefa99d80c7a"
+      "sha256": "18f37e5cf140e69db8bafe5d7f78883ccc37b3d9b426c135d0a668adb3859ff7"
     }
   },
   "voicedPreview": {
@@ -279,5 +279,40 @@
       "evidence": null
     }
   },
-  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending."
+  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending.",
+  "rootRuling286": {
+    "rule": "root ruling, brief 286",
+    "date": "30 November 2026",
+    "path": "docs/production/claude-pm/codex-prompts/286-p5-holds-round3.md",
+    "sha256": "a45f633e3dbc0427640e66da21b44b3fd6ff5c1efe1b9545584c859c8f088f8b",
+    "previousSourceSha256": "013dd5714ea775679012b0e952ac205e64a34077edb8105860555a08b0c272c3",
+    "changes": [
+      {
+        "scene": "feedback-1",
+        "oldText": "Field at right angles to the plane is along the normal, so theta is zero, and the flux is B A, zero point six zero times zero point zero two zero, which is zero point zero one two webers. Turned through sixty degrees, theta is sixty, so the flux halves to zero point zero zero six zero webers. The slip is using sine sixty. Theta starts at zero and grows to sixty, so it's cos.",
+        "newText": "Field at right angles to the plane is along the normal, so theta is zero, and the flux is B A, zero point six zero times zero point zero two zero, which is zero point zero one two webers. Turned through sixty degrees, theta is sixty, so the flux halves to zero point zero zero six zero webers. The slip is using sine sixty. Theta starts at zero and grows to sixty, so it's cos sixty, which halves the flux.",
+        "cues": [
+          "webers",
+          "webers",
+          "cos"
+        ],
+        "edits": [
+          {
+            "scene": "feedback-1",
+            "old": "so it's cos.",
+            "next": "so it's cos sixty, which halves the flux."
+          }
+        ]
+      }
+    ]
+  },
+  "rootRuling297": {
+    "path": "docs/production/claude-pm/codex-prompts/297-physics-m6-v06-v09-rewordings.md",
+    "sha256": "c2e8fc12ff46d0664a90be783d0a19dc735b20ca878b5dd3d0e3d3b36f67def4",
+    "changedScenes": [
+      "turning"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  }
 }

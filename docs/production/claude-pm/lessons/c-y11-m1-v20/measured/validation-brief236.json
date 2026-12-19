@@ -1,0 +1,560 @@
+{
+  "lesson": "chem-y11-m1-v20",
+  "wave": 7,
+  "provider": "ElevenLabs",
+  "manifest": "work/release-dec16/chem/chem-y11-m1-v20/voice-manifest.json",
+  "voiceSelection": {
+    "voiceName": "Simon - Australian male",
+    "voiceId": "cOEV2DrZBBGNLpE74kQu",
+    "modelId": "eleven_v4",
+    "requiredAccent": "Australian",
+    "selectionBasis": "Established project narrator and accepted settings. Fresh take delivery requires human listening."
+  },
+  "sourceSha256": "5ebf85b5ccb10c7b2f416cb6a6ba94016e3fcfbcf8842b258071d629606acd4e",
+  "measuredPath": "work/brief236/wave7/chem-y11-m1-v20/voiced/lesson.json",
+  "measuredSha256": "3f57b21bbce784df96cebb4f20021534ae99279fda3137e8be9c2199ce347ad5",
+  "characters": 5765,
+  "totalSeconds": 509.3666666666667,
+  "under570": true,
+  "newRequests": 17,
+  "cachedTakes": 1,
+  "creditCost": 2503,
+  "worstWordGap": {
+    "scene": "which-metals",
+    "seconds": 0.7200000000000024,
+    "after": "oxide.",
+    "before": "A"
+  },
+  "machineFlags": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/hook.99aaefd303b9.mp3",
+      "seconds": 24.88,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "black",
+          "start": 14.56,
+          "end": 14.96
+        },
+        {
+          "text": "compound",
+          "start": 22.16,
+          "end": 22.72
+        },
+        {
+          "text": "do",
+          "start": 24.4,
+          "end": 24.72
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "black.",
+        "before": "If"
+      },
+      "peakFraction": 0.3916015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "ionic-or-covalent",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/ionic-or-covalent.f3246a392360.mp3",
+      "seconds": 28.08,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "ions",
+          "start": 18.48,
+          "end": 18.96
+        },
+        {
+          "text": "ways",
+          "start": 27.44,
+          "end": 27.84
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.3200000000000003,
+        "after": "the",
+        "before": "International"
+      },
+      "peakFraction": 0.35699462890625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "binary-ionic",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/binary-ionic.a54f3a4f054c.mp3",
+      "seconds": 32.72,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "sulfide",
+          "start": 16.16,
+          "end": 16.8
+        },
+        {
+          "text": "oxide",
+          "start": 22.8,
+          "end": 23.28
+        },
+        {
+          "text": "ratio",
+          "start": 32,
+          "end": 32.48
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000023,
+        "after": "sulfide.",
+        "before": "So"
+      },
+      "peakFraction": 0.387176513671875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "prediction",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/prediction.90878cc453ee.mp3",
+      "seconds": 6.56,
+      "holdSeconds": 3,
+      "cues": [
+        {
+          "text": "think",
+          "start": 6.08,
+          "end": 6.4
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.28,
+        "after": "Quick",
+        "before": "prediction."
+      },
+      "peakFraction": 0.30584716796875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "stock-numeral",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/stock-numeral.858ad1ed97d8.mp3",
+      "seconds": 29.2,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "job",
+          "start": 8,
+          "end": 8.24
+        },
+        {
+          "text": "numeral",
+          "start": 16.16,
+          "end": 16.56
+        },
+        {
+          "text": "atoms",
+          "start": 28.68,
+          "end": 28.96
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.56,
+        "after": "oxide.",
+        "before": "In"
+      },
+      "peakFraction": 0.392333984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "copper-oxides",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/copper-oxides.eee72c903f06.mp3",
+      "seconds": 29.04,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "powder",
+          "start": 13.12,
+          "end": 13.44
+        },
+        {
+          "text": "powder",
+          "start": 23.2,
+          "end": 23.52
+        },
+        {
+          "text": "charge",
+          "start": 28.32,
+          "end": 28.8
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "powder.",
+        "before": "In"
+      },
+      "peakFraction": 0.41845703125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "which-metals",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/which-metals.3a5b19cc984a.mp3",
+      "seconds": 27.68,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "ion",
+          "start": 3.272,
+          "end": 3.44
+        },
+        {
+          "text": "oxide",
+          "start": 17.12,
+          "end": 17.52
+        },
+        {
+          "text": "one",
+          "start": 21.84,
+          "end": 22
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7200000000000024,
+        "after": "oxide.",
+        "before": "A"
+      },
+      "peakFraction": 0.378570556640625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "polyatomic",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/polyatomic.334696bf8894.mp3",
+      "seconds": 35.52,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "elements",
+          "start": 7.96,
+          "end": 8.24
+        },
+        {
+          "text": "carbonate",
+          "start": 20.88,
+          "end": 21.44
+        },
+        {
+          "text": "own",
+          "start": 35.2,
+          "end": 35.36
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.28000000000000025,
+        "after": "into",
+        "before": "elements."
+      },
+      "peakFraction": 0.49285888671875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "covalent-prefixes",
+      "terminalOverrun": 0.0800000000000054,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/covalent-prefixes.7bb5c153f0ec.mp3",
+      "seconds": 38.16,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "two",
+          "start": 13.36,
+          "end": 13.68
+        },
+        {
+          "text": "six",
+          "start": 26.64,
+          "end": 27.04
+        },
+        {
+          "text": "monoxide",
+          "start": 32.24,
+          "end": 32.96
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "prefixes.",
+        "before": "Mono"
+      },
+      "peakFraction": 0.4349365234375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "more-covalent",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/more-covalent.6fd81ef2ff67.mp3",
+      "seconds": 16.8,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "trioxide",
+          "start": 2.8,
+          "end": 3.6
+        },
+        {
+          "text": "tetroxide",
+          "start": 9.92,
+          "end": 10.72
+        },
+        {
+          "text": "say",
+          "start": 16.48,
+          "end": 16.64
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6399999999999988,
+        "after": "tetroxide.",
+        "before": "You'll"
+      },
+      "peakFraction": 0.384521484375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "contrast",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/contrast.7d2d8f3c369e.mp3",
+      "seconds": 26.88,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "route",
+          "start": 20.56,
+          "end": 20.8
+        },
+        {
+          "text": "atoms",
+          "start": 26.16,
+          "end": 26.64
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000023,
+        "after": "route.",
+        "before": "Ionic:"
+      },
+      "peakFraction": 0.475799560546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "run-through",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/run-through.ddca52a1a15d.mp3",
+      "seconds": 37.28,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "sulfate",
+          "start": 13.52,
+          "end": 14.08
+        },
+        {
+          "text": "pentachloride",
+          "start": 23.44,
+          "end": 24.32
+        },
+        {
+          "text": "hydroxide",
+          "start": 36.52,
+          "end": 37.12
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "sulfate.",
+        "before": "P"
+      },
+      "peakFraction": 0.603973388671875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/attempt-1.3821a95427e2.mp3",
+      "seconds": 11.36,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.5599999999999999,
+        "after": "turn.",
+        "before": "Give"
+      },
+      "peakFraction": 0.456939697265625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/feedback-1.1515f7b7a2e1.mp3",
+      "seconds": 28.4,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "oxide",
+          "start": 2.8,
+          "end": 3.2
+        },
+        {
+          "text": "hexafluoride",
+          "start": 13.2,
+          "end": 14.08
+        },
+        {
+          "text": "sulfate",
+          "start": 16,
+          "end": 16.5
+        },
+        {
+          "text": "slip",
+          "start": 27.92,
+          "end": 28.24
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "oxide.",
+        "before": "S"
+      },
+      "peakFraction": 0.376800537109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/attempt-2.4098569093de.mp3",
+      "seconds": 14.64,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "oxide.",
+        "before": "Explain"
+      },
+      "peakFraction": 0.406280517578125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/feedback-2.f95106e554ed.mp3",
+      "seconds": 27.84,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "chloride",
+          "start": 2.8,
+          "end": 3.36
+        },
+        {
+          "text": "trioxide",
+          "start": 23.6,
+          "end": 24.4
+        },
+        {
+          "text": "trap",
+          "start": 27.28,
+          "end": 27.68
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "chloride.",
+        "before": "Sulfur"
+      },
+      "peakFraction": 0.462127685546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/handoff.70b6928cb3ac.mp3",
+      "seconds": 20.08,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "electrons",
+          "start": 8.32,
+          "end": 8.88
+        },
+        {
+          "text": "time",
+          "start": 19.76,
+          "end": 19.92
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.48,
+        "after": "all.",
+        "before": "Sodium"
+      },
+      "peakFraction": 0.34649658203125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "terminalOverrun": 0.07999999999999918,
+      "audio": "public/audio/chem-y11-m1-v20-simon-dec16/key-notes.231477bff795.mp3",
+      "seconds": 4.48,
+      "holdSeconds": 40.5,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.24,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "peakFraction": 0.3280029296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    }
+  ],
+  "cuesTimingPass": true,
+  "humanListening": "pending",
+  "builtPreview": "pending"
+}

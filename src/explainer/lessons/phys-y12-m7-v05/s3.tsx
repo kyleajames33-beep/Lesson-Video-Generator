@@ -158,7 +158,7 @@ export const HandoffBoard: React.FC<{f: number; final?: boolean; chip?: boolean;
 			<Lbl x={TS.bx} y={B.y + B.h + 32} at={at(-30)} color={INK} size={26} anchor="middle">barrier, top view (not to scale)</Lbl>
 			<Lbl x={TS.screen.x + TS.screen.w / 2} y={B.y + B.h + 32} at={at(H.spaced)} color={INK} size={26} anchor="middle">screen</Lbl>
 			<Lbl x={TS.screen.x + TS.screen.w + 60} y={TS_CY + 20} at={at(H.spaced + 20)} color={INK} size={72} anchor="middle">?</Lbl>
-			{!final ? <HandTag x={TS.bx + 640} y={TS_YA - 70} text="two spreading waves meet" at={H.overlap + 16} out={H.next - 30} size={32} color={TEAL.ink} /> : null}
+			{!final ? <HandTag x={TS.box.x + TS.box.w + 42} y={TS_YA - 70} text="two spreading waves meet" at={H.overlap + 16} out={H.next - 30} size={32} color={TEAL.ink} /> : null}
 			{chip ? <Chip x={96} y={890} at={at(H.next + 10)} size={30} w={1728} color={INK} border={INK}>Next: why do two slits produce regularly spaced bright and dark bands?</Chip> : null}
 		</>
 	);

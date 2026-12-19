@@ -198,7 +198,7 @@ export const S04: React.FC = () => {
 };
 
 // ---------- 5. Wien's law ----------
-const G5 = bbG(300, 300, 950, 440, 0, 3000);
+const G5 = bbG(300, 300, 950, 440, 0, 3000, planck(B / T_HOT, T_HOT), 0.25);
 export const S05: React.FC = () => {
 	const id = 'wien-law';
 	const f = useCurrentFrame();
@@ -219,7 +219,7 @@ export const S05: React.FC = () => {
 				{f >= nm ? <circle cx={bbX(G5, peak(T_SUN))} cy={bbY(G5, bbVal(T_SUN, peak(T_SUN), G5.ref, G5.pow))} r={30} fill="none" stroke={TCOL[5800]} strokeWidth={5} opacity={prog(f, nm, 10)} /> : null}
 			</FrameSvg>
 			<Lbl x={96} y={360} at={0} color={INK} size={26}>glow (illustrative)</Lbl>
-			<Lbl x={G5.x + G5.w - 10} y={G5.y + G5.h - 24} at={0} color={GREY.ink} size={26} anchor="end">compressed scale</Lbl>
+			<Lbl x={G5.x + 28} y={G5.y - 42} at={0} color={INK} size={28}>intensity (compressed scale)</Lbl>
 			<Lbl x={G5.x + G5.w / 2} y={G5.y + G5.h + 90} at={0} color={INK} size={28} anchor="middle">wavelength λ (nm)</Lbl>
 			<Lbl x={1320} y={620} at={0} color={NAVY.ink} size={52}>{`T = ${fx(T, 0)} K`}</Lbl>
 			<Lbl x={1320} y={700} at={0} color={INK} size={52}>{`λ_max = ${fx(pk, 0)} nm`}</Lbl>
@@ -238,7 +238,7 @@ export const S05: React.FC = () => {
 };
 
 // ---------- 6. worked example: a star's temperature ----------
-const G6 = bbG(1240, 230, 580, 260, 0, 2000);
+const G6 = bbG(1240, 230, 580, 260, 0, 2000, planck(WE_L, WE_T));
 export const S06: React.FC = () => {
 	const id = 'worked-star';
 	const f = useCurrentFrame();

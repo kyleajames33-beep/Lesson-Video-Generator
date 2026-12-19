@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "source": {
     "lessonPath": "docs/production/claude-pm/lessons/p-y12-m7-v04/lesson.json",
-    "lessonSha256": "9b6589b9f9a9964457b4d5feb25f903126f0147367e86acfb1d164e9c12d8992"
+    "lessonSha256": "7cb0c5b1b8a288acbb74413b74f4c5706b43b4c5dc536e3cc124c98516c4bc52"
   },
   "progression": {
     "planPath": "docs/production/course-progression-plan-2026-10-09.md",
@@ -120,7 +120,7 @@
       "sceneId": "density",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m7-v04.md#scene-7",
-      "teachingReason": "Width can mean something else too. In a dense atmosphere, atoms collide very often. Each collision briefly disturbs an atom's energy levels, so different atoms absorb slightly different wavelengths, and the line broadens. That's called pressure broadening. A dwarf star is compact, with a dense atmosphere, so its lines are broad. A giant star of the same temperature has a thin, spread-out atmosphere, with few collisions, so its lines are narrow and sharp. So line width separates a giant from a dwarf, even when their colour is identical.",
+      "teachingReason": "A broad line can have another cause. In a dense atmosphere, atoms collide very often. Each collision briefly disturbs the energy levels in an atom, so different atoms absorb slightly different wavelengths, and the line broadens. That's called pressure broadening. A dwarf star is compact, with a dense atmosphere, so its lines are broad. A giant star of the same temperature has a thin, spread-out atmosphere, with few collisions, so its lines are narrow and sharp. So line width separates a giant from a dwarf, even when their colour is identical.",
       "narrationCue": "broadens / sharp / identical",
       "motionPurpose": "board change: two gas insets side by side: \"dense\" (crowded dots colliding, small flashes) and \"thin\" (spread-out dots). On \"disturbs an atom's energy levels\" the dense inset's energy ladder wobbles slightly. On \"broadens\" a broad profile grows under the dense inset, tag \"pressure broadening\". On \"dwarf star\" the Sun plate small at the left, tag \"dwarf: dense atmosphere\"; its strip shows broad hydrogen lines. On \"sharp\" a large faint disc outline at the right (giant, tag \"giant: thin atmosphere\", same colour), its strip with narrow lines at the same positions. On \"identical\" a navy tag \"same temperature, same lines, different widths\"; the feature board's \"how wide\" column gains \"density (pressure broadening)\". Hand-font tags: ink \"crowded: bumped levels\" on the dense inset, ink \"roomy: sharp\" on the thin one; ink pen bracket across the broad profile's width.",
       "motionRole": "explain",
@@ -148,7 +148,7 @@
       "sceneId": "memory-aid",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m7-v04.md#scene-9",
-      "teachingReason": "Here's a way to remember it. Where, how wide, how strong. Where tells you what, and how fast. Width tells you spin, or squeeze. Strength and colour tell you how hot.",
+      "teachingReason": "Here's a way to remember it. Where, how wide, how strong. Where tells you what, and how fast. A broad line can mean spin or squeeze. Strength and colour tell you how hot.",
       "narrationCue": "hot",
       "motionPurpose": "board clears to the three column headings, large. On \"Where tells you what, and how fast\" the first column pulses; on \"Width tells you spin, or squeeze\" the second; on \"hot\" the third; the handwritten line writes above, inside a framed memory card (dark-ink frame, 44 px hand lettering): \"Where: what and how fast. Width: spin or squeeze. Strength and colour: how hot.\" Hold about 2 seconds.",
       "motionRole": "explain",
@@ -279,5 +279,19 @@
       "evidence": null
     }
   },
-  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending."
+  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending.",
+  "dec17Review": {
+    "path": "work/release-dec17/physics-learning.json",
+    "sha256": "b41c4e68c67057dade1b87fe6f296ae706e6558d8352c5b247c8f5c30e112f2c"
+  },
+  "dec15Repair": {
+    "path": "scripts/lib/physics-dec15-repairs.mjs",
+    "sha256": "7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745",
+    "changedScenes": [
+      "density",
+      "memory-aid"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  }
 }

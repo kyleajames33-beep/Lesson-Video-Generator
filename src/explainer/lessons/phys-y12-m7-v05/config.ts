@@ -1,9 +1,9 @@
 import type {ExplainerConfig} from '../../types';
-import {lesson} from './common';
+import lesson from '../../../../work/release-dec18/review/v05-af0ca0e77fcf.json';
 import {SCENES} from './scenes';
 import {ASSETS} from './assets';
 
-// Year 12 Physics M7 V05 (Revision 3 design), built on PROVISIONAL timing (see common.ts). The quiet key-notes hold
+// Year 12 Physics M7 V05 with the measured pause after the question. The quiet key-notes hold
 // runs at least 45 s.
 const source = lesson as unknown as ExplainerConfig['lesson'];
 const l = {...source, scenes: source.scenes.map(s => (s.id === 'key-notes' ? {...s, durationInFrames: Math.max(1350, s.durationInFrames)} : s))};

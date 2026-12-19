@@ -71,8 +71,8 @@ export const S01: React.FC = () => {
 					<Disc spec={WHEEL} cx={1400} cy={500} d={280} spin={f * 0.6} />
 				</g>
 				{f >= planets ? <ellipse cx={520} cy={540} rx={340} ry={270} fill="none" stroke={NAVY.stroke} strokeWidth={5} opacity={prog(f, planets + 10, 12)} /> : null}
-				{f >= planets ? <Mark x={790} y={720} at={planets} kind="tick" color={INK} size={40} /> : null}
-				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={960} y={850} r={46} ringFrom={h.startFrame - 30} /> : null}
+				{f >= planets ? <Mark x={650} y={720} at={planets} kind="tick" color={INK} size={40} /> : null}
+				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={960} y={850} r={46} ringFrom={h.startFrame} /> : null}
 			</FrameSvg>
 			<Lbl x={520} y={730} at={pred} color={INK} size={40} anchor="middle">planets</Lbl>
 			<Lbl x={1400} y={730} at={pred + 6} color={INK} size={40} anchor="middle">on the ground</Lbl>
@@ -86,18 +86,19 @@ const S = {x: 440, y: 520}, RO = 250, J = {x: 1040, y: 440};
 const thJ = Math.atan2(J.y - S.y, J.x - S.x);
 const earthAt = (a: number): Pt => [S.x + RO * Math.cos(thJ - (a * Math.PI) / 180), S.y + RO * Math.sin(thJ - (a * Math.PI) / 180)];
 const dJ = (p: Pt) => Math.hypot(J.x - p[0], J.y - p[1]);
-const D_NEAR = dJ(earthAt(0)), D_FAR = dJ(earthAt(170));
+const D_NEAR = dJ(earthAt(0)), D_FAR = dJ(earthAt(150));
 export const S02: React.FC = () => {
 	const id = 'romer';
 	const f = useCurrentFrame();
 	const shadow = cue(id, "Io slips into Jupiter's shadow"), clock = cue(id, 'as regular as a clock'), later = cue(id, 'later and later'), closer = cue(id, 'earlier as it came closer'), further = cue(id, 'further to travel'), metres = cue(id, 'eleven metres'), thou = cue(id, 'about a thousand seconds'), sec = cue(id, 'eight metres per second'), mins = cue(id, 'twenty-two minutes'), finite = cap(id, cue(id, 'speed is finite'));
-	const a = kf(f, [[later, 0], [later + 150, 170], [closer, 170], [closer + 110, 0], [further, 0], [further + 90, 170]]);
+	const a = kf(f, [[later, 0], [later + 150, 150], [closer, 150], [closer + 110, 0], [further, 0], [further + 90, 150]]);
 	const E = earthAt(a);
-	const io = f * 0.05;
+	// Freeze the comparison at one visible orbital phase, clear of Jupiter's shadow.
+	const io = Math.min(f, further) * (Math.round((further * 0.05 - Math.PI / 2) / (2 * Math.PI)) * 2 * Math.PI + Math.PI / 2) / further;
 	const ioP: Pt = [J.x + 130 * Math.cos(io), J.y - 130 * Math.sin(io)];
 	const inShadow = ioP[0] > J.x && Math.abs(ioP[1] - J.y) < 80;
 	const late = ((dJ(E) - D_NEAR) / (D_FAR - D_NEAR)) * R_T;
-	const near = earthAt(0), far = earthAt(170);
+	const near = earthAt(0), far = earthAt(150);
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
@@ -114,26 +115,23 @@ export const S02: React.FC = () => {
 				</g> : null}
 				<Disc spec={EARTH} cx={E[0]} cy={E[1]} d={76} />
 				{f >= metres ? <g opacity={prog(f, metres, 12)}>
-					<line x1={far[0]} y1={far[1] + 60} x2={near[0]} y2={near[1] + 60} stroke={ORANGE.stroke} strokeWidth={4} />
-					<line x1={far[0]} y1={far[1] + 46} x2={far[0]} y2={far[1] + 74} stroke={ORANGE.stroke} strokeWidth={4} />
-					<line x1={near[0]} y1={near[1] + 46} x2={near[0]} y2={near[1] + 74} stroke={ORANGE.stroke} strokeWidth={4} />
+					<path d="M190 650H690 M190 636V664 M690 636V664" stroke={ORANGE.stroke} strokeWidth={4} />
 				</g> : null}
 				{f >= finite ? <ellipse cx={1500} cy={655} rx={300} ry={44} fill="none" stroke={ORANGE.stroke} strokeWidth={0} /> : null}
 			</FrameSvg>
-			<Lbl x={S.x} y={S.y - 90} at={0} color={INK} size={26} anchor="middle">Sun</Lbl>
+			<Lbl x={S.x} y={S.y + 92} at={0} color={INK} size={26} anchor="middle">Sun</Lbl>
 			<Lbl x={J.x} y={J.y + 175} at={0} color={INK} size={26} anchor="middle">Jupiter and its moon Io</Lbl>
 			<Lbl x={E[0]} y={E[1] - 50} at={0} color={BLUE.ink} size={26} anchor="middle">Earth</Lbl>
 			<Lbl x={96} y={930} at={0} color={GREY.ink} size={26}>not to scale</Lbl>
 			<Chip x={1260} y={190} at={6} size={30} w={560} color={NAVY.ink} border={NAVY.stroke}>{`Io's eclipses: every ${IO_H} h`}</Chip>
 			<Lbl x={1280} y={262} at={clock} color={GREY.ink} size={26}>(regular as a clock)</Lbl>
-			<Lbl x={1260} y={310} at={later} color={NAVY.ink} size={30}>observed: late</Lbl>
-			<HandTag x={1560} y={312} text="late" at={later + 20} size={36} color={NAVY.ink} />
-			<Lbl x={1260} y={360} at={closer} color={NAVY.ink} size={30}>observed: early</Lbl>
-			<HandTag x={1560} y={362} text="early" at={closer + 20} size={36} color={NAVY.ink} />
+			<Lbl x={1260} y={310} at={later} color={NAVY.ink} size={30}>Earth moves away</Lbl>
+			<HandTag x={1600} y={312} text="late" at={later + 20} size={36} color={NAVY.ink} />
+			<Lbl x={1260} y={360} at={closer} color={NAVY.ink} size={30}>Earth moves closer</Lbl>
+			<HandTag x={1600} y={362} text="early" at={closer + 20} size={36} color={NAVY.ink} />
 			<Lbl x={1260} y={430} at={0} color={GREY.ink} size={28}>eclipse runs late by</Lbl>
 			<Lbl x={1260} y={490} at={0} color={NAVY.ink} size={52}>{`≈ ${fx(late, 0)} s`}</Lbl>
-			<Lbl x={(near[0] + far[0]) / 2} y={near[1] + 110} at={metres} color={ORANGE.ink} size={28} anchor="middle">{`extra distance = orbit diameter ≈ ${sci(R_D, 1)} m`}</Lbl>
-			<HandTag x={(near[0] + far[0]) / 2} y={near[1] + 160} text="extra trip across the orbit" at={metres + 16} size={32} color={ORANGE.ink} anchor="middle" />
+			<Chip x={118} y={683} at={metres} color={ORANGE.ink} border={ORANGE.stroke} size={28} w={650}>{`Extra path ≈ orbit diameter ≈ ${sci(R_D, 1)} m`}</Chip>
 			<Chip x={1260} y={550} at={thou} size={34} w={380} color={NAVY.ink} border={NAVY.stroke}>{`delay ≈ ${R_T} s`}</Chip>
 			<CrossedChip x={1260} y={640} at={sec + 30} crossAt={sec + 50} size={26} caption="the extra path is the diameter">{`orbit radius: (${sci(R_D / 2, 1)}) / ${R_T} = ${sci(R_WRONG, 1)}`}</CrossedChip>
 			<div style={{position: 'absolute', left: 96, top: 800}}><Row at={sec - 6} size={44}><AnswerBox at={sec}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`v = d / t = (${sci(R_D, 1)}) / ${R_T} = ${sci(R_V, 1)} m s⁻¹`}</span></AnswerBox></Row></div>
@@ -218,6 +216,7 @@ const TURN = 3; // degrees, exaggerated
 export const S04: React.FC = () => {
 	const id = 'foucault';
 	const f = useCurrentFrame();
+	const swap = cue(id, 'replaced the wheel'), spin = cue(id, 'with a spinning mirror');
 	const out = cue(id, 'spinning mirror to a fixed mirror'), ang = cue(id, 'small angle'), path = cue(id, 'off its original path'), close = cue(id, 'close to three times ten to the eight'), vid = cap(id, cue(id, 'later video'));
 	const P = 110;
 	const cyc = f >= out ? ((f - out) % P) / P : 0;
@@ -235,6 +234,19 @@ export const S04: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<LPlate spec={RAYBOX} p={raybox} />
+				<g opacity={1 - prog(f, out - 18, 18)}>
+					<CardRect x={182} y={170} w={700} h={248} />
+					<WheelAt cx={295} cy={265} d={152} deg={Math.min(f, swap) * 1.4} />
+					<g opacity={prog(f, swap, 10)}>
+						<path d="M420 285H555m-22 -20 22 20 -22 20" fill="none" stroke={NAVY.stroke} strokeWidth={6} />
+					</g>
+					<g opacity={0.72 + 0.28 * prog(f, spin, 10)}>
+						<MirrorAt x={686} y={265} w={156} n={rot(N0, -12 + 24 * prog(f, spin, 36))} />
+					</g>
+					<text x={295} y={395} textAnchor="middle" fontFamily="Inter Tight" fontSize={32} fill={INK}>Fizeau's wheel</text>
+					<text x={686} y={395} opacity={0.72 + 0.28 * prog(f, spin, 10)} textAnchor="middle" fontFamily="Inter Tight" fontSize={32} fill={INK}>Foucault's mirror</text>
+				</g>
+				<LightPath pts={[SRC, M, F]} color={GREY.stroke} width={4} dash="14 10" opacity={0.75 * (1 - prog(f, out, 30))} />
 				<LightPath pts={[SRC, M, F]} color={LIGHT} width={5} draw={f >= out ? prog(f, out, 30) : 0} />
 				{showRet ? <LightPath pts={[F, M, S2]} color={LIGHT} width={5} dash="12 8" opacity={prog(f, path, 12)} /> : null}
 				{f >= out ? <LightPath pts={pulsePts} color={LIGHT} draw={0} pulses={[cyc]} pulseLen={0.03} width={6} /> : null}
@@ -292,11 +304,11 @@ export const S05: React.FC = () => {
 				</g> : null}
 				<Scope p={SCOPE_P} fn={f >= apart - 10 ? trace : undefined} grow={grow} amp={0.9} />
 				{f >= apart ? <g opacity={prog(f, apart + 20, 12)}>
-					<path d={`M${sp.x + sp.w * 0.21},${sp.y - 22} v-12 h${sp.w * 0.5} v12`} fill="none" stroke={NAVY.stroke} strokeWidth={4} />
+					<path d={`M${sp.x + sp.w * 0.21},${SCOPE_P.y - 10} v-12 h${sp.w * 0.5} v12`} fill="none" stroke={NAVY.stroke} strokeWidth={4} />
 				</g> : null}
 				{f >= apart ? <ellipse cx={sp.x + sp.w * 0.46} cy={sp.y + 70} rx={sp.w * 0.42} ry={80} fill="none" stroke={NAVY.stroke} strokeWidth={5} opacity={prog(f, apart + 30, 12)} /> : null}
 				<path d={`M${SB[0]},${OUT_Y - 70} v-14 h${MIR_X - SB[0]} v14`} fill="none" stroke={ORANGE.stroke} strokeWidth={4} />
-				{f >= lt ? <g opacity={prog(f, lt, 14)}><DataGraph x={1490} y={560} w={320} h={210} pts={TOF_PTS} xMax={110} yMax={33} xLabel="delay (ns)" yLabel="extra path (m)" grow={prog(f, lt, 30)} /></g> : null}
+				{f >= lt ? <g opacity={prog(f, lt, 14)}><DataGraph x={1490} y={646} w={320} h={210} pts={TOF_PTS} xMax={110} yMax={33} xLabel="delay (ns)" yLabel="extra path (m)" grow={prog(f, lt, 30)} /></g> : null}
 			</FrameSvg>
 			<Lbl x={(SB[0] + MIR_X) / 2} y={OUT_Y - 100} at={0} color={ORANGE.ink} size={30} anchor="middle">{`${fx(TOF_D, 1)} m (not to scale)`}</Lbl>
 			<Lbl x={300} y={430} at={0} color={INK} size={26} anchor="middle">pulsed laser</Lbl>
@@ -304,12 +316,10 @@ export const S05: React.FC = () => {
 			<Lbl x={SB[0]} y={RET_Y + 140} at={sens} color={INK} size={26} anchor="middle">sensor 2: after the trip</Lbl>
 			<Lbl x={MIR_X} y={RET_Y + 120} at={0} color={INK} size={26} anchor="middle">mirror</Lbl>
 			<Lbl x={1060} y={250} at={back} color={ORANGE.ink} size={30}>{`extra path = 2 × ${fx(TOF_D, 1)} = ${fx(TOF_PATH, 1)} m`}</Lbl>
-			<Lbl x={sp.x + sp.w * 0.46} y={sp.y - 44} at={apart + 20} color={NAVY.ink} size={30} anchor="middle">Δt</Lbl>
-			<HandTag x={SCOPE_P.x + 40} y={SCOPE_P.y + 300} text={fmtNs(TOF_DT)} at={say + 10} size={34} color={NAVY.ink} />
-			<Lbl x={SCOPE_P.x + 190} y={SCOPE_P.y + 302} at={say} color={GREY.ink} size={26}>{`illustrative reading: Δt = ${fmtNs(TOF_DT)}`}</Lbl>
+			<Lbl x={sp.x + sp.w * 0.46} y={506} at={apart + 20} color={NAVY.ink} size={30} anchor="middle">{f < say ? 'Δt' : `Δt = ${fmtNs(TOF_DT)} (example)`}</Lbl>
 			<div style={{position: 'absolute', left: 96, top: 800}}><Row at={res - 6} size={48}><AnswerBox at={res}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`v = ${fx(TOF_PATH, 1)} / (101 × 10⁻⁹) = ${sci(TOF_V, 2)} m s⁻¹`}</span></AnswerBox></Row></div>
-			<CrossedChip x={1100} y={850} at={res + 30} crossAt={res + 46} size={26} caption="ns → × 10⁻⁹ s">{`${fx(TOF_PATH, 1)} / 101 = ${fx(TOF_WRONG, 3)} m s⁻¹`}</CrossedChip>
-			<HandTag x={1500} y={510} text="gradient = speed" at={lt + 16} size={32} color={NAVY.ink} />
+			<CrossedChip x={96} y={897} at={res + 30} crossAt={res + 46} size={26} caption="ns → × 10⁻⁹ s">{`${fx(TOF_PATH, 1)} / 101 = ${fx(TOF_WRONG, 3)} m s⁻¹`}</CrossedChip>
+			<HandTag x={1500} y={575} text="gradient = speed" at={lt + 16} size={32} color={NAVY.ink} />
 		</>
 	);
 };

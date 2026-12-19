@@ -2,15 +2,13 @@
 // the ideal model). Lesson lookups and every displayed number. Every change is keyed to the frame at which its cue
 // PHRASE is spoken (cueFrame throws if a phrase is missing), never to a fixed frame, so switching the import below to
 // the measured take re-times the whole video. Keyframe lists go through `mono`.
-// The prepared narration matched the current design (Revision 3 with the 21 November root edit, 5,838 characters), so
-// the provisional file was made with the unchanged make-provisional script from the brief 259 source audit.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v14/lesson.json';
+// Measured narration and word timings, 15 December 2026.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v14/measured/lesson-review.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

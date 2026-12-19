@@ -31,7 +31,7 @@ export const S06: React.FC = () => {
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<div style={{position: 'absolute', left: 96, top: 180, width: 1150, background: NAVY.soft, border: `4px solid ${NAVY.stroke}`, borderRadius: 14, padding: '10px 24px', fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 36, color: NAVY.ink, opacity: prog(f, 4, 12)}}>
-				{`1983: the metre = the distance light travels in a vacuum in 1 / ${C_TEXT} s`}
+				Since 1983, one metre is the distance light travels in a vacuum in <span style={{whiteSpace: 'nowrap'}}>{`1 / ${C_TEXT} s`}</span>.
 			</div>
 			<FrameSvg>
 				<line x1={200} y1={400} x2={1100} y2={400} stroke={INK} strokeWidth={4} />
@@ -155,15 +155,15 @@ export const S09: React.FC = () => <Accent color={ACCENT}><QuestionScene heading
 export const S10: React.FC = () => {
 	const id = 'feedback-1';
 	const f = useCurrentFrame();
-	const secs = cue(id, 'minus five seconds'), three = cue(id, 'three times ten to the eight'), ans = cap(id, cue(id, 'half the right answer'));
+	const secs = cue(id, 'which is five'), three = cue(id, 'three times ten to the eight'), ans = cap(id, cue(id, 'half the right answer'));
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
 			<Shrunk accent={ACCENT} gy={310} givens={<>{`N = ${A1_N} teeth   `}<span style={{color: ROSE.ink}}>{`f = ${fx(A1_F, 1)} turns per second`}</span>{'   '}<span style={{color: ORANGE.ink}}>{`d = 7.50 km = ${A1_D} m (one way)`}</span></>}><Q1 u /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 420, display: 'flex', flexDirection: 'column', gap: 18, width: 1150}}>
 				<Row at={10} size={34} style={{whiteSpace: 'normal'}}><span>gap → tooth is half a tooth spacing: t = 1 / (2Nf)</span></Row>
-				<Row at={secs - 10} size={44}>{`t = 1 / (2 × ${A1_N} × ${fx(A1_F, 1)}) = ${sci(A1_T, 2)} s`}</Row>
-				<Row at={three - 6} size={44}><AnswerBox at={three}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`c = 2d / t = 15 000 / (${sci(A1_T, 2)}) = ${sci(A1_C, 2)} m s⁻¹`}</span></AnswerBox></Row>
+				<Row at={cue(id, 'one over')} size={44}>{`t = 1 / (2 × ${A1_N} × ${fx(A1_F, 1)})`}{f >= secs && ` = ${sci(A1_T, 2)} s`}</Row>
+				<Row at={cue(id, 'Fifteen thousand')} size={44}><AnswerBox at={three}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`c = 2d / t = 15 000 / (${sci(A1_T, 2)})`}{f >= three && ` = ${sci(A1_C, 2)} m s⁻¹`}</span></AnswerBox></Row>
 			</div>
 			<div style={{position: 'absolute', left: 1290, top: 410}}><WheelPic f={f} blocked w={560} h={440} /></div>
 			<CrossedChip x={96} y={790} at={ans - 40} crossAt={ans} size={28} caption="the light goes there and back: 2d">{`c = ${A1_D} / (${sci(A1_T, 2)}) = ${sci(A1_WRONG, 2)} m s⁻¹`}</CrossedChip>

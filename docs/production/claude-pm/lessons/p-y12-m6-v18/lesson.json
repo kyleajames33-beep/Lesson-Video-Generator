@@ -3,7 +3,7 @@
   "fps": 30,
   "subject": "Physics",
   "yearLevel": 12,
-  "sourceDesignSha256": "3aea47f4f06976147aafad65920fc8a9dc06a05662db29bdf91c0f69d0b43743",
+  "sourceDesignSha256": "7dbba8389c0c0f9a28e0b49042acb2cd742b415348fc6806dcd5872c7eb4d7fa",
   "scenes": [
     {
       "id": "hook",
@@ -32,7 +32,7 @@
       "id": "flux-turning-coil",
       "title": "flux through a turning coil",
       "voiceover": {
-        "text": "Start with the coil. As it turns, the flux through it changes. Remember, flux is B A cos theta, where theta is the angle between the field and the coil's area normal, the arrow sticking straight out of the coil's face. When the coil faces the field square on, the normal points along the field, and the flux is a maximum. A quarter turn later, the coil is edge on, the field skims along it, and the flux is zero. Another quarter turn, and it faces the field the other way round, so the flux is a maximum in the opposite direction. Against time, that's a cosine curve."
+        "text": "Watch how the flux changes as the coil turns. Remember, flux is B A cos theta, where theta is the angle between the field and the coil's area normal, the arrow sticking straight out of the coil's face. When the coil faces the field square on, the normal points along the field, and the flux is a maximum. A quarter turn later, the coil is edge on, the field skims along it, and the flux is zero. Another quarter turn, and the coil faces the field the other way round, so the flux is a maximum in the opposite direction. Plot the flux over time. For a steady rotation, that's a cosine curve."
       },
       "durationInFrames": 1,
       "holdSeconds": 0,
@@ -42,7 +42,7 @@
       "id": "emf-steepness",
       "title": "emf follows the steepness",
       "voiceover": {
-        "text": "From Faraday's law, the emf depends on how fast the flux is changing, not on how big it is. So read the emf from the steepness of the flux graph. At the top of the curve, the flux is at its biggest, but for that instant it isn't changing. So the emf is zero. Where the flux crosses zero, the graph is at its steepest, so the emf is at its biggest. Edge on, the two sides are cutting straight across the field lines, as fast as they can. Face on, they're sliding along the field lines, cutting none. So the emf graph is a sine curve, a quarter of a turn out of step with the flux."
+        "text": "From Faraday's law, the emf depends on how fast the flux is changing, not on how big it is. So read the emf from the steepness of the flux graph. At the top of the curve, the flux reaches its maximum. For that instant it stops changing. So the emf is zero. Where the flux crosses zero, the graph is at its steepest, so the emf is at its biggest. Look at the coil. Edge on, the two sides are cutting straight across the field lines, at maximum speed. Face on, they're sliding along the field lines, cutting none. So the emf graph is a sine curve, a quarter of a turn out of step with the flux."
       },
       "durationInFrames": 1,
       "holdSeconds": 0,
@@ -72,7 +72,7 @@
       "id": "split-ring",
       "title": "split ring: DC out",
       "voiceover": {
-        "text": "In the DC generator, both ends of the coil go to one ring, split into two halves. That's the split ring commutator, the same part you met in the motor. Every half turn, the halves swap brushes. And the gap passes the brushes just as the coil is face on, exactly when its emf is zero and about to reverse. So as the coil's emf flips, the connections flip too. The two flips cancel, and the output never changes sign. You get a row of humps, all one way, called pulsating DC. Inside the coil, the current still alternates. Only the outside circuit sees it flowing one way."
+        "text": "In the DC generator, both ends of the coil go to one ring, split into two halves. That's the split ring commutator, the same part you met in the motor. Every half turn, the halves swap brushes. And the gap passes the brushes just as the coil is face on, exactly when its emf is zero and about to reverse. So as the coil's emf flips, the connections flip as well. The two flips cancel, and the output never changes sign. You get a row of humps, all one way, called pulsating DC. Inside the coil, the current still alternates. Only the outside circuit sees it flowing one way."
       },
       "durationInFrames": 1,
       "holdSeconds": 0,

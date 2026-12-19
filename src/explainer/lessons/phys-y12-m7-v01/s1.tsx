@@ -48,7 +48,7 @@ export const S01: React.FC = () => {
 					<g opacity={sun}><Disc spec={SUN} cx={1600 + 120 * (1 - sun)} cy={520} d={320} /></g>
 					<LightPath pts={[[1440, 520], [200, 520]]} color={LIGHT} draw={prog(f, light + 8, 30)} width={10} opacity={0.6} />
 				</g> : null}
-				{f >= light ? <Mark x={1010} y={790} at={light} kind="tick" color={INK} size={34} /> : null}
+				{f >= light ? <Mark x={884} y={778} at={light} kind="tick" color={INK} size={34} /> : null}
 				{f >= light ? <Arrow from={[700, 430]} to={[790, 740]} color={NAVY.stroke} width={4} head={18} opacity={prog(f, light + 20, 12)} dash="10 8" /> : null}
 				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1660} y={840} r={46} ringFrom={h.startFrame - 30} /> : null}
 			</FrameSvg>
@@ -92,10 +92,10 @@ export const S02: React.FC = () => {
 			<Chip x={96} y={210} at={0} size={32} w={420} color={GREY.ink}>current → B</Chip>
 			<Chip x={540} y={210} at={6} size={32} w={460} color={GREY.ink}>changing B → E</Chip>
 			<Chip x={1080} y={210} at={would} size={32} w={460} color={INK} border={FLUX}>changing E → B</Chip>
-			<Lbl x={96} y={400} at={sep} color={INK} size={32}>unification: one theory for electricity and magnetism</Lbl>
+			<Lbl x={1010} y={395} at={sep} color={INK} size={32}>One theory links electricity and magnetism</Lbl>
 			<Lbl x={CG.x - 70} y={k.top + 130} at={wire + 10} out={charging} color={FLUX} size={28} anchor="end">B round</Lbl>
 			<Lbl x={CG.x - 70} y={k.top + 165} at={wire + 10} out={charging} color={FLUX} size={28} anchor="end">a wire</Lbl>
-			<Lbl x={k.cx} y={k.plateY1 + 95} at={cross + 6} color={NAVY.ink} size={28} anchor="middle">no charge crosses</Lbl>
+			<Lbl x={k.cx} y={k.plateY1 + 148} at={cross + 6} color={NAVY.ink} size={28} anchor="middle">no charge crosses</Lbl>
 			<HandTag x={k.cx + 110} y={k.top + 175} text="E increasing" at={grow + 6} size={34} color={BLUE.ink} />
 			<HandTag x={1160} y={560} text="charge piling up" at={grow + 20} size={34} color={ROSE.ink} />
 			<HandTag x={1160} y={660} text="B with no current crossing" at={would + 20} size={34} color={FLUX} />
@@ -182,7 +182,8 @@ export const S04: React.FC = () => {
 					{[0, 1, 2].map(i => { const a = ((200 + 70 * i) * Math.PI) / 180; return <text key={i} x={1700 + 92 * Math.cos(a)} y={530 + 92 * Math.sin(a) + 10} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 26, fill: k === i ? ROSE.ink : INK}}>{DIAL_MHZ[i]}</text>; })}
 					{(() => { const a = ((200 + 70 * Math.max(0, k)) * Math.PI) / 180; return <line x1={1700} y1={530} x2={1700 + 48 * Math.cos(a)} y2={530 + 48 * Math.sin(a)} stroke={ROSE.stroke} strokeWidth={8} strokeLinecap="round" />; })()}
 				</g>
-				<FrontArcs cx={m.mid[0]} cy={m.mid[1]} fronts={fronts} a0={-22} a1={22} colors={[BLUE.stroke, FLUX]} maxR={1050} opacity={1} />
+				<defs><clipPath id="mast-waves"><rect x={230} y={245} width={1020} height={300} /></clipPath></defs>
+				<g clipPath="url(#mast-waves)"><FrontArcs cx={m.mid[0]} cy={m.mid[1]} fronts={fronts} a0={-22} a1={22} colors={[BLUE.stroke, FLUX]} maxR={1050} opacity={1} /></g>
 				{f >= acc ? <g opacity={prog(f, acc, 12)}>
 					<CardRect x={330} y={420} w={250} h={150} />
 					<line x1={350} y1={495} x2={560} y2={495} stroke={INK} strokeWidth={2} />
@@ -204,8 +205,8 @@ export const S04: React.FC = () => {
 				</g> : null}
 			</FrameSvg>
 			<Lbl x={MP.x + 85} y={930} at={0} color={INK} size={28} anchor="middle">radio mast</Lbl>
-			<HandTag x={330} y={240} text="speeding up, slowing, reversing" at={acc + 6} size={32} color={ROSE.ink} />
-			<Lbl x={345} y={600} at={acc + 10} color={ROSE.ink} size={26}>speed and direction always changing</Lbl>
+			<HandTag x={330} y={207} text="speeding up, slowing, reversing" at={acc + 6} size={32} color={ROSE.ink} />
+			<Lbl x={345} y={606} at={acc + 10} out={still} color={ROSE.ink} size={26}>speed and direction always changing</Lbl>
 			<Lbl x={355} y={440} at={acc + 10} color={INK} size={26}>v</Lbl>
 			<Lbl x={1300} y={215} at={0} color={GREY.ink} size={26}>frequency dial (MHz); waves slowed down</Lbl>
 			<Lbl x={1310} y={270} at={sec} color={ROSE.ink} size={40}>{`f (charges) = ${mhz} MHz`}</Lbl>
@@ -217,7 +218,6 @@ export const S04: React.FC = () => {
 			<Lbl x={pan(1).x + 190} y={pan(1).y + 235} at={cv + 6} color={INK} size={26} anchor="middle">constant velocity: no wave</Lbl>
 			<Lbl x={pan(2).x + 190} y={pan(2).y + 235} at={only + 6} color={INK} size={26} anchor="middle">accelerating: EM wave</Lbl>
 			<HandTag x={pan(0).x + 20} y={pan(0).y - 30} text="no acceleration: no wave" at={cv + 30} size={34} color={ROSE.ink} />
-			<Chip x={pan(2).x - 20} y={560} at={only + 10} size={28} w={420} color={INK}>accelerating charge → EM wave</Chip>
 		</>
 	);
 };

@@ -8,15 +8,15 @@
 // the sample data and its least-squares fit, the repeats, the reversal pair, the resolution shares, the slanted wire
 // (l = L / cos phi, F unchanged), the two motor starts and the back-emf bench on the circuits engine's `motor` with `k`
 // (sims/circuits.ts `runCircuit`: held still 3.0 A, running 0.80 A, slowed back towards 3.0 A).
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v17a/lesson.json';
+// Measured narration and word timings, 15 December 2026.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v17a/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {circuitAt, motorSteady, runCircuit} from '../../sims/circuits';
 import type {CircuitRun, Part} from '../../sims/circuits';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

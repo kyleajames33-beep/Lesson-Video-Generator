@@ -66,17 +66,19 @@ try {
  const localParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
  if(!inspectedResume&&Number(localParts.hour)<19)throw Error('Scheduled continuation starts only after 19:00 Sydney');
  // root ruling, brief 296: tomorrow's v11 repairs precede every other speech worker.
- const priority=configuration.priorityRepairs?.find(r=>r.id==='brief296');
+ // root ruling, brief 298
+ for(const priority of configuration.priorityRepairs.filter(r=>['brief296','brief297'].includes(r.id))){
  if(priority&&day>=priority.notBeforeQuotaDay&&!fs.existsSync(priority.handIn)){
-  state.phase='Brief296 priority scene repairs';save();
+  state.phase=priority.id==='brief296'?'Brief296 priority scene repairs':'Brief297 priority scene repairs';save();
   while(!resourcesReady()){
    if(googleQuotaDay()!==day){state.phase='quota stop';save();log('Quota window ended while waiting for Brief296 resources.');process.exit(0);}
    await new Promise(resolve=>setTimeout(resolve,30000));
   }
-  const repair=run([priority.worker,'--execute'],'brief296-priority-repairs');
-  if(repair.status===5){state.phase='spend cap hold';save();log('Brief296 stopped at the Google spend cap.');process.exit(0);}
-  if(repair.status===4){state.phase='quota stop';save();log('Brief296 stopped at the Google quota limit.');process.exit(0);}
-  if(repair.error||repair.status!==0||!fs.existsSync(priority.handIn))throw Error('Brief296 priority repair stopped; inspect its log before retry');
+  const repair=run([priority.worker,'--execute'],priority.id+'-priority-repairs');
+  if(repair.status===5){state.phase='spend cap hold';save();log(priority.id+' stopped at the Google spend cap.');process.exit(0);}
+  if(repair.status===4){state.phase='quota stop';save();log(priority.id+' stopped at the Google quota limit.');process.exit(0);}
+  if(repair.error||repair.status!==0||!fs.existsSync(priority.handIn))throw Error((priority.id==='brief296'?'Brief296':'Brief297')+' priority repair stopped; inspect its log before retry');
+ }
  }
  // Brief261 owns the first requests in the22November window, before any lesson.
  if(day>='2026-11-22'&&!fs.existsSync('work/brief261/hand-in.json')){
@@ -123,7 +125,10 @@ try {
   }
  }
  state.phase='Brief259 science queue';save();
- const later=run(['scripts/nightly-voice-dispatch.mjs','--execute'],'science-queue');
+ let later=run(['scripts/nightly-voice-dispatch.mjs','--execute'],'science-queue');
+ // Owner, 20 December 2026: Module 7 finishes tonight from saved takes. For this quota day only, carry on into the next
+ // configured stage (P8) instead of leaving the allowance unused. Any hold, quota stop or error still ends the night.
+ if(day==='2026-12-20'&&!later.error&&later.status===0){log('Module 7 pass finished. Owner approved carrying on into the next stage for this quota day only.');later=run(['scripts/nightly-voice-dispatch.mjs','--execute'],'science-queue-second-stage');}
  if(later.status===6){
   state.phase='Year 11 Maths then Maths Standard';save();
   const tail=run([configuration.existingLaterMathsWorker,day],'later-maths');

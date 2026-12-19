@@ -51,8 +51,8 @@ export const S01: React.FC = () => {
 				<SpectrumStrip s={strip(2)} kind={f >= dark ? 'absorption' : 'blank'} lines={SUN_LINES} strengths={[0.6, 0.5, 0.6, 0.8, 0.6, 0.5, 0.9, 0.9, 0.9]} reveal={prog(f, dark, 30)} lineW={5} />
 				{glow > 0.001 ? [1, 2].map(i => <rect key={i} x={strip(i).x - 8} y={strip(i).y - 8} width={strip(i).w + 16} height={strip(i).h + 16} rx={8} fill="none" stroke={LIGHT} strokeWidth={6} opacity={glow} />) : null}
 				{f >= info ? <path d={`M${strip(1).x + strip(1).w + 24},${strip(1).y} h18 V${strip(2).y + strip(2).h} h-18`} fill="none" stroke={LIGHT} strokeWidth={5} opacity={prog(f, info + 10, 12)} /> : null}
-				{f >= fil ? <Mark x={370} y={915} at={fil} kind="tick" color={INK} size={34} /> : null}
-				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={820} r={46} ringFrom={h.startFrame - 30} /> : null}
+				{f >= fil ? <Mark x={286} y={915} at={fil} kind="tick" color={INK} size={34} /> : null}
+				{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={820} r={46} ringFrom={h.startFrame} /> : null}
 			</FrameSvg>
 			<Chip x={96} y={890} at={-60} out={1} size={30} w={1728} color={INK} border={INK}>Next: how do different sources produce different spectral patterns?</Chip>
 			{[0, 1, 2].map(i => <Lbl key={i} x={HB2.q} y={HB2.rows[i] + 22} at={-60} out={fills[i]} color={INK} size={60}>?</Lbl>)}
@@ -183,15 +183,16 @@ export const S04: React.FC = () => {
 				<EHT x={EHT_AT.x} y={EHT_AT.y} w={EHT_AT.w} />
 				<path d={`M${sp.neg[0]},${sp.neg[1]} C${sp.neg[0]},${sp.neg[1] + 70} ${TP.x - 40},${TP.y + tubeH + 60} ${TP.x + TP.w / 2},${TP.y + tubeH - 10}`} fill="none" stroke={INK} strokeWidth={4} />
 				<path d={`M${sp.pos[0]},${sp.pos[1]} C${sp.pos[0] + 60},${sp.pos[1] - 300} ${TP.x + TP.w + 90},${TP.y - 40} ${TP.x + TP.w / 2},${TP.y + 10}`} fill="none" stroke="#c0392b" strokeWidth={4} />
-				<EnergyLadder x={LAD.x} w={LAD.w} top={LAD.top} bot={LAD.bot} levels={[2, 3, 4, 5, 6]} color={NAVY.stroke} label={n => `${n}`} opacity={prog(f, lev, 14)} hiLevel={f >= nmC ? 2 : undefined} electron={k >= 0 ? {from: H_UPPER[k], to: 2, u, color: ROSE.stroke} : undefined} />
+				<EnergyLadder x={LAD.x} w={LAD.w} top={LAD.top} bot={LAD.bot} levels={[2, 3, 4, 5, 6]} color={NAVY.stroke} label={n => n === 6 ? '' : String(n)} opacity={prog(f, lev, 14)} hiLevel={f >= nmC ? 2 : undefined} electron={k >= 0 ? {from: H_UPPER[k], to: 2, u, color: ROSE.stroke} : undefined} />
+				<text x={LAD.x + LAD.w + 12} y={levelY(6, LAD.top, LAD.bot) + 9} opacity={prog(f, lev, 14)} style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: NAVY.stroke}}>6</text>
 				{f >= nmC ? <ellipse cx={LAD.x + LAD.w / 2} cy={yTo} rx={LAD.w * 0.7} ry={26} fill="none" stroke={NAVY.stroke} strokeWidth={4} opacity={prog(f, nmC + 10, 12)} /> : null}
 				<SpectrumStrip s={ST4} kind="emission" lines={H_LINES.slice(0, k + 1)} lineW={8} />
-				{k >= 0 && u > 0.95 ? <Arrow from={[ex + 20, (levelY(H_UPPER[k], LAD.top, LAD.bot) + yTo) / 2]} to={[nmX(ST4, H_LINES[k]), ST4.y - 8]} color={wlColor(H_LINES[k])} width={5} head={18} opacity={1 - prog(f, steps[k] + 70, 14)} /> : null}
+				{k >= 0 && u > 0.95 ? <Arrow from={[ex, yTo + 26]} to={[nmX(ST4, H_LINES[k]), ST4.y - 8]} color={wlColor(H_LINES[k])} width={5} head={18} opacity={1 - prog(f, steps[k] + 70, 14)} /> : null}
 				<rect x={900} y={460} width={300 * (k >= 0 ? DROP[k] / DROP[3] : 0)} height={26} rx={6} fill={ROSE.stroke} opacity={prog(f, wl, 12)} />
 			</FrameSvg>
-			<Lbl x={TP.x + TP.w + 20} y={TP.y + 70} at={0} color={INK} size={26}>hydrogen</Lbl>
-			<Lbl x={TP.x + TP.w + 20} y={TP.y + 105} at={0} color={INK} size={26}>discharge tube</Lbl>
-			<Lbl x={TP.x + TP.w + 20} y={TP.y + 160} at={0} color={GREY.ink} size={26}>glow colour is not data</Lbl>
+			<Lbl x={TP.x + TP.w + 75} y={TP.y + 70} at={0} color={INK} size={26}>hydrogen</Lbl>
+			<Lbl x={TP.x + TP.w + 75} y={TP.y + 105} at={0} color={INK} size={26}>discharge tube</Lbl>
+			<Lbl x={TP.x + TP.w + 95} y={TP.y + 190} at={0} color={GREY.ink} size={26}>model glow</Lbl>
 			<Lbl x={EHT_AT.x + 190} y={EHT_AT.y - 16} at={0} color={INK} size={26} anchor="middle">high-voltage supply</Lbl>
 			{f >= crash ? <ParticleBoxView run={hotGas()} x={1380} y={200} looks={{atom: {tone: 'violet'}, e: {tone: 'blue'}}} flashes={false} opacity={prog(f, crash, 14)} /> : null}
 			<Lbl x={1380} y={180} at={crash} color={INK} size={26}>inside the tube (model)</Lbl>
@@ -203,7 +204,7 @@ export const S04: React.FC = () => {
 			{H_LINES.map((l, i) => <Lbl key={l} x={nmX(ST4, l)} y={ST4.y + ST4.h + 36} at={i <= k ? steps[i] + 10 : 1e6} color={INK} size={28} anchor="middle">{fx(l, 0)}</Lbl>)}
 			<Lbl x={ST4.x + ST4.w} y={ST4.y + ST4.h + 36} at={nmC} color={INK} size={28} anchor="end">nm</Lbl>
 			<Lbl x={ST4.x} y={ST4.y + ST4.h + 90} at={nmC} color={GREY.ink} size={26}>four brightest lines; fainter violet lines not drawn</Lbl>
-			<HandTag x={LAD.x - 20} y={yTo + 60} text="all end on level 2" at={nmC + 16} size={32} color={NAVY.ink} />
+			<HandTag x={LAD.x - 20} y={yTo + 60} text="all end on level 2" at={Math.max(nmC + 16, s410 + 84)} size={32} color={NAVY.ink} />
 			<Lbl x={1380} y={500} at={sharp} color={INK} size={28}>thin gas: atoms far apart</Lbl>
 			<Chip x={1380} y={870} at={sharp} size={30} w={360} color={INK}>emission spectrum</Chip>
 		</>

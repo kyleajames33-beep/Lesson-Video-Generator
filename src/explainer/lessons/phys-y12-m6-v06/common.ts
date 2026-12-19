@@ -2,8 +2,8 @@
 // Lesson lookups and every displayed number. Every change is keyed to the frame at which its cue PHRASE is
 // spoken (cueFrame throws if a phrase is missing), never to a fixed frame, so switching the import below to the
 // measured take re-times the whole video. Keyframe lists go through `mono`.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v06/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v06/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {crossedRun} from '../../physics/electromagnetism/crossed';

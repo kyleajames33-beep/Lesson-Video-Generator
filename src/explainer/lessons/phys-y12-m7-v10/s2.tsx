@@ -97,9 +97,9 @@ export const S08: React.FC = () => {
 			</FrameSvg>
 			<Lbl x={STEP + 60} y={WB - PHI * WS - 30} at={0} color={SLATE.ink} size={34}>outside the metal</Lbl>
 			<Lbl x={180} y={WB + 50} at={0} color={SLATE.ink} size={30}>inside the metal</Lbl>
-			<Lbl x={STEP + 40} y={(WB + WB - PHI * WS) / 2} at={0} color={SLATE.ink} size={36}>ϕ (zinc 4.3 eV)</Lbl>
+			<Lbl x={1100} y={480} at={0} color={SLATE.ink} size={36}>ϕ (zinc 4.3 eV)</Lbl>
 			<Lbl x={96} y={330} at={0} color={GREY.ink} size={28}>ordinary lamp light</Lbl>
-			<Lbl x={560} y={WB - er * WS - 60} at={less + 30} color={AMBER.ink} size={30}>{`${fx(er, 2)} eV: falls short`}</Lbl>
+			<Lbl x={390} y={WB - er * WS - 60} at={less + 30} color={AMBER.ink} size={30}>{`${fx(er, 2)} eV: falls short`}</Lbl>
 			<CrossedChip x={1100} y={560} at={team + 10} crossAt={team + 40} size={30} caption="no teaming up (ordinary lamp light)">2 red photons → 1 electron</CrossedChip>
 			<Lbl x={760} y={WB - PHI * WS - 20} at={phi + 10} color={AMBER.ink} size={32}>hf₀ = ϕ</Lbl>
 			<HandTag x={0} y={0} at={phi + 10} color={SLATE.stroke} marks={[{kind: 'brace', x: 840, y1: WB - PHI * WS, y2: WB, facing: 'right'}]} />

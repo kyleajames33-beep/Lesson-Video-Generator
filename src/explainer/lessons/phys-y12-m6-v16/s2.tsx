@@ -46,13 +46,19 @@ export const S06: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
-			<Strip x={96} y={166} at={-30} size={34} w={1300}>Find the maximum torque, then the torque when the coil's plane is at 30° to B.</Strip>
+			<Strip x={96} y={166} at={-30} size={34} w={1180}>Find maximum torque, then torque with the coil's plane at 30° to B.</Strip>
 			<Strip x={96} y={250} at={-30} size={34} w={1100} color={INK}>τ = nIAB sin θ&nbsp;&nbsp;<span style={{color: NAVY.ink}}>(θ: area normal to B)</span></Strip>
 			<div style={{position: 'absolute', left: 96, top: 334, width: 1180, background: NAVY.soft, border: `3px solid ${NAVY.stroke}`, borderRadius: 14, padding: '8px 22px 10px'}}>
 				<Row at={-30} size={34}><span style={{color: NAVY.ink}}>n = 50</span>;&nbsp; <span style={{color: ORANGE.ink}}>I = 3.0 A</span>;&nbsp; <span style={{color: FLUX}}>B = 0.20 T</span></Row>
 				<Row at={-30} size={34}><span style={{color: NAVY.ink}}>coil 4.0 cm × 3.0 cm{f >= area ? <> → A = 0.040 × 0.030 = {sci(WE.A, 1)} m²</> : null}</span></Row>
 			</div>
 			<FrameSvg>
+				{f < mult ? <g opacity={1 - prog(f, mult - 12, 12)}>
+					<rect x={200} y={560} width={432} height={324} rx={12} fill={NAVY.soft} stroke={ORANGE.ink} strokeWidth={9} />
+					<text x={416} y={525} fontSize={36} fill={INK} textAnchor="middle">4.0 cm</text>
+					<text x={664} y={735} fontSize={36} fill={INK}>3.0 cm</text>
+					<text x={416} y={735} fontSize={38} fontWeight={700} textAnchor="middle" fill={NAVY.ink}>Area of one turn</text>
+				</g> : null}
 				<CardRect x={C6.cx - 260} y={C6.cy - 230} w={520} h={460} />
 				<Coil cx={C6.cx} cy={C6.cy} R={C6.R} alpha={alpha} plusI={0} fieldW={230} rows={[-170, -85, 85, 170]} normal={prog(f, deg, 14)} arc={prog(f, deg + 8, 12)} wireR={22} />
 				{f >= plane + 30 ? <g opacity={prog(f, careful, 12)}>
@@ -118,19 +124,19 @@ export const S08: React.FC = () => {
 	const id = 'split-ring';
 	const f = useCurrentFrame();
 	const watch = cue(id, 'Watch the brushes'), ring = cue(id, 'onto the other half of the ring'), rev = cue(id, 'the current in the coil reverses'), way = cue(id, 'keeps turning the coil the same way'), none = cue(id, 'no current flows'), going = cue(id, 'so it keeps going through that point'), every = cue(id, 'Every half turn'), turning = cap(id, cue(id, 'so the coil keeps turning'));
-	const alpha = f < every ? kf(f, [[0, 90], [watch, 90], [ring, 0], [rev, 0], [way, -40]]) : runAt(SPIN8, f - every);
-	const plusI = f < rev && Math.abs(alpha) < 0.5 ? 1 : viaRing(alpha);
-	const shown = f >= ring - 4 && f < rev ? 1 : plusI;
+	// The brush gap opens the circuit twice per turn. Coast through the second gap on the spoken cue.
+	const alpha = f < every ? kf(f, [[0, 90], [watch, 90], [ring, 0], [rev, 0], [way, -40], [none - 14, -180], [going, -180], [every, -220]]) : runAt(SPIN8, f - every) - 180;
+	const shown = viaRing(alpha);
 	const phi = 90 - alpha;
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
-				<Coil cx={C8.cx} cy={C8.cy} R={C8.R} alpha={alpha} plusI={shown as 1 | -1 | 0} fieldW={380} rows={[-240, -120, 120, 240]} forces={1} forceLen={110} plusTint={TINT[0]} minusTint={TINT[1]} wireR={32} />
+				<Coil cx={C8.cx} cy={C8.cy} R={C8.R} alpha={alpha} plusI={shown} fieldW={380} rows={[-240, -120, 120, 240]} forces={1} forceLen={110} plusTint={TINT[0]} minusTint={TINT[1]} wireR={32} />
 				<CardRect x={RC8.cx - 300} y={RC8.cy - 230} w={600} h={460} />
 				<RingCloseUp cx={RC8.cx} cy={RC8.cy} r={RC8.r} alpha={alpha} current={shown === 0 ? 0 : 1} currentColor={ORANGE.stroke} ringColors={HALF} />
 				<Ring cx={RC8.cx} cy={RC8.cy} rx={290} ry={70} at={watch + 4} color={GREY.stroke} />
-				<TorqueGraph b={G8} fn={tauSplit} grow={Math.min(1, Math.max(0, phi) / 720)} cursor={Math.min(720, Math.max(0, phi))} ticks={[[90, '½'], [270, '1'], [450, '1½'], [630, '2']]} xLabel="turns" size={28} />
+				<TorqueGraph b={G8} fn={tauSplit} grow={Math.min(1, Math.max(0, phi) / 720)} cursor={Math.min(720, Math.max(0, phi))} ticks={[[180, '½'], [360, '1'], [540, '1½'], [720, '2']]} xLabel="turns" size={28} />
 				<TurnArrow cx={C8.cx} cy={C8.cy} r={110} cw color={AMBER.stroke} opacity={prog(f, way, 12)} />
 				<Ring cx={C8.cx} cy={C8.cy} rx={240} ry={70} at={none} color={INK} />
 			</FrameSvg>
@@ -140,9 +146,9 @@ export const S08: React.FC = () => {
 			<HandTag x={1720} y={300} text="gaps pass the brushes" at={ring} out={rev} size={32} color={'#8a4f1c'} anchor="end" />
 			<HandTag x={1720} y={300} text="current flips" at={rev + 6} out={none} size={36} color={ORANGE.ink} anchor="end" />
 			<HandTag x={110} y={180} text="torque keeps its sense" at={way + 6} out={every} size={36} color={AMBER.ink} />
-			<HandTag x={1720} y={300} text="for a moment: I = 0, τ = 0" at={none} out={every} size={32} color={INK} anchor="end" />
+			<HandTag x={1720} y={300} text="for a moment: I = 0, τ = 0" at={none} out={going - 8} size={32} color={INK} anchor="end" />
 			<HandTag x={110} y={180} text="split ring: reverses the current every half turn" at={turning} size={34} color={'#8a4f1c'} />
-			<HandTag x={1720} y={660} text="already turning: it keeps going" at={going} out={every} size={32} color={AMBER.ink} anchor="end" />
+			<HandTag x={1720} y={300} text="already turning: it keeps going" at={going} out={every} size={32} color={AMBER.ink} anchor="end" />
 		</>
 	);
 };
@@ -164,21 +170,22 @@ export const S09: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
 				<g opacity={1 - prog(f, several, 14)}>
-					<Coil cx={C9.cx} cy={C9.cy} R={C9.R} alpha={a1} plusI={f >= stop + 30 ? 0 : (viaRing(a1) || 1) as 1 | -1} fieldW={360} rows={[-200, -100, 100, 200]} forces={f >= stop + 30 ? 0 : 1} forceLen={100} wireR={30} />
+					<Coil cx={C9.cx} cy={C9.cy} R={C9.R} alpha={a1} plusI={viaRing(a1)} fieldW={360} rows={[-200, -100, 100, 200]} forces={f >= stop + 30 ? 0 : 1} forceLen={100} wireR={30} />
 					<RingCloseUp cx={820} cy={870} r={66} alpha={a1} currentColor={ORANGE.stroke} ringColors={HALF} leads={false} />
 				</g>
 				<g opacity={prog(f, several, 14) * (1 - prog(f, curved, 14))}>
-					{[0, 60, 120].map(d => { const gg = endOnGeom(C9.cx, C9.cy, C9.R, a3 + d); return <g key={d}>
+					{[0, 60, 120].map(d => { const gg = endOnGeom(C9.cx, C9.cy, C9.R, a3 + d), current = viaRing(a3 + d); return <g key={d}>
 						<line x1={gg.minus[0]} y1={gg.minus[1]} x2={gg.plus[0]} y2={gg.plus[1]} stroke={ORANGE.stroke} strokeWidth={8} />
-						<EndOnWire cx={gg.plus[0]} cy={gg.plus[1]} r={24} dir="out" color={ORANGE.stroke} />
-						<EndOnWire cx={gg.minus[0]} cy={gg.minus[1]} r={24} dir="in" color={ORANGE.stroke} />
+						{[gg.plus, gg.minus].map(([x, y], i) => current === 0
+							? <circle key={i} cx={x} cy={y} r={24} fill="#f6dcc0" stroke={ORANGE.stroke} strokeWidth={4} />
+							: <EndOnWire key={i} cx={x} cy={y} r={24} dir={current === (i ? -1 : 1) ? 'out' : 'in'} color={ORANGE.stroke} />)}
 					</g>; })}
 					{[-200, -100, 100, 200].map(y => <Arrow2 key={y} from={[C9.cx - 360, C9.cy + y]} to={[C9.cx + 360, C9.cy + y]} color={FLUX} width={3.5} head={18} />)}
 					<circle cx={C9.cx} cy={C9.cy} r={14} fill="#fffdf8" stroke={INK} strokeWidth={5} />
 					<RingCloseUp cx={820} cy={870} r={66} alpha={a3} segments={6} currentColor={ORANGE.stroke} leads={false} />
 				</g>
 				<RadialView cx={C9.cx} cy={C9.cy} r={150} alpha={aR} opacity={prog(f, curved, 14)} />
-				<TorqueGraph b={G9} fn={tauSplit} color={phase ? GREY.stroke : AMBER.stroke} dash={phase ? '10 8' : undefined} ticks={[[90, '½'], [270, '1½'], [450, '2½']]} xLabel="turns" />
+				<TorqueGraph b={G9} fn={tauSplit} color={phase ? GREY.stroke : AMBER.stroke} dash={phase ? '10 8' : undefined} ticks={[[180, '½'], [360, '1'], [540, '1½']]} xLabel="turns" />
 				<TorqueGraph b={G9} fn={tauThree} grow={prog(f, several, 40)} axes={false} opacity={phase === 1 ? 1 : 0.6 * prog(f, several, 10)} />
 				<TorqueGraph b={G9} fn={() => 1.0} grow={prog(f, curved + 20, 40)} axes={false} color={AMBER.stroke} />
 				{f >= max ? <path d={`M${G9.x},${G9.y + G9.h - (1.08 / 1.3) * G9.h} L${G9.x + G9.w},${G9.y + G9.h - (1.08 / 1.3) * G9.h}`} stroke={AMBER.stroke} strokeWidth={5} strokeDasharray="4 8" opacity={prog(f, max, 10)} /> : null}
@@ -199,16 +206,16 @@ export const S10: React.FC = () => {
 	const id = 'memory-aid';
 	const f = useCurrentFrame();
 	const every = cue(id, 'Every half turn, flip the current'), flipA = cue(id, 'Flip the current, and the forces flip'), way = cap(id, cue(id, 'turning the same way'));
-	const alpha = kf(f, [[0, 60], [every, 60], [every + 50, -60], [flipA, -60], [flipA + 50, -180]]);
+	const alpha = kf(f, [[0, 60], [every, 60], [every + 50, -120], [flipA, -120], [flipA + 50, -300]]);
 	const plusI = viaRing(alpha);
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<FrameSvg>
-				<Coil cx={C10.cx} cy={C10.cy} R={C10.R} alpha={alpha} plusI={(plusI || 1) as 1 | -1} fieldW={380} rows={[-260, -130, 130, 260]} forces={1} forceLen={110} plusTint={TINT[0]} minusTint={TINT[1]} />
+				<Coil cx={C10.cx} cy={C10.cy} R={C10.R} alpha={alpha} plusI={plusI} fieldW={380} rows={[-260, -130, 130, 260]} forces={1} forceLen={110} plusTint={TINT[0]} minusTint={TINT[1]} />
 				<TurnArrow cx={C10.cx} cy={C10.cy} r={110} cw color={AMBER.stroke} />
 				<CardRect x={760} y={620} w={360} h={300} />
-				<RingCloseUp cx={940} cy={770} r={80} alpha={alpha} current={1} currentColor={ORANGE.stroke} ringColors={HALF} />
+				<RingCloseUp cx={940} cy={770} r={80} alpha={alpha} current={plusI === 0 ? 0 : 1} currentColor={ORANGE.stroke} ringColors={HALF} />
 			</FrameSvg>
 			<div style={{position: 'absolute', left: 1180, top: 230, width: 640}}>
 				<MemoryCard at={way} main={<>Every half turn, <span style={{color: ORANGE.ink}}>flip the current</span>.</>} sub={<>Face on, no torque. Edge on, full torque.</>} />

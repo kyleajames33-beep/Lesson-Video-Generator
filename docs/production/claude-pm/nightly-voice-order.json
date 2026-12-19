@@ -18,6 +18,36 @@
   "moduleNightPolicy": "After the preserved run, process one module per night. Skills in Chemistry wave 3 belong to its Module 2 block. Resume unfinished modules before starting the next stage.",
   "stages": [
     {
+      "id": "P6",
+      "type": "physics",
+      "wave": "P6",
+      "preparation": "work/brief259/physics/P6-preparation.json",
+      "status": "work/brief259/physics/P6-status.json",
+      "workRoot": "work/brief259/physics/P6",
+      "aggregate": "work/brief259/physics/P6-hand-in.json",
+      "moduleId": "P-M6"
+    },
+    {
+      "id": "P7",
+      "type": "physics",
+      "wave": "P7",
+      "preparation": "work/brief259/physics/P7-preparation.json",
+      "status": "work/brief259/physics/P7-status.json",
+      "workRoot": "work/brief259/physics/P7",
+      "aggregate": "work/brief259/physics/P7-hand-in.json",
+      "moduleId": "P-M7"
+    },
+    {
+      "id": "P8",
+      "type": "physics",
+      "wave": "P8",
+      "preparation": "work/brief259/physics/P8-preparation.json",
+      "status": "work/brief259/physics/P8-status.json",
+      "workRoot": "work/brief259/physics/P8",
+      "aggregate": "work/brief259/physics/P8-hand-in.json",
+      "moduleId": "P-M8"
+    },
+    {
       "id": "P5",
       "type": "physics",
       "wave": "P5",
@@ -93,16 +123,6 @@
       "physicsPrerequisite": "P5"
     },
     {
-      "id": "P6",
-      "type": "physics",
-      "wave": "P6",
-      "preparation": "work/brief259/physics/P6-preparation.json",
-      "status": "work/brief259/physics/P6-status.json",
-      "workRoot": "work/brief259/physics/P6",
-      "aggregate": "work/brief259/physics/P6-hand-in.json",
-      "moduleId": "P-M6"
-    },
-    {
       "id": "C4",
       "type": "chemistry",
       "wave": 4,
@@ -112,16 +132,6 @@
       "physicsPrerequisite": "P6"
     },
     {
-      "id": "P7",
-      "type": "physics",
-      "wave": "P7",
-      "preparation": "work/brief259/physics/P7-preparation.json",
-      "status": "work/brief259/physics/P7-status.json",
-      "workRoot": "work/brief259/physics/P7",
-      "aggregate": "work/brief259/physics/P7-hand-in.json",
-      "moduleId": "P-M7"
-    },
-    {
       "id": "C5",
       "type": "chemistry",
       "wave": 5,
@@ -129,16 +139,6 @@
       "workRoot": "work/brief236/wave5",
       "aggregate": "work/brief236/wave5-hand-in.json",
       "physicsPrerequisite": "P7"
-    },
-    {
-      "id": "P8",
-      "type": "physics",
-      "wave": "P8",
-      "preparation": "work/brief259/physics/P8-preparation.json",
-      "status": "work/brief259/physics/P8-status.json",
-      "workRoot": "work/brief259/physics/P8",
-      "aggregate": "work/brief259/physics/P8-hand-in.json",
-      "moduleId": "P-M8"
     },
     {
       "id": "C6",
@@ -178,6 +178,28 @@
   "amendedBy": "docs/production/claude-pm/codex-prompts/260-chem-y11-wave7-module1-gap.md",
   "priorityRepairs": [
     {
+      "id": "brief296",
+      "authority": "docs/production/claude-pm/codex-prompts/296-physics-m6-holds-round3.md",
+      "worker": "scripts/voice-brief296-v11.mjs",
+      "handIn": "work/brief296/v11-priority-hand-in.json",
+      "notBeforeQuotaDay": "2026-12-06",
+      "maximumRequests": 6,
+      "maximumFreshTakesPerScene": 3,
+      "batchMode": false,
+      "priority": "First, ahead of every other voicing worker. Root ruling, brief 296; owner deferred to tomorrow."
+    },
+    {
+      "id": "brief297",
+      "authority": "docs/production/claude-pm/codex-prompts/297-physics-m6-v06-v09-rewordings.md",
+      "worker": "scripts/voice-brief297.mjs",
+      "handIn": "work/brief297/priority-hand-in.json",
+      "notBeforeQuotaDay": "2026-12-14",
+      "maximumRequests": 6,
+      "maximumFreshTakesPerScene": 3,
+      "batchMode": false,
+      "priority": "root ruling, brief 298. After brief 296, v09 turning then v06 rejected-speeds before finish-first."
+    },
+    {
       "id": "brief261",
       "quotaDay": "2026-11-22",
       "startSydney": "2026-11-22T19:00:00+11:00",
@@ -199,5 +221,24 @@
       270
     ],
     "rule": "P5, C7, HMS Module1, Module2, Module3, Module4, then resume existing science order. Held source designs cannot be voiced."
+  },
+  "laterMathsPreparations": [
+    "work/brief275/preparation.json"
+  ],
+  "brief280": "d13 restored in its route position after the existing later-Maths tail. P6 v17a sits between v17 and v18. No predecessor bypass.",
+  "brief283": {
+    "authority": "docs/production/claude-pm/codex-prompts/283-p5-last-eight-scenes.md",
+    "rule": "Finish Physics P5, then P6 with v17a in place, P7 and P8. Preserve per-night module, readiness, request and memory gates. Other stages retain their relative order after Physics."
+  },
+  "rootRuling286": {
+    "date": "30 November 2026",
+    "rule": "root ruling, brief 286",
+    "authority": "docs/production/claude-pm/codex-prompts/286-p5-holds-round3.md",
+    "note": "P6 with v17a, then P7 and P8 continue independently of P5 repairs. All other stage relationships are retained."
+  },
+  "finishFirstPhysics": {
+    "authority": "docs/production/claude-pm/codex-prompts/291-physics-holds-recogniser-rulings.md",
+    "rule": "root ruling, brief 291",
+    "order": "Recheck saved held takes in all started Physics lessons, assemble complete lessons, then fresh held scenes from fewest holds to most, up to 3 takes each. New lessons use requests left after repairs."
   }
 }

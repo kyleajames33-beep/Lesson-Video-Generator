@@ -63,8 +63,9 @@ export const S12: React.FC = () => {
 
 // ---------- 13. attempt 2 ----------
 const Q2: React.FC<{u?: boolean}> = ({u = false}) => <>In a double-slit experiment using light of wavelength 600 nm, point P is at the centre of the {u ? <u>second dark fringe</u> : 'second dark fringe'} from the central bright fringe. (a) Determine the path difference from the two slits to P. (b) Explain why P is dark.</>;
-const D13 = {bx: 140, cy: 280, half: 60, lam: 40, sx: 520};
+
 const DarkPic: React.FC<{w?: number; h?: number; marks?: number}> = ({w = 678, h = 560, marks = 0}) => {
+	const D13 = {bx: 140, cy: h / 2, half: 60, lam: 40, sx: w - 176};
 	const ya = D13.cy - D13.half, yb = D13.cy + D13.half;
 	const yd = (k: number) => yForPd(D13.bx, ya, yb, D13.sx, k * D13.lam);
 	const yP = yd(1.5);
@@ -81,12 +82,12 @@ const DarkPic: React.FC<{w?: number; h?: number; marks?: number}> = ({w = 678, h
 			<text x={D13.sx + 60} y={yP + 10} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 32, fill: INK}}>P</text>
 			<text x={D13.sx + 60} y={D13.cy + 10} style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: INK}}>centre</text>
 			{marks > 0.001 ? <g opacity={marks}>
-				<text x={D13.sx - 14} y={yd(0.5) + 10} textAnchor="end" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 30, fill: ROSE.ink}}>½λ</text>
-				<text x={D13.sx - 14} y={yP + 10} textAnchor="end" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 30, fill: ROSE.ink}}>1½λ</text>
+				<text x={D13.sx + 60} y={yd(0.5) + 10} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 30, fill: ROSE.ink}}>½λ</text>
+				<text x={D13.sx + 90} y={yP + 10} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 30, fill: ROSE.ink}}>1½λ</text>
 			</g> : null}
 			<text x={D13.bx - 20} y={ya + 8} textAnchor="end" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 26, fill: TEAL.ink}}>S₁</text>
 			<text x={D13.bx - 20} y={yb + 8} textAnchor="end" style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 26, fill: PLUM.ink}}>S₂</text>
-			<text x={30} y={h - 34} style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: GREY.ink}}>not to scale</text>
+			<text x={w / 2} y={h - 52} textAnchor="middle" style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: GREY.ink}}>not to scale</text>
 		</svg>
 	);
 };
@@ -123,7 +124,7 @@ const grat = (u: number) => gratingBrightness(16, 1, 1 / 3, Math.asin(Math.max(-
 const peakU = [-2, -1, 0, 1, 2].map(k => k / 3 / 0.98);
 const HP = {x: 110, y: 380, w: 330};
 /** The handoff board at scene frame f (`final`: every label written, for the next video's first frame). */
-export const HandoffBoard: React.FC<{f: number; final?: boolean; chip?: boolean; heading?: boolean}> = ({f, final = false, chip = true, heading = true}) => {
+export const HandoffBoard: React.FC<{f: number; final?: boolean; chip?: boolean; heading?: boolean; predict?: boolean}> = ({f, final = false, chip = true, heading = true, predict = false}) => {
 	const at = (x: number) => (final ? -60 : x);
 	const o = (x: number, d = 14) => (final ? 1 : prog(f, x, d));
 	const X = (u: number) => GX + ((u + 1) / 2) * GW;
@@ -138,7 +139,7 @@ export const HandoffBoard: React.FC<{f: number; final?: boolean; chip?: boolean;
 				<PatternGraph x={GX} y={TOPG.y} w={GW} h={TOPG.h} fn={two} color={col(633)} opacity={o(4)} />
 				{tag > 0.001 ? <path d={`M${X(peakU[3] - 0.13)},${TOPG.y - 10} v-12 M${X(peakU[3] - 0.13)},${TOPG.y - 16} H${X(peakU[3] + 0.13)} M${X(peakU[3] + 0.13)},${TOPG.y - 10} v-12`} stroke={NAVY.stroke} strokeWidth={5} fill="none" opacity={tag} /> : null}
 				<g opacity={o(H.thou)}><LPlate spec={HOLDER} p={HP} /><CodedSlide win={win} kind="grating" gap={0.9} sep={3.2} /></g>
-				{final || f >= H.lines ? <g opacity={o(H.lines)}>
+				{!predict && (final || f >= H.lines) ? <g opacity={o(H.lines)}>
 					<PatternGraph x={GX} y={BOTG.y} w={GW} h={BOTG.h} fn={grat} color={INK} dashed n={600} draw={final ? 1 : prog(f, H.lines, 30)} />
 					{peakU.map(u => <line key={u} x1={X(u)} y1={TOPG.y + TOPG.h + 8} x2={X(u)} y2={BOTG.y - 4} stroke={INK} strokeWidth={2.5} strokeDasharray="7 7" />)}
 				</g> : null}
@@ -151,7 +152,7 @@ export const HandoffBoard: React.FC<{f: number; final?: boolean; chip?: boolean;
 			{!final ? <HandTag x={X(peakU[4]) - 20} y={TOPG.y + 40} text="soft edges" at={H.down + 14} out={H.next - 30} size={32} color={NAVY.ink} marks={[{kind: 'arrow', from: [X(peakU[4]) - 30, TOPG.y + 54], to: [X(peakU[3]) + 70, TOPG.y + 90], bend: 0.2}]} /> : null}
 			<Lbl x={HP.x + HP.w / 2} y={HP.y - 30} at={at(H.thou)} color={INK} size={28} anchor="middle">a ruled slide in the holder</Lbl>
 			<Lbl x={GX + GW - 40} y={BOTG.y + 30} at={at(H.lines + 20)} color={INK} size={72} anchor="middle">?</Lbl>
-			<HandTag x={GX + 20} y={BOTG.y + 30} text="same d: same places" at={at(H.lines + 24)} size={32} color={INK} />
+            {predict ? null : <HandTag x={GX + 20} y={BOTG.y + 30} text="same d: same places" at={at(H.lines + 24)} size={32} color={INK} />}
 			{chip ? <Chip x={96} y={890} at={at(H.next + 10)} size={30} w={1728} color={INK} border={INK}>Next: how does a grating let us measure wavelength?</Chip> : null}
 		</>
 	);

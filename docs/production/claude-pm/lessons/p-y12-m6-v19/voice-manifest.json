@@ -9,7 +9,7 @@
   "scenes": [
     {
       "id": "hook",
-      "text": "Here's that arrangement. The field turns, and the rotor follows it round, even though nothing is connected to the rotor. Many desk fans run on a motor like this. Now watch the speeds. On a fifty hertz supply, this motor's field turns at fifteen hundred revolutions per minute. The rotor turns at about fourteen twenty five. It never catches up. Is that just friction slowing it, or does the rotor need to lag to be pushed at all? Make your prediction. It needs the lag. The rotor only gets a push while it lags, and it always needs some push, to overcome friction and turn its load.",
+      "text": "Here's that arrangement. The field turns, and the rotor follows it round, even though nothing is connected to the rotor. Many desk fans run on a motor like this. Now watch the speeds. The supply frequency is fifty cycles per second. With this supply, the field in this motor turns at fifteen hundred revolutions per minute. The rotor turns at about fourteen twenty five revolutions per minute. It never catches up. Is that just friction slowing it, or does the rotor need to lag to be pushed at all? Make your prediction. It needs the lag. The rotor only gets a push while it lags, and it always needs some push, to overcome friction and turn its load.",
       "audioFile": "public/audio/phys-y12-m6-v19/hook.wav"
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "id": "feedback-1",
-      "text": "If the rotor matched the field's speed, there'd be no relative motion between them. The flux through the rotor's loops wouldn't change, so no emf would be induced, no current would flow, and there'd be no torque. The load and friction would slow the rotor until the slip, and the torque, returned. The classic slip is saying friction causes the lag. Friction only explains why the rotor needs a push. The lag is what makes the push, and at the field's speed there'd be no push at all.",
+      "text": "If the rotor matched the field's speed, there'd be no relative motion between them. The flux through the rotor's loops wouldn't change, so no emf would be induced, no current would flow, and there'd be no torque. The load and friction would slow the rotor until the slip, and the torque, returned. The classic mistake is saying friction causes the lag. Friction only explains why the rotor needs a push. The lag is what makes the push, and at the field's speed there'd be no push at all.",
       "audioFile": "public/audio/phys-y12-m6-v19/feedback-1.wav"
     },
     {
@@ -74,12 +74,12 @@
     },
     {
       "id": "feedback-2",
-      "text": "The heavier load slows the rotor, so the slip increases. The field sweeps past the bars faster, so the flux changes faster, inducing a bigger emf and a bigger rotor current. That gives a bigger torque, and the rotor settles at a lower speed, with more slip. The slip here is saying the rotor speeds back up to its old speed. It can't. It needs the extra slip.",
+      "text": "The heavier load slows the rotor, so the slip increases. The field sweeps past the bars faster, so the flux changes faster, inducing a bigger emf and a bigger rotor current. That gives a bigger torque, and the rotor settles at a lower speed, with more slip. The mistake here is saying the rotor speeds back up to its old speed. It can't. It needs the extra slip.",
       "audioFile": "public/audio/phys-y12-m6-v19/feedback-2.wav"
     },
     {
       "id": "handoff",
-      "text": "So the rotor must lag, because only a field sliding past it induces the currents that push it. In the motor, the field moves and drags the metal along. Now flip it round. Hold the magnet still, and move the metal through the field instead. Here's a copper plate swinging between the poles of a magnet. It's the same relative motion, so the same kind of currents are induced. And they still oppose the relative motion, so now they drag the moving metal back. A brake, with no contact at all. How does it work?",
+      "text": "So the rotor must lag, because only a field sliding past it induces the currents that push it. In the motor, the field moves and drags the metal along. Now flip it round. Hold the magnet still, and move the metal through the field instead. Here's a copper plate swinging between the poles of a magnet. It's the same relative motion, so the same kind of currents are induced. And they still oppose the relative motion, so now they drag the moving metal back. The magnet brakes the plate without touching it. How does it work?",
       "audioFile": "public/audio/phys-y12-m6-v19/handoff.wav"
     },
     {

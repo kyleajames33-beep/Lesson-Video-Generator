@@ -31,11 +31,12 @@ export const S01: React.FC = () => {
 	if (f < 1) return <M7V07FinalFrame />;
 	const sw = prog(f, ord, 20);
 	const rotL = 70 + 200 * prog(f, lb, 90);
-	const a1 = kf(f, [[nothing, 0], [nothing + 40, 90]]);
-	const a2 = kf(f, [[turn2, 0], [gone, 90], [back, 90], [back + 40, 180], [ans, 180], [ans + 20, 225]]);
+	const a1 = kf(f, [[nothing, 0], [Math.min(second - 1, nothing + 40), 180]]);
+	const a2 = kf(f, [[turn2, 0], [gone, 90], [back, 90], [back + 40, 180], [pred, 180], [cue(id, 'forty-five degrees') + 8, 225]]);
 	const h2 = prog(f, second, 14);
+	const predicting = f >= pred && f < ans;
 	const b1 = 1, b2 = f < half1 ? 0 : 0.5, b3 = 0.5 * cos2(a2);
-	const bars: Bar[] = [{x: BX[0], v: b1, label: 'I₀', o: prog(f, half1, 12)}, {x: BX[1], v: b2, label: '½I₀', o: prog(f, half1, 12)}, {x: BX[2], v: h2 > 0.5 ? b3 : 0.5, label: h2 > 0.5 ? undefined : undefined, o: prog(f, half1, 12)}];
+	const bars: Bar[] = [{x: BX[0], v: b1, label: 'I₀', o: prog(f, half1, 12)}, {x: BX[1], v: b2, label: '½I₀', o: prog(f, half1, 12)}, {x: BX[2], v: h2 > 0.5 ? b3 : 0.5, o: predicting ? 0 : prog(f, half1, 12)}];
 	const g = polarGeom(ST);
 	return (
 		<>
@@ -46,24 +47,20 @@ export const S01: React.FC = () => {
 			{sw > 0.001 ? <div style={{position: 'absolute', inset: 0, opacity: sw}}>
 				<FrameSvg>
 					<Stage b={ST} axes={[a1, a2]} holdersO={[1, h2]} bars={bars} />
-					<Readout x={1590} y={170} v={h2 > 0.5 ? b3 * 2 : f >= half1 ? 1 : 1} label="sensor" opacity={prog(f, ord + 10, 12)} />
+					<Readout x={1590} y={170} v={h2 > 0.5 ? b3 * 2 : f >= half1 ? 1 : 1} label="sensor" opacity={predicting ? 0 : prog(f, ord + 10, 12)} />
 					{f >= gone && f < back + 20 ? <circle cx={BX[2]} cy={g.railY - 30} r={40} fill="none" stroke={ORANGE.stroke} strokeWidth={4} opacity={prog(f, gone + 10, 10) * (1 - prog(f, back, 10))} /> : null}
 					{h ? <Countdown start={h.startFrame} end={h.endFrame} x={1720} y={880} r={42} ringFrom={h.startFrame - 30} /> : null}
-					{f >= ans ? <Mark x={560} y={905} at={ans} kind="tick" color={INK} size={34} /> : null}
 				</FrameSvg>
 				<BarLabels b={ST} bars={bars} at={half1} />
-				{h2 > 0.5 ? <Lbl x={BX[2]} y={g.railY - 30 - 110 * b3 - 14} at={second} color={ORANGE.ink} size={28} anchor="middle">{fx(b3 * 2, 2) === '0.00' ? '0' : `${fx(b3 / 0.5, 2)} × ½I₀`}</Lbl> : null}
-				<Lbl x={ST.src} y={g.railY + 160} at={ord} color={INK} size={26} anchor="middle">filament lamp</Lbl>
-				<Lbl x={ST.holders[0]} y={g.railY + 160} at={ord} color={INK} size={26} anchor="middle">filter 1</Lbl>
-				<Lbl x={ST.holders[1]} y={g.railY + 160} at={second} color={INK} size={26} anchor="middle">filter 2</Lbl>
+				{h2 > 0.5 && !predicting ? <Lbl x={BX[2]} y={g.railY - 30 - 110 * b3 - 14} at={second} color={ORANGE.ink} size={28} anchor="middle">{fx(b3 * 2, 2) === '0.00' ? '0' : `${fx(b3 / 0.5, 2)} × ½I₀`}</Lbl> : null}
+				<Lbl x={ST.src} y={g.railY + 190} at={ord} color={INK} size={26} anchor="middle">filament lamp</Lbl>
+				<Lbl x={ST.holders[0]} y={g.railY + 190} at={ord} color={INK} size={26} anchor="middle">filter 1</Lbl>
+				<Lbl x={ST.holders[1]} y={g.railY + 190} at={second} color={INK} size={26} anchor="middle">filter 2</Lbl>
 				<Lbl x={ST.holders[1] + 70} y={170} at={turn2} color={NAVY.ink} size={30}>{`${fx(((a2 % 180) + 180) % 180, 0)}°`}</Lbl>
 				<Lbl x={96} y={800} at={half1 + 10} color={GREY.ink} size={30}>ideal filters</Lbl>
-				<Lbl x={96} y={760} at={nothing + 20} out={second} color={INK} size={32}>any angle: ½I₀</Lbl>
+				<Lbl x={ST.holders[0]} y={g.railY + 248} at={nothing + 20} out={second} color={INK} size={32} anchor="middle">any angle: ½I₀</Lbl>
 				<Lbl x={BX[2]} y={g.railY + 70} at={gone + 10} out={back} color={INK} size={30} anchor="middle">crossed</Lbl>
-				<Chip x={300} y={880} at={pred} size={32} w={200} color={INK}>half</Chip>
-				<Chip x={520} y={880} at={pred + 6} size={32} w={240} color={INK}>a quarter</Chip>
-				<HandTag x={96} y={700} text="turning one: no change" at={ans + 10} size={30} color={NAVY.ink} />
-				<HandTag x={880} y={700} text="turning two: changes" at={ans + 16} size={30} color={NAVY.ink} />
+				{f >= pred ? <Chip x={300} y={870} at={pred} size={34} w={1160} color={INK}>{f < ans ? "What fraction passes filter 2? Half or a quarter?" : "Half the light reaching filter 2 passes through."}</Chip> : null}
 			</div> : null}
 		</>
 	);
@@ -168,13 +165,13 @@ export const S03: React.FC = () => {
 			<HandTag x={C3[0] + 40} y={C3[1] + 350} text="across: absorbed" at={absorbs + 6} out={unpin} size={30} color={EBLUE.ink} />
 			<Lbl x={1180} y={210} at={4} color={INK} size={28} anchor="middle">light leaving the filter</Lbl>
 			<Lbl x={1180} y={520} at={out} color={INK} size={28} anchor="middle">polarised along the axis</Lbl>
-			<Lbl x={ME.x + 220} y={ME.y + 70} at={4} color={INK} size={28}>average passed (fraction of I₀)</Lbl>
+			<Lbl x={ME.x + 430} y={ME.y + 80} at={4} color={INK} size={28} anchor="end">mean fraction of I₀ passed</Lbl>
 			<Lbl x={ME.x + 430} y={ME.y + ME.h - 150} at={4} color={NAVY.ink} size={36}>½</Lbl>
 			<Lbl x={ME.x + 380} y={ME.y + ME.h + 40} at={unpin} color={ORANGE.ink} size={32} anchor="middle">{fx(avg, 2)}</Lbl>
 			<HandTag x={ME.x + 120} y={ME.y + 130} text="average over all directions" at={unpin + 20} size={28} color={INK} marks={[{kind: 'circle', cx: ME.x + 445, cy: ME.y + ME.h - 155, rx: 34, ry: 30}]} />
 			<Lbl x={1520} y={850} at={inten} color={ORANGE.ink} size={30} anchor="middle">I₀</Lbl>
 			<Lbl x={1680} y={850} at={inten} color={ORANGE.ink} size={30} anchor="middle">½I₀</Lbl>
-			<Lbl x={1600} y={570} at={inten} color={GREY.ink} size={26} anchor="middle">ideal filter</Lbl>
+			<Lbl x={1600} y={ME.y + 80} at={inten} color={GREY.ink} size={26} anchor="middle">ideal filter</Lbl>
 			<HandTag x={1470} y={910} text="turn it: still ½I₀" at={bright} size={30} color={NAVY.ink} />
 		</>
 	);
@@ -190,7 +187,9 @@ export const S04: React.FC = () => {
 	const send = cue(id, 'send polarised light into a second filter'), split = cue(id, 'Split the electric field'), costh = cue(id, 'E cos theta'), sq = cue(id, 'square of the amplitude'), law = cue(id, "That's Malus's law"), imax = cue(id, 'I max is the intensity'), z = cue(id, 'At zero degrees'), f45 = cue(id, 'At forty-five degrees'), s60 = cue(id, 'At sixty degrees'), nothing = cap(id, cue(id, 'ninety degrees, nothing'));
 	const th = kf(f, [[z - 20, 35], [z, 0], [f45, 0], [f45 + 18, 45], [s60, 45], [s60 + 18, 60], [nothing - 18, 60], [nothing, 90]]);
 	const I = IMAX4 * cos2(th);
-	const showRead = f >= z;
+	// Only show the calculation at the four teaching angles. Rounding
+	// intermediate values can suggest extinction before the axes cross.
+	const showRead = f >= z && [0, 45, 60, 90].includes(th);
 	const GX = (d: number) => GP.x + (d / 90) * GP.w, GY = (v: number) => GP.y + GP.h - v * GP.h;
 	const drawTo = f < z ? 0 : th;
 	const curve = Array.from({length: 61}, (_, i) => (i / 60) * drawTo).map((d, i) => `${i ? 'L' : 'M'}${GX(d)},${GY(cos2(d))}`).join(' ');
@@ -218,7 +217,6 @@ export const S04: React.FC = () => {
 			<Chip x={96} y={180} at={costh + 10} size={26} w={760} color={INK}>Cos is close: the part next to θ, along the axis, is E cos θ</Chip>
 			<Chip x={980} y={500} at={sq} size={28} w={360} color={ORANGE.ink} border={ORANGE.stroke}>intensity ∝ amplitude²</Chip>
 			<div style={{position: 'absolute', left: 1360, top: 492}}><Row at={law} size={52}>{f >= nothing ? <AnswerBox at={nothing}><span style={{whiteSpace: 'nowrap'}}>I = I_max cos²θ</span></AnswerBox> : <span style={{whiteSpace: 'nowrap'}}>I = I_max cos²θ</span>}</Row></div>
-			<Lbl x={1700} y={476} at={law + 10} color={GREY.ink} size={26}>syllabus form</Lbl>
 			<Lbl x={1380} y={606} at={imax} color={ORANGE.ink} size={26}>I_max: polarised light arriving</Lbl>
 			<Lbl x={980} y={668} at={z} color={NAVY.ink} size={40}>{showRead ? `θ = ${fx(th, 0)}°   cos²θ = ${fx(cos2(th), 2)}   I = ${fx(I, 0)} W m⁻²` : ''}</Lbl>
 			<Lbl x={GP.x + GP.w} y={GP.y - 12} at={z} color={GREY.ink} size={26} anchor="end">{`I_max = ${IMAX4} W m⁻² here`}</Lbl>
@@ -257,12 +255,13 @@ export const S05: React.FC = () => {
 			</FrameSvg>
 			{[0, 90, 180, 270, 360].map(d => <Lbl key={d} x={GX(d)} y={GP5.y + GP5.h + 34} at={0} color={INK} size={26} anchor="middle">{`${d}°`}</Lbl>)}
 			<Lbl x={GP5.x - 14} y={GP5.y + 10} at={0} color={ORANGE.ink} size={26} anchor="end">I</Lbl>
-			<Lbl x={1400} y={300} at={crossed} color={INK} size={34}>{`crossed: θ = 90°`}</Lbl>
-			<Lbl x={1400} y={360} at={right} color={NAVY.ink} size={34}>{`cos 90° = 0`}</Lbl>
-			<Lbl x={1400} y={430} at={keep} color={NAVY.ink} size={40}>{`θ = ${fx(th, 0)}°`}</Lbl>
-			<Lbl x={1400} y={500} at={crossed} color={GREY.ink} size={26}>ideal filters: exactly zero</Lbl>
+			<Lbl x={1500} y={280} at={crossed} color={INK} size={34}>{`crossed: θ = 90°`}</Lbl>
+			<Lbl x={1500} y={340} at={right} color={NAVY.ink} size={34}>{`cos 90° = 0`}</Lbl>
+			<Lbl x={1500} y={466} at={keep} color={NAVY.ink} size={40}>{`θ = ${fx(th, 0)}°`}</Lbl>
+			<Lbl x={1500} y={390} at={crossed} color={GREY.ink} size={26}>Ideal filters give I = 0 at 90°</Lbl>
+			<Lbl x={1500} y={520} at={o180 + 10} color={NAVY.ink} size={30}>Maximum at 180°</Lbl>
 			<HandTag x={GX(200)} y={GP5.y - 20} text="two bright, two dark per turn" at={ones} size={30} color={ORANGE.ink} marks={[{kind: 'circle', cx: GX(90), cy: GY(0), rx: 30, ry: 26}]} />
-			<Strip x={1400} y={560} at={2} size={30}>I = I_max cos²θ</Strip>
+			<Strip x={1500} y={560} at={2} size={30}>I = I_max cos²θ</Strip>
 		</>
 	);
 };

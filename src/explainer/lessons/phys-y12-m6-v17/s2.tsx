@@ -75,7 +75,12 @@ export const S07: React.FC = () => {
 			<Lbl x={310} y={330} at={heatC} color={HEAT} size={28}>I²R: heat in the coil</Lbl>
 			<Lbl x={620} y={330} at={work} color={AMBER.ink} size={28}>ε_back I: converted to work</Lbl>
 			<div style={{position: 'absolute', left: 96, top: 470, display: 'flex', flexDirection: 'column', gap: 12, width: 1000}}>
-				<Row at={twelve - 20} size={46}><span style={{color: ORANGE.ink}}>VI = 12 × 1.0 = {fx(LEDGER.pin, 0)} W</span></Row>
+				{f >= splits && f < twelve - 20 ? <>
+     <Row at={splits} size={42}>The supply delivers power VI.</Row>
+     <Row at={heatC} size={40}><span style={{color: HEAT}}>The coil heats up at a rate of I²R.</span></Row>
+     <Row at={work} size={40}>The motor converts the rest to mechanical power.</Row>
+    </> : null}
+    <Row at={twelve - 20} size={46}><span style={{color: ORANGE.ink}}>VI = 12 × 1.0 = {fx(LEDGER.pin, 0)} W</span></Row>
 				<Row at={two - 20} size={46}><span style={{color: HEAT}}>I²R = 1.0² × 2.0 = {fx(LEDGER.heat, 1)} W</span></Row>
 				<Row at={ten - 20} size={48}><span style={{color: AMBER.ink}}>ε_back I = 10 × 1.0 = </span><AnswerBox at={ten}><span style={{whiteSpace: 'nowrap'}}>{fx(LEDGER.conv, 0)} W</span></AnswerBox></Row>
 			</div>
@@ -154,7 +159,12 @@ export const S09: React.FC = () => {
 			<Chip x={96} y={840} at={added} size={28} w={940} color={NAVY.ink} border={NAVY.stroke}>Starting resistor: “A resistor placed in series with a motor at startup to limit the initial surge current.”</Chip>
 			<Lbl x={B9.x + B9.w * 0.45} y={B9.y + B9.h + 230} at={added + 10} color={NAVY.ink} size={32} anchor="middle">R_start</Lbl>
 			<div style={{position: 'absolute', left: 1060, top: 300, display: 'flex', flexDirection: 'column', gap: 16, width: 820}}>
-				<Row at={adding - 20} size={44}>I_start = V / (R + R_start)</Row>
+				{f < adding - 20 ? <>
+     <Row at={big} size={40}>At rest, the back emf is zero.</Row>
+     <Row at={big} size={44}>Without a starting resistor</Row>
+     <Row at={big} size={44}>I = 12 / 2.0 = 6.0 A</Row>
+    </> : null}
+    <Row at={added} size={44}>I_start = V / (R + R_start)</Row>
 				<Row at={two - 30} size={44}>I_start = 12 / (2.0 + 4.0) = <AnswerBox at={two}><span style={{whiteSpace: 'nowrap'}}>{fx(STARTR.I, 1)} A</span></AnswerBox></Row>
 				<Row at={two + 10} size={40}>without it: {fx(loopCurrent({V, R, back: 0}), 1)} A</Row>
 			</div>

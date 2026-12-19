@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "source": {
     "lessonPath": "docs/production/claude-pm/lessons/p-y12-m6-v16/lesson.json",
-    "lessonSha256": "f2a220748ff5576cf485f2ef74a19426abb8c87be49245bafaae9e08f47b5b4e"
+    "lessonSha256": "3182c11b3fb42a4ec3e1cd5985cb25153525ef589b10a5574119556921d7a3eb"
   },
   "progression": {
     "planPath": "docs/production/course-progression-plan-2026-10-09.md",
@@ -120,7 +120,7 @@
       "sceneId": "rocking",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v16.md#scene-7",
-      "teachingReason": "Now back to the hook. Without a split ring, the current in each side never changes direction. The coil turns towards face on, and its inertia carries it past the dead point. But now the sides have swapped places. The side on the left is now on the right, still with the same current and the same force. So the torque now turns the coil back. It swings back and forth, and friction stops it face on. That's the rocking.",
+      "teachingReason": "Now back to the hook. Without a split ring, the current in each side never changes direction. The coil turns towards face on, and its inertia carries it past the dead point. But now the sides have swapped places. The side on the left is now on the right, still with the same current and the same force. So the torque now turns the coil back. It swings back and forth, and friction brings the coil to rest face on. That's the rocking.",
       "narrationCue": "back / rocking",
       "motionPurpose": "board change back to the end-on coil, no split ring (red tag \"no split ring\"), with the torque graph at the right. On \"never changes direction\" the dot side and cross side are tinted so they can be followed; orange hand tag \"same current, always\". On \"carries it past the dead point\" the coil turns through θ = 0 to about −40°; the graph continues below the axis (a sine wave crossing zero). On \"the sides have swapped places\" the dot side, now on the right, still has its force pointing up; the cross side, now on the left, still down; amber pen arrows trace the swap. On \"back\" a reversed amber turning arrow, tag \"torque reverses\". On \"rocking\" the coil oscillates with decreasing swings about face on and stops; the graph shows a damped trace about zero; red hand tag \"rocks and stops face on\".",
       "motionRole": "explain",
@@ -191,7 +191,7 @@
       "sceneId": "feedback-1",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v16.md#scene-12",
-      "teachingReason": "The area is one point zero times ten to the minus three square metres. The plane is at sixty degrees to the field, so the normal is at thirty degrees. So the torque is n I A B, times sine thirty, which is two point three times ten to the minus two newton metres. The classic slip is putting sine sixty straight into the formula, which gives three point nine times ten to the minus two.",
+      "teachingReason": "The area is one point zero times ten to the minus three square metres. The plane is at sixty degrees to the field, so the normal is at thirty degrees. So the torque is n I A B, times sine thirty, which is two point three times ten to the minus two newton metres. The classic slip is putting sine sixty straight into the formula, which gives three point nine times ten to the minus two newton metres.",
       "narrationCue": "degrees / metres / two",
       "motionPurpose": "card shrinks to the top; a givens strip (36 px): navy \"n = 120, 4.0 cm × 2.5 cm\", orange \"I = 1.5 A\", slate \"B = 0.25 T\", navy \"plane at 60°\"; the end-on sketch moves to the right at 300 px. On \"degrees\" (52 px) \"A = 0.040 × 0.025 = 1.0 × 10⁻³ m²; θ (normal to B) = 90° − 60° = 30°\" with the navy normal added to the sketch and its 30° arc. On \"metres\" \"τ = 120 × 1.5 × 1.0 × 10⁻³ × 0.25 × sin 30° = 2.25 × 10⁻² ≈ 2.3 × 10⁻² N m\" in a dark-ink frame. On \"two\" a chip \"τ = 0.045 × sin 60° = 3.9 × 10⁻² N m\" fades in and is crossed in red (caption \"θ is measured from the area normal\"). Hold about 1 second.",
       "motionRole": "explain",
@@ -264,7 +264,7 @@
     "reviewer": "Brief276 freshness and error check; prior independent science review retained",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v16/recording-source-check.json",
-      "sha256": "47ad6becb0430bcb0d4e132c4da7d0fcda6f427e3eef9d5f0f23d6e0a6f1269b"
+      "sha256": "624fda6f6e4b20795097d937a6fc07cefd215c6675b09349edeed0831586e869"
     }
   },
   "studentLearningReview": {
@@ -272,7 +272,7 @@
     "reviewer": "Existing independent learning review and current source readiness",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v16/recording-source-check.json",
-      "sha256": "47ad6becb0430bcb0d4e132c4da7d0fcda6f427e3eef9d5f0f23d6e0a6f1269b"
+      "sha256": "624fda6f6e4b20795097d937a6fc07cefd215c6675b09349edeed0831586e869"
     }
   },
   "voicedPreview": {
@@ -293,5 +293,40 @@
       "evidence": null
     }
   },
-  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending."
+  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending.",
+  "rootRuling286": {
+    "rule": "root ruling, brief 286",
+    "date": "30 November 2026",
+    "path": "docs/production/claude-pm/codex-prompts/286-p5-holds-round3.md",
+    "sha256": "a45f633e3dbc0427640e66da21b44b3fd6ff5c1efe1b9545584c859c8f088f8b",
+    "previousSourceSha256": "61798eb0d07b526d0851daca563e013b12e3b3f975374d34edc2f24ea92a406e",
+    "changes": [
+      {
+        "scene": "feedback-1",
+        "oldText": "The area is one point zero times ten to the minus three square metres. The plane is at sixty degrees to the field, so the normal is at thirty degrees. So the torque is n I A B, times sine thirty, which is two point three times ten to the minus two newton metres. The classic slip is putting sine sixty straight into the formula, which gives three point nine times ten to the minus two.",
+        "newText": "The area is one point zero times ten to the minus three square metres. The plane is at sixty degrees to the field, so the normal is at thirty degrees. So the torque is n I A B, times sine thirty, which is two point three times ten to the minus two newton metres. The classic slip is putting sine sixty straight into the formula, which gives three point nine times ten to the minus two newton metres.",
+        "cues": [
+          "degrees",
+          "metres",
+          "two"
+        ],
+        "edits": [
+          {
+            "scene": "feedback-1",
+            "old": "which gives three point nine times ten to the minus two.",
+            "next": "which gives three point nine times ten to the minus two newton metres."
+          }
+        ]
+      }
+    ]
+  },
+  "dec15Repair": {
+    "path": "scripts/lib/physics-dec15-repairs.mjs",
+    "sha256": "3dcf201c8c25678990ab4528f29f61000e68b5540942f222503e65b1d3f06144",
+    "changedScenes": [
+      "rocking"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  }
 }

@@ -287,8 +287,8 @@ export const S05: React.FC = () => {
 				<Lbl x={1260} y={600} at={line + 20} color={ORANGE.ink} size={44}>{`K_max = ${k > 0.004 ? fx(k, 2) : '0'} eV`}</Lbl>
 			</> : null}
 			<HandTag x={px(9) + 20} y={py(hfEV(9) - PHI_M) + 70} text="gradient = h" at={cst + 6} size={32} color={INK} />
-			<Lbl x={px(F0_M / 1e14) + 10} y={py(0) + 54} at={zero + 30} color={SLATE.ink} size={28}>f₀ (K_max = 0)</Lbl>
-			<HandTag x={px(F0_M / 1e14) + 40} y={py(0) - 60} text="hf₀ = ϕ" at={zero + 36} size={32} color={SLATE.ink} marks={[{kind: 'circle', cx: px(F0_M / 1e14), cy: py(0), rx: 30, ry: 30}]} />
+			<Lbl x={px(F0_M / 1e14) + 10} y={py(0) + 85} at={zero + 30} color={SLATE.ink} size={28}>f₀ (K_max = 0)</Lbl>
+			<HandTag x={px(F0_M / 1e14) + 40} y={py(0) - 114} text="hf₀ = ϕ" at={zero + 36} size={32} color={SLATE.ink} marks={[{kind: 'circle', cx: px(F0_M / 1e14), cy: py(0), rx: 30, ry: 30}]} />
 			<HandTag x={px(0) + 30} y={py(-PHI_M) + 10} text="−ϕ" at={phi + 30} size={40} color={SLATE.ink} />
 			<Lbl x={px(1)} y={G5.y + 40} at={dashed} color={GREY.ink} size={30}>no emission</Lbl>
 		</>

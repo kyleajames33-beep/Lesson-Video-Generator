@@ -37,13 +37,24 @@ export const S12: React.FC = () => {
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
 			<Shrunk accent={ACCENT} gy={300} givens={<><span style={{color: ROSE.ink}}>f = 98.5 MHz = 98.5 × 10⁶ Hz</span>{'    '}<span style={{color: NAVY.ink}}>{`c = ${sci(C, 2)} m s⁻¹`}</span></>}><Q2 u /></Shrunk>
-			<div style={{position: 'absolute', left: 96, top: 400, display: 'flex', flexDirection: 'column', gap: 18, width: 1100}}>
-				<Row at={10} size={38} style={{whiteSpace: 'normal'}}><span>(a) AC drives electrons to oscillate (accelerate) → changing E and B regenerate each other → wave travels out at c, f = 98.5 MHz</span></Row>
-				<Row at={three - 10} size={44}><AnswerBox at={three}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`(b) λ = c / f = (${sci(C, 2)}) / (98.5 × 10⁶) = ${fx(A2_L, 2)} m`}</span></AnswerBox></Row>
+			<div style={{position: 'absolute', left: 96, top: 400, display: 'flex', flexDirection: 'column', gap: 25, width: 1060}}>
+				<Row at={10} size={40} style={{whiteSpace: 'normal'}}><span>(a) AC makes electrons oscillate.<br />The accelerating charges produce<br />changing electric and magnetic fields.</span></Row>
+				<Row at={c} size={36}><span>Wave speed = c, frequency = 98.5 MHz</span></Row>
+                <Row at={three - 10} size={40}><AnswerBox at={three}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`(b) λ = c / f = (${sci(C, 2)}) / (98.5 × 10⁶) = ${fx(A2_L, 2)} m`}</span></AnswerBox></Row>
 			</div>
 			<div style={{position: 'absolute', left: 1180, top: 330}}><svg width={680} height={560} style={{overflow: 'visible'}} viewBox="0 0 678 560"><MastPicInner f={f} /></svg></div>
-			<Lbl x={1540} y={920} at={c} color={NAVY.ink} size={30} anchor="middle">fronts travel out at c</Lbl>
-			<CrossedChip x={96} y={780} at={slip} crossAt={big} size={30} caption="MHz → × 10⁶ Hz">{`λ = (${sci(C, 2)}) / 98.5 = ${sci(A2_WRONG, 2)} m`}</CrossedChip>
+			{f < cue(id, 'Lambda equals c over f') ? <>
+                <FrameSvg>
+                    <EMWave x0={118} x1={1090} y={757} amp={105} lambda={390} phase={f * 0.06} eColor={BLUE.stroke} bColor={FLUX} axisColor={NAVY.stroke} arrows={0.8} tilt={1} opacity={prog(f, 8, 12)} />
+                </FrameSvg>
+                <Lbl x={138} y={913} at={10} color={BLUE.stroke} size={31}>electric field</Lbl>
+                <Lbl x={650} y={913} at={10} color={FLUX} size={31}>magnetic field</Lbl>
+            </> : null}
+            <Lbl x={1530} y={644} at={8} color={ROSE.ink} size={30}>electrons</Lbl>
+            <Lbl x={1530} y={684} at={8} color={ROSE.ink} size={30}>oscillate</Lbl>
+            <FrameSvg><path d="M 1570 600 L 1508 483" fill="none" stroke={ROSE.ink} strokeWidth={4} /></FrameSvg>
+            <Lbl x={1540} y={920} at={c} color={NAVY.ink} size={30} anchor="middle">fronts travel out at c</Lbl>
+			<CrossedChip x={96} y={817} at={slip} crossAt={big} size={30} caption="MHz → × 10⁶ Hz">{`λ = (${sci(C, 2)}) / 98.5 = ${sci(A2_WRONG, 2)} m`}</CrossedChip>
 		</>
 	);
 };

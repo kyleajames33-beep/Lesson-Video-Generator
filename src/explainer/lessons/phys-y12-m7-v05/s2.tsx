@@ -47,7 +47,8 @@ export const S06: React.FC = () => {
 					{[0, 1].map(i => <path key={i} d={Array.from({length: 60}, (_, k) => `${k ? 'L' : 'M'}${560 + k * 4},${640 + i * 70 + 22 * Math.sin((k / 60) * 4 * Math.PI + i * Math.PI)}`).join(' ')} fill="none" stroke={TEAL.stroke} strokeWidth={4} strokeDasharray={i ? '9 7' : undefined} />)}
 					<line x1={560} y1={820} x2={800} y2={820} stroke={INK} strokeWidth={5} />
 				</g> : null}
-				{f >= wl ? <ScreenView x={SV6.x} y={560} w={SV6.w} h={100} bright={green} color={GREEN_L} n={260} opacity={prog(f, wl, 14)} /> : null}
+				{f >= wider && f < wl ? <ScreenView x={SV6.x} y={586} w={SV6.w} h={100} bright={u => slitBright(u * MM6, 0.1, RED)} color={RED_L} n={260} opacity={prog(f, wider, 8)} /> : null}
+                {f >= wl ? <ScreenView x={SV6.x} y={560} w={SV6.w} h={100} bright={green} color={GREEN_L} n={260} opacity={prog(f, wl, 14)} /> : null}
 				{f >= edge ? <ScreenView x={SV6.x} y={740} w={SV6.w} h={90} bright={edgeBright} color={RED_L} n={300} opacity={prog(f, edge, 14)} /> : null}
 				{f >= edge ? <line x1={X(0)} y1={725} x2={X(0)} y2={845} stroke={INK} strokeWidth={3} strokeDasharray="6 6" opacity={prog(f, edge, 14)} /> : null}
 			</FrameSvg>
@@ -61,7 +62,8 @@ export const S06: React.FC = () => {
 			<Lbl x={560} y={860} at={noth} out={wider} color={INK} size={26}>sum: zero</Lbl>
 			<HandTag x={230} y={860} text="out of step: cancel" at={noth + 16} out={wider} size={32} color={TEAL.ink} />
 			<Lbl x={1420} y={SV6.y + 110} at={wider} color={INK} size={44}>{`slit ${fx(a, 2)} mm`}</Lbl>
-			<Lbl x={1420} y={600} at={wl} color={GREEN_L} size={30}>green: shorter λ</Lbl>
+			{f >= wider && f < wl ? <Lbl x={1420} y={644} at={wider} color={INK} size={30}>original slit 0.10 mm</Lbl> : null}
+            <Lbl x={1420} y={600} at={wl} color={GREEN_L} size={30}>green: shorter λ</Lbl>
 			<Lbl x={1420} y={640} at={wl + 10} color={RED_INK} size={30}>red: longer λ, wider</Lbl>
 			<Lbl x={1420} y={790} at={edge} color={INK} size={30}>straight edge</Lbl>
 			<Lbl x={1420} y={830} at={fr} color={INK} size={28}>fringes at the edge</Lbl>
@@ -129,9 +131,18 @@ export const S08: React.FC = () => {
 				<Lbl x={96 + 1230} y={200} at={2} color={INK} size={30}>observed</Lbl>
 				<DuelSummary x={96} y={250} row={DUEL_ROWS[0]} at={-30} size={36} observed={won} ticks={f >= won ? {n: won, h: won} : {}} />
 				<DuelSummary x={96} y={340} row={DUEL_ROWS[1]} at={-30} size={36} observed={doo} ticks={{n: doo + 10, h: doo + 10}} />
-				<DuelSummary x={96} y={430} row={DUEL_ROWS[2]} at={-30} size={36} observed={pred} ticks={{n: pred + 10, h: pred + 10}} />
-				<FrameSvg>{f >= pred ? <MirrorThumb x={1700} y={438} w={110} opacity={prog(f, pred, 12)} /> : null}</FrameSvg>
-				<HandTag x={1330} y={530} text="measured: slower" at={pred + 20} size={32} color={INK} />
+				<DuelSummary x={96} y={454} row={DUEL_ROWS[2]} at={-30} size={36} observed={pred} ticks={{n: pred + 10, h: pred + 10}} />
+				{f < pred ? <>
+                    <FrameSvg>
+                        <ScreenView x={100} y={625} w={1070} h={140} bright={edgeBright} color={RED_L} n={260} />
+                        <line x1={635} x2={635} y1={600} y2={780} stroke={INK} strokeDasharray="8 5" strokeWidth={4} />
+                    </FrameSvg>
+                    <Lbl x={110} y={584} at={-10} color={INK} size={32}>Light at a straight edge</Lbl>
+                    <Lbl x={145} y={822} at={-10} color={INK} size={30}>shadow side</Lbl>
+                    <Lbl x={895} y={822} at={-10} color={INK} size={30}>lit side</Lbl>
+                </> : null}
+                <FrameSvg>{f >= pred ? <MirrorThumb x={1570} y={545} w={210} opacity={prog(f, pred, 12)} /> : null}</FrameSvg>
+				<HandTag x={1330} y={559} text="measured: slower" at={pred + 20} size={32} color={INK} />
 				<div style={{position: 'absolute', left: 96, top: 600}}><Row at={won} size={52}><AnswerBox at={won + 6}><span style={{whiteSpace: 'nowrap'}}>the wave model accepted</span></AnswerBox></Row></div>
 				<Chip x={96} y={720} at={next} size={30} color={GREY.ink} border={GREY.stroke}>Young's two slits (interference): next time</Chip>
 			</div>
@@ -156,7 +167,7 @@ export const S08: React.FC = () => {
 				<Lbl x={PS.cx} y={PS.cy + PS.r + 60} at={disc} color={INK} size={28} anchor="middle">its shadow on a screen (schematic)</Lbl>
 				<HandTag x={760} y={300} text="Poisson: absurd!" at={disc + 30} size={38} color={GREY.ink} />
 				<Chip x={96} y={680} at={found} size={32} color={INK}>✓ Poisson spot observed (Arago)</Chip>
-				<Lbl x={96} y={800} at={disc + 10} color={INK} size={30}>wave theory (Fresnel) predicts a bright spot</Lbl>
+				<Lbl x={96} y={800} at={disc + 10} color={INK} size={30}>Fresnel predicts a bright spot</Lbl>
 				<Lbl x={96} y={840} at={disc + 10} color={INK} size={30}>at the centre of the shadow</Lbl>
 			</div> : null}
 		</>

@@ -59,7 +59,7 @@ export const S07: React.FC = () => {
 					</g>)}
 				</g>
 				<text x={TB.x + TB.col[2]} y={TB.y} opacity={prog(f, convert, 10)} style={svgText(32, AMBER.ink)}>F = Δm g (N)</text>
-				{f >= plot ? <g opacity={prog(f, plot, 14)}>
+				{f >= sample ? <g opacity={prog(f, sample, 14)}>
 					<FIAxes b={GB} />
 					{SAMPLE.I.map((I, i) => <circle key={I} cx={m.X(I)} cy={m.Y(SAMPLE.F[i])} r={11} fill={NAVY.stroke} opacity={prog(f, plot + 16 + i * 8, 8)} />)}
 				</g> : null}
@@ -81,7 +81,11 @@ export const S07: React.FC = () => {
 					<path d={`M1410,298 l0,10 L${1600 + 196 * pairIn},308 l0,-10`} fill="none" stroke={NAVY.stroke} strokeWidth={4} />
 				</g> : null}
 			</FrameSvg>
-			<HandTag x={GB.x + 30} y={GB.y + GB.h - 40} text="intercept ≈ 0" at={origin + 20} size={30} color={NAVY.ink} />
+			{f < plot ? <div style={{position: 'absolute', left: 96, top: 620}}>
+    <Row at={convert} size={38}>0.26 g = 0.00026 kg</Row>
+    <Row at={convert + 8} size={38}>F = 0.00026 × 9.8 ≈ 0.0025 N</Row>
+   </div> : null}
+   <HandTag x={GB.x + 30} y={GB.y + GB.h - 40} text="intercept ≈ 0" at={origin + 20} size={30} color={NAVY.ink} />
 			<HandTag x={m.X(3.6)} y={m.Y(fit(3.6)) - 60} text="F ∝ I" at={origin + 24} size={40} color={ORANGE.ink} />
 			<Strip x={96} y={590} at={fbl} size={40} w={720}>F = <span style={{border: `4px solid ${INK}`, borderRadius: 8, padding: '0 8px'}}>Bl</span> × I</Strip>
 			<HandTag x={190} y={680} text="gradient" at={fbl + 10} size={32} color={INK} />
@@ -119,7 +123,7 @@ export const S08: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
-			<Chip x={96} y={172} at={two} size={30} w={560}>1. only the currents and magnet tested</Chip>
+			<Chip x={96} y={172} at={two} size={30} w={740}>1. only the currents and magnet tested</Chip>
 			<Chip x={96} y={236} at={cant} size={30} w={560}>2. this rig can't test sin θ</Chip>
 			<FrameSvg>
 				<polygon points={[P(-half, -hg), P(half, -hg), P(half, hg), P(-half, hg)].map(p => p.join(',')).join(' ')} fill={FLUX} opacity={0.08} />
@@ -143,7 +147,12 @@ export const S08: React.FC = () => {
 				<Ring cx={1500} cy={690} rx={330} ry={46} at={changes} color={AMBER.stroke} />
 			</FrameSvg>
 			<Lbl x={G8.x + G8.w / 2} y={G8.y + G8.h + 36} at={tested + 10} color={GREY.ink} size={28} anchor="middle">tested range: 1.0 to 5.0 A</Lbl>
-			<Lbl x={cx - lIn} y={cy + 90} at={-30} color={NAVY.ink} size={34}>l = {fx(s.l * 100, 1)} cm</Lbl>
+			{f < turn ? <div style={{position: 'absolute', left: 1180, top: 480, width: 690}}>
+    <Row at={two} size={44}>F = BIl at 90°</Row>
+    <Row at={tested} size={36}>The gradient applies to this magnet</Row>
+    <Row at={tested} size={36}>and this length of wire in the field.</Row>
+   </div> : null}
+   <Lbl x={cx - lIn} y={cy + 90} at={-30} color={NAVY.ink} size={34}>l = {fx(s.l * 100, 1)} cm</Lbl>
 			<Lbl x={cx - 150} y={cy - 40} at={turn + 10} color={INK} size={34}>θ</Lbl>
 			<Lbl x={cx + 4} y={cy - TV.k * 2.2} at={-30} color={FLUX} size={32}>B</Lbl>
 			<div style={{position: 'absolute', left: 1180, top: 470, display: 'flex', flexDirection: 'column', gap: 4, width: 700, opacity: prog(f, turn, 12)}}>

@@ -3,8 +3,7 @@ import {lesson} from './common';
 import {SCENES} from './scenes';
 import {ASSETS} from './assets';
 
-// Year 12 Physics M6 V16 (Revision 3 design with the 24 November coherence fix), built on PROVISIONAL timing (see
-// common.ts). The quiet key-notes hold runs at least 45 s.
+// Year 12 Physics M6 V16 (Revision 3 design with the 24 November coherence fix), using measured narration. The quiet key-notes hold runs at least 45 s.
 const source = lesson as unknown as ExplainerConfig['lesson'];
 const l = {...source, scenes: source.scenes.map(s => (s.id === 'key-notes' ? {...s, durationInFrames: Math.max(1350, s.durationInFrames)} : s))};
 const missing = l.scenes.filter(s => !SCENES[s.id]).map(s => s.id);

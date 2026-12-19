@@ -98,7 +98,7 @@ const DW = {x: 300, y: 640, w: 880, h: 50}, GI = {x: 300, y: 790, w: 880, h: 50}
 export const S07: React.FC = () => {
 	const id = 'density';
 	const f = useCurrentFrame();
-	const coll = cue(id, 'atoms collide very often'), dis = cue(id, "disturbs an atom's energy levels"), brd = cue(id, 'broadens'), dwarf = cue(id, 'A dwarf star'), giant = cue(id, 'A giant star'), sharp = cue(id, 'sharp'), ident = cap(id, cue(id, 'identical'));
+	const coll = cue(id, 'atoms collide very often'), dis = cue(id, "disturbs the energy levels in an atom"), brd = cue(id, 'broadens'), dwarf = cue(id, 'A dwarf star'), giant = cue(id, 'A giant star'), sharp = cue(id, 'sharp'), ident = cap(id, cue(id, 'identical'));
 	const wob = prog(f, dis, 12) * Math.sin(f * 0.9) * 10;
 	const rD = collisionRateAt(denseGas(), f), rT = collisionRateAt(thinGas(), f);
 	return (
@@ -174,7 +174,7 @@ export const S08: React.FC = () => {
 export const S09: React.FC = () => {
 	const id = 'memory-aid';
 	const f = useCurrentFrame();
-	const w = cue(id, 'Where tells you what'), wd = cue(id, 'Width tells you spin'), hot = cap(id, cue(id, 'how hot')), three = cue(id, 'Where how wide how strong');
+	const w = cue(id, 'Where tells you what'), wd = cue(id, 'A broad line can mean spin'), hot = cap(id, cue(id, 'how hot')), three = cue(id, 'Where how wide how strong');
 	const cols: [string, string, number, string][] = [['where', 'what and how fast', w, ROSE.ink], ['how wide', 'spin or squeeze', wd, NAVY.ink], ['how strong', 'how hot', hot, ORANGE.ink]];
 	const lit = f >= hot ? 2 : f >= wd ? 1 : f >= w ? 0 : -1;
 	return (

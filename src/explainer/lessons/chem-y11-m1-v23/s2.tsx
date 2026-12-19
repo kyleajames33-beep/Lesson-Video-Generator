@@ -6,7 +6,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {cues} from '../../cues';
-import {ANGLE, BEAKER, DRYICE, EN, MOL, arrowLen, deg, en1, f2, hold, outerPos, pull, pw, sc} from './common';
+import {ANGLE, BEAKER, DRYICE, EN, MOL, arrowLen, deg, f2, hold, outerPos, pull, pw, sc} from './common';
 import type {Mol, PDef} from './common';
 import {
 	AN_S, CAT_S, Chip, Countdown, DArrow, DIP, DIP_T, Fade, FramedLines, GREY_T, Heading, INK, LONE, MemCard, Mol3D, PenRing, Plate, RED_C, RES, Read, Rich, ShapeTable, Sx, TickMark,
@@ -139,7 +139,7 @@ export const SceneOuterAtoms: React.FC = () => {
 			{t < 0.99 ? arrows.map(([a, b], i) => <DArrow key={i} a={a} b={b} o={prog(f, K10.identical, 14) * (1 - t)} />) : null}
 			{t > 0.01 ? <TipToTail arrows={arrows} at={chain} t={t} res={res} /> : null}
 			<Sx x={v.cx} y={922} text={mt < 0.5 ? 'tetrachloromethane, CCl_4' : 'chloromethane, CH_3Cl'} size={38} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Sx x={1100} y={215} text={`C ${en1('C')}   Cl ${en1('Cl')}`} size={44} color={INK} weight={800} at={K10.identical} />
+			<Sx x={1100} y={215} text={`C ${EN.C.toFixed(2)}   Cl ${EN.Cl.toFixed(2)}`} size={44} color={INK} weight={800} at={K10.identical} />
 			{/* electronegativity differences as bars (the bond-dipole lengths): C–Cl from the start, C–H on "but C H" */}
 			<Fade at={K10.identical}>
 				<rect x={1100} y={260} width={(EN.Cl - EN.C) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
@@ -149,7 +149,7 @@ export const SceneOuterAtoms: React.FC = () => {
 				<rect x={1100} y={410} width={(EN.C - EN.H) * 500} height={34} rx={8} fill={DIP} stroke={INK} strokeWidth={3} />
 				<Sx x={1100 + (EN.C - EN.H) * 500 + 20} y={440} text={`C–H difference ${(EN.C - EN.H).toFixed(2)}`} size={36} color={DIP_T} weight={800} at={-1000} />
 			</Fade>
-			<Sx x={1100} y={385} text={`C ${en1('C')}   H ${en1('H')}`} size={44} color={INK} weight={800} at={K10.ch} />
+			<Sx x={1100} y={385} text={`C ${EN.C.toFixed(2)}   H ${EN.H.toFixed(2)}`} size={44} color={INK} weight={800} at={K10.ch} />
 			<Write x={chain[0] + 205} y={chain[1] - 60} text="non-polar" at={K10.nonpolar} size={44} color={GREY_T} out={K10.swap} />
 			<Write x={1100} y={900} text="different outer atoms: polar" at={K10.balanced + 10} size={44} color={RES} />
 			<Fade at={K10.ch}>

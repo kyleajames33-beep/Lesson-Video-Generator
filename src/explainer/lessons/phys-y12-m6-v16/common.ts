@@ -2,20 +2,15 @@
 // Lesson lookups and every displayed number. Every change is keyed to the frame at which its cue PHRASE is spoken
 // (cueFrame throws if a phrase is missing), never to a fixed frame, so switching the import below to the measured take
 // re-times the whole video. Keyframe lists go through `mono`.
-// The prepared narration did NOT match the current design: the prepared lesson.json and the brief 259 source audit
-// predate the 24 November coherence fix (scene 4 lacks "Cos is close, so the turning part of each force, opposite
-// theta, takes sine."). The provisional file was therefore made from the CURRENT design narration (6,527 characters):
-// the unchanged make-provisional script run on a scratch copy of the audit whose scene texts were replaced by the
-// design's (only `torque-formula` differed). The brief 259 audit was not edited.
 // The torque values are exact arithmetic (tau = nIAB sin theta); the turning coil (rocking without a split ring,
 // spinning with one) is the kit's coil model with inertia and friction (physics/electromagnetism/motor.tsx).
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v16/lesson.json';
+// Measured narration and word timings, 15 December 2026.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v16/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

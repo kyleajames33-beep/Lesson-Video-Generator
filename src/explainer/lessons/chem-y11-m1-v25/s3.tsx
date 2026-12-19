@@ -152,6 +152,11 @@ export const SceneHandoff: React.FC = () => {
 			<Sx x={470} y={842} text="whole molecules" size={36} color={INK} weight={800} at={K15.pulls} />
 			{/* the strip */}
 			<BoilStrip at={-1000} />
+            <g opacity={1 - prog(f, K15.two - 70, 15)}>
+                <Sx x={1180} y={446} text="Water or methane?" size={48} color={INK} weight={800} at={-1000} />
+                <Sx x={1180} y={530} text="Which boils above" size={44} color={INK} weight={700} at={-1000} />
+                <Sx x={1180} y={589} text="room temperature?" size={44} color={INK} weight={700} at={-1000} />
+            </g>
 			<StripMark t={T.water} label={`water ${T.water} °C`} at={K15.two - 50} />
 			<StripMark t={T.methane} label={`methane ${String(T.methane).replace('-', '−')} °C`} at={K15.two} />
 			<Fade at={K15.two - 40}><Net3 net={WATER} v={{cx: H25.water.x, cy: sty(STRIP25, T.water) + 4, u: 66, yaw: f * 0.03, pitch: 0.2}} rScale={0.8} /></Fade>

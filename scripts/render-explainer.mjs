@@ -43,7 +43,10 @@ if (fs.existsSync(chunkDir)) throw new Error(`${chunkDir} exists. Preserve or re
 fs.mkdirSync(chunkDir, {recursive: true});
 const entry = path.join(base, 'entry.tsx');
 writeEntry(config, entry, references.assets);
-const serveUrl = await bundle({entryPoint: entry, publicDir: pub, enableCaching: false});
+// Keep a long-running render's bundle outside the system temp cleanup area.
+// Allocate a unique, empty directory so cleanup only touches this invocation.
+const bundleDir = fs.mkdtempSync(path.join(base, 'render-bundle-'));
+const serveUrl = await bundle({entryPoint: entry, publicDir: pub, outDir: bundleDir, enableCaching: false});
 const bundleServer = await serveExplainerBundle(serveUrl);
 await bundleServer.checkFonts();
 const run = (args) => execFileSync(FFMPEG, args, {stdio: 'inherit'});

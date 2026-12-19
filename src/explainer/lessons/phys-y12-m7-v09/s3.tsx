@@ -5,6 +5,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {prog} from '../../kit';
+import {planck} from '../../sims/blackbody';
 import {FrameSvg, HandTag, SceneHeading} from '../../math/studio';
 import {Accent, KeyNotesScene, MemoryCard, QuestionScene} from '../../shared/scenes';
 import {TYPE} from '../../shared/tokens';
@@ -34,7 +35,7 @@ const StarsPic: React.FC = () => (
 export const S13: React.FC = () => <Accent color={ACCENT}><QuestionScene heading="Your turn" pauseAt={cue('attempt-1', 'Pause here')} hold={hold('attempt-1')} size={38} marks={2} picture={<StarsPic />}><Q1 /></QuestionScene></Accent>;
 
 // ---------- 14. feedback 1 ----------
-const G14 = bbG(1260, 420, 540, 320, 100, 1500);
+const G14 = bbG(1260, 420, 540, 320, 100, 1500, planck(A1_L, A1_T));
 export const S14: React.FC = () => {
 	const id = 'feedback-1';
 	const f = useCurrentFrame();
@@ -44,7 +45,7 @@ export const S14: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
-			<Shrunk accent={ACCENT} gy={300} givens={<>{`λ_max = 420 nm = ${sci(A1_L, 2)} m`}{'   '}b = 2.898 × 10⁻³ m K{'   '}Sun: 500 nm</>}><Q1 u /></Shrunk>
+			<Shrunk accent={ACCENT} gy={300} givens={<>{`λ_max = 420 nm = ${sci(A1_L, 2)} m`}{'  •  '}b = 2.898 × 10⁻³ m K{'  •  '}Sun: 500 nm</>}><Q1 u /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 420, display: 'flex', flexDirection: 'column', gap: 16, width: 1110}}>
 				<Row at={8} ageAt={hot} size={44} oldSize={34}><span style={{whiteSpace: 'nowrap'}}>T = b / λ_max</span></Row>
 				<Row at={kel - 6} size={48}><AnswerBox at={kel}><span style={{whiteSpace: 'nowrap', color: AMBER.ink}}>{`(a) T = (2.898 × 10⁻³) / (${sci(A1_L, 2)}) = ${sci(A1_T, 1)} K`}</span></AnswerBox></Row>
@@ -57,8 +58,8 @@ export const S14: React.FC = () => {
 				{f >= hot ? <path d={`M${p1[0]},${p1[1] - 14} Q${(p1[0] + p2[0]) / 2},${p2[1] - 50} ${p2[0] + 6},${p2[1] - 14}`} fill="none" stroke={BLUE.stroke} strokeWidth={5} opacity={prog(f, hot, 12)} /> : null}
 				<Disc spec={STAR_WHITE} cx={1730} cy={340} d={110} />
 			</FrameSvg>
-			<Lbl x={p1[0] + 16} y={p1[1] + 34} at={4} color={TCOL[5800]} size={26}>Sun 500 nm</Lbl>
-			<Lbl x={p2[0] - 20} y={G14.y - 30} at={4} color={TCOL[6900]} size={26} anchor="end">star 420 nm</Lbl>
+			<Lbl x={p1[0] + 15} y={p1[1] + 76} at={4} color={TCOL[5800]} size={26}>Sun 500 nm</Lbl>
+			<Lbl x={p2[0] - 20} y={G14.y - 36} at={4} color={TCOL[6900]} size={26} anchor="end">star 420 nm</Lbl>
 			<Lbl x={G14.x + G14.w / 2} y={G14.y + G14.h + 84} at={4} color={INK} size={26} anchor="middle">λ (nm), compressed scale</Lbl>
 			<CrossedChip x={96} y={730} at={slip} crossAt={Math.min(first, slip + 40)} size={30} caption="convert nm to m first">{`T = (2.898 × 10⁻³) / 420 = ${sci(A1_SLIP, 1)} K`}</CrossedChip>
 		</>

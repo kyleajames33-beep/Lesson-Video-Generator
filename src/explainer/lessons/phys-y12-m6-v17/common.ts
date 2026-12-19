@@ -9,15 +9,15 @@
 // The equivalent circuit runs on the circuits engine (sims/circuits.ts): the supply, the coil's resistance and the back
 // emf as a second battery facing the supply (Revision 3 call: the engine's own motor part is not used to show the
 // current falling; the lesson sets the back emf from the speed). `solveCircuit` gives every current on screen.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v17/lesson.json';
+// Measured narration and word timings, 15 December 2026.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v17/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {solveCircuit} from '../../sims/circuits';
 import type {Part} from '../../sims/circuits';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

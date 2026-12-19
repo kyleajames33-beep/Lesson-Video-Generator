@@ -8,8 +8,8 @@
 // No engine fits (design Revision 3): the turning field is exact for the drawn four-pole winding (coil k carries
 // cos(2 phi - 60k), the three phase currents a third of a cycle apart), and the slip model in scenes 6 and 7 is the
 // design's illustrative small-slip model (torque proportional to slip), tagged "illustrative" on screen.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v19/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v19/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 

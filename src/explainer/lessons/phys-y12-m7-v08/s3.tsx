@@ -19,14 +19,14 @@ import {ST} from './s1';
 // ---------- 11. attempt 1 ----------
 const Q1: React.FC<{u?: boolean}> = ({u = false}) => <>{u ? <u>Unpolarised</u> : 'Unpolarised'} light of intensity 120 W m⁻² passes through two ideal polarising filters whose transmission axes are at {u ? <u>35°</u> : '35°'} to each other. Calculate the intensity of the light emerging from the second filter.</>;
 const PB1: PolarAt = {x: 30, y: 420, w: 620, g: 0.6, src: 110, holders: [320, 500], sensor: 630, source: 'lamp'};
-const TwoFilterPic: React.FC<{bars?: number; w?: number; h?: number}> = ({bars = 0, w = 678, h = 560}) => {
+const TwoFilterPic: React.FC<{bars?: number; result?: number; w?: number; h?: number}> = ({bars = 0, result = 0, w = 678, h = 560}) => {
 	const g = polarGeom(PB1);
-	const B: Bar[] = [{x: 215, v: 1, o: bars}, {x: 410, v: 0.5, o: bars}, {x: 575, v: 0.5 * A1_C2, o: bars}];
+	const B: Bar[] = [{x: 215, v: 1, o: bars}, {x: 410, v: 0.5, o: bars}, {x: 575, v: 0.5 * A1_C2, o: result}];
 	return (
 		<svg width={w} height={h} style={{overflow: 'visible'}}>
 			<rect x={10} y={20} width={w - 28} height={h - 40} rx={16} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
 			<Stage b={PB1} axes={[0, A1_DEG]} insetY={150} insetR={58} bars={B} barH={90} sensor={false} />
-			{bars > 0.001 ? B.map((b, i) => <text key={i} x={b.x} y={g.railY - 16 - 90 * b.v} textAnchor="middle" opacity={bars} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>{fx([A1_I0, A1_I1, A1_I2][i], 0)}</text>) : null}
+			{bars > 0.001 ? B.map((b, i) => <text key={i} x={b.x} y={g.railY - 16 - 90 * b.v} textAnchor="middle" opacity={b.o} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 28, fill: ORANGE.ink}}>{fx([A1_I0, A1_I1, A1_I2][i], 0)}</text>) : null}
 			<text x={PB1.holders[1] + 70} y={110} style={{fontFamily: 'Inter Tight', fontWeight: 800, fontSize: 30, fill: NAVY.ink}}>35°</text>
 			<text x={40} y={h - 40} style={{fontFamily: 'Inter Tight', fontWeight: 700, fontSize: 26, fill: GREY.ink}}>lamp, two filters (axes face on above)</text>
 		</svg>
@@ -48,7 +48,7 @@ export const S12: React.FC = () => {
 				<Row at={forty - 30} size={44}><span style={{whiteSpace: 'nowrap'}}>{`I₂ = ${fx(A1_I1, 0)} cos²${A1_DEG}° = ${fx(A1_I1, 0)} × ${fx(A1_C2, 3)}`}</span></Row>
 				<Row at={forty - 6} size={56}><AnswerBox at={forty}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`= ${fx(A1_I2, 0)} W m⁻²`}</span></AnswerBox></Row>
 			</div>
-			<div style={{position: 'absolute', left: 1220, top: 380, opacity: prog(f, 4, 12)}}><TwoFilterPic w={620} h={520} bars={prog(f, sixty, 12)} /></div>
+			<div style={{position: 'absolute', left: 1150, top: 350, opacity: prog(f, 4, 12)}}><TwoFilterPic result={prog(f, forty, 12)} bars={prog(f, sixty, 12)} /></div>
 			<CrossedChip x={96} y={760} at={slip} crossAt={Math.min(e81, slip + 60)} size={30} caption="unpolarised: halve first">{`I = ${fx(A1_I0, 0)} cos²${A1_DEG}° = ${fx(A1_SLIP, 0)} W m⁻²`}</CrossedChip>
 		</>
 	);

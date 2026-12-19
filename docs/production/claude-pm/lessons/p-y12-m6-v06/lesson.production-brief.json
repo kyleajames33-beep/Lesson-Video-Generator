@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "source": {
     "lessonPath": "docs/production/claude-pm/lessons/p-y12-m6-v06/lesson.json",
-    "lessonSha256": "792988e970f6e0f91afc16206dd5b4a71607e14ef9686a4137c98252b8301b46"
+    "lessonSha256": "bd5bee8c06ce862e98b98f2451d7a7a3ef4a32c3f2b3f9405d28bcfe140b5fe3"
   },
   "progression": {
     "planPath": "docs/production/course-progression-plan-2026-10-09.md",
@@ -106,7 +106,7 @@
       "sceneId": "rejected-speeds",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v06.md#scene-6",
-      "teachingReason": "Now the electrons that miss. Double the speed, to four times ten to the five. The electric force doesn't change, but the magnetic force doubles. The magnetic force wins, so the fast electron is pushed down, and misses the slit. Halve the speed instead, and the magnetic force halves. Now the electric force wins, and the slow electron is pushed up. Too fast, magnetic wins. Too slow, electric wins. So the slit lets through only the one balanced speed.",
+      "teachingReason": "Now the electrons that miss. Double the speed, making it four times ten to the five. The electric force doesn't change, but the magnetic force doubles. The magnetic force wins, so the fast electron is pushed down, and misses the slit. Halve the speed instead, and the magnetic force halves. Now the electric force wins, and the slow electron is pushed up. Too fast, magnetic wins. Too slow, electric wins. Only when the two forces balance does the electron pass straight through the slit.",
       "narrationCue": "doubles / down / up / wins",
       "motionPurpose": "the rejected speeds",
       "motionRole": "explain",
@@ -206,7 +206,7 @@
       "sceneId": "feedback-2",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v06.md#scene-13",
-      "teachingReason": "On a positive ion, the electric force points down, along the field, and the magnetic force points up. At twice the selected speed, the magnetic force is twice the electric force, because it grows with speed. So there's a net force upwards, and the ion is deflected up. The classic slip is saying it goes straight because the charge cancels. That only works at E over B.",
+      "teachingReason": "On a positive ion, the electric force points down, along the field, and the magnetic force points up. At twice the selected speed, the magnetic force is twice the electric force, because it grows with speed. So there's a net force upwards, and the ion is deflected up. The classic slip is saying it goes straight because the charge cancels. That only works at E over B, the selected speed.",
       "narrationCue": "up / B",
       "motionPurpose": "card shrinks to a full-text strip at the top (30 px). Answer side (Revision 2): a navy givens strip \"+ ions; E down; B into page; v = 2v_s\" and the card's diagram enlarged (about 420 px). On the diagram: amber \"F_E = qE\" down, rose \"F_B = q(2v_s)B = 2qE\" up; on \"up\" \"net = qE, up: deflected up\" framed, rose hand tag \"fast follows F_B\". On \"B\" a chip \"q cancels, so it goes straight\" fades in and is crossed in red (caption \"only at v = E/B\"). Hold about 1 second.",
       "motionRole": "explain",
@@ -264,7 +264,7 @@
     "reviewer": "Brief276 freshness and error check; prior independent science review retained",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v06/recording-source-check.json",
-      "sha256": "6c8bdf63c509046f3c491d2f66db37885bf519f0f8c19b6bd3b1fab202d2d8e9"
+      "sha256": "026a04213a76d73e82b82d87be568e4e4c05f5e9e012660d6b63709b88bf5d7f"
     }
   },
   "studentLearningReview": {
@@ -272,7 +272,7 @@
     "reviewer": "Existing independent learning review and current source readiness",
     "evidence": {
       "path": "work/brief259/physics/P6/phys-y12-m6-v06/recording-source-check.json",
-      "sha256": "6c8bdf63c509046f3c491d2f66db37885bf519f0f8c19b6bd3b1fab202d2d8e9"
+      "sha256": "026a04213a76d73e82b82d87be568e4e4c05f5e9e012660d6b63709b88bf5d7f"
     }
   },
   "voicedPreview": {
@@ -293,5 +293,52 @@
       "evidence": null
     }
   },
-  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending."
+  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending.",
+  "rootRuling286": {
+    "rule": "root ruling, brief 286",
+    "date": "30 November 2026",
+    "path": "docs/production/claude-pm/codex-prompts/286-p5-holds-round3.md",
+    "sha256": "a45f633e3dbc0427640e66da21b44b3fd6ff5c1efe1b9545584c859c8f088f8b",
+    "previousSourceSha256": "4f018310ccfd694454baf070f90140e19896c3c02fd425eb4300dea542dddfb0",
+    "changes": [
+      {
+        "scene": "feedback-2",
+        "oldText": "On a positive ion, the electric force points down, along the field, and the magnetic force points up. At twice the selected speed, the magnetic force is twice the electric force, because it grows with speed. So there's a net force upwards, and the ion is deflected up. The classic slip is saying it goes straight because the charge cancels. That only works at E over B.",
+        "newText": "On a positive ion, the electric force points down, along the field, and the magnetic force points up. At twice the selected speed, the magnetic force is twice the electric force, because it grows with speed. So there's a net force upwards, and the ion is deflected up. The classic slip is saying it goes straight because the charge cancels. That only works at E over B, the selected speed.",
+        "cues": [
+          "up",
+          "B"
+        ],
+        "edits": [
+          {
+            "scene": "feedback-2",
+            "old": "That only works at E over B.",
+            "next": "That only works at E over B, the selected speed."
+          }
+        ]
+      }
+    ]
+  },
+  "rootRuling297": {
+    "path": "docs/production/claude-pm/codex-prompts/297-physics-m6-v06-v09-rewordings.md",
+    "sha256": "c2e8fc12ff46d0664a90be783d0a19dc735b20ca878b5dd3d0e3d3b36f67def4",
+    "changedScenes": [
+      "rejected-speeds"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  },
+  "dec15Repair": {
+    "path": "scripts/lib/physics-dec15-repairs.mjs",
+    "sha256": "8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8",
+    "changedScenes": [
+      "rejected-speeds"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  },
+  "dec16Review": {
+    "path": "work/release-dec16/physics-learning.json",
+    "sha256": "f678dd3a5b3449deff3ce6ed394e6284f72b8a5093c91ac7f6615704b9bfb5f4"
+  }
 }

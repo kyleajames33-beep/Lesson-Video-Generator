@@ -49,7 +49,7 @@ export const S07: React.FC = () => {
 			<Lbl x={285} y={680} color={INK} size={28} anchor="middle">500 MW to send, 2.0 Ω line</Lbl>
 			<HandTag x={m.X(25) + 40} y={G7.y + 60} text="25 kV: off the scale" at={v25 + 24} size={34} color={HEAT} />
 			<HandTag x={m.X(25) + 40} y={G7.y + 110} text="thought experiment" at={straight} size={32} color={NAVY.ink} />
-			<Row at={amps} size={44} style={{position: 'absolute', left: 96, top: 760}}>I = 500 × 10<sup>6</sup> / 25 × 10<sup>3</sup> = {fx(G25.formula.current, 0).replace(/(\d)(?=(\d{3})+$)/g, '$1 ')} A</Row>
+			<Row at={amps} size={44} style={{position: 'absolute', left: 96, top: 760}}>I = (500 × 10<sup>6</sup>) / (25 × 10<sup>3</sup>) = {fx(G25.formula.current, 0).replace(/(\d)(?=(\d{3})+$)/g, '$1 ')} A</Row>
 			<Row at={mw - 20} size={44} style={{position: 'absolute', left: 96, top: 830}}>I<sup>2</sup>R = 20 000<sup>2</sup> × 2.0 = 8.0 × 10<sup>8</sup> W = <AnswerBox at={mw} tick={false}><span style={{whiteSpace: 'nowrap'}}>{fx(MW(G25.formula.loss), 0)} MW</span></AnswerBox></Row>
 			<Lbl x={1220} y={790} at={more} color={HEAT} size={44}>{fx(MW(G25.formula.loss), 0)} MW &gt; 500 MW sent</Lbl>
 			<HandTag x={1360} y={850} text="impossible" at={imp} size={40} color={'#8a8378'} />

@@ -133,7 +133,13 @@ export const SceneHandoff: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			{/* recap on "So in metals": the electron sea from this lesson, there from the first frame and leaving as diamond
 			    arrives (grade fix 1 Dec 2026: the frame was 83% bare); the final frame is unchanged */}
-			<g opacity={1 - prog(f, K16.diamond - 16, 16)}>
+			<g opacity={1 - prog(f, K16.graphite - 12, 12)}>
+                <Sx x={130} y={382} text="Why can a metal bend?" size={52} color={INK} weight={800} at={-1000} />
+                <Sx x={130} y={460} text="Layers of ions can slide." size={46} color={CU_T} weight={700} at={-1000} />
+                <Sx x={130} y={606} text="Why can it conduct?" size={52} color={INK} weight={800} at={-1000} />
+                <Sx x={130} y={684} text="Electrons can move through it." size={46} color={EL_T} weight={700} at={-1000} />
+            </g>
+            <g opacity={1 - prog(f, K16.diamond - 16, 16)}>
 				<Lens g={HL16} id="v24h16">
 					<Sea g={HS16} wash={0.85} s={0.95} drift={f} speed={SPEED} />
 				</Lens>

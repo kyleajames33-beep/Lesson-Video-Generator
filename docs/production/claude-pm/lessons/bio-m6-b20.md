@@ -1,6 +1,8 @@
 # B6-20: Why can social context limit long-term genetic change? Golden Rice, uptake and the context gates (design)
 
-Status: Revision 3 (31 Oct): Codex error check 119 resolved; ready to voice once the Golden Rice case status is rechecked at recording (author note). The owner cultural-review flag below is unchanged.
+Status: 18 December review of Revision 3. The existing general treatment follows the [18 November owner policy](../checks/cultural-generalisation-2026-11-18.md). Keep the site-specific extension outside this video. This applies the general decision and does not assert a separate item 1 sign-off. [PhilRice](https://www.philrice.gov.ph/golden-rice/qa/) continues to describe the appeal as pending. Recheck at recording. The recording brief and measured review remain pending.
+
+Earlier status: Revision 3 (31 Oct): Codex error check 119 resolved; ready to voice once the Golden Rice case status is rechecked at recording (author note). The owner cultural-review flag below is unchanged.
 
 Earlier status, Revision 2 (30 Oct): learning review and science check resolved; needs Codex error check before voicing.
 

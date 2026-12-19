@@ -185,8 +185,8 @@ export const SceneRatioTrap: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			<PropRow items={[{t: PROPS.melt, at: -1000}]} />
 			<Thermo g={g} level={MP.MgOSpoken} marks={[{v: MP.NaCl, label: `NaCl: ${MP.NaCl} °C`, at: -1000}, {v: MP.MgOSpoken, label: `MgO: about ${MP.MgOSpoken} °C`, at: -1000}]} />
-			<Write x={720} y={330} text="don't divide temperatures" at={K5.dont} size={64} color={RED_C} />
-			<Rich x={720} y={450} segs={[{t: `${MP.MgOSpoken} °C ÷ ${MP.NaCl} °C ≈ ${f2(RATIO_SPOKEN)}`}]} size={80} at={K5.two} />
+			<Write x={720} y={330} text="A trap with Celsius readings" at={K5.dont} size={64} color={RED_C} />
+			<Rich x={720} y={450} segs={[{t: `${MP.MgOSpoken} °C ÷ ${MP.NaCl} °C ≈ ${f >= K5.about ? f2(RATIO_SPOKEN) : '?'}`}]} size={80} at={-1000} />
 			<Chip x={760} y={500} segs={[{t: 'about 3.5 times stronger attraction'}]} at={K5.but} size={40} color={INK} strike={K5.but + 40} />
 			<Write x={780} y={610} text="Celsius ratio: means nothing" at={K5.but + 46} size={42} color={RED_C} />
 			<PenRing cx={g.x} cy={zeroY} rx={70} ry={34} at={K5.zero} color={RED_C} seed={3} />

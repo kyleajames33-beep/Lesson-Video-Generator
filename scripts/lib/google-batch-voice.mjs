@@ -8,6 +8,13 @@ import {pronunciationText,mapWordTimings} from './google-pronunciation.mjs';
 import {compareGoogleWords,planGoogleBatches,checkGoogleRunOn,googleSceneHasLongPause} from './google-batch-checks.mjs';
 import {googleQuotaDay,requestsInGoogleQuotaDay} from './google-request-budget.mjs';
 import {googleTimeoutAction,googleTimeoutRequestKey,googleTimeoutCount} from './google-timeout-policy.mjs';
+import {cleanGoogleEdges,shiftGoogleAlignment} from './google-edge-cleanup.mjs';
+import {checkGoogleSceneAudio} from './google-take-check.mjs';
+import {continueGoogleSceneAfterHold,assertNoGoogleSceneHolds} from './google-scene-holds.mjs';
+// 30 November 2026, root ruling, brief 286: ramp-mistake explicitly permits the initial article substitution before onset cleanup.
+import {brief286Articles,brief286SourceNarration} from './google-brief286-rules.mjs';
+import {prevoicingSourceNarration} from './google-prevoicing-revisions.mjs';
+import {brief296BoundaryMatch} from './google-brief296-rules.mjs'; // root ruling, brief 296
 
 const ledgerPath='work/google-tts-requests.jsonl';
 const statusPath='docs/production/claude-pm/status.md';
@@ -37,11 +44,32 @@ function rms(pcm,first,last){
   return Math.sqrt(sum/(last-first));
 }
 
-function speechEdges(pcm,words){
-  const samples=pcm.length/2, seconds=samples/48000;
-  const lead=words[0].start, tail=seconds-words.at(-1).end;
-  const edges=[rms(pcm,0,960),rms(pcm,samples-960,samples)];
-  return {lead,tail,edges,pass:lead>=.1&&tail>=.1&&edges.every(x=>x<=.005)};
+// 28 November 2026, root ruling, brief 282: use guarded cleanup outside words, not a relaxed RMS threshold.
+export function recheckSavedGoogleTake({scene,spokenText,file,stem,aligned,recognised,cues=[],deliberateLongPauses=false}){
+ let pcm=decodePcm(file),audioFile=file;
+ const args={scene,spokenText,pcm,aligned,recognised,cues,deliberateLongPauses,audioSha256:sha(fs.readFileSync(file))};
+ let proof=checkGoogleSceneAudio(args);
+ if(!proof.result.pass&&!proof.result.edge.pass){
+  // 1 December 2026, root ruling, brief 291: the under-80-ms onset guard retains first-word equality.
+  const first=w=>String(w??'').toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');
+  const expectedFirst=first(spokenText.trim().split(/\s+/)[0]),heardFirst=first(recognised[0]?.word);
+  // 30 November 2026, root ruling, brief 286: only the authorised article class extends the literal onset guard.
+  const firstBoundary=brief296BoundaryMatch(spokenText,recognised,compareGoogleWords),lastBoundary=brief296BoundaryMatch(spokenText,recognised,compareGoogleWords,{last:true}); // root ruling, brief 296
+  const firstWordMatches=expectedFirst===heardFirst||(brief286Articles.has(expectedFirst)&&brief286Articles.has(heardFirst))||firstBoundary.pass; // root ruling, brief 296
+  // root ruling, brief 298
+  const cleanup=cleanGoogleEdges(pcm,aligned.segments.flatMap(s=>s.words),{otherChecksPass:proof.otherChecksPass&&firstWordMatches&&lastBoundary.pass,lastWordMatches:lastBoundary.pass,shortLeadFirstWordMatches:firstWordMatches}); // root ruling, brief 296
+  if(cleanup){
+   const before=proof.result;pcm=cleanup.pcm;aligned=shiftGoogleAlignment(aligned,cleanup.shiftSeconds);
+   recognised=recognised.map(w=>({...w,start:w.start+cleanup.shiftSeconds,end:w.end+cleanup.shiftSeconds}));audioFile=stem+'-edge-cleaned.wav';
+   const bytes=pcmWav(pcm);if(fs.existsSync(audioFile))assert.equal(sha(fs.readFileSync(audioFile)),sha(bytes));else fs.writeFileSync(audioFile,bytes,{flag:'wx'});
+   proof=checkGoogleSceneAudio({...args,pcm,aligned,recognised,audioSha256:sha(bytes)});
+   // root ruling, brief 291: short-lead scenes remain on the listening list.
+   if(cleanup.shortLead||cleanup.shortTail)proof.result.review=true;
+   proof.result.edgeCleanup={endingListeningRequired:!!cleanup.shortTail,description:cleanup.description,original:file,originalSha256:before.audioSha256,cleaned:audioFile,shiftSeconds:cleanup.shiftSeconds,fadeInEnds:cleanup.fadeInEnds,fadeOutStarts:cleanup.fadeOutStarts,wordSamplesUnchanged:!cleanup.shortLead,wordSamplesUnchangedAfterFirst10ms:!!cleanup.shortLead,onsetListeningRequired:!!cleanup.shortLead,firstRecognisedWordMatches:firstWordMatches,originalEdge:before.edge,boundaryRule:'root ruling, brief 296',firstBoundary,lastBoundary};
+   write(stem+'-edge-cleaned.alignment.json',aligned);write(stem+'-edge-cleaned.recognition.json',recognised);
+  }
+ }
+ return {pcm,aligned,result:proof.result,audioFile};
 }
 
 export function cutGoogleBatch(pcm,guide,spoken){
@@ -67,20 +95,38 @@ export function cutGoogleBatch(pcm,guide,spoken){
   return spoken.map((_,i)=>pcm.subarray(cuts[i],cuts[i+1]));
 }
 
-function designCues(manifest,lesson) {
+import {revisedNarration} from './physics-dec15-repairs.mjs';
+export function designCues(manifest,lesson) {
   assert.equal(sha(fs.readFileSync(manifest.source)),(process.env.GOOGLE_TTS_VERIFIED_SOURCE_SHA256??manifest.sourceSha256),'Design changed before recording');
   const raw=fs.readFileSync(manifest.source,'utf8');
-  const sections=[...raw.matchAll(/^### (?:\d+[a-z]?)\. [^\r\n]+\r?\n([\s\S]*?)(?=^### |^## |$(?![\s\S]))/gm)]
-    .map(m=>m[1].split(/\r?\n/).filter(x=>x.startsWith('> ')).map(x=>x.slice(2).trim()).join(' ')).filter(Boolean);
+  const headings=[...raw.matchAll(/^### (?:\d+[a-z]?)\. [^\r\n]+\r?\n([\s\S]*?)(?=^### |^## |$(?![\s\S]))/gm)]
+    .map(m=>m[1].split(/\r?\n/).filter(x=>x.startsWith('> ')).map(x=>x.slice(2).trim()).join(' '));
+  // Retain the source position of explicitly silent scenes.
+  const sections=lesson.scenes.some(s=>s.holdKind==='silent') ? headings : headings.filter(Boolean);
   assert.equal(sections.length,lesson.scenes.length,'Scene cue sources do not match');
   return new Map(lesson.scenes.map((s,i)=>{
-    assert.equal(sections[i].replaceAll('**',''),s.voiceover.text,'Narration source mismatch: '+s.id);
+    if(s.holdKind==='silent'){
+      assert.equal(sections[i],'','Silent section contains narration');
+      assert.equal(s.voiceover.text,'','Silent scene contains narration');
+      assert.equal(manifest.scenes.find(x=>x.id===s.id)?.text,'','Silent manifest contains narration');
+      assert(s.durationInFrames>0,'Silent scene needs a duration');
+      return [s.id,[]];
+    }
+    assert(sections[i],'Missing narration for '+s.id);
+    // 30 November 2026, root ruling, brief 286: apply only the source's explicit scene revision before the strict equality check.
+    const sourceText=brief286SourceNarration(raw,s.id,sections[i].replaceAll('**',''),s.voiceover.text);
+    assert.equal(revisedNarration(lesson.id,s.id,prevoicingSourceNarration(lesson.id,s.id,sourceText)),s.voiceover.text,'Narration source mismatch: '+s.id);
     return [s.id,[...sections[i].matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1])];
   }));
 }
 
 export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=false}){
   const missing=new Set(needed);
+  // 29 November 2026, root ruling, brief 284: Physics processes other scenes around existing holds.
+  const continueAfterHold=process.env.GOOGLE_TTS_CONTINUE_AFTER_HOLD==='1';
+  const priorHolds=continueAfterHold?JSON.parse(process.env.GOOGLE_TTS_HELD_SCENES??'[]'):[];
+  const remainingTakes=continueAfterHold?JSON.parse(process.env.GOOGLE_TTS_REMAINING_TAKES??'{}'):{};
+  assert(Array.isArray(priorHolds));for(const h of priorHolds){assert(manifest.scenes.some(s=>s.id===h.scene));missing.delete(h.scene);}
   const selected=lesson.scenes.map(s=>manifest.scenes.find(x=>x.id===s.id)).filter(Boolean);
   for(const scene of selected)assert.equal(scene.text,lesson.scenes.find(s=>s.id===scene.id).voiceover.text,'Manifest narration mismatch: '+scene.id);
   if(selected.some(s=>s.text.includes('\u2014')))throw Error('Em dash in narration');
@@ -89,13 +135,15 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
   const stamp=new Date().toISOString().replace(/[:.]/g,'-');
   const runDir='work/google-batch-voice/'+lesson.id+'/'+stamp;
   fs.mkdirSync(runDir,{recursive:true});
-  const summary={lesson:lesson.id,quotaDay:day,ledgerStart:new Date().toISOString(),attempts:[],pilot:[],checks:[],fallbacks:[],reviews:[],assessedScenes:0};
+  const summary={lesson:lesson.id,quotaDay:day,ledgerStart:new Date().toISOString(),attempts:[],pilot:[],checks:[],fallbacks:[],reviews:[],assessedScenes:0,heldScenes:priorHolds.map(h=>({...h,preexisting:true}))};
   const snapshot=()=>write(runDir+'/report.json',summary);
+  const holdScene=(scene,error)=>{const lastCheck=summary.checks.filter(c=>c.scene===scene.id).at(-1);summary.heldScenes.push({scene:scene.id,reason:error.message,lastCheck,attempts:summary.attempts.filter(a=>a.scenes.includes(scene.id)).length});missing.delete(scene.id);snapshot();};
   const used=()=>fs.existsSync(ledgerPath)?requestsInGoogleQuotaDay(fs.readFileSync(ledgerPath,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse)).length:0;
 
   const recordReview=(result,file)=>{
     if(!result.review)return;
-    summary.reviews.push({scene:result.scene,file,mismatches:result.comparison.mismatches});
+    // root ruling, brief 291: preserve the exact echo/equivalence and onset ruling in the take report.
+    summary.reviews.push({scene:result.scene,file,mismatches:result.comparison.mismatches,allowed:result.comparison.allowed,edgeCleanup:result.edgeCleanup?.description});
   };
 
   const spoken=scene=>pronunciationText(scene.text,{math:!!manifest.mathPronunciation}).spokenText;
@@ -114,29 +162,8 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
   };
 
   function check(scene,file,stem,recognised){
-    const pcm=decodePcm(file);
     const aligned=align(file,spoken(scene),stem);
-    const words=aligned.segments.flatMap(s=>s.words);
-    const edge=speechEdges(pcm,words);
-    const mapped=mapWordTimings(scene.text,spoken(scene),words);
-    assert.equal(mapped.characters.join(''),scene.text);
-    let cursor=0;
-    for(const cue of cues.get(scene.id)){
-      const start=scene.text.indexOf(cue,cursor);
-      assert(start>=0&&mapped.character_end_times_seconds[start+cue.length-1]>mapped.character_start_times_seconds[start], 'Untimed cue '+cue);
-      cursor=start+cue.length;
-    }
-    const comparison=compareGoogleWords(spoken(scene),recognised.map(w=>w.word).join(''));
-    const runOn=checkGoogleRunOn({text:scene.text,expectedText:spoken(scene),seconds:pcm.length/96000,comparison,
-      deliberateLongPauses:googleSceneHasLongPause(lesson.scenes.find(s=>s.id===scene.id))});
-    const recognitionEdges=recognised.length?[recognised[0].start,pcm.length/96000-recognised.at(-1).end]:[];
-    const result={scene:scene.id,textSha256:sha(scene.text),audioSha256:sha(fs.readFileSync(file)),edge,recognitionEdges,comparison,cueCount:cues.get(scene.id).length,
-      // Root, 19 Nov: forced alignment against the exact scene text (above), the edges and the pause block a take.
-      // Brief 257 also blocks run-on speech. Other word and number differences are logged for review: number formatting
-      // ("152" for "one fifty two", "two" for "too", split decimals) stopped three nights of voicing on good audio.
-      runOn,pass:edge.pass&&comparison.pausePresent&&runOn.pass,
-      review:edge.pass&&comparison.pausePresent&&runOn.pass&&!comparison.pass};
-    return {pcm,aligned,result};
+    return recheckSavedGoogleTake({scene,spokenText:spoken(scene),file,stem,aligned,recognised,cues:cues.get(scene.id),deliberateLongPauses:googleSceneHasLongPause(lesson.scenes.find(s=>s.id===scene.id))});
   }
 
   function recognise(files,stem){
@@ -228,7 +255,8 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
       }
     }
     const pilotRejects=new Set(summary.pilot.filter(p=>!p.pass).map(p=>p.scene));
-    const planned=selected.map(s=>pilotRejects.has(s.id)?{...s,forceSingle:true}:s);
+    // root ruling, brief 284: a scene with one historical attempt gets only its remaining fallback.
+    const planned=selected.map(s=>remainingTakes[s.id]===1?{...s,forceSingle:true,remainingNormalFallback:true}:pilotRejects.has(s.id)?{...s,forceSingle:true}:s);
     const groups=planGoogleBatches(planned,missing);
     summary.plan=groups.map(g=>g.map(s=>s.id));
     if(dryRun){summary.state='offline pilot audit';return;}
@@ -240,9 +268,10 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
         const send=await request(group,group.length===1?'planned single':'batch');
         const stem=send.file.slice(0,-4);
         if(group.length===1){
-          if(group[0].forceSingle)note('Google pilot fallback '+lesson.id+' '+group[0].id+'. Pilot checks failed. Re-voiced alone.');
-          try {
-            continueSingle(group[0],send,stem,group[0].forceSingle?'pilot fallback':'planned single');
+          const kind=group[0].remainingNormalFallback?'remaining normal fallback':group[0].forceSingle?'pilot fallback':'planned single';
+          if(group[0].forceSingle)note('Google '+kind+' '+lesson.id+' '+group[0].id+'. Re-voice alone; no further quality retry.');
+          await continueGoogleSceneAfterHold({enabled:continueAfterHold,onHold:error=>holdScene(group[0],error),run:async()=>{try {
+            continueSingle(group[0],send,stem,kind);
           } catch(error) {
             // Only a failed quality check permits the one replacement take.
             if(process.env.GOOGLE_TTS_FINAL_RETRY==='1'||group[0].forceSingle||
@@ -250,7 +279,7 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
             summary.fallbacks.push({scene:group[0].id,reason:error.message});
             const retry=await request([group[0]],'quality retry');
             continueSingle(group[0],retry,retry.file.slice(0,-4),'quality retry');
-          }
+          }return true;}});
           continue;
         }
         let failures=[];
@@ -285,7 +314,7 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
         if(rateExceeded)note('Google batch fallback rate above 25 percent for '+lesson.id+'. Using single requests for the rest of this lesson.');
         for(const {scene} of failures){
           const one=await request([scene],'fallback');
-          continueSingle(scene,one,one.file.slice(0,-4),'fallback');
+          await continueGoogleSceneAfterHold({enabled:continueAfterHold,onHold:error=>holdScene(scene,error),run:async()=>continueSingle(scene,one,one.file.slice(0,-4),'fallback')});
         }
         if(rateExceeded)singlesOnly=true;
       }
@@ -300,6 +329,7 @@ export async function prepareGoogleBatches({manifest,lesson,key,needed,dryRun=fa
       accept(scene,proof.pcm,proof.aligned,{kind,size:1,requestAt:send.entry.at},proof.result,send.entry.usage);
     }
     assert.equal(missing.size,0);
+    if(continueAfterHold)assertNoGoogleSceneHolds(summary.heldScenes);
     summary.state='all new takes accepted';
   }catch(e){
     summary.state='stopped';

@@ -19,7 +19,7 @@
     },
     {
       "id": "pushes-back",
-      "text": "Each eddy current flows partly inside the field. That part of the current feels a force, the motor effect. Work out the direction for both swirls, and both forces point backwards, against the motion. That's Lenz's law: the eddy currents oppose the change causing them, the plate's motion through the field. Coming in, it pushes back. Going out, it pulls back. Either way, the plate is braked, and nothing touches it.",
+      "text": "Each eddy current flows partly inside the field. That part of the current feels a force, the motor effect. Work out the direction for both swirls, and both forces point backwards, against the motion. That's Lenz's law: the eddy currents oppose the change causing them, the plate's motion through the field. Coming in, it pushes back. Going out, it pulls back. Either way, the plate is braked without any contact.",
       "audioFile": "public/audio/phys-y12-m6-v20/pushes-back.wav"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "id": "copper-tube",
-      "text": "The same idea works in a tube. Drop a strong magnet down a copper tube, and it drifts down slowly. Below the magnet, the flux through each ring of copper is increasing, so an eddy current there repels it. Above the magnet, the flux is decreasing, so the eddy current there attracts it. Both forces point up. It speeds up until that upward force equals its weight, then falls at a steady terminal speed. In a plastic tube, nothing conducts, so it simply falls, thirty centimetres in about a quarter of a second. In copper, its lost gravitational energy becomes heat, not kinetic energy.",
+      "text": "The same idea works in a tube. Drop a strong magnet down a copper tube, and it drifts down slowly. Below the magnet, the flux through each ring of copper is increasing, so an eddy current there repels it. Above the magnet, the flux is decreasing, so the eddy current there attracts it. Both forces point up. It speeds up until that upward force equals its weight, then falls at a steady terminal speed. In a plastic tube, nothing conducts, so it simply falls, thirty centimetres in about a quarter of a second. At terminal speed in copper, the lost gravitational energy becomes heat, not kinetic energy, because the speed stays constant.",
       "audioFile": "public/audio/phys-y12-m6-v20/copper-tube.wav"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "no-motion-no-brake",
-      "text": "Here's an important limit. Braking needs motion. The force comes from a changing flux, so the slower the conductor moves, the weaker the force. As a train slows down, its magnetic brake fades, and it can't hold the train still. A friction brake has to finish the stop, and hold it. For the same reason, a magnet can't float at rest over a still copper sheet. With nothing moving, the flux doesn't change, and there's no force at all. Magnetic braking resists motion. It can't make things levitate.",
+      "text": "Here's an important limit. These brakes need motion. The force comes from a changing flux, so the slower the conductor moves, the weaker the force. As a train slows down, its magnetic brake fades, and it can't hold the train still. A friction brake has to finish the stop, and hold it. For the same reason, a magnet can't float at rest over a stationary copper sheet. With nothing moving, the flux doesn't change, and there's no force at all from induced currents. The brake needs relative motion. It can't make things levitate at rest over a stationary copper sheet.",
       "audioFile": "public/audio/phys-y12-m6-v20/no-motion-no-brake.wav"
     },
     {
@@ -49,12 +49,12 @@
     },
     {
       "id": "motors-and-brakes",
-      "text": "Now connect this to the motor. In a DC motor, the back emf opposes the supply, so the supply has to do work, and that work becomes mechanical energy. In a magnetic brake, the eddy currents oppose the motion, so the motion does the work, and that becomes electrical energy, then heat. It's the same law, running the other way. Some electric trains brake by running their motors as generators, sending the energy back to the supply instead of into heat. That's regenerative braking.",
+      "text": "Now connect this to the motor. In a DC motor, the back emf opposes the supply, so the supply has to do work, and that work becomes mechanical energy. In a magnetic brake, the eddy currents oppose the motion, so the motion does the work, and that becomes electrical energy, then heat. It's the same law, running the other way. Some electric trains slow down by running their motors as generators, sending the energy back to the supply instead of into heat. That's regenerative braking.",
       "audioFile": "public/audio/phys-y12-m6-v20/motors-and-brakes.wav"
     },
     {
       "id": "memory-aid",
-      "text": "Here's a way to remember it. No motion, no eddies, no brake. Faster motion, stronger eddies, stronger brake.",
+      "text": "Here's a way to remember it. No motion, no eddies. Faster motion means stronger eddies, so the magnetic brakes work harder.",
       "audioFile": "public/audio/phys-y12-m6-v20/memory-aid.wav"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "id": "feedback-2",
-      "text": "In the solid tube, large eddy currents circle the tube, opposing the fall, so the magnet falls slowly, at a steady speed. The slot cuts those circular paths, so only small eddy currents flow. The opposing force is much smaller, and that magnet falls much faster, close to free fall. The slip is saying the slot stops all eddy currents. Small ones still flow.",
+      "text": "In the solid tube, large eddy currents circle the tube, opposing the fall, so the magnet falls slowly, at a steady speed. The slot cuts those circular paths, so only small eddy currents flow. The opposing force is much smaller, and that magnet falls much faster, close to free fall. The slip is saying the slot stops all eddy currents, but small ones still flow.",
       "audioFile": "public/audio/phys-y12-m6-v20/feedback-2.wav"
     },
     {

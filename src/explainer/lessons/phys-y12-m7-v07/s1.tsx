@@ -17,7 +17,7 @@ import {PhaseDial, Ray, pairSum, rayEnd} from '../../physics/light/grating';
 import {gratingBrightness} from '../../sims/waves';
 import {Givens} from '../phys-y12-m6-v01/parts';
 import {Slider} from '../phys-y12-m7-v04/parts';
-import {HandoffBoard, M7V06FinalFrame} from '../phys-y12-m7-v06/s3';
+import {HandoffBoard} from '../phys-y12-m7-v06/s3';
 import {D, HEAD, HEAD_SIZE, LAM, LAM_TAN, ORDERS, SIN15, SLITS, TAN15, TH1R, X1, cap, cue, holdIf, widthRel} from './common';
 import {Arc, Bracket, GREY, Lbl, NAVY, ORANGE, RED, ROSE, SLATE, Strip, TopView, fx, sci} from './parts';
 import type {Pt} from './parts';
@@ -35,13 +35,13 @@ export const S01: React.FC = () => {
 	const f = useCurrentFrame();
 	const slide = cue(id, 'slide ruled with thousands'), pred = cue(id, 'Make your prediction'), no = cue(id, 'No'), bright = cue(id, 'and bright');
 	const h = holdIf(id);
-	if (f < 1) return <M7V06FinalFrame />;
+	if (f < 1) return <HandoffBoard f={0} final predict />;
 	const X = (u: number) => GX + ((u + 1) / 2) * GW;
 	const zoom = prog(f, slide, 20);
 	const pulse = f >= no ? 0.5 + 0.5 * Math.sin(((f - no) / 30) * Math.PI * 2) : 0;
 	return (
 		<>
-			<HandoffBoard f={0} final heading={false} chip={false} />
+			<HandoffBoard f={0} final predict heading={false} chip={false} />
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<Chip x={96} y={890} at={-60} out={4} size={30} w={1728} color={INK} border={INK}>Next: how does a grating let us measure wavelength?</Chip>
 			<FrameSvg>
@@ -118,10 +118,10 @@ export const S02: React.FC = () => {
 			<Lbl x={SX - 20} y={SY0 - 24} at={0} color={GREY.ink} size={26}>illustrative: 20 slits drawn, imagine 1000</Lbl>
 			<Lbl x={BAR.x} y={BAR.base + 40} at={instep} color={INK} size={28} anchor="middle">total</Lbl>
 			<HandTag x={BAR.x + 50} y={BAR.base - BAR.h - 10} text="adds up" at={instep + 10} out={tiny + 30} size={32} color={INK} />
-			<Lbl x={SX + 40} y={slitY(0) + 8} at={apart} color={INK} size={26}>1</Lbl>
-			<Lbl x={SX + 120} y={slitY(10) + 8} at={apart} color={INK} size={26}>N/2 + 1</Lbl>
+			<Lbl x={340} y={slitY(0) + 8} at={apart} color={INK} size={26}>1</Lbl>
+			<Lbl x={340} y={slitY(10) + 8} at={apart} color={INK} size={26}>N/2 + 1</Lbl>
 			<Lbl x={365} y={slitY(5) - 44} at={canc} color={INK} size={26} anchor="middle">pair: 0</Lbl>
-			<HandTag x={560} y={slitY(9)} text="half a wave apart: cancel" at={canc + 10} size={32} color={INK} marks={[{kind: 'circle', cx: 240, cy: slitY(0), rx: 30, ry: 26}, {kind: 'circle', cx: 240, cy: slitY(10), rx: 30, ry: 26}]} />
+			<HandTag x={550} y={650} text="half a wave apart: cancel" at={canc + 10} size={32} color={INK} marks={[{kind: 'circle', cx: 240, cy: slitY(0), rx: 24, ry: 17}, {kind: 'circle', cx: 240, cy: slitY(10), rx: 24, ry: 17}]} />
 			<Lbl x={765} y={225} at={two} color={INK} size={28} anchor="middle">two slits, same turn</Lbl>
 			<HandTag x={620} y={530} text="two slits: still bright, broad band" at={two + 16} size={30} color={INK} />
 			<Lbl x={1000} y={470} at={2} color={INK} size={30}>brightness on a far screen: same spacing d</Lbl>
@@ -129,7 +129,7 @@ export const S02: React.FC = () => {
 			<Lbl x={GR.x} y={GR.y - 30} at={2} color={NAVY.ink} size={44}>{`N = ${N}`}</Lbl>
 			<Lbl x={GR.x + 330} y={GR.y - 30} at={2} color={NAVY.ink} size={44}>{`peak width × ${wText(N)}`}</Lbl>
 			<Lbl x={GR.x + GR.w} y={GR.y + GR.h + 34} at={2} color={GREY.ink} size={26} anchor="end">{N === 1000 ? 'each graph scaled to its own peak; 1000: far thinner than this line' : 'each graph scaled to its own peak'}</Lbl>
-			<HandTag x={GR.x + 20} y={GR.y + GR.h + 80} text="same place, thinner" at={thou + 130} size={32} color={RED} />
+			<HandTag x={GR.x + 20} y={250} text="same place, thinner" at={thou + 130} size={32} color={RED} />
 			<Chip x={1000} y={330} at={lines} size={32} w={820} color={INK}>more slits → sharper, brighter lines</Chip>
 		</>
 	);
@@ -159,7 +159,7 @@ export const S03: React.FC = () => {
 					<rect x={CU.x} y={CU.y} width={CU.w} height={CU.h} rx={14} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
 					<rect x={s1[0] - 8} y={CU.y + 14} width={16} height={CU.h - 28} fill="#34322f" />
 					{[s1, s2].map((s, i) => <rect key={i} x={s[0] - 10} y={s[1] - 5} width={20} height={10} fill="#f4efe3" />)}
-					{[s1, s2].map((s, i) => <Ray key={i} o={s} deg={15} len={420} color={RED} width={5} />)}
+					{[s1, s2].map((s, i) => <Ray key={i} o={s} deg={15} len={220} color={RED} width={5} />)}
 					<line x1={s1[0]} y1={s1[1]} x2={F[0]} y2={F[1]} stroke={INK} strokeWidth={3} strokeDasharray="8 6" />
 					<line x1={s2[0]} y1={s2[1]} x2={F[0]} y2={F[1]} stroke={ROSE.stroke} strokeWidth={10} />
 				</g> : null}
@@ -221,7 +221,7 @@ export const S04: React.FC = () => {
 				<Row at={met} size={60}><AnswerBox at={met + 6}><span style={{whiteSpace: 'nowrap', color: ORANGE.ink}}>{`d = ${sci(D, 1)} m`}</span></AnswerBox></Row>
 			</div>
 			<HandTag x={700} y={560} text="flip it" at={turn + 10} size={36} color={ROSE.ink} marks={[{kind: 'arrow', from: [620, 440], to: [560, 600], bend: -0.4}]} />
-			<Chip x={960} y={555} at={btw} size={26} w={860} color={ROSE.ink} border={ROSE.stroke}>Grating element (d): the distance between adjacent slits in a diffraction grating; d = 1/N where N is lines per metre.</Chip>
+			<Chip x={96} y={908} at={btw} size={28} w={1080} color={ROSE.ink} border={ROSE.stroke}>The grating element d is the distance between adjacent slits. Use d = 1/N with N in lines per metre.</Chip>
 			<Lbl x={g.window.x - 30} y={g.window.y - 26} at={btw + 6} color={ROSE.ink} size={28} anchor="middle">d (2.5 μm)</Lbl>
 			<Lbl x={(B4.slit + B4.scr) / 2} y={g.railY + 100} at={scr} color={ORANGE.ink} size={30} anchor="middle">L (to the screen)</Lbl>
 			<Lbl x={96} y={740} at={trap} color={INK} size={32}>two distances: keep them apart</Lbl>

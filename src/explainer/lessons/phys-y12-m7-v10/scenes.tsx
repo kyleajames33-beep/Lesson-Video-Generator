@@ -1,8 +1,8 @@
 // Scene map for phys-y12-m7-v10 (18 scenes, ids from the lesson.json).
 import type React from 'react';
-import {S01, S02, S03, S04, S05, S06} from './s1';
-import {S07, S08, S09, S10, S11, S12} from './s2';
-import {S13, S14, S15, S16, S17, S18} from './s3';
+import {S01, S02, S03, S04, S05, S06} from './voiced-s1';
+import {S07, S08, S09, S10, S11, S12} from './voiced-s2';
+import {S13, S14, S15, S16, S17, S18} from './voiced-s3';
 
 export const SCENES: Record<string, React.FC> = {
 	hook: S01,

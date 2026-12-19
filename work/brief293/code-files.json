@@ -1,7 +1,7 @@
 [
   {
     "file": "scripts/lib/google-edge-cleanup.mjs",
-    "sha256": "c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf"
+    "sha256": "d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad"
   },
   {
     "file": "scripts/lib/google-brief291-rules.mjs",
@@ -9,11 +9,11 @@
   },
   {
     "file": "scripts/lib/google-finish-first.mjs",
-    "sha256": "02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4"
+    "sha256": "15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab"
   },
   {
     "file": "scripts/lib/google-batch-voice.mjs",
-    "sha256": "89b22c9f1700aebddf2e64cfc2d8d62059986da04e8850739f2450b47c6f058f"
+    "sha256": "94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691"
   },
   {
     "file": "scripts/lib/google-take-check.mjs",
@@ -21,7 +21,7 @@
   },
   {
     "file": "scripts/recover-physics-held-scenes.mjs",
-    "sha256": "c94e2442d972ce9ac1e5165e983778d67c5856f02fc654de248c258ff0099042"
+    "sha256": "8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1"
   },
   {
     "file": "scripts/voice-physics-recording-wave.mjs",
@@ -29,7 +29,7 @@
   },
   {
     "file": "scripts/report-physics-held-scenes.mjs",
-    "sha256": "25ffc1d22e8430240bfe32c91cb50afd6bc40cdce16a25c99ecb1d746f074c91"
+    "sha256": "eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9"
   },
   {
     "file": "scripts/brief291-recogniser.test.mjs",
@@ -49,7 +49,7 @@
   },
   {
     "file": "docs/production/claude-pm/nightly-voice-order.json",
-    "sha256": "9fab61b55e4ba2ba10e9338031a1820bfdbf43e8653031bffd5bec38b19ef852"
+    "sha256": "bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c"
   },
   {
     "file": "scripts/brief286-p5-holds.test.mjs",
@@ -57,7 +57,7 @@
   },
   {
     "file": "scripts/lib/nightly-voice-plan.mjs",
-    "sha256": "55e78669d9c0e76904e4d05de4d12b03a31d46b4a9063dfa1cea3df0fc444be7"
+    "sha256": "5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff"
   },
   {
     "file": "scripts/lib/google-brief293-rules.mjs",
@@ -73,7 +73,7 @@
   },
   {
     "file": "scripts/nightly-voice-dispatch.mjs",
-    "sha256": "674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f"
+    "sha256": "9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07"
   },
   {
     "file": "scripts/lib/google-stage-failure.mjs",
@@ -93,11 +93,11 @@
   },
   {
     "file": "scripts/lib/google-brief296-rules.mjs",
-    "sha256": "396e74efeea87c6766ba731e0441e97f9b01241dbce5c44dded82cf838cac398"
+    "sha256": "eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8"
   },
   {
     "file": "scripts/lib/google-prevoicing-revisions.mjs",
-    "sha256": "9328c5cb88b8b5ce096e9c685e18444b67cf2f3b719be61fe2be914dbd61fc29"
+    "sha256": "f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896"
   },
   {
     "file": "scripts/brief296-recogniser.test.mjs",
@@ -105,7 +105,7 @@
   },
   {
     "file": "scripts/brief296-priority.test.mjs",
-    "sha256": "c56187034bad50fad15288d9fdde677628c2005c036b61f8334aa3584215bda1"
+    "sha256": "04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424"
   },
   {
     "file": "scripts/recover-brief296.mjs",
@@ -129,6 +129,34 @@
   },
   {
     "file": "work/brief240/daily-voice-continuation.mjs",
-    "sha256": "a3c5f44d66b4965ce81880813a7078ec0346ebf37a1f6273622a3544d1acca36"
+    "sha256": "be32592c7e9f0e268a4d339ced5a434abee899bc4fa1861a6b18a1fe1abf536e"
+  },
+  {
+    "file": "scripts/brief298.test.mjs",
+    "sha256": "ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c"
+  },
+  {
+    "file": "scripts/prepare-brief297.mjs",
+    "sha256": "c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25"
+  },
+  {
+    "file": "scripts/voice-brief297.mjs",
+    "sha256": "84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8"
+  },
+  {
+    "file": "scripts/lib/physics-dec15-repairs.mjs",
+    "sha256": "7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745"
+  },
+  {
+    "file": "scripts/physics-dec15.test.mjs",
+    "sha256": "f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63"
+  },
+  {
+    "file": "scripts/prepare-physics-dec15.mjs",
+    "sha256": "615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95"
+  },
+  {
+    "file": "scripts/google-silent-hold.test.mjs",
+    "sha256": "bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88"
   }
 ]

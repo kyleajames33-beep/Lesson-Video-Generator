@@ -257,7 +257,7 @@ export const S05: React.FC = () => {
 			<Lbl x={1360} y={430} at={0} color={GREY.ink} size={28}>{`λ = ${Math.round(nm)} nm`}</Lbl>
 			<Lbl x={1360} y={530} at={0} color={ORANGE.ink} size={30}>fastest electron</Lbl>
 			<Lbl x={96} y={790} at={0} color={NAVY.ink} size={28}>photocurrent (relative)</Lbl>
-			<HandTag x={1360} y={680} text="K_max up" at={raise + 30} size={34} color={ORANGE.ink} />
+			<HandTag x={1360} y={680} text="K_max up" at={raise + 30} out={brt} size={34} color={ORANGE.ink} />
 			<HandTag x={1360} y={760} text="more electrons, same K_max" at={brt + 30} size={32} color={NAVY.ink} marks={[{kind: 'circle', cx: 221, cy: 480, rx: 150, ry: 220}]} />
 		</>
 	);

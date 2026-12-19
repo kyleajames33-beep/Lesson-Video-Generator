@@ -54,15 +54,16 @@ export const S12: React.FC = () => {
 			<SceneHeading text="Check your answer" at={-40} size={56} />
 			<Shrunk accent={ACCENT} gy={370} givens={<>constant rate; uniform B; <u>plane ∥ B</u></>}><Q1 /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 460, display: 'flex', flexDirection: 'column', gap: 14, width: 1150}}>
-				<Row at={zero - 20} size={48}><AnswerBox at={zero}><span style={{whiteSpace: 'nowrap', color: FLUX}}>(a) Φ = 0</span></AnswerBox>&nbsp; <span style={{fontSize: '0.7em'}}>edge on: the field skims along</span></Row>
+				{f < zero - 20 && <div style={{position: "absolute", top: 40, fontSize: 46, lineHeight: 1.6, color: FLUX}}>Which way does the field point?<br />Along the coil or through its face?</div>}
+                <Row at={zero - 20} size={48}><AnswerBox at={zero}><span style={{whiteSpace: 'nowrap', color: FLUX}}>(a) Φ = 0</span></AnswerBox>&nbsp; <span style={{fontSize: '0.7em'}}>edge on: the field skims along</span></Row>
 				<Row at={max - 20} size={44}><AnswerBox at={max}><span style={{whiteSpace: 'nowrap', color: ROSE.ink}}>(b) ε maximum: Φ changing fastest</span></AnswerBox></Row>
 			</div>
 			<CrossedChip x={96} y={850} at={slip} crossAt={rate} size={32} caption="ε depends on the rate of change">zero flux means zero emf</CrossedChip>
 			<div style={{position: 'absolute', left: 1280, top: 440, transform: 'scale(0.8)', transformOrigin: 'top left'}}><Sketch1 motion={prog(f, fastest, 12)} /></div>
 			<FrameSvg>
-				<FnGraph b={{x: 1340, y: 900 - 120, w: 420, h: 110, x0: 0, x1: 360, ymin: -1.2, ymax: 1.2}} fn={u => phiOf(u)} color={FLUX} cursor={f >= max ? 90 : undefined} opacity={prog(f, max, 12)} size={24} />
+				<FnGraph b={{x: 138, y: 662, w: 510, h: 110, x0: 0, x1: 360, ymin: -1.2, ymax: 1.2}} fn={u => phiOf(u)} color={FLUX} cursor={f >= max ? 90 : undefined} opacity={prog(f, max, 12)} size={24} />
 			</FrameSvg>
-			<Lbl x={1560} y={760} at={max} color={FLUX} size={26} anchor="middle">steepest where Φ = 0</Lbl>
+			<Lbl x={923} y={720} at={max} color={FLUX} size={34} anchor="middle">steepest where Φ = 0</Lbl>
 		</>
 	);
 };

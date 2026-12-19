@@ -7,13 +7,13 @@
 // the unchanged make-provisional script from the audit.
 // Simulation (design Revision 3): every travelling wave is a slow model wave (one clock per scene); the readouts carry
 // the real values computed below.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m7-v01/lesson.json';
+// Measured narration and word timings checked 17 December 2026.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m7-v01/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 
 /** True while the word times are estimates (provisional lesson.json). Set false with the measured import. */
-export const PROVISIONAL = true;
+export const PROVISIONAL = false;
 
 export const lesson = lessonJson;
 type Scene = (typeof lessonJson.scenes)[number] & {responseHold?: {startFrame: number; endFrame: number}};

@@ -73,7 +73,7 @@ const fv = (u: number) => u * (1.55 - 0.6 * u);
 export const S07: React.FC = () => {
 	const id = 'no-motion-no-brake';
 	const f = useCurrentFrame();
-	const motion = cue(id, 'Braking needs motion'), force = cue(id, 'the weaker the force'), train = cue(id, 'As a train slows down'), holdIt = cue(id, 'finish the stop, and hold it'), flt = cue(id, 'float at rest'), all = cue(id, "there's no force at all"), lev = cap(id, cue(id, "It can't make things levitate"));
+	const motion = cue(id, 'These brakes need motion'), force = cue(id, 'the weaker the force'), train = cue(id, 'As a train slows down'), holdIt = cue(id, 'finish the stop, and hold it'), flt = cue(id, 'float at rest'), all = cue(id, "there's no force at all"), lev = cap(id, cue(id, "It can't make things levitate"));
 	const u = kf(f, [[motion, 0.95], [force, 0]]);
 	const m = fnMap(GB7);
 	const sheet = {x: 1180, y: 600, w: 420};
@@ -146,9 +146,9 @@ export const S08: React.FC = () => {
 			<div style={{position: 'absolute', left: 96, top: 640, width: 1150, display: 'flex', flexDirection: 'column', gap: 12}}>
 				<Row at={twenty} size={36}>K<sub>i</sub> = ½ × {sci(M_CAR, 1)} × {V_STEPS[0]}² = {sci(K0, 1)} J</Row>
 				<Row at={five} size={36}>K<sub>f</sub> = ½ × {sci(M_CAR, 1)} × 5.0² = {sci(KF, 2)} J</Row>
-				<Row at={dk - 10} size={44}><AnswerBox at={dk}><span style={{whiteSpace: 'nowrap'}}>ΔK = {sci(K0, 1)} − {sci(KF, 2)} ≈ {sci(DK, 1)} J</span></AnswerBox></Row>
+				<Row at={dk - 10} size={44}><AnswerBox at={dk}><span style={{whiteSpace: 'nowrap'}}>K lost = {sci(K0, 1)} − {sci(KF, 2)} ≈ {sci(DK, 1)} J</span></AnswerBox></Row>
 			</div>
-			<CrossedChip x={96} y={860} at={dk + 30} crossAt={dk + 55} size={28} caption="square each speed first">{`ΔK = ½ × ${M_CAR} × (20 − 5)² = ${sci(DK_WRONG, 1)} J`}</CrossedChip>
+			<CrossedChip x={96} y={860} at={dk + 30} crossAt={dk + 55} size={28} caption="square each speed first">{`K lost = ½ × ${M_CAR} × (20 − 5)² = ${sci(DK_WRONG, 1)} J`}</CrossedChip>
 			<HandTag x={g.fin.x0} y={WHEEL + 210} text="→ heat in the fins" at={heat + 6} size={34} color={HEAT} />
 			<Lbl x={1290} y={620} at={0} color={GREY.ink} size={26}>speed against time (illustrative)</Lbl>
 			<Chip x={1290} y={880} at={wear} size={28} w={540} color={INK}>no contact: no brake pads to wear</Chip>
@@ -195,7 +195,7 @@ const FR = [{x: 180, v: 0}, {x: 760, v: 0.5}, {x: 1340, v: 1}];
 export const S10: React.FC = () => {
 	const id = 'memory-aid';
 	const f = useCurrentFrame();
-	const no = cue(id, 'No motion, no eddies, no brake'), brk = cap(id, cue(id, 'stronger brake'));
+	const no = cue(id, 'No motion, no eddies'), brk = cap(id, cue(id, 'the magnetic brakes work harder'));
 	return (
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />

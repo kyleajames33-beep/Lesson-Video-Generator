@@ -82,7 +82,7 @@ export const S14: React.FC = () => {
 // ---------- 15. handoff ----------
 const H = (() => {
 	const id = 'handoff';
-	return {id, drags: cue(id, 'the field moves and drags the metal along'), flip: cue(id, 'Now flip it round'), still: cue(id, 'Hold the magnet still'), plate: cue(id, 'copper plate swinging'), same: cue(id, 'same kind of currents'), back: cue(id, 'drag the moving metal back'), brake: cue(id, 'A brake, with no contact at all'), work: cap(id, cue(id, 'How does it work')), end: dur(id) - 1};
+	return {id, drags: cue(id, 'the field moves and drags the metal along'), flip: cue(id, 'Now flip it round'), still: cue(id, 'Hold the magnet still'), plate: cue(id, 'copper plate swinging'), same: cue(id, 'same kind of currents'), back: cue(id, 'drag the moving metal back'), brake: cue(id, 'The magnet brakes the plate'), work: cap(id, cue(id, 'How does it work')), end: dur(id) - 1};
 })();
 /** The pendulum rig shared with v20's opening: pivot, scale, stand and the field region. */
 export const RIG = {px: 960, py: 240, s: 0.48, bossW: 190, baseY: 870, region: {x: 810, y: 560, w: 300, h: 230}, pose: -27};

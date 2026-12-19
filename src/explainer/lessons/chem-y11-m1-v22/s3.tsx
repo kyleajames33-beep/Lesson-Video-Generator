@@ -141,6 +141,7 @@ export const SceneHandoff: React.FC = () => {
 			<Heading text={HEAD} at={-1000} />
 			{/* salt: ions, no molecules */}
 			<Cube g={HF.cube} v={{th: 0.6, ph: 0.36}} />
+			<g opacity={1 - prog(f, K18.but - 12, 12)}><Sx x={730} y={440} text="Sodium chloride" size={64} color={INK} weight={800} at={-1000} /><Sx x={730} y={545} text="The ions form a repeating lattice." size={48} color={INK} weight={700} at={-1000} /><Sx x={730} y={650} text="NaCl gives the ratio of ions." size={48} color={INK} weight={700} at={-1000} /></g>
 			<Sx x={HF.cube.cx} y={850} text="ions: no molecules" size={44} color={INK} anchor="middle" weight={800} at={K18.notice + 10} />
 			{/* water, bent */}
 			<g opacity={mol}>

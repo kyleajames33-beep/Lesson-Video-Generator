@@ -1,0 +1,610 @@
+{
+  "lesson": "chem-y11-m1-v18",
+  "wave": 7,
+  "provider": "ElevenLabs",
+  "manifest": "work/release-dec16/chem/chem-y11-m1-v18/voice-manifest.json",
+  "voiceSelection": {
+    "voiceName": "Simon - Australian male",
+    "voiceId": "cOEV2DrZBBGNLpE74kQu",
+    "modelId": "eleven_v4",
+    "requiredAccent": "Australian",
+    "selectionBasis": "Established project narrator and accepted settings. Fresh take delivery requires human listening."
+  },
+  "sourceSha256": "3a444852204bfaac83b831fefd02e3de25728481c775f61336c7a966ae05fa63",
+  "measuredPath": "work/brief236/wave7/chem-y11-m1-v18/voiced/lesson.json",
+  "measuredSha256": "603c6917429c5d20e1ceaebfa2dfe93ccdbef74d443d4370c055e8a25b5edd31",
+  "characters": 6274,
+  "totalSeconds": 509.8333333333333,
+  "under570": true,
+  "newRequests": 17,
+  "cachedTakes": 1,
+  "creditCost": 2729,
+  "worstWordGap": {
+    "scene": "two-rules",
+    "seconds": 0.7200000000000024,
+    "after": "nucleus.",
+    "before": "In"
+  },
+  "machineFlags": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/hook.a48672769aaf.mp3",
+      "seconds": 21.52,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "element",
+          "start": 11.84,
+          "end": 12.24
+        },
+        {
+          "text": "match",
+          "start": 18.24,
+          "end": 18.64
+        },
+        {
+          "text": "reaction",
+          "start": 20.8,
+          "end": 21.36
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "one?",
+        "before": "To"
+      },
+      "peakFraction": 0.437225341796875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "two-rules",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/two-rules.1039eec8c9f1.mp3",
+      "seconds": 30.08,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "nucleons",
+          "start": 8.96,
+          "end": 9.68
+        },
+        {
+          "text": "nucleus",
+          "start": 15.76,
+          "end": 16.32
+        },
+        {
+          "text": "numbers",
+          "start": 24.64,
+          "end": 25.04
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7200000000000024,
+        "after": "nucleus.",
+        "before": "In"
+      },
+      "peakFraction": 0.4400634765625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "particle-numbers",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/particle-numbers.98b481829619.mp3",
+      "seconds": 31.36,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "bottom",
+          "start": 10.64,
+          "end": 10.96
+        },
+        {
+          "text": "one",
+          "start": 19.2,
+          "end": 19.44
+        },
+        {
+          "text": "zero",
+          "start": 24.88,
+          "end": 25.2
+        },
+        {
+          "text": "charge",
+          "start": 30.72,
+          "end": 31.12
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7200000000000006,
+        "after": "bottom.",
+        "before": "A"
+      },
+      "peakFraction": 0.333740234375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "alpha-uranium",
+      "terminalOverrun": 0.0800000000000054,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/alpha-uranium.ec81ff386237.mp3",
+      "seconds": 38.16,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "bottom",
+          "start": 7.76,
+          "end": 8.08
+        },
+        {
+          "text": "two",
+          "start": 11.76,
+          "end": 12.08
+        },
+        {
+          "text": "four",
+          "start": 16.16,
+          "end": 16.4
+        },
+        {
+          "text": "ninety",
+          "start": 19.84,
+          "end": 20.16
+        },
+        {
+          "text": "thorium",
+          "start": 28.64,
+          "end": 29.12
+        },
+        {
+          "text": "balanced",
+          "start": 37.72,
+          "end": 38
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "thorium.",
+        "before": "Check"
+      },
+      "peakFraction": 0.451904296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "prediction",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/prediction.83c9539835cf.mp3",
+      "seconds": 8.72,
+      "holdSeconds": 3,
+      "cues": [
+        {
+          "text": "think",
+          "start": 8.24,
+          "end": 8.56
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "number?",
+        "before": "Have"
+      },
+      "peakFraction": 0.354095458984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "beta-carbon",
+      "terminalOverrun": 0,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/beta-carbon.794f98ea1f89.mp3",
+      "seconds": 33.44,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "one",
+          "start": 7.6,
+          "end": 7.84
+        },
+        {
+          "text": "protons",
+          "start": 21.28,
+          "end": 21.92
+        },
+        {
+          "text": "nitrogen",
+          "start": 24,
+          "end": 24.56
+        },
+        {
+          "text": "six",
+          "start": 30.96,
+          "end": 31.36
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6399999999999988,
+        "after": "why.",
+        "before": "Inside"
+      },
+      "peakFraction": 0.363861083984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "gamma",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/gamma.e81fc14b7c44.mp3",
+      "seconds": 17.6,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "means",
+          "start": 8.88,
+          "end": 9.28
+        },
+        {
+          "text": "nine",
+          "start": 14.84,
+          "end": 15.04
+        },
+        {
+          "text": "leaves",
+          "start": 16.96,
+          "end": 17.44
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "means.",
+        "before": "When"
+      },
+      "peakFraction": 0.383148193359375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "pattern",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/pattern.45d68a78f0ff.mp3",
+      "seconds": 23.76,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "table",
+          "start": 7.96,
+          "end": 8.16
+        },
+        {
+          "text": "forward",
+          "start": 14,
+          "end": 14.4
+        },
+        {
+          "text": "neither",
+          "start": 15.84,
+          "end": 16.24
+        },
+        {
+          "text": "charge",
+          "start": 23.04,
+          "end": 23.6
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "table.",
+        "before": "Beta"
+      },
+      "peakFraction": 0.489532470703125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "human-made",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/human-made.6cc396563c90.mp3",
+      "seconds": 49.84,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "neutrons",
+          "start": 6.08,
+          "end": 6.72
+        },
+        {
+          "text": "charge",
+          "start": 17.36,
+          "end": 17.84
+        },
+        {
+          "text": "sixty",
+          "start": 21.92,
+          "end": 22.32
+        },
+        {
+          "text": "made",
+          "start": 25.84,
+          "end": 26.16
+        },
+        {
+          "text": "fission",
+          "start": 32.16,
+          "end": 32.64
+        },
+        {
+          "text": "hold",
+          "start": 49.28,
+          "end": 49.6
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "cobalt-sixty.",
+        "before": "That's"
+      },
+      "peakFraction": 0.4337158203125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "missing-particle",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/missing-particle.87efc465afb1.mp3",
+      "seconds": 28.48,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "else",
+          "start": 11.52,
+          "end": 11.92
+        },
+        {
+          "text": "seven",
+          "start": 16.24,
+          "end": 16.64
+        },
+        {
+          "text": "one",
+          "start": 22.64,
+          "end": 22.88
+        },
+        {
+          "text": "proton",
+          "start": 27.84,
+          "end": 28.32
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "nucleus.",
+        "before": "High"
+      },
+      "peakFraction": 0.55084228515625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "nucleus-changes",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/nucleus-changes.11715f29ded5.mp3",
+      "seconds": 25.12,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "transmutation",
+          "start": 16.64,
+          "end": 17.6
+        },
+        {
+          "text": "isotope",
+          "start": 24.32,
+          "end": 24.96
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "neutrons.",
+        "before": "Beta"
+      },
+      "peakFraction": 0.53814697265625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "trap",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/trap.1402cc2716f6.mp3",
+      "seconds": 18.88,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "element",
+          "start": 15.04,
+          "end": 15.44
+        },
+        {
+          "text": "separately",
+          "start": 18.08,
+          "end": 18.64
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000005,
+        "after": "bottom.",
+        "before": "In"
+      },
+      "peakFraction": 0.411712646484375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/attempt-1.71d2780c6caf.mp3",
+      "seconds": 16.4,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.3200000000000003,
+        "after": "and",
+        "before": "identify"
+      },
+      "peakFraction": 0.40484619140625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/feedback-1.cb5fa804809b.mp3",
+      "seconds": 25.68,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "three",
+          "start": 9.013,
+          "end": 9.28
+        },
+        {
+          "text": "seven",
+          "start": 14.72,
+          "end": 15.12
+        },
+        {
+          "text": "slip",
+          "start": 25.2,
+          "end": 25.52
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.56,
+        "after": "bottom.",
+        "before": "Two"
+      },
+      "peakFraction": 0.355316162109375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "terminalOverrun": 0,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/attempt-2.e588dd8eef03.mp3",
+      "seconds": 12.96,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "emission.",
+        "before": "Write"
+      },
+      "peakFraction": 0.3507080078125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/feedback-2.f7dcee23deeb.mp3",
+      "seconds": 26.24,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "eight",
+          "start": 5.093,
+          "end": 5.36
+        },
+        {
+          "text": "sixty",
+          "start": 8.98,
+          "end": 9.44
+        },
+        {
+          "text": "trap",
+          "start": 21.92,
+          "end": 22.24
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "one.",
+        "before": "Taking"
+      },
+      "peakFraction": 0.573394775390625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/handoff.a758171a46e0.mp3",
+      "seconds": 27.36,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "one",
+          "start": 10.4,
+          "end": 10.56
+        },
+        {
+          "text": "one",
+          "start": 16.64,
+          "end": 16.88
+        },
+        {
+          "text": "compound",
+          "start": 26.64,
+          "end": 27.2
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "one.",
+        "before": "A"
+      },
+      "peakFraction": 0.39007568359375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "terminalOverrun": 0.07999999999999918,
+      "audio": "public/audio/chem-y11-m1-v18-simon-dec16/key-notes.231477bff795.mp3",
+      "seconds": 4.48,
+      "holdSeconds": 40.5,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.24,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "peakFraction": 0.3280029296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    }
+  ],
+  "cuesTimingPass": true,
+  "humanListening": "pending",
+  "builtPreview": "pending"
+}

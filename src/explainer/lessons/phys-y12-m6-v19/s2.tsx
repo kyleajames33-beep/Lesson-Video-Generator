@@ -135,7 +135,8 @@ export const S08: React.FC = () => {
 			<Lbl x={330} y={810} at={four + 10} color={GREY.ink} size={28} anchor="middle">{`${NS} rev/min at ${HZ} Hz`}</Lbl>
 			<Chip x={96} y={860} at={four + 20} size={28} w={460} color={GREY.ink} border={GREY.stroke}>{`${POLES_V18} poles (last time): ${NS_V18} rev/min`}</Chip>
 			<div style={{position: 'absolute', left: 600, top: 300, width: 1230, display: 'flex', flexDirection: 'column', gap: 18}}>
-				<Row at={fifteen} size={32} style={{color: GREY.ink}}><span style={{color: GREY.ink}}>n<sub>s</sub> = 120f / p = 120 × {HZ} / {POLES} = {NS} rev/min (field)</span></Row>
+				<div style={{opacity: 1 - prog(f, fifteen - 12, 12), position: "absolute", top: 65, fontSize: 46, lineHeight: 1.7, color: NAVY.ink}}>First find the speed of the field.<br />Use the supply frequency and pole count.<br />n<sub>s</sub> = 120 × 50 ÷ 4 rev/min</div>
+                <Row at={fifteen} size={32} style={{color: GREY.ink}}><span style={{color: GREY.ink}}>n<sub>s</sub> = 120f / p = 120 × {HZ} / {POLES} = {NS} rev/min (field)</span></Row>
 			</div>
 			<Chip x={600} y={370} at={sync} size={26} w={1230} color={GREY.ink} border={GREY.stroke}>Synchronous speed: “The speed of the rotating magnetic field: n<sub>s</sub> = 120f/p where f is frequency and p is number of poles.”</Chip>
 			<div style={{position: 'absolute', left: 600, top: 500, width: 1230, display: 'flex', flexDirection: 'column', gap: 22}}>

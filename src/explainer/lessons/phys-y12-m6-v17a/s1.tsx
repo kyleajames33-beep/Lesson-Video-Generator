@@ -299,10 +299,10 @@ export const S06: React.FC = () => {
 				{f >= pm - 20 ? <rect x={X6(0.76)} y={SC6.y - 20} width={X6(0.78) - X6(0.76)} height={40} fill={GREY.stroke} opacity={0.3 * prog(f, pm - 20, 14)} /> : null}
 				{REPEATS.r.map((v, i) => { const p = prog(f, drops[i], 14); if (p <= 0.001) return null; const y = SC6.y - 96 - 90 * (1 - p); return <g key={i} opacity={p}><rect x={X6(v) - 68} y={y} width={136} height={60} rx={10} fill="#fffdf8" stroke={pulse ? NAVY.stroke : GREY.stroke} strokeWidth={pulse ? 6 : 3} /><text x={X6(v)} y={y + 42} textAnchor="middle" style={svgText(34, GREY.ink)}>{v.toFixed(2)} g</text><line x1={X6(v)} y1={y + 60} x2={X6(v)} y2={SC6.y - 12} stroke={GREY.stroke} strokeWidth={3} /></g>; })}
 				{/* the zoom on the balance display */}
-				{f >= reads ? <g opacity={prog(f, reads, 14)}>
+				{f >= three ? <g opacity={prog(f, three, 14)}>
 					<defs><clipPath id="v17a-zoom"><rect x={zr.x} y={zr.y} width={zr.w} height={zr.h} rx={16} /></clipPath></defs>
 					<rect x={zr.x} y={zr.y} width={zr.w} height={zr.h} rx={16} fill="#fffdf8" />
-					<g clipPath="url(#v17a-zoom)"><Plate spec={BALANCE} p={ZB} /><BalReadout box={zd} text="0.77 g" size={80} /></g>
+					<g clipPath="url(#v17a-zoom)"><Plate spec={BALANCE} p={ZB} /><BalReadout box={zd} text={f < c76 ? '0.00 g' : f < c77 ? '0.76 g' : f < c78 || f >= pm ? '0.77 g' : '0.78 g'} size={80} /></g>
 					<rect x={zr.x} y={zr.y} width={zr.w} height={zr.h} rx={16} fill="none" stroke="rgba(60,45,20,0.25)" strokeWidth={3} />
 				</g> : null}
 				<Ring cx={(zd[0][0] + zd[1][0]) / 2 + 22} cy={(zd[0][1] + zd[1][1]) / 2} rx={38} ry={56} at={reads + 20} color={NAVY.stroke} />
@@ -321,7 +321,11 @@ export const S06: React.FC = () => {
 			<Chip x={160} y={176} at={three} size={28} w={300} color={GREY.ink} border={GREY.stroke}>illustrative values</Chip>
 			<HandTag x={X6(0.76)} y={SC6.y + 110} text="reliable: repeats agree" at={reliable} size={34} color={NAVY.ink} />
 			<div style={{position: 'absolute', left: 160, top: 610, display: 'flex', flexDirection: 'column', gap: 12, width: 960}}>
-				<Row at={pm} size={52}><AnswerBox at={pm + 12}><span style={{whiteSpace: 'nowrap', color: NAVY.ink}}>Δm = {fx(REPEATS.mean, 2)} ± {fx(REPEATS.half, 2)} g</span></AnswerBox></Row>
+				{f < pm ? <>
+     <Row at={three} size={44}>Keep the current at 3.0 A.</Row>
+     <Row at={three} size={40}>Compare the three balance readings.</Row>
+    </> : null}
+    <Row at={pm} size={52}><AnswerBox at={pm + 12}><span style={{whiteSpace: 'nowrap', color: NAVY.ink}}>Δm = {fx(REPEATS.mean, 2)} ± {fx(REPEATS.half, 2)} g</span></AnswerBox></Row>
 				<Row at={pm + 24} size={40}>± = (0.78 − 0.76) ÷ 2</Row>
 			</div>
 			<HandTag x={640} y={760} text="half the spread" at={pm + 30} size={32} color={INK} />

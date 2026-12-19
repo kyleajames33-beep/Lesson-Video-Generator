@@ -4,8 +4,8 @@
 // model); Fe2+/Fe3+ and Cu+/Cu2+ (site); the six polyatomic ions (OH-, NO3-, CO3 2-, SO4 2-, PO4 3-, NH4+).
 // Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame throws if a phrase is missing), never
 // to a fixed frame, so switching the import below to the measured take re-times the whole video.
-// PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/c-y11-m1-v19/measured/lesson.json when voiced
-import lessonJson from '../../../../work/chem-prebuild/c-y11-m1-v19/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/c-y11-m1-v19/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {mkp} from '../chem-y11-m1-v01/common';

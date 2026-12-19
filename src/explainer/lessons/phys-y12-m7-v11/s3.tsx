@@ -55,7 +55,7 @@ export const S13: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
-			<Shrunk accent={ACCENT} gy={330} givens={<>(10.0 × 10¹⁴ Hz, 2.0 × 10⁻¹⁹ J)   f₀ = 7.0 × 10¹⁴ Hz   1 eV = 1.602 × 10⁻¹⁹ J</>}><Q1 u /></Shrunk>
+			<Shrunk accent={ACCENT} gy={330} givens={<>(10.0 × 10¹⁴ Hz, 2.0 × 10⁻¹⁹ J)  •  f₀ = 7.0 × 10¹⁴ Hz  •  1 eV = 1.602 × 10⁻¹⁹ J</>}><Q1 u /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 430, display: 'flex', flexDirection: 'column', gap: 16, width: 1080}}>
 				<Row at={hh - 6} size={36} style={{whiteSpace: 'normal'}}><AnswerBox at={hh}><span>{`(a) h = gradient = (2.0 × 10⁻¹⁹ − 0) / ((10.0 − 7.0) × 10¹⁴) = ${sci(A1_H, 2)} ≈ ${sci(A1_H, 1)} J s`}</span></AnswerBox></Row>
 				<Row at={v - 6} size={36} style={{whiteSpace: 'normal'}}><AnswerBox at={v}><span>{`(b) ϕ = hf₀ = (${sci(A1_H3, 2)})(7.0 × 10¹⁴) = ${sci(A1_PHI, 2)} ≈ ${sci(A1_PHI, 1)} J; (${sci(A1_PHI, 2)}) / (1.602 × 10⁻¹⁹) = ${fx(A1_PHI_EV, 1)} eV`}</span></AnswerBox></Row>

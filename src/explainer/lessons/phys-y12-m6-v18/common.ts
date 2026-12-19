@@ -7,8 +7,8 @@
 // make-provisional script from the brief 259 source audit. The route insertion changed the opening references only.
 // No engine fits (design Revision 3): the flux and emf of the turning coil are exact functions of one angle clock
 // (Phi = BA cos theta and its rate of change, normalised), and the coil, the graphs and the oscilloscope read it.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v18/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v18/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 

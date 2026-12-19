@@ -8,8 +8,8 @@
 // No engine fits (design Revision 3): the pendulum's decaying swing, the magnet's slow fall and the coaster pass are
 // lesson-coded and illustrative; only the 30 cm free-fall time and the coaster energies are calculated (below), and
 // in scene 8 "K" and "heat in the fins" are computed together so their sum stays fixed.
-// PROVISIONAL TIMING: switch to measured/lesson.json when voiced
-import lessonJson from '../../../../work/physics-prebuild/p-y12-m6-v20/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/p-y12-m6-v20/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 

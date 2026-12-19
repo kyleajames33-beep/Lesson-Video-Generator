@@ -5,8 +5,8 @@
 // split); atomic numbers from the IUPAC periodic table.
 // Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame throws if a phrase is missing), never
 // to a fixed frame, so switching the import below to the measured take re-times the whole video.
-// PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/c-y11-m1-v18/measured/lesson.json when voiced
-import lessonJson from '../../../../work/chem-prebuild/c-y11-m1-v18/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/c-y11-m1-v18/measured/lesson.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {ALARM, ORE, POT, TREE, VIAL, ph, pw} from '../chem-y11-m1-v17/common';

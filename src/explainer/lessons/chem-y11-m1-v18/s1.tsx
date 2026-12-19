@@ -233,9 +233,9 @@ export const ScenePrediction: React.FC = () => {
 			<BRow x={ROW.x} y={ROW.yT} w={ROW.w} kind="top" steps={[{at: -1000, segs: [{t: '14  =  ?  +  0'}]}]} />
 			<BRow x={ROW.x} y={ROW.yB} w={ROW.w} kind="bot" steps={[{at: -1000, segs: [{t: '6  =  ?  +  (−1)'}]}]} />
 			<Chip x={ROW.x} y={650} segs={[{t: 'beta decay: top number? bottom number?'}]} at={K5.what} size={44} color={INK} />
-			<PB p={TREE} cx={1640} bottom={900} h={250} />
-			<Sx x={1640} y={630} text="carbon-14 is in" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
-			<Sx x={1640} y={666} text="every living thing" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+			<PB p={TREE} cx={1640} bottom={886} h={228} />
+			<Sx x={1640} y={920} text="carbon-14 is in" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
+			<Sx x={1640} y={958} text="every living thing" size={32} color={INK} anchor="middle" weight={800} at={-1000} />
 			<Countdown start={h.startFrame} end={h.endFrame} x={1100} y={790} r={64} ringFrom={K5.think} />
 			{void K5.quick}
 		</svg>

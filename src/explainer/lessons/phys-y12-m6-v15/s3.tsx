@@ -32,9 +32,9 @@ export const S13: React.FC = () => {
 			<SceneHeading text="Check your answer" at={-40} size={56} />
 			<Shrunk accent={ACCENT} gy={340} givens={<><span style={{color: AMBER.ink}}>P = 132 MW</span>; R = 3.0 Ω; V = 132 kV or 330 kV</>}><Q1 /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 430, display: 'flex', flexDirection: 'column', gap: 8, width: 1150}}>
-				<Row at={at132} ageAt={at330} size={44} oldSize={36}>(a) I = 132 × 10<sup>6</sup> / 132 × 10<sup>3</sup> = {fx(A1.a.I, 0)} A</Row>
+				<Row at={at132} ageAt={at330} size={44} oldSize={36}>(a) I = (132 × 10<sup>6</sup>) / (132 × 10<sup>3</sup>) = {fx(A1.a.I, 0)} A</Row>
 				<Row at={mw3 - 50} ageAt={at330} size={44} oldSize={36}>P<Ws>loss</Ws> = 1000<sup>2</sup> × 3.0 = <AnswerBox at={mw3}><span style={{whiteSpace: 'nowrap'}}>{fx(MW(A1.a.loss), 1)} MW</span></AnswerBox></Row>
-				<Row at={at330} size={44}>(b) I = 132 × 10<sup>6</sup> / 330 × 10<sup>3</sup> = {fx(A1.b.I, 0)} A</Row>
+				<Row at={at330} size={44}>(b) I = (132 × 10<sup>6</sup>) / (330 × 10<sup>3</sup>) = {fx(A1.b.I, 0)} A</Row>
 				<Row at={mw48 - 60} size={44}>P<Ws>loss</Ws> = 400<sup>2</sup> × 3.0 = 4.8 × 10<sup>5</sup> W = <AnswerBox at={mw48}><span style={{whiteSpace: 'nowrap'}}>{fx(MW(A1.b.loss), 2)} MW</span></AnswerBox></Row>
 			</div>
 			<CrossedChip x={96} y={800} at={slip} crossAt={sq} size={30} caption={`3.0 / 2.5² = ${fx(MW(A1.a.loss) / (A1.factor * A1.factor), 2)} MW`}>3.0 / 2.5 = {fx(MW(A1.a.loss) / A1.factor, 1)} MW</CrossedChip>
@@ -122,7 +122,6 @@ export const HandoffBoard: React.FC<{spin?: number; t?: number; q?: number; head
 				<FrameSvg><g transform="translate(540 190) scale(0.7)"><GridLandscape tint={0.3} dots={1} phase={t * 2} /></g></FrameSvg>
 				<Lbl x={1190} y={820} at={-30} color={NAVY.ink} size={34} anchor="middle">high voltage, small current, little heating</Lbl>
 				<Chip x={96} y={250} at={-30} size={34} w={900} color={ORANGE.ink} border={ORANGE.stroke}>step up: small current, I<sup>2</sup>R loss cut by the square</Chip>
-				<Chip x={96} y={330} at={-30} size={34} w={900} color={NAVY.ink} border={NAVY.stroke}>step down in stages: 230 V for homes</Chip>
 			</div> : null}
 			<Chip x={96} y={890} at={chipAt} size={30} w={1728} color={INK} border={INK}>Next: how does a split-ring motor keep turning?</Chip>
 		</>
@@ -133,12 +132,12 @@ export const M6V15FinalFrame: React.FC = () => <HandoffBoard />;
 export const S16: React.FC = () => {
 	const id = 'handoff';
 	const f = useCurrentFrame();
-	const small = cue(id, 'makes the current small'), down = cue(id, 'Then step-down transformers'), lab = cue(id, 'Follow that energy into a school lab'), pack = cue(id, 'A lab power pack steps it down again'), dc = cue(id, 'and turns it into DC'), motor = cue(id, 'Connect a simple motor'), spins = cue(id, 'and its coil spins'), why = cap(id, cue(id, 'So how does a split-ring motor'));
-	const recapO = prog(f, small, 12) * (1 - prog(f, lab, 16));
+	const down = cue(id, 'Then step-down transformers'), lab = cue(id, 'Follow that energy into a school lab'), pack = cue(id, 'A lab power pack steps it down again'), dc = cue(id, 'and turns it into DC'), motor = cue(id, 'Connect a simple motor'), spins = cue(id, 'and its coil spins'), why = cap(id, cue(id, 'So how does a split-ring motor'));
+	const recapO = 1 - prog(f, lab, 16);
 	return (
 		<>
 			<HandoffBoard spin={prog(f, spins, 12)} t={f - (dur(id) - 1)} q={f >= why ? 1 : 0} headSwap={why} chipAt={why} recap={recapO} lab={prog(f, lab, 16)} parts={[prog(f, lab, 16), prog(f, pack, 14), prog(f, motor, 14), prog(f, spins, 12)]} />
-			<Chip x={96} y={410} at={down} out={lab} size={30} w={560}>step-down transformers: back to 230 V</Chip>
+			<Chip x={96} y={330} at={down} out={lab} size={30} w={560}>step-down transformers: back to 230 V</Chip>
 			<HandTag x={560} y={720} text="DC out" at={dc} out={why} size={34} color={HEAT} />
 		</>
 	);

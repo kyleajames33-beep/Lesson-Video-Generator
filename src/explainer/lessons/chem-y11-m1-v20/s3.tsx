@@ -38,11 +38,23 @@ export const SceneAttempt1: React.FC = () => (
 
 // ---------- 14. feedback 1 ----------
 const K14 = cuesOf('feedback-1', {lead: 'Lead can form', four: 'lead four oxide', sf6: 's f six is', hexa: 'sulfur hexafluoride', last: 'In the last', iii: 'iron three sulfate', writing: 'Writing iron two', slip: 'the slip'});
+const LeadBalance: React.FC = () => {
+ const f = useCurrentFrame();
+ return <g opacity={1 - prog(f, K14.sf6 - 10, 10)}>
+  <Rich x={150} y={530} segs={fseg('PbO_2')} size={64} />
+  {['Pb', 'O', 'O'].map((sym, i) => <g key={i} transform={'translate(' + (320 + i * 390) + ' 715)'}>
+   <circle r={106} fill={i ? '#e1f2ef' : '#f7e2b5'} stroke={i ? '#166a66' : '#955011'} strokeWidth={5} />
+   <Rich x={0} y={16} segs={fseg(i ? 'O^{2−}' : f >= K14.four ? 'Pb^{4+}' : 'Pb^{?}')} size={54} anchor="middle" />
+  </g>)}
+  <Rich x={710} y={915} segs={[{t:'The three charges must add to zero.'}]} size={42} anchor="middle" />
+ </g>;
+};
 export const SceneFeedback1: React.FC = () => (
 	<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 		<Heading text="Your turn" at={-1000} />
 		<Givens segs={[...fseg(il(ION.O)), {t: ' = −2    |    '}, ...fseg(il(ION.SO4)), {t: ' = −2    |    S, F non-metals'}] as Seg[]} />
 		<PB p={PBO2} cx={1640} bottom={450} h={170} />
+		<LeadBalance />
 		<Rich x={1640} y={494} segs={fseg('PbO_2')} size={40} anchor="middle" />
 		<Mol cx={1660} cy={640} centre="S" partner="F" k={6} r={28} at={K14.sf6} />
 		<Rich x={1660} y={770} segs={fseg('SF_6')} size={40} anchor="middle" at={K14.sf6} />

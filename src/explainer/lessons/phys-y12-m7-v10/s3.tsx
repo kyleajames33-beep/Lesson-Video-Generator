@@ -17,7 +17,7 @@ import {A1_O, A1_V, ACCENT, HEAD, HEAD_NEXT, HEAD_SIZE, L_RED, L_UV, PHI, PHI_K,
 import {AMBER, GREY, INK, Lbl, NAVY, ORANGE, ORANGE_BEAM, RED_BEAM, SLATE, Shrunk, UV, UV_INK, fx, lampAp, sci} from './parts';
 
 type Pt = [number, number];
-const DATA = 'h = 6.626 × 10⁻³⁴ J s   c = 3.00 × 10⁸ m s⁻¹   1 eV = 1.602 × 10⁻¹⁹ J';
+const DATA = 'h = 6.626 × 10⁻³⁴ J s  •  c = 3.00 × 10⁸ m s⁻¹  •  1 eV = 1.602 × 10⁻¹⁹ J';
 
 // ---------- 13. attempt 1 ----------
 const Q1: React.FC<{u?: boolean}> = ({u = false}) => {
@@ -25,7 +25,7 @@ const Q1: React.FC<{u?: boolean}> = ({u = false}) => {
 	return <>Potassium has a work function of {U('2.3 eV')}. A {U('bright')} orange lamp emits light of wavelength {U('600 nm')}. A {U('dim')} violet lamp emits light of wavelength {U('400 nm')}. (a) Calculate the energy, in electron volts, of a photon from each lamp. (b) State which lamp ejects electrons from potassium. Justify your answer.</>;
 };
 const LampsPic: React.FC = () => {
-	const zp = {x: 150, y: 330, w: 380}, l1 = {x: 20, y: 90, w: 230}, l2 = {x: 430, y: 90, w: 230};
+	const zp = {x: 175, y: 260, w: 330}, l1 = {x: 20, y: 90, w: 230}, l2 = {x: 430, y: 90, w: 230};
 	const top = nat(METAL_PLATE, zp, 720, 520);
 	const a1 = lampAp(l1), a2 = lampAp(l2, true);
 	return (
@@ -59,7 +59,7 @@ export const S14: React.FC = () => {
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
-			<Shrunk accent={ACCENT} gy={330} givens={<>{`ϕ = 2.3 eV   λ = ${sci(A1_O * 1e-9, 2)} m (orange)   λ = ${sci(A1_V * 1e-9, 2)} m (violet)`}</>}><Q1 u /></Shrunk>
+			<Shrunk accent={ACCENT} gy={330} givens={<>{`ϕ = 2.3 eV  •  λ = ${sci(A1_O * 1e-9, 2)} m (orange)  •  λ = ${sci(A1_V * 1e-9, 2)} m (violet)`}</>}><Q1 u /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 420, display: 'flex', flexDirection: 'column', gap: 16, width: 1180}}>
 				<Row at={4} size={36}><span style={{whiteSpace: 'nowrap'}}>E = hc / λ</span></Row>
 				<Row at={v - 6} size={34} style={{whiteSpace: 'normal'}}><AnswerBox at={v}><span>{`(a) E_orange = (6.626 × 10⁻³⁴)(3.00 × 10⁸) / (6.00 × 10⁻⁷) = ${sci(eJ(A1_O), 2)} J = ${fx(eV(A1_O), 2)} eV < 2.3 eV`}</span></AnswerBox></Row>
@@ -82,7 +82,7 @@ export const S14: React.FC = () => {
 // ---------- 15. attempt 2 ----------
 const Q2: React.FC<{u?: boolean}> = ({u = false}) => <>{"A student claims: 'If "}{u ? <u>dim red</u> : 'dim red'}{' light shines on a zinc plate for '}{u ? <u>long enough</u> : 'long enough'}{", electrons will eventually be ejected.' Evaluate this claim."}</>;
 const ZincPic: React.FC = () => {
-	const zp = {x: 160, y: 300, w: 380}, l = {x: 40, y: 80, w: 240}, tp = {x: 470, y: 90, w: 170};
+	const zp = {x: 185, y: 260, w: 330}, l = {x: 40, y: 80, w: 240}, tp = {x: 470, y: 90, w: 170};
 	const top = nat(METAL_PLATE, zp, 720, 520);
 	const a = lampAp(l);
 	const D0 = nat(TIMER, tp, 300, 280), D1 = nat(TIMER, tp, 1300, 540);

@@ -164,7 +164,7 @@ export const S05: React.FC = () => {
 		<>
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<div style={{opacity: prog(f, nums - 10, 14)}}><WorkedHead v={250} /></div>
-			<Row at={cur} size={48} style={{position: 'absolute', left: 96, top: 470}}>I = 500 × 10<sup>6</sup> / 250 × 10<sup>3</sup> = <AnswerBox at={amps}><span style={{whiteSpace: 'nowrap'}}>{fx(W250.I, 0)} A</span></AnswerBox></Row>
+			<Row at={cur} size={48} style={{position: 'absolute', left: 96, top: 470}}>I = (500 × 10<sup>6</sup>) / (250 × 10<sup>3</sup>) = <AnswerBox at={amps}><span style={{whiteSpace: 'nowrap'}}>{fx(W250.I, 0)} A</span></AnswerBox></Row>
 			<Row at={loss} size={48} style={{position: 'absolute', left: 96, top: 560}}>P<Ws>loss</Ws> = 2000<sup>2</sup> × 2.0 = 8.0 × 10<sup>6</sup> W = <AnswerBox at={mw}><span style={{whiteSpace: 'nowrap'}}>{fx(MW(W250.loss), 1)} MW</span></AnswerBox></Row>
 			<CrossedChip x={96} y={660} at={mw + 10} crossAt={mw + 34} size={30} caption="that's the power carried, not lost">P<Ws>loss</Ws> = VI = 250 kV × 2000 A = {fx(MW(250e3 * W250.I), 0)} MW</CrossedChip>
 			<Row at={sent} size={48} style={{position: 'absolute', left: 96, top: 800}}>8.0 / 500 × 100 = <AnswerBox at={sent + 6}><span style={{whiteSpace: 'nowrap'}}>{fx(W250.pct, 1)}%</span></AnswerBox></Row>
@@ -181,16 +181,16 @@ export const S06: React.FC = () => {
 			<SceneHeading text={HEAD} at={-200} size={HEAD_SIZE} />
 			<WorkedHead v={500} at={dbl - 6} />
 			<Row at={-30} size={34} style={{position: 'absolute', left: 1100, top: 360}}>250 kV: {fx(W250.I, 0)} A, {fx(MW(W250.loss), 1)} MW, {fx(W250.pct, 1)}%</Row>
-			<Row at={amps - 30} size={48} style={{position: 'absolute', left: 96, top: 470}}>I = 500 × 10<sup>6</sup> / 500 × 10<sup>3</sup> = <AnswerBox at={amps}><span style={{whiteSpace: 'nowrap'}}>{fx(W500.I, 0)} A</span></AnswerBox></Row>
+			<Row at={amps - 30} size={48} style={{position: 'absolute', left: 96, top: 470}}>I = (500 × 10<sup>6</sup>) / (500 × 10<sup>3</sup>) = <AnswerBox at={amps}><span style={{whiteSpace: 'nowrap'}}>{fx(W500.I, 0)} A</span></AnswerBox></Row>
 			<Row at={mw - 40} size={48} style={{position: 'absolute', left: 96, top: 560}}>P<Ws>loss</Ws> = 1000<sup>2</sup> × 2.0 = 2.0 × 10<sup>6</sup> W = <AnswerBox at={mw}><span style={{whiteSpace: 'nowrap'}}>{fx(MW(W500.loss), 1)} MW</span></AnswerBox></Row>
 			<Row at={pct} size={44} style={{position: 'absolute', left: 96, top: 650}}>2.0 / 500 × 100 = {fx(W500.pct, 1)}%</Row>
 			<Row at={qtr} size={44} style={{position: 'absolute', left: 96, top: 730}}>8.0 MW → 2.0 MW: <AnswerBox at={qtr + 8}><span style={{whiteSpace: 'nowrap'}}>× ¼</span></AnswerBox></Row>
 			<FrameSvg>
-				<Ledger x={1100} y={480} w={700} sent={MW(W250.sent)} lost={MW(W250.loss)} />
-				<Ledger x={1100} y={680} w={700} sent={MW(W500.sent)} lost={MW(W500.loss)} opacity={prog(f, pct, 14)} />
+				<Ledger x={1220} y={480} w={580} sent={MW(W250.sent)} lost={MW(W250.loss)} />
+				<Ledger x={1220} y={680} w={580} sent={MW(W500.sent)} lost={MW(W500.loss)} opacity={prog(f, pct, 14)} />
 			</FrameSvg>
-			<Lbl x={1080} y={520} color={NAVY.ink} size={30} anchor="end">250 kV</Lbl>
-			<Lbl x={1080} y={720} at={pct} color={NAVY.ink} size={30} anchor="end">500 kV</Lbl>
+			<Lbl x={1200} y={520} color={NAVY.ink} size={30} anchor="end">250 kV</Lbl>
+			<Lbl x={1200} y={720} at={pct} color={NAVY.ink} size={30} anchor="end">500 kV</Lbl>
 			<Chip x={96} y={830} at={guessed} size={32} w={260}>a quarter ✓</Chip>
 			<CrossedChip x={380} y={830} at={guessed + 8} crossAt={right} size={32} caption="more volts, less loss">doubles</CrossedChip>
 			<Row at={right} size={30} style={{position: 'absolute', left: 1100, top: 870, width: 760, whiteSpace: 'normal'}}>Check: 100 MW through 5.0 Ω: 100 kV → {fx(MW(SITE.a.loss), 0)} MW ({fx(SITE.a.pct, 0)}%); 500 kV → {fx(MW(SITE.b.loss), 1)} MW ({fx(SITE.b.pct, 1)}%); × 1/{fx(SITE.a.loss / SITE.b.loss, 0)}</Row>

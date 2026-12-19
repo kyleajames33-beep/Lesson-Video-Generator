@@ -62,7 +62,7 @@ export const SceneHBonds: React.FC = () => {
 					<Sx x={OH.h} y={OH.y + 84} text="H 2.2" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 					<Sx x={OH.o} y={OH.y + 100} text="O 3.4" size={34} color={INK} anchor="middle" weight={800} at={-1000} />
 					<Sx x={(OH.h + OH.o) / 2} y={OH.y - 64} text="electronegativity: O pulls the shared pair" size={30} color={INK} anchor="middle" weight={700} at={K6.pulls} />
-					<Sx x={OH.h} y={OH.y - 50} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K6.positive} />
+					<Sx x={OH.h - 92} y={OH.y + 15} text="δ+" size={44} color={DP} anchor="middle" weight={800} at={K6.positive} />
 				</g>
 			) : null}
 			<Net3 net={MEOH} v={vA} ring={i => (i === 2 && f >= K6.positive ? DP : undefined)} rScale={1.05} />
@@ -153,7 +153,7 @@ export const SceneWaterH2S: React.FC = () => {
 				<FLine a={[M.cx - 20 * k, M.cy - 10 * k]} b={[M.cx + 30 * k, M.cy + 20 * k]} color={DISP_S} width={6} />
 				<ETag x={M.cx} y={236} n={SUB.CH4.e} anchor="middle" />
 			</Fade>
-			<Write x={M.cx} y={660} text="non-polar: C–H dipoles cancel" at={K8.methane + 10} size={36} color={INK} anchor="middle" />
+			<Write x={M.cx} y={706} text="non-polar: C–H dipoles cancel" at={K8.methane + 10} size={36} color={INK} anchor="middle" />
 			{/* summary */}
 			<Sx x={96} y={912} text="CH_4: dispersion" size={42} color={INK} weight={800} at={K8.methane + 20} />
 			<Sx x={96} y={836} text="H_2S: dispersion + dipole–dipole" size={42} color={INK} weight={800} at={K8.only + 10} />

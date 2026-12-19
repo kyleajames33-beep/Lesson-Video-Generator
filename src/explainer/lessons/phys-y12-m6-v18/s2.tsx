@@ -89,7 +89,11 @@ export const S07: React.FC = () => {
 			</FrameSvg>
 			<Lbl x={IC.slip.cx} y={210} at={0} color={GREY.ink} size={30} anchor="middle">slip rings</Lbl>
 			<Lbl x={IC.split.cx} y={210} at={0} color={COPPER_INK} size={30} anchor="middle">split ring</Lbl>
-			<HandTag x={260} y={600} text="fights the drive" at={lenz} out={energy} size={34} color={AMBER.ink} />
+			<div style={{opacity: 1 - prog(f, torque - 15, 15)}}>
+                <Chip x={100} y={626} at={fluxR} size={34} w={780} color={FLUX}>½ turn: the coil faces the other way</Chip>
+                <Chip x={100} y={744} at={cur} size={34} w={780} color={ROSE.ink}>The coil current reverses in both.</Chip>
+            </div>
+            <HandTag x={260} y={600} text="fights the drive" at={lenz} out={harder} size={34} color={AMBER.ink} />
 			<HandTag x={260} y={600} text="load connected: harder to turn" at={harder + 30} out={energy} size={32} color={AMBER.ink} />
 			<Lbl x={IC.slip.cx - 75} y={800} at={energy} color={AMBER.ink} size={26} anchor="middle">work by drive</Lbl>
 			<Lbl x={IC.slip.cx + 85} y={800} at={energy} color={ORANGE.ink} size={26} anchor="middle">electrical</Lbl>

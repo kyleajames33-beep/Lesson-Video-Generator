@@ -21,6 +21,10 @@ export async function collectExplainerAssets(id, directory, entrySource) {
         import React from 'react';
         export * from ${JSON.stringify(remotion)};
         const ScanFrame = React.createContext(null);
+        // Img normally registers with a composition. In the static scan its
+        // staticFile argument has already recorded the path. The browser
+        // verification and render still use Remotion's actual image loader.
+        export const Img = ({src}) => React.createElement('img', {src});
         export const useCurrentFrame = () => React.useContext(ScanFrame) ?? globalThis.__explainerAssetScan.frame;
         // The real Freeze reads Remotion's composition context. The static scan
         // has no composition, so preserve its child-frame semantics here.

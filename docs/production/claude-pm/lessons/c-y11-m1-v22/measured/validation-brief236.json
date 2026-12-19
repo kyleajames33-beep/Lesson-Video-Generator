@@ -1,0 +1,508 @@
+{
+  "lesson": "chem-y11-m1-v22",
+  "wave": 7,
+  "provider": "ElevenLabs",
+  "manifest": "work/release-dec16/chem/chem-y11-m1-v22/voice-manifest.json",
+  "voiceSelection": {
+    "voiceName": "Simon - Australian male",
+    "voiceId": "cOEV2DrZBBGNLpE74kQu",
+    "modelId": "eleven_v4",
+    "requiredAccent": "Australian",
+    "selectionBasis": "Established project narrator and accepted settings. Fresh take delivery requires human listening."
+  },
+  "sourceSha256": "a23dde97c37b7c5873ecef7387b28fb004342afcca0df753848e48447a0189e5",
+  "measuredPath": "work/brief236/wave7/chem-y11-m1-v22/voiced/lesson.json",
+  "measuredSha256": "04b7693c55273808594fdd5a004c2e079c0bdaa6df848e3e7fa382156d20d62e",
+  "characters": 5983,
+  "totalSeconds": 476.3,
+  "under570": true,
+  "newRequests": 18,
+  "cachedTakes": 1,
+  "creditCost": 2600,
+  "worstWordGap": {
+    "scene": "charge",
+    "seconds": 0.7199999999999989,
+    "after": "furnaces.",
+    "before": "Smaller"
+  },
+  "machineFlags": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/hook.7d5e09020e55.mp3",
+      "seconds": 28.72,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "faces",
+          "start": 14.48,
+          "end": 15.04
+        },
+        {
+          "text": "all",
+          "start": 20.88,
+          "end": 21.2
+        },
+        {
+          "text": "does",
+          "start": 25.2,
+          "end": 25.44
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "all.",
+        "before": "Melt"
+      },
+      "peakFraction": 0.41497802734375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "lattice",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/lattice.52974a548e0c.mp3",
+      "seconds": 28.72,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "ions",
+          "start": 6.24,
+          "end": 6.72
+        },
+        {
+          "text": "one",
+          "start": 27.84,
+          "end": 28
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.48,
+        "after": "lattice.",
+        "before": "It's"
+      },
+      "peakFraction": 0.359344482421875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "melting",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/melting.80f375f2d75e.mp3",
+      "seconds": 18.88,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "Celsius",
+          "start": 18.08,
+          "end": 18.72
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.56,
+        "after": "melting.",
+        "before": "To"
+      },
+      "peakFraction": 0.33990478515625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "charge",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/charge.52747bf461e9.mp3",
+      "seconds": 26.96,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "salt",
+          "start": 19.28,
+          "end": 19.6
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.7199999999999989,
+        "after": "furnaces.",
+        "before": "Smaller"
+      },
+      "peakFraction": 0.41815185546875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "ratio-trap",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/ratio-trap.615e0a2043c4.mp3",
+      "seconds": 22.56,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "point",
+          "start": 22.08,
+          "end": 22.32
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "plainly.",
+        "before": "Higher"
+      },
+      "peakFraction": 0.4483642578125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "hardness",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/hardness.6708e22636ab.mp3",
+      "seconds": 19.44,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "hard",
+          "start": 0.88,
+          "end": 1.2
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5600000000000003,
+        "after": "hardness.",
+        "before": "To"
+      },
+      "peakFraction": 0.498138427734375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "prediction",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/prediction.39aff176a1d7.mp3",
+      "seconds": 11.28,
+      "holdSeconds": 3,
+      "cues": [
+        {
+          "text": "think",
+          "start": 10.8,
+          "end": 11.12
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "position.",
+        "before": "What"
+      },
+      "peakFraction": 0.318878173828125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "brittleness",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/brittleness.85c787c1eedf.mp3",
+      "seconds": 25.04,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "negative",
+          "start": 3.2,
+          "end": 3.52
+        },
+        {
+          "text": "faces",
+          "start": 24.24,
+          "end": 24.8
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "plane.",
+        "before": "That's"
+      },
+      "peakFraction": 0.324188232421875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "conducting-needs",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/conducting-needs.60747b00ee12.mp3",
+      "seconds": 20.48,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "carriers",
+          "start": 11.28,
+          "end": 11.92
+        },
+        {
+          "text": "themselves",
+          "start": 19.52,
+          "end": 20.24
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.3200000000000003,
+        "after": "to",
+        "before": "conduct,"
+      },
+      "peakFraction": 0.35345458984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "solid",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/solid.e1dc0ed3a16d.mp3",
+      "seconds": 22.08,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "off",
+          "start": 9.6,
+          "end": 9.76
+        },
+        {
+          "text": "current",
+          "start": 21.44,
+          "end": 21.84
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "off.",
+        "before": "The"
+      },
+      "peakFraction": 0.35491943359375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "molten",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/molten.51240eee67a2.mp3",
+      "seconds": 25.2,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "up",
+          "start": 9.68,
+          "end": 9.84
+        },
+        {
+          "text": "one",
+          "start": 16.88,
+          "end": 17.04
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.4800000000000004,
+        "after": "other.",
+        "before": "Connect"
+      },
+      "peakFraction": 0.4803466796875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "aqueous",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/aqueous.3812c96edf41.mp3",
+      "seconds": 23.44,
+      "holdSeconds": 0,
+      "cues": [
+        {
+          "text": "water",
+          "start": 11.68,
+          "end": 12.08
+        },
+        {
+          "text": "again",
+          "start": 18.56,
+          "end": 18.72
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "aqueous.",
+        "before": "Now"
+      },
+      "peakFraction": 0.3902587890625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "whole-answer",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/whole-answer.73be33d32b81.mp3",
+      "seconds": 23.44,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "current",
+          "start": 22.8,
+          "end": 23.2
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "place.",
+        "before": "Shifting"
+      },
+      "peakFraction": 0.421295166015625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-1",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/attempt-1.a48f95d4a48f.mp3",
+      "seconds": 13.52,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.28,
+        "after": "turn.",
+        "before": "Calcium"
+      },
+      "peakFraction": 0.408782958984375,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-1",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/feedback-1.ec56bc3f5e2a.mp3",
+      "seconds": 22.24,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "current",
+          "start": 13,
+          "end": 13.2
+        },
+        {
+          "text": "trap",
+          "start": 17.84,
+          "end": 18.24
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.28000000000000114,
+        "after": "trap.",
+        "before": "In"
+      },
+      "peakFraction": 0.336212158203125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "attempt-2",
+      "terminalOverrun": 0.08000000000000007,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/attempt-2.0ebec3a8c389.mp3",
+      "seconds": 14.32,
+      "holdSeconds": 10,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.64,
+        "after": "one.",
+        "before": "Sodium"
+      },
+      "peakFraction": 0.430694580078125,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "feedback-2",
+      "terminalOverrun": 0.08000000000000185,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/feedback-2.3a584e7b466c.mp3",
+      "seconds": 24.72,
+      "holdSeconds": 1,
+      "cues": [
+        {
+          "text": "higher",
+          "start": 18.48,
+          "end": 18.88
+        },
+        {
+          "text": "slip",
+          "start": 24.24,
+          "end": 24.56
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.6400000000000006,
+        "after": "higher.",
+        "before": "Claiming"
+      },
+      "peakFraction": 0.5037841796875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "handoff",
+      "terminalOverrun": 0.0799999999999983,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/handoff.34492f398f1c.mp3",
+      "seconds": 30.96,
+      "holdSeconds": 2,
+      "cues": [
+        {
+          "text": "shape",
+          "start": 25.44,
+          "end": 25.84
+        },
+        {
+          "text": "cancel",
+          "start": 30.24,
+          "end": 30.72
+        }
+      ],
+      "worstWordGap": {
+        "seconds": 0.5599999999999987,
+        "after": "don't.",
+        "before": "The"
+      },
+      "peakFraction": 0.355712890625,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    },
+    {
+      "id": "key-notes",
+      "terminalOverrun": 0.07999999999999918,
+      "audio": "public/audio/chem-y11-m1-v22-simon-dec16/key-notes.231477bff795.mp3",
+      "seconds": 4.48,
+      "holdSeconds": 40.5,
+      "cues": [],
+      "worstWordGap": {
+        "seconds": 0.24,
+        "after": "notes.",
+        "before": "Pause"
+      },
+      "peakFraction": 0.3280029296875,
+      "fullScaleSamples": 0,
+      "silencesAtLeast1_5s": [],
+      "humanListening": "pending"
+    }
+  ],
+  "cuesTimingPass": true,
+  "humanListening": "pending",
+  "builtPreview": "pending"
+}

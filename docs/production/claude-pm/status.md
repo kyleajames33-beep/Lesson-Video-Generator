@@ -14663,3 +14663,3466 @@ phys-y12-m6-v13: held scenes power-equal. Remaining-scene pass recorded at work/
 Voice continuation, 2026-12-03: Science queue stopped at the request or spending limit. No retry.
 
 Root, 4 December: owner ruling, release straight from checks, no owner review. The ten unlisted review copies (Physics M5 v09, v11, v12, v13, v15, v17, v18, v22, v23; Biology m8-p01) are now public and in their playlists in course order (Module 5 PLAiTrkKUKKxE positions 8 to 17, read back in order; Module 8 PLWNEnRyti8uo position 2). Owner-review HOLD files lifted and filed in work/release-queue/done/ as *.owner-review-HOLD-lifted.txt. M6-v05 and v07 stay held only for the missing Module 6 playlist and route prerequisites. New tool: scripts/youtube-set-public.mjs. Release brief updated with the ruling.
+
+
+Root measured-preview preparation, 4 December: all nine newly voiced lessons have additive v2 Remotion Player previews, copied media and compiled file hashes bound in work/voiced-nine-dec04/<lesson>/preview.json. Desk: http://127.0.0.1:8778/voiced-nine-dec04/. HTTP pages and WAV range routes pass. Independent measured review: all prepared/current narration identical, 933 cues resolve, zero missing, 11 late cues need visual checks; holds and notes/caption totals pass. Sources had already been switched by another session; this task changed no lesson code or words. M5-v10 render was active elsewhere, so no competing grade/aligner/MP4 job was started.
+
+Six exhausted scene reports inspected across all 18 fresh takes. Fixed a narrow numeric parser error: negative and minus denote the same exponent sign in ten-to-the context, with signs and values retained. 134 targeted tests pass; independent code review found no blocker. Exact one-wire-field fresh-1 now passes the existing checker plus existing guarded edge cleanup, without speech requests or original-media overwrite. Current code fingerprints pass. Canonical cache/holds remain for the existing nightly recovery pass to update; the other five scene holds remain. Details: work/voiced-nine-dec04/hand-in.json. Preserve diagnostic v1 previews and prior checker fingerprints.
+
+Google batch ledger phys-y12-m6-v10 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v10/2026-12-04T08-04-36-996Z/report.json.
+
+Brief259 P6: phys-y12-m6-v10, 6188 characters, 498.467 s; docs/production/claude-pm/lessons/p-y12-m6-v10/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v10/hand-in.json.
+
+Google batch ledger phys-y12-m6-v12 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v12/2026-12-04T08-08-31-663Z/report.json.
+
+Brief259 P6: phys-y12-m6-v12, 5705 characters, 451.300 s; docs/production/claude-pm/lessons/p-y12-m6-v12/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v12/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-04)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 14. Total in quota day 2026-12-04: 14 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v10**
+
+Cleared from saved takes: none. Fresh takes passed: attempt-1.
+
+Human listening list for rulings 1 to 3: attempt-1 (listed spoken equivalence).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v10/measured/lesson.json`, SHA256 `7f741a07022a942ed65b1458bac9888ac384a6993f57c6ac97617b342a289802`.
+
+**phys-y12-m6-v13**
+
+Cleared from saved takes: none. Fresh takes passed: power-equal.
+
+Human listening list for rulings 1 to 3: power-equal (short-lead clean-up, brief 291, listen to onset; joined letters).
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-selector`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "newtons", recognised "nunes"; lead 0.000 s, tail 0.481 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `rejected-speeds`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "ends"; lead 0.080 s, tail 0.362 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v08**
+
+Cleared from saved takes: one-wire-field. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: one-wire-field (edge clean-up, brief 282; split compound; equivalent negative exponent sign).
+
+Held `force-size`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; lead 0.101 s, tail 0.522 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `turning`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "a", recognised ""; lead 0.020 s, tail 0.341 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "cos", recognised "caused"; lead 0.080 s, tail 0.321 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v12**
+
+Cleared from saved takes: none. Fresh takes passed: switching, attempt-1.
+
+Human listening list for rulings 1 to 3: none added.
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v12/measured/lesson.json`, SHA256 `8cee97ee0d71973f4ab88179563f51483693b43481d8c6d0150c1af6d4dae3b0`.
+
+**phys-y12-m6-v11**
+
+Cleared from saved takes: none. Fresh takes passed: hook.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `stop-and-pull`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "shape"; lead 0.121 s, tail 0.404 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `evidence`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "hole"; expected "brakes", recognised "breaks". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v08 [force-size: 0 takes left]; phys-y12-m6-v06 [worked-selector: 0 takes left, rejected-speeds: 0 takes left]; phys-y12-m6-v09 [turning: 0 takes left, feedback-1: 0 takes left]; phys-y12-m6-v11 [stop-and-pull: 0 takes left, evidence: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `63331156bc67c09d9f2c15a40db903d0d3a606271164585308a37c5288b20810`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `44f4897238d09378ec694da9a0279882a4dfc4e1b181a43fe9f7eb757be41cd2`
+- `scripts/voice-physics-recording-wave.mjs`: `dd5b04397bec83a58f1f58d9d4528d60bdaae461d110a09b69f1e870b23f01da`
+- `scripts/report-physics-held-scenes.mjs`: `25ffc1d22e8430240bfe32c91cb50afd6bc40cdce16a25c99ecb1d746f074c91`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `a6f250179de7645c97d13e06f9c1512350175fdaeca031f75f975b707b3d962f`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `6e8786da595f7b5c052789758788cedb105beb3f3903f7a01164e39679438375`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `5a65a289052077038ae5084b2b04f44bbfc05211a8fa69a7027963d54b71649d`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `4884bbbd929fbf0ae5929d993331984ca5411e131a4144cec44cfa067a9aaa09`
+- `scripts/google-exponent-sign.test.mjs`: `89eefac081bc37d679dbc3464c8e47159e08a5be2248e7dc3f64112027e35e86`
+
+Google batch fallback phys-y12-m6-v13 load-sets-current. Re-voice alone. {"scene":"load-sets-current","textSha256":"e9bb20530b6f7f77ff439ce90163adeb1f5a7b690c07de03c068dd0be5c57b91","audioSha256":"b5ce46470dc540b2f2c99337ac3c31d88ee6041d521269200146d9de15109833","edge":{"lead":0.1,"tail":0.38199999999994105,"edges":[0.002907198614027361,0.0001628358983806955],"pass":true},"recognitionEdges":[0,0.509999999999998],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"lenz's","recognised":"lens's","wordIndex":55}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":34.57,"characters":524,"charactersPerSecond":15.157651142609199,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v13 worked-current-power. Re-voice alone. {"scene":"worked-current-power","textSha256":"f4fa26a09f6661897d6855d23b5b013de28907709f72299d9e2ed43574bd7d23","audioSha256":"5934866cb9fdab2950b1b353112836f9d84781afcae853b4b89b1ce7dacb0ddb","edge":{"lead":0.443,"tail":0.27999999999995495,"edges":[0.0009263527143587581,0.0000750891609165478],"pass":true},"recognitionEdges":[0,0.6660000000000039],"comparison":{"pass":false,"allowed":[{"expected":"i s","recognised":"is","wordIndex":12,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"v p i p","recognised":"vpip","wordIndex":15,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"v s","recognised":"vs","wordIndex":20,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"as","recognised":"is","wordIndex":85}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":32.246,"characters":493,"charactersPerSecond":15.288717980524716,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v13. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v13 (takes retained). attempt-1: ; feedback-1: . Evidence work/google-batch-voice/phys-y12-m6-v13/2026-12-04T08-15-57-755Z/report.json.
+
+Google batch ledger phys-y12-m6-v13 stopped. 12 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 5 fallbacks. GOOGLE_TTS_SCENE_HOLDS: load-sets-current, worked-current-power, memory-aid; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v13/2026-12-04T08-15-57-755Z/report.json.
+
+phys-y12-m6-v13: held scenes load-sets-current, worked-current-power, memory-aid. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v13/2026-12-04T08-15-57-755Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v13/quality-stop-2026-12-04.json.
+
+Google batch fallback phys-y12-m6-v14 efficiency. Re-voice alone. {"scene":"efficiency","textSha256":"fa7dffbed56e00f00a7eb627849950c7435998d09bf99fa66ca00dd227cb0ef1","audioSha256":"99d103e22f69e45e5fc64e12c020dc8f1deedd8db703aaed8b9831ad5a4caaa5","edge":{"lead":0.502,"tail":0.38299999999992806,"edges":[0.00012627358623070188,0.00015563466182524243],"pass":true},"recognitionEdges":[0,0.03200000000000003],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"now","wordIndex":69},{"expected":"","recognised":"now","wordIndex":69}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":25.272,"characters":404,"charactersPerSecond":15.986071541627098,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":2,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v14 copper-heating. Re-voice alone. {"scene":"copper-heating","textSha256":"8bd15f902f402fc0bfcf8f4e20bddbcacc4807039813b7ab1ed35732471e82c3","audioSha256":"3ed49774d44fb0c82f121eaf353627caf49289548f554ab25fa81995d5ffe1b7","edge":{"lead":0.385,"tail":0.6820000000001087,"edges":[0.0001319172102409802,0.0002500572126706416],"pass":true},"recognitionEdges":[0,0.7800000000000011],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"year","recognised":"your","wordIndex":24}],"numbersMatch":true,"pausePresent":true},"cueCount":6,"runOn":{"pass":true,"seconds":47.88,"characters":773,"charactersPerSecond":16.14452798663325,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v14. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v14 (takes retained). hook: ; eddy-currents: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v14/2026-12-04T08-27-31-573Z/report.json.
+
+Google batch ledger phys-y12-m6-v14 stopped. 19 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. GOOGLE_TTS_SCENE_HOLDS: efficiency, copper-heating, hysteresis, flux-leakage, feedback-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v14/2026-12-04T08-27-31-573Z/report.json.
+
+phys-y12-m6-v14: held scenes efficiency, copper-heating, hysteresis, flux-leakage, feedback-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v14/2026-12-04T08-27-31-573Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v14/quality-stop-2026-12-04.json.
+
+Google batch fallback phys-y12-m6-v15 hook. Re-voice alone. {"scene":"hook","textSha256":"7621e5e09c44ac3defde1ad2993ac76c724913aa93d49b195dc54047ab63dede","audioSha256":"7afc3317642b35bfd46d691cb6955b104ef0b9e78926055c3e3f8c138d12fbb7","edge":{"lead":0.06,"tail":0.420999999999907,"edges":[0.007324592196692574,0.00019035810771805134],"pass":false},"recognitionEdges":[0,0.565999999999999],"comparison":{"pass":false,"allowed":[{"expected":"loss","recognised":"loss loss","wordIndex":82,"rule":"root ruling, brief 291","echo":"echo, brief 291","echoWord":"loss","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"","recognised":"but","wordIndex":0}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.506,"characters":522,"charactersPerSecond":16.058573801759675,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v15. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v15 (takes retained). hook: ; square: ; memory-aid: ; feedback-1: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v15/2026-12-04T08-45-35-544Z/report.json.
+
+Google batch ledger phys-y12-m6-v15 stopped. 21 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: worked-250kv, no-step-up, grid-chain, why-ac, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v15/2026-12-04T08-45-35-544Z/report.json.
+
+phys-y12-m6-v15: held scenes worked-250kv, no-step-up, grid-chain, why-ac, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v15/2026-12-04T08-45-35-544Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v15/quality-stop-2026-12-04.json.
+
+Google batch fallback phys-y12-m6-v16 worked-example. Re-voice alone. {"scene":"worked-example","textSha256":"46fc0cc2c227ef3ee072ddc6015feb5a27bcaa7daa4049946ad5e7252ad1cc90","audioSha256":"6da650f20dc3705fe30f4bc215f58f08673f8cc1f2ef4cdfb433010e7b978dc5","edge":{"lead":0.366,"tail":0.32300000000007856,"edges":[0.00010807560913531382,0.00005112263662033372],"pass":true},"recognitionEdges":[0,0.5049999999999955],"comparison":{"pass":false,"allowed":[{"expected":"centimetres","recognised":"cm","wordIndex":12},{"expected":"centimetres","recognised":"cm","wordIndex":17},{"expected":"metres","recognised":"meters","wordIndex":116}],"mismatches":[{"expected":"","recognised":"more","wordIndex":87}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":45.025,"characters":719,"charactersPerSecond":15.968906163242643,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v16 rocking. Re-voice alone. {"scene":"rocking","textSha256":"0e1d2d91fc4ab13af19fa4714d325d4cf3c52d6e9a3e3772f0c7d4345a9620f8","audioSha256":"80a2b144fc783fb5f24448a304a84185b9920d779cf64e8d2aae5652d1f8bd23","edge":{"lead":0.04,"tail":0.5479999999999485,"edges":[0.17597784668653732,0.00013236504801099756],"pass":false},"recognitionEdges":[0,0.7699999999999996],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"it","recognised":"at","wordIndex":74}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":26.83,"characters":418,"charactersPerSecond":15.579575102497206,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v16 feedback-2. Re-voice alone. {"scene":"feedback-2","textSha256":"6cb9c05d2cb421eba7258b461fece18074532ceda57e517a4d9a33efe0948d42","audioSha256":"c15bba52050e6c55a858cd9b920ea72b36898b190962cc7f4331ea8c8b79c168","edge":{"lead":0.12,"tail":0.5259999999999501,"edges":[0.0030160020443680104,0.00012892698593204802],"pass":true},"recognitionEdges":[0,0.5800000000000018],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"forces","recognised":"force","wordIndex":49},{"expected":"reverse","recognised":"is","wordIndex":50},{"expected":"","recognised":"reversed","wordIndex":51}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":28.78,"characters":424,"charactersPerSecond":14.732453092425295,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v16. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v16 (takes retained). hook: ; worked-example: ; split-ring: ; smoother-motors: ; feedback-1: . Evidence work/google-batch-voice/phys-y12-m6-v16/2026-12-04T09-06-45-848Z/report.json.
+
+Google batch ledger phys-y12-m6-v16 stopped. 12 requests, sizes 3, 3, 1, 3, 1, 1, 1, 1, 1, 1, 2, 1. 4 fallbacks. GOOGLE_TTS_SCENE_HOLDS: rocking, attempt-1, feedback-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v16/2026-12-04T09-06-45-848Z/report.json.
+
+phys-y12-m6-v16: held scenes rocking, attempt-1, feedback-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v16/2026-12-04T09-06-45-848Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v16/quality-stop-2026-12-04.json.
+
+Google batch fallback phys-y12-m6-v17 why-oppose. Re-voice alone. {"scene":"why-oppose","textSha256":"c87ce6b76399e545b15bc219fb351127e00183b38d5e74e1c7010a7a9ddf1f56","audioSha256":"bdd76be352433ee793b5d9a71e2b4bc362e9b3c81f0b962cebd5177e84abd4f6","edge":{"lead":0.422,"tail":0.34100000000008635,"edges":[0.00013049759127247055,0.00008561708219957819],"pass":true},"recognitionEdges":[0,0.5],"comparison":{"pass":false,"allowed":[{"expected":"up","recognised":"up up","wordIndex":79,"rule":"root ruling, brief 291","echo":"echo, brief 291","echoWord":"up","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"with","recognised":"would","wordIndex":13},{"expected":"connected","recognised":"connect","wordIndex":17},{"expected":"supply","recognised":"supplier","wordIndex":97},{"expected":"coulomb","recognised":"cool","wordIndex":104},{"expected":"","recognised":"home","wordIndex":105},{"expected":"","recognised":"make","wordIndex":126},{"expected":"","recognised":"a","wordIndex":126}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":46.26,"characters":730,"charactersPerSecond":15.780371811500217,"rateExempt":false,"insertedWords":3,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v17. Using single requests for the rest of this lesson.
+
+Root (4 Dec): queued phys-y12-m5-v10 v1; work/release-queue/phys-y12-m5-v10-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 9 (route order).
+
+Google recognition review phys-y12-m6-v17 (takes retained). why-oppose: ; circuit: ; starting-resistor: ; feedback-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m6-v17/2026-12-04T09-27-19-286Z/report.json.
+
+Google batch ledger phys-y12-m6-v17 stopped. 17 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 4 fallbacks. GOOGLE_TTS_SCENE_HOLDS: power-ledger; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v17/2026-12-04T09-27-19-286Z/report.json.
+
+phys-y12-m6-v17: held scenes power-ledger. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v17/2026-12-04T09-27-19-286Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v17/quality-stop-2026-12-04.json.
+
+Voice continuation, 2026-12-04: Science queue stopped at the request or spending limit. No retry.
+
+Root (4 Dec): queued phys-y12-m5-v14 v1; work/release-queue/phys-y12-m5-v14-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 13 (route order).
+
+Root (5 Dec): queued phys-y12-m5-v19 v1; work/release-queue/phys-y12-m5-v19-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 18 (route order).
+
+Root (5 Dec): queued phys-y12-m5-v20 v1; work/release-queue/phys-y12-m5-v20-v1.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 19 (route order).
+
+Root (5 Dec): queued phys-y12-m5-v21 v2; work/release-queue/phys-y12-m5-v21-v2.json. Root sampled playback pass; playlist PLAiTrkKUKKxE position 20 (route order).
+
+Root (5 Dec): queued phys-y12-m6-v01 v1; work/release-queue/phys-y12-m6-v01-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 0 (route order).
+
+Root (5 Dec): queued phys-y12-m6-v02 v1; work/release-queue/phys-y12-m6-v02-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 1 (route order).
+
+Root (5 Dec): queued phys-y12-m6-v03 v2; work/release-queue/phys-y12-m6-v03-v2.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 2 (route order).
+
+Root (5 Dec): queued phys-y12-m6-v04 v2; work/release-queue/phys-y12-m6-v04-v2.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 3 (route order).
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-05)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 40. Total in quota day 2026-12-05: 40 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v08**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `force-size`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; expected "wire", recognised "y"; lead 0.101 s, tail 0.522 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v17**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `power-ledger`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "supply's", recognised "supplies"; lead 0.041 s, tail 0.401 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-selector`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "newtons", recognised "nunes"; lead 0.000 s, tail 0.481 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `rejected-speeds`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "ends"; lead 0.080 s, tail 0.362 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `turning`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "a", recognised ""; lead 0.020 s, tail 0.341 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "cos", recognised "caused"; lead 0.080 s, tail 0.321 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `stop-and-pull`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "shape"; lead 0.121 s, tail 0.404 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `evidence`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "hole"; expected "brakes", recognised "breaks". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v13**
+
+Cleared from saved takes: none. Fresh takes passed: worked-current-power, memory-aid.
+
+Human listening list for rulings 1 to 3: worked-current-power (edge clean-up, brief 282; joined letters; listed spoken equivalence).
+
+Held `load-sets-current`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "lenz's", recognised "lens's"; lead 0.040 s, tail 0.322 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v16**
+
+Cleared from saved takes: none. Fresh takes passed: attempt-1, feedback-2.
+
+Human listening list for rulings 1 to 3: attempt-1 (short-lead clean-up, brief 291, listen to onset), feedback-2 (short-lead clean-up, brief 291, listen to onset; echo, brief 291).
+
+Held `rocking`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "it", recognised "at"; expected "", recognised "okay"; lead 0.081 s, tail 0.608 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v14**
+
+Cleared from saved takes: none. Fresh takes passed: flux-leakage.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `efficiency`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "now"; lead 0.020 s, tail 0.306 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `copper-heating`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "why"; lead 0.081 s, tail 0.441 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `hysteresis`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "demagnetise", recognised "demagnetize"; lead 0.000 s, tail 0.421 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "confine", recognised "can"; expected "", recognised "find"; lead 0.040 s, tail 0.423 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v15**
+
+Cleared from saved takes: none. Fresh takes passed: grid-chain, handoff.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-250kv`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sent", recognised "cent". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `no-step-up`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sent", recognised "send"; lead 0.121 s, tail 0.524 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `why-ac`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "changing", recognised "change"; expected "", recognised "in"; expected "sea", recognised "c"; lead 0.020 s, tail 0.441 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v08 [force-size: 0 takes left]; phys-y12-m6-v13 [load-sets-current: 0 takes left]; phys-y12-m6-v16 [rocking: 0 takes left]; phys-y12-m6-v17 [power-ledger: 0 takes left]; phys-y12-m6-v06 [worked-selector: 0 takes left, rejected-speeds: 0 takes left]; phys-y12-m6-v09 [turning: 0 takes left, feedback-1: 0 takes left]; phys-y12-m6-v11 [stop-and-pull: 0 takes left, evidence: 0 takes left]; phys-y12-m6-v15 [worked-250kv: 0 takes left, no-step-up: 0 takes left, why-ac: 0 takes left]; phys-y12-m6-v14 [efficiency: 0 takes left, copper-heating: 0 takes left, hysteresis: 0 takes left, feedback-1: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `63331156bc67c09d9f2c15a40db903d0d3a606271164585308a37c5288b20810`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `44f4897238d09378ec694da9a0279882a4dfc4e1b181a43fe9f7eb757be41cd2`
+- `scripts/voice-physics-recording-wave.mjs`: `dd5b04397bec83a58f1f58d9d4528d60bdaae461d110a09b69f1e870b23f01da`
+- `scripts/report-physics-held-scenes.mjs`: `25ffc1d22e8430240bfe32c91cb50afd6bc40cdce16a25c99ecb1d746f074c91`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `a6f250179de7645c97d13e06f9c1512350175fdaeca031f75f975b707b3d962f`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `6e8786da595f7b5c052789758788cedb105beb3f3903f7a01164e39679438375`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `5a65a289052077038ae5084b2b04f44bbfc05211a8fa69a7027963d54b71649d`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `4884bbbd929fbf0ae5929d993331984ca5411e131a4144cec44cfa067a9aaa09`
+- `scripts/google-exponent-sign.test.mjs`: `89eefac081bc37d679dbc3464c8e47159e08a5be2248e7dc3f64112027e35e86`
+
+Google batch fallback phys-y12-m6-v17a hook. Re-voice alone. {"scene":"hook","textSha256":"660d7908f6aa30d1a5c440c120724f8243eb4d4ab88e716c4ec645b4a4a7dad0","audioSha256":"deffb6a5c58edbc8116d0e212bc028e1d32df33d45346ab62e5d5014a7102e2a","edge":{"lead":0.1,"tail":0.48699999999998766,"edges":[0.007447112212517224,0.0001553382948009856],"pass":false},"recognitionEdges":[0,0.6009999999999991],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"we'll","recognised":"we","wordIndex":14},{"expected":"","recognised":"now","wordIndex":82}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":29.401,"characters":471,"charactersPerSecond":16.019863269956804,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v17a balance-reads-force. Re-voice alone. {"scene":"balance-reads-force","textSha256":"d46d27574c311f2685007e1196198e7e09fac9b1a3975bbddb75d404ee98f8b4","audioSha256":"107c531f9bc915c2c880f01c0f9c7d887814a9151f8f9939f803f8839386f650","edge":{"lead":0.487,"tail":0.5809999999998752,"edges":[0.00013165219772061083,0.0019363970957382703],"pass":true},"recognitionEdges":[0,0.6849999999999987],"comparison":{"pass":false,"allowed":[{"expected":"l i b","recognised":"lib","wordIndex":69,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false},{"expected":"the","recognised":"a","wordIndex":81,"rule":"root ruling, brief 286","recognitionClass":"article substitution"}],"mismatches":[{"expected":"f","recognised":"it's","wordIndex":75},{"expected":"equals","recognised":"not","wordIndex":76},{"expected":"b","recognised":"","wordIndex":77},{"expected":"i","recognised":"","wordIndex":78},{"expected":"l","recognised":"","wordIndex":79},{"expected":"and","recognised":"","wordIndex":80},{"expected":"force","recognised":"carrot","wordIndex":82},{"expected":"should","recognised":"","wordIndex":83},{"expected":"be","recognised":"","wordIndex":84},{"expected":"proportional","recognised":"","wordIndex":85},{"expected":"to","recognised":"","wordIndex":86},{"expected":"the","recognised":"","wordIndex":87},{"expected":"current","recognised":"","wordIndex":88}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":30.845,"characters":464,"charactersPerSecond":15.042956719079267,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v17a fair-test. Re-voice alone. {"scene":"fair-test","textSha256":"1d56077899557afd815a9dfd76e2d72a8c99ccdc88e54bea63c61c8be7ecac47","audioSha256":"7c118013d80a10f209421e3345d7d1e6de03ace2e14dcfc708ce935fd5180f78","edge":{"lead":0.442,"tail":0.4209999999999674,"edges":[0.0020417448616481936,0.00021689274174711902],"pass":true},"recognitionEdges":[0,0.6640000000000015],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"rheostat","recognised":"rear","wordIndex":11},{"expected":"","recognised":"stat","wordIndex":12}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":31.024,"characters":523,"charactersPerSecond":16.857916451779268,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v17a. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v17a (takes retained). hook: ; risk-check: ; rig-limits: ; back-emf: ; memory-aid: ; feedback-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m6-v17a/2026-12-05T09-01-23-785Z/report.json.
+
+Google batch ledger phys-y12-m6-v17a stopped. 25 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 10 fallbacks. GOOGLE_TTS_SCENE_HOLDS: balance-reads-force, fair-test, graph-gradient, motor-parts, torque-split-ring, attempt-1, attempt-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v17a/2026-12-05T09-01-23-785Z/report.json.
+
+phys-y12-m6-v17a: held scenes balance-reads-force, fair-test, graph-gradient, motor-parts, torque-split-ring, attempt-1, attempt-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v17a/2026-12-05T09-01-23-785Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v17a/quality-stop-2026-12-05.json.
+
+Google batch fallback phys-y12-m6-v18 hook. Re-voice alone. {"scene":"hook","textSha256":"f8740d5d4a3d31ceafd538e201233e7b0eeda899d7f857f44374cb72232a48fc","audioSha256":"70ab8db3d0566f4b9200a5eea3ad0f491d2d4c7ce7c97ddc51c789c6307c2135","edge":{"lead":0.06,"tail":0.4470000000001235,"edges":[0.058688251967108564,0.00012001048106459544],"pass":false},"recognitionEdges":[0,0.7910000000000039],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"but","wordIndex":0}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":43.511,"characters":637,"charactersPerSecond":14.639976097998206,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v18 flux-turning-coil. Re-voice alone. {"scene":"flux-turning-coil","textSha256":"c2ed7e28084c1fee82a6f62833e0ed0dcb3987c33a8c670cc8fa6c01dec4f6be","audioSha256":"73aadf5c34459973667f97f190fb3e5525d2cd8842469a0e39f755ffbc9a2059","edge":{"lead":0.443,"tail":0.4230000000000729,"edges":[0.0001124570338446319,0.00009086669742306778],"pass":true},"recognitionEdges":[0,0.6139999999999972],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"it","recognised":"","wordIndex":84}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":36.214,"characters":567,"charactersPerSecond":15.656928259789032,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v18 emf-steepness. Re-voice alone. {"scene":"emf-steepness","textSha256":"dbad2efce24f66b798abb0937eceb14cf1eea5be62317b572bc54543a107c2da","audioSha256":"704e87f6355986389cce12c1c113526c5ea26aad8c3da4ae6492bacdb6360720","edge":{"lead":0.421,"tail":0.26100000000010937,"edges":[0.00008720011909775482,0.00018914642120003447],"pass":true},"recognitionEdges":[0,0.384999999999998],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"edge","recognised":"air","wordIndex":72},{"expected":"on","recognised":"john","wordIndex":73},{"expected":"","recognised":"again","wordIndex":89}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":38.125,"characters":579,"charactersPerSecond":15.186885245901639,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v18. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v18 (takes retained). hook: ; slip-rings: ; what-rings-dont-change: ; turn-faster: ; attempt-1: ; feedback-1: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v18/2026-12-05T09-25-39-696Z/report.json.
+
+Google batch ledger phys-y12-m6-v18 stopped. 20 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: flux-turning-coil, emf-steepness, power-station, attempt-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v18/2026-12-05T09-25-39-696Z/report.json.
+
+phys-y12-m6-v18: held scenes flux-turning-coil, emf-steepness, power-station, attempt-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v18/2026-12-05T09-25-39-696Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v18/quality-stop-2026-12-05.json.
+
+Google batch fallback phys-y12-m6-v19 hook. Re-voice alone. {"scene":"hook","textSha256":"3f30c769469993d11c3e8d676ede1fb1cd4eeb8590ae6585899397784e5a898d","audioSha256":"fc8224404a74b0d1db5f9afbcd9175a7a40f638ff07ac1c771fb3e9e845a9d98","edge":{"lead":0.081,"tail":0.38099999999992207,"edges":[0.017529236866247026,0.00011420755965795853],"pass":false},"recognitionEdges":[0,0.554000000000002],"comparison":{"pass":false,"allowed":[{"expected":"fifteen hundred","recognised":"one thousand five hundred","wordIndex":43,"numericRendering":true},{"expected":"twenty five","recognised":"two five","wordIndex":54,"numericRendering":true}],"mismatches":[{"expected":"","recognised":"point","wordIndex":54},{"expected":"","recognised":"addiction","wordIndex":81}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["fifty","|","fifteen","hundred","|","fourteen","twenty","five"],"heardNumbers":["fifty","|","fifteen","hundred","|","fourteen","point","twenty","five"]},"cueCount":3,"runOn":{"pass":true,"seconds":38.034,"characters":582,"charactersPerSecond":15.302098122732293,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v19 rotating-field. Re-voice alone. {"scene":"rotating-field","textSha256":"6ad8cc3df0eea966964eba90d6ff6aeda1a3c6e55d969c4f1588e601e58c35a3","audioSha256":"ea0c97c406a49e009340f9931d55d1adf2e6ec5661cbfbc5860da126c99a39da","edge":{"lead":0.382,"tail":0.4020000000000792,"edges":[0.00014396797534036468,0.00011567614756865075],"pass":true},"recognitionEdges":[0,0.652000000000001],"comparison":{"pass":false,"allowed":[{"expected":"circle","recognised":"circle circle","wordIndex":85,"rule":"root ruling, brief 291","echo":"echo, brief 291","echoWord":"circle","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"peaking","recognised":"peeking","wordIndex":65}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":38.592,"characters":606,"charactersPerSecond":15.702736318407961,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v19. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v19 (takes retained). why-lag: ; typical-numbers: ; sailing-picture: ; versus-dc: . Evidence work/google-batch-voice/phys-y12-m6-v19/2026-12-05T09-46-05-656Z/report.json.
+
+Google batch ledger phys-y12-m6-v19 stopped. 13 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 4 fallbacks. Google speech failure HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 21h59m56s or upgrade your tier at https://ai.dev/rate-limit. Evidence work/google-batch-voice/phys-y12-m6-v19/2026-12-05T09-46-05-656Z/report.json.
+
+phys-y12-m6-v19: held scenes hook, rotating-field, drag-along. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v19/2026-12-05T09-46-05-656Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v19/quality-stop-2026-12-05.json.
+
+Voice continuation, 2026-12-05: Science queue stopped at the request or spending limit. No retry.
+
+Google batch ledger phys-y12-m6-v08 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v08/2026-12-05T10-37-54-691Z/report.json.
+
+Brief259 P6: phys-y12-m6-v08, 6356 characters, 502.800 s; docs/production/claude-pm/lessons/p-y12-m6-v08/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v08/hand-in.json.
+
+
+### Brief 296: offline recovery complete, v11 first tomorrow (5 December 2026)
+
+Tests: 162 passed, 0 failed. Evidence: `work/brief296/tests-final.txt`. Includes the six requested recogniser checks, sentence-end echo and inserted-word rejection, numeric sign safeguards, boundary cleanup guards, exact v11 preparation, nightly ordering and daily-cap planning. Syntax checks passed for the recovery worker, priority worker and scheduled entry.
+
+Installed recognition-only wire/y, cos/caused, brakes/breaks and symbol multiplication equivalences. Each is marked "root ruling, brief 296" and requires listening. Sentence-end echoes still fail. Cleanup requires accepted first and last words plus passing content checks.
+
+Rechecked all 15 saved fresh takes. Applied the first-passing-take rule in the requested assembly order v09, v06, v08. Original takes, prior evidence and existing passing caches are preserved.
+
+**phys-y12-m6-v09**
+
+- `turning`: still held, no passing take. Brief prediction was fresh-1; that expected take still fails. 
+  - fresh-1: expected "a", recognised "" (wordIndex 36).
+  - fresh-2: expected "b", recognised "" (wordIndex 29); expected "a", recognised "" (wordIndex 30); expected "", recognised "negative" (wordIndex 73); edge failure: lead 0.020 s, tail 0.321 s; content failures prevent cleanup.
+  - fresh-3: expected "a", recognised "" (wordIndex 36); expected "", recognised "a" (wordIndex 80); edge failure: lead 0.020 s, tail 0.341 s; content failures prevent cleanup.
+- `feedback-1`: cleared, chose fresh-2; added to the human listening list. Passing takes: fresh-2, fresh-3. Brief prediction was fresh-3; an earlier take also passes, so the first-pass rule selects it. 
+  - fresh-1: expected "field", recognised "filled" (wordIndex 0); expected "turned", recognised "turn" (wordIndex 39); edge failure: lead 0.100 s, tail 0.421 s; content failures prevent cleanup.
+
+Not assembled because the scene listed above remains held. No replacement speech requested.
+
+**phys-y12-m6-v06**
+
+- `worked-selector`: cleared, chose fresh-1; added to the human listening list. Passing takes: fresh-1. 
+  - fresh-2: expected "b", recognised "" (wordIndex 63); edge failure: lead 0.141 s, tail 0.321 s; content failures prevent cleanup.
+  - fresh-3: expected "newtons", recognised "nunes" (wordIndex 55); edge failure: lead 0.000 s, tail 0.481 s; content failures prevent cleanup.
+- `rejected-speeds`: still held, no passing take. Brief prediction was fresh-1; that expected take still fails. 
+  - fresh-1: expected "", recognised "a" (wordIndex 9); edge failure: lead 0.020 s, tail 0.302 s; content failures prevent cleanup.
+  - fresh-2: expected "halve", recognised "harb" (wordIndex 40); expected "slit", recognised "slip" (wordIndex 71); edge failure: lead 0.040 s, tail 0.483 s; content failures prevent cleanup.
+  - fresh-3: expected "", recognised "ends" (wordIndex 69); edge failure: lead 0.080 s, tail 0.362 s; content failures prevent cleanup.
+
+Not assembled because the scene listed above remains held. No replacement speech requested.
+
+**phys-y12-m6-v08**
+
+- `force-size`: cleared, chose fresh-1; added to the human listening list. Passing takes: fresh-1, fresh-3. Brief prediction was fresh-3; an earlier take also passes, so the first-pass rule selects it. 
+  - fresh-2: expected "swap", recognised "swapping" (wordIndex 22); expected "in", recognised "" (wordIndex 23); expected "divide", recognised "divided" (wordIndex 56); edge failure: lead 0.141 s, tail 0.362 s; content failures prevent cleanup.
+
+Assembled `docs/production/claude-pm/lessons/p-y12-m6-v08/measured/lesson.json`. SHA-256: `27c816a748caad30dda12504162d454c46523c149b7f80cf7446c419d71cb9f6`. Audio, alignment, cues, captions and holds passed the existing assembly checks.
+
+**Deferred v11 priority**
+
+Applied only the three exact approved joins in stop-and-pull and evidence through the existing prevoicing-revision mapping. Prepared lesson, manifest, audits, recording brief and provisional timing/captions agree. The Markdown design and the other 12 scene objects and passing audio caches remain unchanged. Recording gate passes; exact voiced preview, student learning review on that preview and human listening remain pending. Evidence: `work/brief296/v11-plan.json` and `work/brief296/v11-recording-gate.json`.
+
+Queued FIRST in the existing scheduled nightly run on **6 December 2026 at 19:00 Australia/Sydney**, before brief261, any Maths/Chemistry worker and the science dispatcher. Worker: `scripts/voice-brief296-v11.mjs`. Maximum three fresh takes per scene, six total across resumptions; no batch speech. It checks frozen inputs, the recording gate, the scheduled quota day and exclusive production access. The existing 99-request and spending gates remain. If both scenes pass, assemble v11; if three takes fail, retain the holds and report them. Quota/spend/local errors stop the run. On normal completion or exhaustion, continue the existing finish-first queue and m6-v13 continuation as configured.
+
+Verified Windows task "HSCScience Maths voice continuation 17 Nov": Ready, next run 6 December 2026 at 19:00, last result 0. Its existing launcher calls the updated daily entry. Dry-run leaves live state and the request ledger unchanged. Planning reserves six requests first tomorrow and stays within 99.
+
+**Requests used now: 0.** Ledger SHA-256 before and after: `8f8ba049a42c785d029e9d8fa0f74de1b69b6bdb82a9270a337a31447d07f4df`. No speech, full render, publication, design edit or commit. Human listening stays pending for v06/worked-selector fresh-1, v09/feedback-1 fresh-2 and v08/force-size fresh-1. v06/rejected-speeds and v09/turning still need a root decision on the exact failures above. No article exemption was added.
+
+Evidence: `work/brief296/offline-hand-in.json`, `work/brief296/saved-take-results.json`, `work/brief296/code-files.json`. Tomorrow writes `work/brief296/v11-priority-hand-in.json` and appends its actual requests and assembly outcome to status.md.
+
+Root (6 Dec): queued phys-y12-m6-v08 v1; work/release-queue/phys-y12-m6-v08-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 6 (route order).
+
+Voice continuation, 2026-12-09: Brief296 priority repair stopped; inspect its log before retry. Cached takes retained.
+
+Brief 296 v11 priority, 2026-12-13: 5 requests this run. 1 scenes cleared, 1 held. Measured: not assembled; SHA-256: none. Exact evidence: work/brief296/v11-priority-hand-in.json. Human listening pending. Existing nightly queue continues.
+
+Voice continuation, 2026-12-13: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-13)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-13: 37 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rejected-speeds`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "ends"; lead 0.080 s, tail 0.362 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `turning`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "a", recognised ""; lead 0.020 s, tail 0.341 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `stop-and-pull`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "shape"; lead 0.121 s, tail 0.404 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v13**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `load-sets-current`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "lenz's", recognised "lens's"; lead 0.040 s, tail 0.322 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v16**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rocking`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "it", recognised "at"; expected "", recognised "okay"; lead 0.081 s, tail 0.608 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v17**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `power-ledger`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "supply's", recognised "supplies"; lead 0.041 s, tail 0.401 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v15**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `worked-250kv`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sent", recognised "cent". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `no-step-up`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sent", recognised "send"; lead 0.121 s, tail 0.524 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `why-ac`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "changing", recognised "change"; expected "", recognised "in"; expected "sea", recognised "c"; lead 0.020 s, tail 0.441 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v18**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `flux-turning-coil`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "field", recognised "feel"; expected "against", recognised "again"; expected "time", recognised ""; lead 0.343 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `emf-steepness`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "in"; lead 0.100 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.122 s, tail 0.041 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v19**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `hook`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "point"; expected "", recognised "friction"; lead 0.081 s, tail 0.040 s; number sequence mismatch: {"expected":["fifty","|","fifteen","hundred","|","fourteen","twenty","five"],"recognised":["fifty","|","fifteen","hundred","|","fourteen","point","twenty","five"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `rotating-field`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "but"; expected "peaking", recognised "peeking"; lead 0.100 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `drag-along`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "stator's", recognised "status"; expected "caused", recognised "cause"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v14**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `efficiency`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "now"; lead 0.020 s, tail 0.306 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `copper-heating`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "why"; lead 0.081 s, tail 0.441 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `hysteresis`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "demagnetise", recognised "demagnetize"; lead 0.000 s, tail 0.421 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "confine", recognised "can"; expected "", recognised "find"; lead 0.040 s, tail 0.423 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v17a**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `balance-reads-force`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `fair-test`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "rheostat", recognised "rear"; expected "", recognised "stat"; expected "", recognised "test"; lead 0.060 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `motor-parts`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.061 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `torque-split-ring`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v06 [rejected-speeds: 0 takes left]; phys-y12-m6-v09 [turning: 0 takes left]; phys-y12-m6-v11 [stop-and-pull: 0 takes left]; phys-y12-m6-v13 [load-sets-current: 0 takes left]; phys-y12-m6-v16 [rocking: 0 takes left]; phys-y12-m6-v17 [power-ledger: 0 takes left]; phys-y12-m6-v15 [worked-250kv: 0 takes left, no-step-up: 0 takes left, why-ac: 0 takes left]; phys-y12-m6-v18 [flux-turning-coil: 0 takes left, emf-steepness: 0 takes left, attempt-2: 0 takes left]; phys-y12-m6-v19 [hook: 0 takes left, rotating-field: 0 takes left, drag-along: 0 takes left]; phys-y12-m6-v14 [efficiency: 0 takes left, copper-heating: 0 takes left, hysteresis: 0 takes left, feedback-1: 0 takes left]; phys-y12-m6-v17a [balance-reads-force: 0 takes left, fair-test: 0 takes left, motor-parts: 0 takes left, torque-split-ring: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `c48b0a827b321e54e075cb35a6df694da2ce5aa4933c6afa82dc04afbd23d0cf`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `89b22c9f1700aebddf2e64cfc2d8d62059986da04e8850739f2450b47c6f058f`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `c94e2442d972ce9ac1e5165e983778d67c5856f02fc654de248c258ff0099042`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `25ffc1d22e8430240bfe32c91cb50afd6bc40cdce16a25c99ecb1d746f074c91`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `9fab61b55e4ba2ba10e9338031a1820bfdbf43e8653031bffd5bec38b19ef852`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `55e78669d9c0e76904e4d05de4d12b03a31d46b4a9063dfa1cea3df0fc444be7`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `396e74efeea87c6766ba731e0441e97f9b01241dbce5c44dded82cf838cac398`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `9328c5cb88b8b5ce096e9c685e18444b67cf2f3b719be61fe2be914dbd61fc29`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `c56187034bad50fad15288d9fdde677628c2005c036b61f8334aa3584215bda1`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `a3c5f44d66b4965ce81880813a7078ec0346ebf37a1f6273622a3544d1acca36`
+
+Google batch fallback phys-y12-m6-v19 handoff. Re-voice alone. {"scene":"handoff","textSha256":"32c49ff27fbf508577fe1262f440cbfa6213114926ba98c0da08505f50ba0890","audioSha256":"374248c284c44b0c5f5ab061c544187c4df44feab86e9c312dc9c83a3d0457f0","edge":{"lead":0.341,"tail":0.04099999999992576,"edges":[0.00013262132133516868,0.005143701731825969],"pass":false},"recognitionEdges":[0,0.1840000000000046],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"brake","recognised":"break","wordIndex":85}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.444,"characters":508,"charactersPerSecond":15.657748736284058,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v19. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m6-v19 (takes retained). feedback-2: . Evidence work/google-batch-voice/phys-y12-m6-v19/2026-12-13T22-00-42-612Z/report.json.
+
+Google batch ledger phys-y12-m6-v19 stopped. 6 requests, sizes 1, 1, 1, 1, 2, 1. 3 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, rotating-field, drag-along, attempt-1, feedback-1, attempt-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v19/2026-12-13T22-00-42-612Z/report.json.
+
+phys-y12-m6-v19: held scenes hook, rotating-field, drag-along, attempt-1, feedback-1, attempt-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v19/2026-12-13T22-00-42-612Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v19/quality-stop-2026-12-13.json.
+
+Google batch fallback phys-y12-m6-v20 hook. Re-voice alone. {"scene":"hook","textSha256":"75d86a2489d8c1605adfc40a85b000115378246d53301cadb5b10d33695cab52","audioSha256":"726e2bb4995b94b1079be51ad025b97844dd7b6ecf6acac71c213db1cf4cc1d8","edge":{"lead":0.06,"tail":0.463999999999988,"edges":[0.020267396104934887,0.0017155334464078805],"pass":false},"recognitionEdges":[0,0.6660000000000004],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"but","wordIndex":0},{"expected":"","recognised":"up","wordIndex":71}],"numbersMatch":true,"pausePresent":true},"cueCount":5,"runOn":{"pass":true,"seconds":27.126,"characters":418,"charactersPerSecond":15.4095701540957,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v20 eddy-currents. Re-voice alone. {"scene":"eddy-currents","textSha256":"bc3f8ad27d9df34da3a3a45319862caab80c607e4af15f50806f3ac0796a9d2c","audioSha256":"f90c470ef1542926351656c969a8474734c4b04dd09618ac20e990573d1b8e6a","edge":{"lead":0.483,"tail":0.5809999999999746,"edges":[0.0016723562040898549,0.00010457188546773337],"pass":true},"recognitionEdges":[0,0.6799999999999997],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"in","recognised":"inner","wordIndex":51},{"expected":"a","recognised":"","wordIndex":52}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.46,"characters":516,"charactersPerSecond":15.89648798521257,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m6-v20 pushes-back. Re-voice alone. {"scene":"pushes-back","textSha256":"7b9048e332bf34af4adfc06ec1ee7bdfcf4f59c2e551d46ebe633ed6dc8996cd","audioSha256":"69c347411c768bfe11833af880c7c368365beb24890b0809bc3558330218dcbc","edge":{"lead":0.584,"tail":0.18099999999990857,"edges":[0.00010821465357384716,0.007512957764571014],"pass":false},"recognitionEdges":[0,0.18400000000000105],"comparison":{"pass":false,"allowed":[{"expected":"that's","recognised":"that","wordIndex":34,"rule":"root ruling, brief 293","recognitionClass":"possessive stem","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"lenz's","recognised":"lends","wordIndex":35},{"expected":"","recognised":"as","wordIndex":36},{"expected":"either","recognised":"other","wordIndex":61},{"expected":"braked","recognised":"bright","wordIndex":66}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":26.204,"characters":416,"charactersPerSecond":15.875438864295527,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m6-v20. Using single requests for the rest of this lesson.
+
+Google batch ledger phys-y12-m6-v20 stopped. 27 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 14 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, eddy-currents, pushes-back, energy, copper-tube, cut-the-paths, no-motion-no-brake, coaster-brakes, motors-and-brakes, memory-aid, attempt-1, feedback-1, feedback-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m6-v20/2026-12-13T22-06-05-390Z/report.json.
+
+phys-y12-m6-v20: held scenes hook, eddy-currents, pushes-back, energy, copper-tube, cut-the-paths, no-motion-no-brake, coaster-brakes, motors-and-brakes, memory-aid, attempt-1, feedback-1, feedback-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m6-v20/2026-12-13T22-06-05-390Z/report.json. Evidence: work/brief259/physics/P6/phys-y12-m6-v20/quality-stop-2026-12-13.json.
+
+Voice continuation, 2026-12-13: Science queue stopped at the request or spending limit. No retry.
+
+Google batch ledger phys-y12-m6-v11 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v11/2026-12-13T23-05-38-750Z/report.json.
+
+Brief259 P6: phys-y12-m6-v11, 5708 characters, 442.167 s; docs/production/claude-pm/lessons/p-y12-m6-v11/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v11/hand-in.json.
+
+Google batch ledger phys-y12-m6-v13 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v13/2026-12-13T23-06-22-131Z/report.json.
+
+Brief259 P6: phys-y12-m6-v13, 6349 characters, 514.033 s; docs/production/claude-pm/lessons/p-y12-m6-v13/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v13/hand-in.json.
+
+Google batch ledger phys-y12-m6-v17 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v17/2026-12-13T23-06-44-276Z/report.json.
+
+Brief259 P6: phys-y12-m6-v17, 6556 characters, 533.567 s; docs/production/claude-pm/lessons/p-y12-m6-v17/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v17/hand-in.json.
+
+Google batch ledger phys-y12-m6-v17a all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v17a/2026-12-13T23-07-37-124Z/report.json.
+
+Brief259 P6: phys-y12-m6-v17a, 6639 characters, 516.433 s; docs/production/claude-pm/lessons/p-y12-m6-v17a/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v17a/hand-in.json.
+
+### Brief 298 and brief 297 preparation (14 December 2026)
+
+193 tests passed, zero failures. The 21 new tests cover all listed forms, spelling, insertions, echoes, word forms, numbers and quiet versus loud 20 ms endings. See `work/brief298/tests.txt` and `work/brief298/fingerprint-repin.json`.
+
+Checked 148 takes for 41 held scenes, including v20. Selected the first passing take in order. Cleared 20 scenes and retained 21 holds. Zero speech requests. Verified previous passing audio hashes. Human listening and exact voiced preview remain pending. Word indices start at zero and show expected to recognised. Empty text marks an insertion or omission. Full precision results are in `work/brief298/hand-in.json`.
+
+Both revised scenes passed the recording gate. In `docs/production/claude-pm/lessons/p-y12-m6-v09/`, turning now says B times A twice. In the sibling v06 folder, rejected-speeds now says making it four times ten to the five. Changes cover lesson.json, voice-manifest.json, lesson.production-brief.json, P6 and candidate source audits, provisional lessons and the prevoicing revision list. Other scenes and 29 passing caches verified, including v09 feedback-1 fresh-2 and v06 worked-selector fresh-1. See `work/brief297/v09-plan.json` and `work/brief297/v06-plan.json`.
+
+The 19:00 Sydney dry run for 14 December shows brief 296 handed in, then v09 turning and v06 rejected-speeds before normal repairs. Both await recording with zero revised takes so far. Each gets up to three single requests, six total. Other allowances are unchanged. State remains quota stop for 13 December. See `work/brief298/dry-run.json`.
+
+**phys-y12-m6-v06**
+
+- rejected-speeds held. 08-request.wav (word 64 "wins" to "winds", word 68 "wins" to "winds", lead/tail 0.1410/0.4010 s, RMS 0.0313781/0.0000000). 09-request.wav (word 40 "" to "the", word 41 "" to "of", lead/tail 0.0610/0.3610 s, RMS 0.0084060/0.0000000). fresh-1 (word 9 "" to "a", lead/tail 0.0200/0.3020 s, RMS 0.2723269/0.0000183). fresh-2 (word 40 "halve" to "harb", word 71 "slit" to "slip", lead/tail 0.0400/0.4830 s, RMS 0.3120877/0.0000230). fresh-3 (word 69 "" to "ends", lead/tail 0.0800/0.3620 s, RMS 0.0546148/0.0000198).
+
+**phys-y12-m6-v09**
+
+- turning held. 06-request.wav (word 80 "" to "b", lead/tail 0.0200/0.3210 s, RMS 0.3564274/0.0000149). 07-request.wav (word 73 "" to "native", lead/tail 0.0600/0.3610 s, RMS 0.1702486/0.0000550). fresh-1 (word 36 "a" to ""). fresh-2 (word 29 "b" to "", word 30 "a" to "", word 73 "" to "negative", lead/tail 0.0200/0.3210 s, RMS 0.2733994/0.0001071). fresh-3 (word 36 "a" to "", word 80 "" to "a", lead/tail 0.0200/0.3410 s, RMS 0.2559365/0.0000000).
+
+**phys-y12-m6-v11**
+
+Measured `docs/production/claude-pm/lessons/p-y12-m6-v11/measured/lesson.json` SHA-256 `84f7c168e3c7c340d6a0c36cbe23248e62bad5b2a30951e4d2d2f14002f3dde5`.
+
+- stop-and-pull cleared with fresh-3. edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+
+**phys-y12-m6-v13**
+
+Measured `docs/production/claude-pm/lessons/p-y12-m6-v13/measured/lesson.json` SHA-256 `5fc1fe057992300c1751aad234eb536fd7b761cf672e14fb5bd2085fe325874a`.
+
+- load-sets-current cleared with 01-request-load-sets-current.wav. lenz's as lens's (root ruling, brief 298).
+
+**phys-y12-m6-v14**
+
+- hysteresis cleared with 06-request.wav. magnetised as magnetized (previous equivalence), magnetise as magnetize (previous equivalence), demagnetise as demagnetize (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- feedback-1 cleared with 14-request.wav. confine as can find (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- efficiency held. 01-request-efficiency.wav (word 69 "" to "now", word 69 "" to "now"). 02-request.wav (word 69 "" to "now"). fresh-1 (word 69 "" to "now", lead/tail 0.0200/0.4250 s, RMS 0.1383033/0.0000609). fresh-2 (word 69 "" to "now", lead/tail 0.0800/0.4440 s, RMS 0.0122009/0.0011001). fresh-3 (word 69 "" to "now", lead/tail 0.0200/0.3060 s, RMS 0.0721709/0.0001148).
+- copper-heating held. 01-request-copper-heating.wav (word 24 "year" to "your"). 03-request.wav (word 0 "" to "but", lead/tail 0.1010/0.4220 s, RMS 0.0667772/0.0001993). fresh-1 (word 31 "squared" to "two", number mismatch, lead/tail 0.0600/0.3210 s, RMS 0.0282096/0.0000000). fresh-2 (word 8 "copper" to "cover", word 69 "" to "watts", word 121 "" to "distance"). fresh-3 (word 69 "" to "watts", word 134 "" to "why", lead/tail 0.0810/0.4410 s, RMS 0.0557357/0.0000000).
+
+**phys-y12-m6-v15**
+
+- worked-250kv cleared with 05-request.wav. sent as cent (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- why-ac cleared with 11-request.wav. sea as c (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- no-step-up held. 07-request.wav (word 0 "" to "but", word 57 "" to "point", lead/tail 0.2820/0.3820 s, RMS 0.0089027/0.0000502). 08-request.wav (word 16 "sent" to "send", lead/tail 0.1220/0.4620 s, RMS 0.0066586/0.0000000). fresh-1 (word 0 "" to "but", lead/tail 0.0810/0.5020 s, RMS 0.0616144/0.0000772). fresh-2 (word 16 "sent" to "send", word 57 "" to "point", lead/tail 0.1010/0.3810 s, RMS 0.0845742/0.0000474). fresh-3 (word 16 "sent" to "send", word 57 "" to "point", lead/tail 0.1210/0.5240 s, RMS 0.0086200/0.0000000).
+
+**phys-y12-m6-v16**
+
+- rocking held. 04-request-rocking.wav (word 74 "it" to "at", lead/tail 0.0400/0.5480 s, RMS 0.1759778/0.0001324). 05-request.wav (word 74 "it" to "at", word 80 "" to "okay", lead/tail 0.0200/0.3220 s, RMS 0.3204965/0.0000000). fresh-1 (word 66 "it" to "its", word 67 "swings" to "wings", word 74 "it" to "at", lead/tail 0.0810/0.3220 s, RMS 0.2291163/0.0000082). fresh-2 (word 74 "it" to "at", word 80 "" to "okay", lead/tail 0.0200/0.4460 s, RMS 0.1779885/0.0000155). fresh-3 (word 74 "it" to "at", word 80 "" to "okay", lead/tail 0.0810/0.6080 s, RMS 0.1425459/0.0000539).
+
+**phys-y12-m6-v17**
+
+Measured `docs/production/claude-pm/lessons/p-y12-m6-v17/measured/lesson.json` SHA-256 `5c2c2598599c228596cf13f705c6c61f78eba02c4d0974b4937afc8db1c0f5bb`.
+
+- power-ledger cleared with 08-request.wav. i r as ir (root ruling, brief 286), supply's as supplies (root ruling, brief 298), v i as vi (root ruling, brief 286), percent as per cent (root ruling, brief 286), short-lead clean-up, brief 291, listen to onset.
+
+**phys-y12-m6-v17a**
+
+Measured `docs/production/claude-pm/lessons/p-y12-m6-v17a/measured/lesson.json` SHA-256 `6d0b733a9d7bbd64d8939bc1e854fc3d392a74d617329fa75f79d9ee1403a159`.
+
+- balance-reads-force cleared with fresh-1. l i b as lib (root ruling, brief 286), sine as sin (previous equivalence), b i l as bil (root ruling, brief 286), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- fair-test cleared with 01-request-fair-test.wav. rheostat as rear stat (root ruling, brief 298).
+- motor-parts cleared with fresh-3. coil's as coil (root ruling, brief 293), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- torque-split-ring cleared with 16-request.wav. rheostat as rear stat (root ruling, brief 298), whole as hole (root ruling, brief 298), torque as talk (previous equivalence), short-lead clean-up, brief 291, listen to onset.
+
+**phys-y12-m6-v18**
+
+- attempt-2 cleared with fresh-1. short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- flux-turning-coil held. 01-request-flux-turning-coil.wav (word 84 "it" to ""). 03-request.wav (word 72 "skims" to "schemes", lead/tail 0.1020/0.4420 s, RMS 0.0109558/0.0002205). fresh-1 (word 0 "" to "to", lead/tail 0.0820/0.0400 s, RMS 0.1443753/0.0073814). fresh-2 (word 102 "against" to "again", word 103 "time" to "", lead/tail 0.0810/0.0200 s, RMS 0.0061983/0.0032001). fresh-3 (word 87 "field" to "feel", word 102 "against" to "again", word 103 "time" to "", lead/tail 0.3430/0.0200 s, RMS 0.0043304/0.0024912).
+- emf-steepness held. 01-request-emf-steepness.wav (word 72 "edge" to "air", word 73 "on" to "john", word 89 "" to "again"). 04-request.wav (word 72 "edge" to "air", word 73 "on" to "john", word 91 "they're" to "this", lead/tail 0.0600/0.4420 s, RMS 0.0186339/0.0000000). fresh-1 (word 73 "on" to "", word 74 "the" to "", word 75 "two" to "", word 76 "sides" to "", word 77 "are" to "", word 78 "cutting" to "", word 79 "straight" to "", word 80 "across" to "", word 81 "the" to "", word 82 "field" to "", word 83 "lines" to "", word 84 "as" to "", word 85 "fast" to "", word 86 "as" to "", word 87 "they" to "", word 88 "can" to "", number mismatch, lead/tail 0.0600/0.0800 s, RMS 0.0536110/0.0099364). fresh-2 (word 89 "" to "in", lead/tail 0.0800/0.1600 s, RMS 0.0030768/0.0030665). fresh-3 (word 89 "" to "in", lead/tail 0.1000/0.0800 s, RMS 0.0117244/0.0021763).
+
+**phys-y12-m6-v19**
+
+- rotating-field cleared with 03-request.wav. peaking as peeking (root ruling, brief 298).
+- drag-along cleared with 05-request.wav. stator's as status (root ruling, brief 298), field's as fields (previous equivalence), short-lead clean-up, brief 291, listen to onset.
+- feedback-1 cleared with 01-request.wav. field's as field (root ruling, brief 293), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- attempt-2 cleared with 04-request.wav. short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- hook held. 01-request-hook.wav (word 54 "" to "point", word 81 "" to "addiction", number mismatch, lead/tail 0.0810/0.3810 s, RMS 0.0175292/0.0001142). 02-request.wav (word 75 "pushed" to "", word 76 "at" to "", word 77 "all" to "", word 78 "make" to ""). fresh-1 (word 54 "" to "point", word 81 "" to "addiction", number mismatch, lead/tail 0.1220/0.0200 s, RMS 0.0038940/0.0028787). fresh-2 (word 54 "" to "point", number mismatch, lead/tail 0.0600/0.0400 s, RMS 0.1205230/0.0029539). fresh-3 (word 54 "" to "point", word 81 "" to "friction", number mismatch, lead/tail 0.0810/0.0400 s, RMS 0.0063334/0.0018083).
+- attempt-1 held. 12-request.wav (word 0 "your" to "jorton", word 1 "turn" to "", lead/tail 0.0210/0.5480 s, RMS 0.1800267/0.0001095).
+- handoff held. 05-request-handoff.wav (word 85 "brake" to "break", lead/tail 0.3410/0.0410 s, RMS 0.0001326/0.0051437). 06-request.wav (word 85 "brake" to "break", lead/tail 0.0600/0.0210 s, RMS 0.0230231/0.0038964).
+
+**phys-y12-m6-v20**
+
+- cut-the-paths cleared with 09-request.wav. edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- attempt-1 cleared with 19-request.wav. short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- feedback-1 cleared with 21-request.wav. lenz's as lens's (root ruling, brief 298), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- handoff cleared with 27-request.wav. short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- hook held. 01-request-hook.wav (word 0 "" to "but", word 71 "" to "up", lead/tail 0.0600/0.4640 s, RMS 0.0202674/0.0017155). 02-request.wav (word 65 "are" to "a", word 66 "currents" to "current", lead/tail 0.0600/0.0610 s, RMS 0.0113955/0.0034674).
+- eddy-currents held. 01-request-eddy-currents.wav (word 51 "in" to "inner", word 52 "a" to ""). 03-request.wav (word 68 "in" to "and", lead/tail 0.0600/0.0600 s, RMS 0.0861088/0.0014864).
+- pushes-back held. 01-request-pushes-back.wav (word 35 "lenz's" to "lends", word 36 "" to "as", word 61 "either" to "other", word 66 "braked" to "bright", lead/tail 0.5840/0.1810 s, RMS 0.0001082/0.0075130). 04-request.wav (lead/tail 0.2210/-0.0000 s, RMS 0.0207257/0.0094591).
+- energy held. 05-request.wav (word 75 "" to "heat", lead/tail 0.0600/0.0400 s, RMS 0.1134464/0.0074572). 06-request.wav (word 75 "" to "heat", lead/tail 0.0400/0.0410 s, RMS 0.0419734/0.0026426).
+- copper-tube held. 07-request.wav (word 37 "repels" to "repills", lead/tail 0.0400/0.0400 s, RMS 0.0056233/0.0023879). 08-request.wav (lead/tail 0.0400/0.0200 s, RMS 0.0091679/0.0051930).
+- no-motion-no-brake held. 11-request.wav (word 4 "braking" to "breaking", word 79 "" to "four", word 83 "it" to "and", number mismatch, lead/tail 0.0400/0.2630 s, RMS 0.0603675/0.0017161). 12-request.wav (word 4 "braking" to "breaking", word 63 "still" to "steel", lead/tail 0.3020/0.0810 s, RMS 0.0025869/0.0022453).
+- coaster-brakes held. 13-request.wav (word 37 "" to "it", word 69 "mean" to "means", lead/tail 0.0400/0.1620 s, RMS 0.0725471/0.0029125). 14-request.wav (word 13 "pass" to "are", word 14 "" to "passed", word 72 "" to "making", lead/tail 0.0810/0.0610 s, RMS 0.0700912/0.0019583).
+- motors-and-brakes held. 15-request.wav (word 63 "brake" to "break", lead/tail 0.0400/0.0400 s, RMS 0.0872209/0.0015965). 16-request.wav (word 63 "brake" to "break", lead/tail 0.0200/0.0200 s, RMS 0.2419731/0.0032451).
+- memory-aid held. 17-request.wav (word 11 "brake" to "break", word 12 "faster" to "fast", word 13 "motion" to "emotion", word 17 "brake" to "break", lead/tail 0.0820/0.1800 s, RMS 0.0070269/0.0024863). 18-request.wav (word 11 "brake" to "break", word 12 "faster" to "fast", word 13 "motion" to "emotion", word 17 "brake" to "break", lead/tail 0.0600/0.0200 s, RMS 0.0156153/0.0032273).
+- feedback-2 held. 24-request.wav (word 12 "fall" to "form", word 27 "paths" to "parts", word 49 "fall" to "form", lead/tail 0.0400/-0.0000 s, RMS 0.2134988/0.0036586). 25-request.wav (word 64 "" to "life", lead/tail 0.0600/0.0600 s, RMS 0.0334848/0.0016434).
+
+**Human listening pending**
+
+All selected takes and additional passing short-tail takes are in `work/brief298/listening.json`. Check the marked endings and onsets.
+
+- phys-y12-m6-v11 stop-and-pull fresh-3 (selected). edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v13 load-sets-current 01-request-load-sets-current.wav (selected). lenz's as lens's (root ruling, brief 298).
+- phys-y12-m6-v14 hysteresis 06-request.wav (selected). magnetised as magnetized (previous equivalence), magnetise as magnetize (previous equivalence), demagnetise as demagnetize (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v14 feedback-1 14-request.wav (selected). confine as can find (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v15 worked-250kv 05-request.wav (selected). sent as cent (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v15 why-ac 11-request.wav (selected). sea as c (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v17 power-ledger 08-request.wav (selected). i r as ir (root ruling, brief 286), supply's as supplies (root ruling, brief 298), v i as vi (root ruling, brief 286), percent as per cent (root ruling, brief 286), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v17a balance-reads-force fresh-1 (selected). l i b as lib (root ruling, brief 286), sine as sin (previous equivalence), b i l as bil (root ruling, brief 286), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v17a balance-reads-force fresh-2 (alternate). l i b as lib (root ruling, brief 286), b i l as bil (root ruling, brief 286), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v17a balance-reads-force fresh-3 (alternate). l i b as lib (root ruling, brief 286), b i l as bil (root ruling, brief 286), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v17a fair-test 01-request-fair-test.wav (selected). rheostat as rear stat (root ruling, brief 298).
+- phys-y12-m6-v17a motor-parts fresh-3 (selected). coil's as coil (root ruling, brief 293), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v17a torque-split-ring 16-request.wav (selected). rheostat as rear stat (root ruling, brief 298), whole as hole (root ruling, brief 298), torque as talk (previous equivalence), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v17a torque-split-ring fresh-2 (alternate). rheostat as rear stat (root ruling, brief 298), whole as hole (root ruling, brief 298), torque as talk (previous equivalence), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v17a torque-split-ring fresh-3 (alternate). n i a b as niab (root ruling, brief 286), sine as sin (previous equivalence), torque as talk (previous equivalence), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v18 attempt-2 fresh-1 (selected). short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v18 attempt-2 fresh-2 (alternate). edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v18 attempt-2 fresh-3 (alternate). edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v19 rotating-field 03-request.wav (selected). peaking as peeking (root ruling, brief 298).
+- phys-y12-m6-v19 rotating-field fresh-1 (alternate). peaking as peeking (root ruling, brief 298), round as around (root ruling, brief 286), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v19 rotating-field fresh-2 (alternate). round as around (root ruling, brief 286), peaking as peeking (root ruling, brief 298), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v19 drag-along 05-request.wav (selected). stator's as status (root ruling, brief 298), field's as fields (previous equivalence), short-lead clean-up, brief 291, listen to onset.
+- phys-y12-m6-v19 drag-along fresh-1 (alternate). stator's as status (root ruling, brief 298), field's as fields (previous equivalence), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v19 feedback-1 01-request.wav (selected). field's as field (root ruling, brief 293), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v19 attempt-2 04-request.wav (selected). short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 cut-the-paths 09-request.wav (selected). edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 attempt-1 19-request.wav (selected). short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 attempt-1 20-request.wav (alternate). roller coaster as rollercoaster (root ruling, brief 284), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 feedback-1 21-request.wav (selected). lenz's as lens's (root ruling, brief 298), edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 feedback-1 22-request.wav (alternate). lenz's as lens's (root ruling, brief 298), short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+- phys-y12-m6-v20 handoff 27-request.wav (selected). short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending.
+
+Google batch ledger phys-y12-m6-v09 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v09/2026-12-14T08-02-44-456Z/report.json.
+
+Brief259 P6: phys-y12-m6-v09, 5693 characters, 468.733 s; docs/production/claude-pm/lessons/p-y12-m6-v09/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v09/hand-in.json.
+
+### Brief 297 priority results 2026-12-14
+
+phys-y12-m6-v09 docs/production/claude-pm/lessons/p-y12-m6-v09/measured/lesson.json SHA-256 caaec323858348fe9fd4dc32f8355443974e036e3916ccabe4ddd188d1882c61. fresh-1 {"scene":"turning","textSha256":"6f0ad73b0ae779db23dda7445896add479b886d53af2b80059aba6c8e0c8e87a","audioSha256":"8a874e010df7c079bef81c09777ac2e5f79989ed75595500bd1c96eeb575c5d6","edge":{"lead":0.02,"tail":0.0399999999999352,"edges":[0.17712270066678537,0.0028788781694705974],"pass":false},"recognitionEdges":[0,0.17999999999999972],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"edge","recognised":"air","wordIndex":43},{"expected":"on","recognised":"john","wordIndex":44}],"numbersMatch":true,"pausePresent":true},"cueCount":5,"runOn":{"pass":true,"seconds":35.64,"characters":544,"charactersPerSecond":15.26374859708193,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"} fresh-2 {"scene":"turning","textSha256":"6f0ad73b0ae779db23dda7445896add479b886d53af2b80059aba6c8e0c8e87a","audioSha256":"5af773da609720119cf8e8f1cea07298f55f40e71867e89a6a8d6543d14fdc7b","edge":{"lead":0.02,"tail":0.06000000000007333,"edges":[0.28249416385086795,0.002622660087224789],"pass":false},"recognitionEdges":[0,0.18999999999999773],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"edge","recognised":"air","wordIndex":43},{"expected":"on","recognised":"john","wordIndex":44},{"expected":"","recognised":"negative","wordIndex":74}],"numbersMatch":true,"pausePresent":true},"cueCount":5,"runOn":{"pass":true,"seconds":40.19,"characters":544,"charactersPerSecond":13.535705399353073,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"} fresh-3 chosen
+
+phys-y12-m6-v06 held. fresh-1 {"scene":"rejected-speeds","textSha256":"6b73fbddb06dba3e3cb3057f84f5aa901623cd3933115d9f2d178369e9a8981e","audioSha256":"7ef3d6dc61e2b525df6d0e589d1be5bdfba06dbb05aff121a1f441ded1c78ca0","edge":{"lead":0.181,"tail":0.05999999999995609,"edges":[0.0034030017528100267,0.0020774025491850346],"pass":false},"recognitionEdges":[0,0.23000000000000043],"comparison":{"pass":false,"allowed":[{"expected":"halve","recognised":"half","wordIndex":41,"rule":"root ruling, brief 293","recognitionClass":"listed spoken equivalence","listeningRequired":true,"numberCheckExclusion":true},{"expected":"too","recognised":"to","wordIndex":66}],"mismatches":[{"expected":"wins","recognised":"wings","wordIndex":65},{"expected":"wins","recognised":"wings","wordIndex":69},{"expected":"slit","recognised":"sleet","wordIndex":72}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":30.79,"characters":459,"charactersPerSecond":14.907437479701201,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"} fresh-2 {"scene":"rejected-speeds","textSha256":"6b73fbddb06dba3e3cb3057f84f5aa901623cd3933115d9f2d178369e9a8981e","audioSha256":"9d48c123a0a225b87ed8ae93d94028d57f41117401b9ec1ad34ae3723d8bcb88","edge":{"lead":0.02,"tail":0.09999999999992326,"edges":[0.282018248959014,0.003411344512346212],"pass":false},"recognitionEdges":[0,0.3000000000000007],"comparison":{"pass":false,"allowed":[{"expected":"halve","recognised":"half","wordIndex":41,"rule":"root ruling, brief 293","recognitionClass":"listed spoken equivalence","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"","recognised":"ends","wordIndex":70}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":30.82,"characters":459,"charactersPerSecond":14.892926670992862,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"} fresh-3 {"scene":"rejected-speeds","textSha256":"6b73fbddb06dba3e3cb3057f84f5aa901623cd3933115d9f2d178369e9a8981e","audioSha256":"13c9855c60c4748791c8e68dfc985d0a3898af210d0bb10d13ae4cca5cbbe800","edge":{"lead":0.263,"tail":0.07999999999998053,"edges":[0.004273966909841375,0.0014125699152520747],"pass":false},"recognitionEdges":[0,0.28000000000000114],"comparison":{"pass":false,"allowed":[{"expected":"halve","recognised":"half","wordIndex":41,"rule":"root ruling, brief 293","recognitionClass":"listed spoken equivalence","listeningRequired":true,"numberCheckExclusion":true},{"expected":"too","recognised":"to","wordIndex":66}],"mismatches":[{"expected":"wins","recognised":"","wordIndex":65}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":31.02,"characters":459,"charactersPerSecond":14.796905222437138,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+6 requests. Human listening pending. Evidence in work/brief297/priority-hand-in.json
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-14)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 27. Total in quota day 2026-12-14: 33 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rejected-speeds`: Previous wording exhausted. See brief 297 priority results for the revised wording.; expected "", recognised "ends"; lead 0.020 s, tail 0.100 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v15**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-step-up`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sent", recognised "send"; lead 0.121 s, tail 0.524 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v16**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rocking`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "it", recognised "at"; expected "", recognised "okay"; lead 0.081 s, tail 0.608 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v14**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `efficiency`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "now"; lead 0.020 s, tail 0.306 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `copper-heating`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "why"; lead 0.081 s, tail 0.441 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v18**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `flux-turning-coil`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "field", recognised "feel"; expected "against", recognised "again"; expected "time", recognised ""; lead 0.343 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `emf-steepness`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "in"; lead 0.100 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v19**
+
+Cleared from saved takes: none. Fresh takes passed: attempt-1.
+
+Human listening list for rulings 1 to 3: attempt-1 (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Held `hook`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "point"; expected "", recognised "friction"; lead 0.081 s, tail 0.040 s; number sequence mismatch: {"expected":["fifty","|","fifteen","hundred","|","fourteen","twenty","five"],"recognised":["fifty","|","fifteen","hundred","|","fourteen","point","twenty","five"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "brake", recognised "break"; lead 0.040 s, tail 0.081 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v20**
+
+Cleared from saved takes: none. Fresh takes passed: hook, eddy-currents, energy, coaster-brakes.
+
+Human listening list for rulings 1 to 3: eddy-currents (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), energy (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; aligned alias), coaster-brakes (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Held `pushes-back`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "swirls", recognised "soils"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `copper-tube`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `no-motion-no-brake`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "braking", recognised "breaking"; expected "still", recognised "steel"; expected "", recognised "four"; expected "braking", recognised "breaking"; lead 0.161 s, tail 0.020 s; number sequence mismatch: {"expected":[],"recognised":["four"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `motors-and-brakes`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "brake", recognised "break"; expected "", recognised "why"; expected "braking", recognised "breaking"; lead 0.040 s, tail 0.041 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `memory-aid`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "and"; expected "brake", recognised "break"; expected "brake", recognised "break"; lead 0.081 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "appearance"; lead 0.120 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v06 [rejected-speeds: 0 takes left]; phys-y12-m6-v15 [no-step-up: 0 takes left]; phys-y12-m6-v16 [rocking: 0 takes left]; phys-y12-m6-v14 [efficiency: 0 takes left, copper-heating: 0 takes left]; phys-y12-m6-v18 [flux-turning-coil: 0 takes left, emf-steepness: 0 takes left]; phys-y12-m6-v19 [hook: 0 takes left, handoff: 0 takes left]; phys-y12-m6-v20 [pushes-back: 0 takes left, copper-tube: 0 takes left, no-motion-no-brake: 0 takes left, motors-and-brakes: 0 takes left, memory-aid: 0 takes left, feedback-2: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `02d76fad3366595bc4ae6663b04b4da71c4fe527ec4cdc5907b53cdf32e3b1e4`
+- `scripts/lib/google-batch-voice.mjs`: `cc78320fad848c23908f874169cb1a7c85b1a8e34998ece49374d30de2f433c9`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `232675c98939a44e9d397ccdfa5c380459e9d74730afbe6f23da49c688bc1b8e`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `ba2ef171d3fc71adcc40827d24bb4452869049a0459b08538878acbd3e7415a0`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+
+Voice continuation, 2026-12-14: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+### Physics Module 6 release review (15 December 2026)
+
+All seven Physics Module 6 masters passed measured grade and decoded-frame sampling. New renders for v09, v11, v13, v17 and v17a. Existing reviews and master hashes verified for v10 and v12. The seven captioned upload dry runs passed and all seven master hashes match the mounted Drive backups. Continuous viewing and human listening remain pending. No publication or live playlist verification. Google returned invalid_grant and the channel sign-in is awaiting the owner. Release v09, v10, v11, v12 and v13 in sequence after authentication. Respect the route holds for v17 and v17a until v16 is public. See work/release-dec15/packages.json and work/root-playback-sample/README.md.
+
+Root (15 Dec): queued phys-y12-m6-v09 v1; work/release-queue/phys-y12-m6-v09-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 7 (route order).
+
+Root (15 Dec): queued phys-y12-m6-v10 v1; work/release-queue/phys-y12-m6-v10-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 8 (route order).
+
+Root (15 Dec): queued phys-y12-m6-v11 v1; work/release-queue/phys-y12-m6-v11-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 9 (route order).
+
+Root (15 Dec): queued phys-y12-m6-v12 v1; work/release-queue/phys-y12-m6-v12-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 10 (route order).
+
+Root (15 Dec): queued phys-y12-m6-v13 v1; work/release-queue/phys-y12-m6-v13-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 11 (route order).
+
+Published v09 through v13 on 15 December 2026. All five processed and public with English captions serving. v17 and v17a await v16. See release-log.md and work/release-dec15/packages.json.
+
+
+## 15 December 2026 | Physics retakes queued
+
+Codex prepared 15 revised scenes across seven Module 6 lessons. The 19:00 Sydney dry run starts with v16 and reserves up to 45 requests. No paid calls during preparation. The revised takes have separate attempt records. Existing audio and recognition requirements remain in place. All 116 provisional cue lookups resolved and 195 tests passed. Human listening, exact voiced review and release checks remain pending.
+
+Module 7 waits for the Module 6 wave hand-in. Seven source records now reflect site references and screen notes added since review. The spoken lines and emphasis cues matched the reviewed versions. All 16 passed recording checks. The conditional forecast estimates 94 and 30 requests across two nights, excluding retries. Evidence is in work/release-dec15/repairs/.
+
+## 15 December 2026 | Offline Physics checks
+
+Codex synchronised 26 provisional scenes with the recording scripts across Modules 6 to 8. Twelve Module 8 source comparisons confirmed unchanged narration and emphasis. The cue checker now accounts for the silent course ending. Across 45 lessons, 780 scenes produced 2,340 static markup samples with mocked frame and video settings. All 137 declared assets and shared files checked were present. All 197 tests passed. Evidence is in work/release-dec15/offline.json and work/release-dec15/offline/. Playback, listening, and release review remain pending. No speech requests. The dry run still starts with v16 and reserves up to 45 requests.
+
+## 15 December 2026 | Physics and Chemistry offline follow-up
+
+Codex reviewed 17 provisional v16 frames and shortened the worked task to clear the diagram. Verified frame 6705. Motion and exact voiced listening are pending. The local Teaching-APP patch links public v09 to v13 on lessons 12 to 15 and the Module 6 hub. The site build passed. 115 tests passed and Windows blocked a symlink fixture. No deployment. See work/release-dec15/physics-site.patch and site-tests.txt in that directory.
+
+All nine Chemistry wave 7 recording checks passed after exact source checks for v26 and v27. See work/release-dec15/chemistry.json. Estimate 74 batch requests before retries. No requests made and Physics remains first.
+
+Google batch ledger phys-y12-m6-v16 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v16/2026-12-15T08-02-03-081Z/report.json.
+
+Brief259 P6: phys-y12-m6-v16, 6556 characters, 507.967 s; docs/production/claude-pm/lessons/p-y12-m6-v16/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v16/hand-in.json.
+
+Google batch ledger phys-y12-m6-v15 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v15/2026-12-15T08-06-01-744Z/report.json.
+
+Brief259 P6: phys-y12-m6-v15, 5913 characters, 461.567 s; docs/production/claude-pm/lessons/p-y12-m6-v15/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v15/hand-in.json.
+
+Google batch ledger phys-y12-m6-v14 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v14/2026-12-15T08-10-37-672Z/report.json.
+
+Brief259 P6: phys-y12-m6-v14, 5837 characters, 471.500 s; docs/production/claude-pm/lessons/p-y12-m6-v14/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v14/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-15)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 33. Total in quota day 2026-12-15: 33 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v16**
+
+Cleared from saved takes: none. Fresh takes passed: rocking.
+
+Human listening list for rulings 1 to 3: rocking (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v16/measured/lesson.json`, SHA256 `e25fa9511ba7aad5c2484e1d8e002210edebb582016e907b90cdbb2f0427fc01`.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `rejected-speeds`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "up"; lead 0.040 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v15**
+
+Cleared from saved takes: none. Fresh takes passed: no-step-up.
+
+Human listening list for rulings 1 to 3: none added.
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v15/measured/lesson.json`, SHA256 `3eeb361a6efeaa2d8f7a0c43788efec743796613a8958af6822b4bd359a73280`.
+
+**phys-y12-m6-v14**
+
+Cleared from saved takes: none. Fresh takes passed: efficiency, copper-heating.
+
+Human listening list for rulings 1 to 3: efficiency (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending), copper-heating (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v14/measured/lesson.json`, SHA256 `076f95f281f594d24df643251a0125b3c9770b44a3bc775714373b2e720b743f`.
+
+**phys-y12-m6-v18**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `flux-turning-coil`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "against", recognised "again's"; lead 0.081 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `emf-steepness`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "feed"; lead 0.040 s, tail 0.180 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v19**
+
+Cleared from saved takes: none. Fresh takes passed: handoff.
+
+Human listening list for rulings 1 to 3: handoff (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; listed spoken equivalence).
+
+Held `hook`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "hertz", recognised "hz"; expected "revolutions", recognised "rpm"; expected "per", recognised ""; expected "minute", recognised ""; expected "revolutions", recognised "rpm"; expected "per", recognised ""; expected "minute", recognised ""; lead 0.262 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m6-v20**
+
+Cleared from saved takes: none. Fresh takes passed: pushes-back, copper-tube, motors-and-brakes, memory-aid, feedback-2.
+
+Human listening list for rulings 1 to 3: pushes-back (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending; echo, brief 291), copper-tube (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending), motors-and-brakes (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending), memory-aid (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), feedback-2 (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Held `no-motion-no-brake`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "four"; expected "braking", recognised "breaking"; lead 0.061 s, tail -0.000 s; number sequence mismatch: {"expected":[],"recognised":["four"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m6-v06 [rejected-speeds: 0 takes left]; phys-y12-m6-v19 [hook: 0 takes left]; phys-y12-m6-v20 [no-motion-no-brake: 0 takes left]; phys-y12-m6-v18 [flux-turning-coil: 0 takes left, emf-steepness: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `39ef0b4f9d86c944ce3d47a88d6b692a134d525817df7749f51b8f109c70230c`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `e827c5d5f5019f65e47dccad85eb30d1e5f13c91d8cff9237e21c354089c3ee8`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `3dcf201c8c25678990ab4528f29f61000e68b5540942f222503e65b1d3f06144`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Voice continuation, 2026-12-15: P5 processed later lessons after exhausted quality checks or repeated timeouts. Failed lessons remain held with caches intact.
+
+## 15 December 2026 | Evening Physics review
+
+The scheduled run used 33 requests and cleared ten scenes. Five remain on hold. See work/release-dec15/evening-holds.html for all 15 new failed takes. Independent measured review found a coupling error in v14, ambiguous denominators in v15 and incorrect current and torque timing in v16. Corrections passed targeted muted playback review. The v14 edit uses measured/lesson-review.json and a new aligned mnemonic recording taken from the original two opening sentences. Original files retained. Each video from v14 through v17a has a measured production brief and export and release reports in work/release-dec15/v<version>/. Exports cleared. Human listening and public release pending.
+
+## 15 December 2026 | Five Physics masters ready for listening
+
+V14, v15 and v16 exported at 1080p. The wrapper failed to log completion for v14 and v15. Recovered by checking the finished files and their three-second sample sheets and generating the release metadata separately. Verified all five masters including v17 and v17a. All captions match the selected releases and the response pauses are silent. The independent playback samples were muted. Full human listening is pending. No new uploads. See work/release-dec15/evening-hand-in.json and http://127.0.0.1:41867/14 on this computer.
+
+## 15 December 2026 | Offline narration checks and listening desk
+
+Reproduced all 15 failed comparisons. A second local decode with the same model and a different beam size cleared none. V18 flux take 3 matched the words but failed the tail check. Five draft changes preserve the animation and emphasis cues. These need review before recording. See work/release-dec15/second-pass/diagnostic.json and drafts.json. No production audio or scripts changed. Open work/release-dec15/listen.html in Chrome on this computer for v14 through v17a. Muted tests verified playback, all 965 caption cues loading, seeking, notes export and resume. Human listening remains pending.
+
+Root (16 Dec): queued phys-y12-m6-v14 v1; work/release-queue/phys-y12-m6-v14-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 12 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v15 v1; work/release-queue/phys-y12-m6-v15-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 13 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v16 v1; work/release-queue/phys-y12-m6-v16-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 14 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v17 v1; work/release-queue/phys-y12-m6-v17-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 15 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v17a v1; work/release-queue/phys-y12-m6-v17a-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 16 (route order).
+
+## 16 December 2026 | Physics Module 6 releases
+
+Published V14 through V17a on HSCScience in order. YouTube confirmed public status, processing, English captions and playlist positions 12 through 16 counting from zero. The owner delegated checks. Codex sampled the final recordings. Human listening remains unperformed under the 4 December release ruling. See work/release-dec16/published.json and release-log.md.
+
+## Brief236 wave 7 complete, 16 December 2026
+
+Recorded Year 11 Chemistry Module 1 V18, V19, V20 and V22 to V27 with Simon, the same Australian ElevenLabs v4 voice used for Chemistry Modules 5 to 8. Stability 0.35 and similarity 0.75. Reused the existing matching key-notes line. The provider reported 23122 credits for 148 requests including one alternate V20 take. No Google requests for this batch. The earlier Google V21 remains unchanged. Selected narration and holds run 72 min 46 s with 1534 caption cues. Checked 565 files against the mounted Drive mirror. Remote sync unverified. Use V20 measured/lesson-review.json and captions-review for the pronunciation correction, which uses the NaCl phrase from V22. The original hand-in remains intact. Other selections use measured/lesson.json. See work/brief236/wave7-hand-in.json for selected paths. Codex sampled audio. Full preview, human listening, render and release are pending.
+
+Google batch ledger phys-y12-m6-v06 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v06/2026-12-16T01-43-21-896Z/report.json.
+
+Brief259 P6: phys-y12-m6-v06, 5660 characters, 454.867 s; docs/production/claude-pm/lessons/p-y12-m6-v06/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v06/hand-in.json.
+
+Google batch ledger phys-y12-m6-v19 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v19/2026-12-16T01-44-23-939Z/report.json.
+
+Brief259 P6: phys-y12-m6-v19, 6554 characters, 501.133 s; docs/production/claude-pm/lessons/p-y12-m6-v19/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v19/hand-in.json.
+
+Google batch ledger phys-y12-m6-v20 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v20/2026-12-16T01-45-39-109Z/report.json.
+
+Brief259 P6: phys-y12-m6-v20, 6643 characters, 504.633 s; docs/production/claude-pm/lessons/p-y12-m6-v20/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v20/hand-in.json.
+
+Google batch ledger phys-y12-m6-v18 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m6-v18/2026-12-16T01-47-25-409Z/report.json.
+
+Brief259 P6: phys-y12-m6-v18, 6340 characters, 504.100 s; docs/production/claude-pm/lessons/p-y12-m6-v18/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P6/phys-y12-m6-v18/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-15)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 5. Total in quota day 2026-12-15: 38 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m6-v06**
+
+Cleared from saved takes: none. Fresh takes passed: rejected-speeds.
+
+Human listening list for rulings 1 to 3: rejected-speeds (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; listed spoken equivalence).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v06/measured/lesson.json`, SHA256 `57c48915c48c4d278cdbdad86cdda72656d81baa3453577f9a425b4c76ff4402`.
+
+**phys-y12-m6-v19**
+
+Cleared from saved takes: none. Fresh takes passed: hook.
+
+Human listening list for rulings 1 to 3: hook (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v19/measured/lesson.json`, SHA256 `1ff2d34d25caada1a3ae2685b1c10f444abbd2aa0690cf9a7dbf3b4adfa69898`.
+
+**phys-y12-m6-v20**
+
+Cleared from saved takes: none. Fresh takes passed: no-motion-no-brake.
+
+Human listening list for rulings 1 to 3: no-motion-no-brake (edge clean-up, brief 282; article substitution).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v20/measured/lesson.json`, SHA256 `5b698fa0b001290e568a3f27afba6a32bc041243c38f6a65895dd43fb28dafc6`.
+
+**phys-y12-m6-v18**
+
+Cleared from saved takes: none. Fresh takes passed: flux-turning-coil, emf-steepness.
+
+Human listening list for rulings 1 to 3: flux-turning-coil (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; joined letters), emf-steepness (edge clean-up, brief 282; echo, brief 291).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m6-v18/measured/lesson.json`, SHA256 `5081bb3841f74e633e2a728a2266de397fa6046e04df9f41d3ce0b950e951aa8`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): no remaining Physics quality holds. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-15)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-15: 38 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): no remaining Physics quality holds. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-15)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-15: 38 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): no remaining Physics quality holds. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch fallback phys-y12-m7-v01 unification. Re-voice alone. {"scene":"unification","textSha256":"bc16ca5828bf88b218a009d12338962150a4966c525726053ab49e705ee38a29","audioSha256":"67b9192ef9728dafb23d48d0802432bedf5ddbe10d3a3df1747440d639f2dd93","edge":{"lead":0.602,"tail":0.3619999999999024,"edges":[0.00013683371024896855,0.0001302259651802924],"pass":true},"recognitionEdges":[0,0.5799999999999983],"comparison":{"pass":false,"allowed":[{"expected":"round","recognised":"around","wordIndex":62,"rule":"root ruling, brief 286","recognitionClass":"aligned alias"}],"mismatches":[{"expected":"","recognised":"a","wordIndex":28},{"expected":"a","recognised":"of","wordIndex":29}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":36.98,"characters":599,"charactersPerSecond":16.197944835045973,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v01. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v01 (takes retained). hook: ; unification: ; production: ; predicted-speed: ; em-family: ; memory-aid: ; attempt-1: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v01/2026-12-16T01-48-26-373Z/report.json.
+
+Google batch ledger phys-y12-m7-v01 stopped. 18 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hertz, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v01/2026-12-16T01-48-26-373Z/report.json.
+
+phys-y12-m7-v01: held scenes hertz, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v01/2026-12-16T01-48-26-373Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v01/quality-stop-2026-12-15.json.
+
+Google batch fallback phys-y12-m7-v04 hook. Re-voice alone. {"scene":"hook","textSha256":"818aefb064e1a697cc4eae512fa01f6bf76bf29932724494c476e5567cac0192","audioSha256":"e99b6a8b068f129da9086ee873a36d245644fbb73c229fb9faef12daec48ce59","edge":{"lead":0,"tail":0.3019999999999641,"edges":[0.11883764865366785,0.00031846668330553135],"pass":false},"recognitionEdges":[0,0.4930000000000021],"comparison":{"pass":false,"allowed":[{"expected":"redshift","recognised":"red shift","wordIndex":92,"rule":"root ruling, brief 286","recognitionClass":"split compound"}],"mismatches":[{"expected":"do","recognised":"to","wordIndex":79}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":32.593,"characters":487,"charactersPerSecond":14.941858681311937,"rateExempt":true,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v04. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v04 (takes retained). temperature: ; hook: ; doppler: ; radial-velocity: ; separating-clues: ; attempt-1: ; feedback-1: ; attempt-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m7-v04/2026-12-16T02-00-29-555Z/report.json.
+
+Google batch ledger phys-y12-m7-v04 stopped. 17 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 5 fallbacks. GOOGLE_TTS_SCENE_HOLDS: rotation, density, memory-aid; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v04/2026-12-16T02-00-29-555Z/report.json.
+
+phys-y12-m7-v04: held scenes rotation, density, memory-aid. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v04/2026-12-16T02-00-29-555Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v04/quality-stop-2026-12-15.json.
+
+Google batch fallback phys-y12-m7-v05 hook. Re-voice alone. {"scene":"hook","textSha256":"ac43adc5dec8b0548fa4143b8a65d736a7b2029fe4712b8434767e8f6e2f80e5","audioSha256":"179c42bcf60777632b117f3c4b426e8f9f1089baaf063049ff9cf54e25b75bdf","edge":{"lead":0.06,"tail":0.40199999999994773,"edges":[0.2895519242715093,0.0001186405602505244],"pass":false},"recognitionEdges":[0,0.14500000000000313],"comparison":{"pass":false,"allowed":[{"expected":"spectroscope's","recognised":"spectroscopes","wordIndex":4}],"mismatches":[{"expected":"","recognised":"all","wordIndex":75},{"expected":"","recognised":"right","wordIndex":75},{"expected":"","recognised":"we'll","wordIndex":75},{"expected":"","recognised":"see","wordIndex":75},{"expected":"","recognised":"you","wordIndex":75},{"expected":"","recognised":"in","wordIndex":75},{"expected":"","recognised":"the","wordIndex":75},{"expected":"","recognised":"next","wordIndex":75},{"expected":"","recognised":"one","wordIndex":75}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":[],"heardNumbers":["one"]},"cueCount":3,"runOn":{"pass":false,"seconds":26.725,"characters":420,"charactersPerSecond":15.715622076707202,"rateExempt":true,"insertedWords":9,"trailingInsertedWords":9,"failures":["at least 5 trailing inserted words"]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v05 huygens. Re-voice alone. {"scene":"huygens","textSha256":"5c04aded0b673a380f5199382b5defcebaad6d8fb815361b3509e7824a8a0b6a","audioSha256":"7dca24f34814f968841a6a025fb848249f30d5f439eba05206119e4a83483cd9","edge":{"lead":0.442,"tail":0.0799999999999308,"edges":[0.002907773686434707,0.002904962307969009],"pass":false},"recognitionEdges":[0,0.1479999999999997],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"christiaan","recognised":"christiane","wordIndex":13},{"expected":"fill","recognised":"","wordIndex":69},{"expected":"in","recognised":"","wordIndex":70}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":26.408,"characters":412,"charactersPerSecond":15.601332929415328,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v05. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v05 (takes retained). edges-and-gaps: ; slit-pattern: ; memory-aid: ; attempt-1: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v05/2026-12-16T02-11-36-720Z/report.json.
+
+Google batch ledger phys-y12-m7-v05 stopped. 19 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, huygens, size-matters, newton-huygens, evidence; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v05/2026-12-16T02-11-36-720Z/report.json.
+
+phys-y12-m7-v05: held scenes hook, huygens, size-matters, newton-huygens, evidence. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v05/2026-12-16T02-11-36-720Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v05/quality-stop-2026-12-15.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-15)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 7. Total in quota day 2026-12-15: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v01**
+
+Cleared from saved takes: none. Fresh takes passed: handoff.
+
+Human listening list for rulings 1 to 3: handoff (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Held `hertz`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "he", recognised ""; expected "", recognised "lambda"; lead 0.161 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v04**
+
+Cleared from saved takes: none. Fresh takes passed: rotation.
+
+Human listening list for rulings 1 to 3: rotation (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; split compound; listed spoken equivalence; echo, brief 291).
+
+Held `density`: expected "width", recognised "with"; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `memory-aid`: lead 0.081 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v05**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `hook`: expected "", recognised "a"; expected "", recognised "you"; lead 0.101 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `huygens`: expected "christiaan", recognised "christiane"; expected "fill", recognised ""; expected "in", recognised ""; lead 0.442 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `size-matters`: expected "", recognised "it"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `newton-huygens`: expected "sixteen", recognised "one"; expected "hundreds", recognised "thousand"; expected "", recognised "six"; expected "", recognised "hundred"; expected "", recognised "s"; lead 0.060 s, tail 0.160 s; number sequence mismatch: {"expected":["sixteen","|","two","|","two"],"recognised":["one","thousand","six","hundred","|","two","|","two"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `evidence`: expected "disc", recognised "disk"; expected "", recognised "third"; lead 0.101 s, tail 0.100 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v01 [hertz: 0 takes left]; phys-y12-m7-v04 [density: 2 takes left, memory-aid: 3 takes left]; phys-y12-m7-v05 [hook: 3 takes left, huygens: 3 takes left, size-matters: 3 takes left, newton-huygens: 3 takes left, evidence: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+## 16 December 2026 | Physics voice allowance complete
+
+Used the remaining 66 Google requests for Physics, reaching 99 of 99. All five revised Module 6 scenes passed on the first take. V06, V18, V19 and V20 assembled. All 21 measured Module 6 lessons verified. Module 7 used 61 requests. Verified 37 available scenes including three reused takes across V01, V04 and V05. Eight scenes held. The Hertz scene in V01 needs review before another fresh request. No new renders or uploads. See work/release-dec16/physics/progress.json, P7-saved.json and P7-holds.json.
+
+Root (16 Dec): queued chem-y11-m1-v18 v1; work/release-queue/chem-y11-m1-v18-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 20 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v19 v1; work/release-queue/chem-y11-m1-v19-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 21 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v20 v1; work/release-queue/chem-y11-m1-v20-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 22 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v21 v1; work/release-queue/chem-y11-m1-v21-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 23 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v22 v1; work/release-queue/chem-y11-m1-v22-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 24 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v23 v1; work/release-queue/chem-y11-m1-v23-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 25 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v24 v1; work/release-queue/chem-y11-m1-v24-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 26 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v25 v1; work/release-queue/chem-y11-m1-v25-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 27 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v06 v1; work/release-queue/phys-y12-m6-v06-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 5 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v26 v1; work/release-queue/chem-y11-m1-v26-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 28 (route order).
+
+Root (16 Dec): queued chem-y11-m1-v27 v1; work/release-queue/chem-y11-m1-v27-v1.json. Root sampled playback pass; playlist PLZ0nfDo05zgg position 29 (route order).
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-16)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 18. Total in quota day 2026-12-16: 18 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v01**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `hertz`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "he", recognised ""; expected "", recognised "lambda"; lead 0.161 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v04**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `density`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "an", recognised "in"; lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `memory-aid`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "width", recognised "with"; expected "strength", recognised "strengthen"; expected "and", recognised ""; lead 0.040 s, tail 0.061 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v05**
+
+Cleared from saved takes: none. Fresh takes passed: size-matters.
+
+Human listening list for rulings 1 to 3: size-matters (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Held `hook`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "gets", recognised ""; expected "wider", recognised ""; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `huygens`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "why", recognised "wider"; expected "do", recognised ""; expected "christiaan", recognised "christian"; expected "fill", recognised "let's"; expected "", recognised "feel"; expected "moves", recognised "move"; lead 0.100 s, tail 0.260 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `newton-huygens`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "sixteen", recognised "one"; expected "hundreds", recognised "thousand"; expected "", recognised "six"; expected "", recognised "hundred"; expected "", recognised "s"; lead 0.060 s, tail 0.120 s; number sequence mismatch: {"expected":["sixteen","|","two","|","two"],"recognised":["one","thousand","six","hundred","|","two","|","two"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `evidence`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "disc", recognised "disk"; expected "", recognised "third"; lead 0.061 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v01 [hertz: 0 takes left]; phys-y12-m7-v04 [density: 0 takes left, memory-aid: 0 takes left]; phys-y12-m7-v05 [hook: 0 takes left, huygens: 0 takes left, newton-huygens: 0 takes left, evidence: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `8c5fc2b1c436244370e360e8d1eed77da813f4df0074c069a932cfd887c192a8`
+- `scripts/physics-dec15.test.mjs`: `ff04e5f391ff4dcbdfc497bae07e7610d68f6c9aebeb34e0847b8c2d8ffae6ac`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch fallback phys-y12-m7-v06 path-difference. Re-voice alone. {"scene":"path-difference","textSha256":"9c80be477abe1de0c2c455fcacf2ece3704964a76455ba73823b69223b0401d4","audioSha256":"07965c3af2ad7789b3f892397980f133ca7dabf46ebd94fa5ec053a0500d2908","edge":{"lead":0.526,"tail":0.12100000000008038,"edges":[0.00014642343313074526,0.001822309006017541],"pass":true},"recognitionEdges":[0,0.2330000000000041],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"in","recognised":"instead","wordIndex":22},{"expected":"step","recognised":"","wordIndex":23},{"expected":"in","recognised":"instead","wordIndex":49},{"expected":"step","recognised":"right","wordIndex":50},{"expected":"bright","recognised":"","wordIndex":51},{"expected":"in","recognised":"instead","wordIndex":66},{"expected":"step","recognised":"","wordIndex":67},{"expected":"","recognised":"cells","wordIndex":126}],"numbersMatch":true,"pausePresent":true},"cueCount":6,"runOn":{"pass":true,"seconds":43.533,"characters":686,"charactersPerSecond":15.758160475960764,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":1,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v06. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v06 (takes retained). coherence: ; screen-relation: ; measuring-well: ; memory-aid: ; attempt-1: ; feedback-1: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v06/2026-12-16T08-13-29-434Z/report.json.
+
+Google batch ledger phys-y12-m7-v06 stopped. 20 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: path-difference, derive-dsin, worked-example, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v06/2026-12-16T08-13-29-434Z/report.json.
+
+phys-y12-m7-v06: held scenes path-difference, derive-dsin, worked-example, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v06/2026-12-16T08-13-29-434Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v06/quality-stop-2026-12-16.json.
+
+Google batch fallback phys-y12-m7-v07 sharp-lines. Re-voice alone. {"scene":"sharp-lines","textSha256":"5693803aa62515644d97918bbc3972094c00fad6c4348e797d3ac3941b455946","audioSha256":"9fb99ed89eab9ed3a59edce1a2e4a84c3930e9cec4b5ff7f0202ef8661cd4532","edge":{"lead":0.448,"tail":0.46400000000012653,"edges":[0.0001910118634751341,0.0001562381282905823],"pass":true},"recognitionEdges":[0,0.6360000000000028],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"do","recognised":"does","wordIndex":84},{"expected":"two","recognised":"too","wordIndex":86}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","|","two","one","thousand","|","one","|","five","hundred","one","|","two","|","five","hundred","two"],"heardNumbers":["two","|","two","one","thousand","|","one","|","five","hundred","one","|","five","hundred","two"]},"cueCount":3,"runOn":{"pass":true,"seconds":39.176,"characters":589,"charactersPerSecond":15.034715131713293,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v07 grating-equation. Re-voice alone. {"scene":"grating-equation","textSha256":"03065eb3bbb03391c8b7320f9650929c8294ebe5a85754d6192669cdc8e3246d","audioSha256":"8734a6b8979b983aa0068aa98f4527198b80eb253efe258a3850aaebde64c4ea","edge":{"lead":0.482,"tail":0.019999999999921414,"edges":[0.00016922815714125698,0.006999307613282033],"pass":false},"recognitionEdges":[0,0.120000000000001],"comparison":{"pass":true,"allowed":[{"expected":"neighbouring","recognised":"neighboring","wordIndex":11},{"expected":"neighbouring","recognised":"neighboring","wordIndex":36},{"expected":"grating's","recognised":"gratings","wordIndex":58}],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":30.02,"characters":513,"charactersPerSecond":17.088607594936708,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v07. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v07 (takes retained). hook: ; measure-wavelength: ; orders: ; white-light: ; memory-aid: ; attempt-1: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v07/2026-12-16T08-28-13-456Z/report.json.
+
+Google batch ledger phys-y12-m7-v07 stopped. 24 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 11 fallbacks. GOOGLE_TTS_SCENE_HOLDS: grating-equation, line-density, investigation, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v07/2026-12-16T08-28-13-456Z/report.json.
+
+phys-y12-m7-v07: held scenes grating-equation, line-density, investigation, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v07/2026-12-16T08-28-13-456Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v07/quality-stop-2026-12-16.json.
+
+Google batch fallback phys-y12-m7-v08 polarisation. Re-voice alone. {"scene":"polarisation","textSha256":"467a62863728d41d0f4276cb712d8cc1c6a631f188b21456e990c497660d6473","audioSha256":"af2bc27fd2aec43e4987b81d9860625ceb9cd04ae1300624ffc788b66354a2fd","edge":{"lead":0.462,"tail":0.4209999999999141,"edges":[0.00017664972973573969,0.00012573850178755765],"pass":true},"recognitionEdges":[0,0.5390000000000015],"comparison":{"pass":false,"allowed":[{"expected":"polarised","recognised":"polarized","wordIndex":87}],"mismatches":[{"expected":"plane","recognised":"plain","wordIndex":45}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":35.399,"characters":567,"charactersPerSecond":16.017401621514733,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v08. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v08 (takes retained). hook: ; malus-law: ; crossed: ; attempt-1: ; attempt-2: . Evidence work/google-batch-voice/phys-y12-m7-v08/2026-12-16T08-45-24-832Z/report.json.
+
+Google batch ledger phys-y12-m7-v08 stopped. 23 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 10 fallbacks. GOOGLE_TTS_SCENE_HOLDS: polarisation, half-or-cos-squared, three-filter-chain, investigation, significance, memory-aid, feedback-1, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v08/2026-12-16T08-45-24-832Z/report.json.
+
+phys-y12-m7-v08: held scenes polarisation, half-or-cos-squared, three-filter-chain, investigation, significance, memory-aid, feedback-1, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v08/2026-12-16T08-45-24-832Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v08/quality-stop-2026-12-16.json.
+
+Google batch fallback phys-y12-m7-v09 hook. Re-voice alone. {"scene":"hook","textSha256":"31d834598d6e65251a3670524274b76b1c1908a50691daa7dc9b6c3b95b5470b","audioSha256":"a2f90723b8e4090611145c650774ad6a4946865290c0b6e252965ad1aeb4797e","edge":{"lead":0.06,"tail":0.381999999999902,"edges":[0.023537025717067298,0.00016021728515625],"pass":false},"recognitionEdges":[0,0.713000000000001],"comparison":{"pass":false,"allowed":[{"expected":"polarised","recognised":"polarized","wordIndex":18},{"expected":"colour","recognised":"color","wordIndex":62}],"mismatches":[{"expected":"model","recognised":"moral","wordIndex":28}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":29.733,"characters":436,"charactersPerSecond":14.663841522887028,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v09. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v09 (takes retained). read-curve: ; hotter-shorter-higher: ; worked-star: ; uv-catastrophe: ; planck-packets: . Evidence work/google-batch-voice/phys-y12-m7-v09/2026-12-16T09-02-05-711Z/report.json.
+
+Google batch ledger phys-y12-m7-v09 stopped. 14 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. Daily local quota exhausted; no speech requested Evidence work/google-batch-voice/phys-y12-m7-v09/2026-12-16T09-02-05-711Z/report.json.
+
+phys-y12-m7-v09: held scenes wien-law, classical-prediction, packets-fix-curve. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v09/2026-12-16T09-02-05-711Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v09/quality-stop-2026-12-16.json.
+
+Voice continuation, 2026-12-16: Science queue stopped at the request or spending limit. No retry.
+
+Root (16 Dec): queued phys-y12-m6-v18 v1; work/release-queue/phys-y12-m6-v18-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 18 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v19 v1; work/release-queue/phys-y12-m6-v19-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 19 (route order).
+
+Root (16 Dec): queued phys-y12-m6-v20 v1; work/release-queue/phys-y12-m6-v20-v1.json. Root sampled playback pass; playlist PLOLAAbRDYjpI position 20 (route order).
+
+Google batch ledger phys-y12-m7-v05 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v05/2026-12-16T20-02-33-853Z/report.json.
+
+Brief259 P7: phys-y12-m7-v05, 6289 characters, 475.033 s; docs/production/claude-pm/lessons/p-y12-m7-v05/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v05/hand-in.json.
+
+Google batch ledger phys-y12-m7-v01 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v01/2026-12-16T20-04-22-556Z/report.json.
+
+Brief259 P7: phys-y12-m7-v01, 6107 characters, 472.067 s; docs/production/claude-pm/lessons/p-y12-m7-v01/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v01/hand-in.json.
+
+Root (17 Dec): queued phys-y12-m7-v01 v2; work/release-queue/phys-y12-m7-v01-v2.json. Root sampled playback pass; playlist PLIKCDu_o9jAs position 0 (route order).
+
+Root (17 Dec): queued bio-m8-b17 v1; work/release-queue/bio-m8-b17-v1.json. Root sampled playback pass; playlist PLWNEnRyti8uo position 19 (route order).
+
+Root (17 Dec): queued chem-m5-g02b v2; work/release-queue/chem-m5-g02b-v2.json. Root sampled playback pass; playlist PLXlgpBwz61_4 position 13 (route order).
+
+Root (17 Dec): queued bio-m7-b14 v1; work/release-queue/bio-m7-b14-v1.json. Root sampled playback pass; playlist PLF46LOS0IuCo position 17 (route order).
+
+Root (17 Dec): queued chem-m5-c12 v1; work/release-queue/chem-m5-c12-v1.json. Root sampled playback pass; playlist PLXlgpBwz61_4 position 20 (route order).
+
+Root (17 Dec): queued bio-m7-b15 v2; work/release-queue/bio-m7-b15-v2.json. Root sampled playback pass; playlist PLF46LOS0IuCo position 18 (route order).
+
+Google batch ledger phys-y12-m7-v04 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v04/2026-12-17T08-03-14-247Z/report.json.
+
+Brief259 P7: phys-y12-m7-v04, 6273 characters, 486.500 s; docs/production/claude-pm/lessons/p-y12-m7-v04/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v04/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 41. Total in quota day 2026-12-17: 41 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v04**
+
+Cleared from saved takes: none. Fresh takes passed: density, memory-aid.
+
+Human listening list for rulings 1 to 3: density (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), memory-aid (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v04/measured/lesson.json`, SHA256 `8c9efc5af25324fda09e8c08c8349fc8e60b4d1074a718e5c5a149412b26f55d`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `wien-law`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "wien's", recognised "vian's"; expected "wien's", recognised "vian's"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `classical-prediction`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; lead 0.020 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `packets-fix-curve`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "matched", recognised "match"; lead 0.060 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: worked-example, handoff.
+
+Human listening list for rulings 1 to 3: worked-example (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence), handoff (edge clean-up, brief 282).
+
+Held `path-difference`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "bright", recognised "right"; lead 0.080 s, tail 0.143 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `derive-dsin`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "point", recognised "pointer"; expected "are", recognised ""; expected "angled", recognised "angle"; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v07**
+
+Cleared from saved takes: none. Fresh takes passed: grating-equation, investigation.
+
+Human listening list for rulings 1 to 3: grating-equation (short-lead clean-up, brief 291, listen to onset), investigation (short-lead clean-up, brief 291, listen to onset).
+
+Held `line-density`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "gratings", recognised "greetings"; lead 0.080 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "diffraction", recognised "defraction"; lead 0.320 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v08**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `half-or-cos-squared`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "malus's", recognised "marless"; expected "unpolarised", recognised "unpolarized"; expected "halve", recognised "have"; expected "unpolarised", recognised "unpolarized"; lead 0.082 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `investigation`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "malus's", recognised "malice's"; expected "malus's", recognised "malice's"; lead 0.020 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "unpolarised", recognised "unpolarized"; expected "malus's", recognised "malice's"; lead 0.040 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "eighteen", recognised "one"; expected "hundreds", recognised "thousand"; expected "", recognised "eight"; expected "", recognised "hundred"; expected "", recognised "s"; lead 0.100 s, tail 0.080 s; number sequence mismatch: {"expected":["eighteen","|","one"],"recognised":["one","thousand","eight","hundred","|","one"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [path-difference: 0 takes left, derive-dsin: 0 takes left]; phys-y12-m7-v07 [line-density: 0 takes left, handoff: 0 takes left]; phys-y12-m7-v09 [wien-law: 0 takes left, classical-prediction: 0 takes left, packets-fix-curve: 0 takes left]; phys-y12-m7-v08 [half-or-cos-squared: 0 takes left, investigation: 0 takes left, feedback-1: 0 takes left, handoff: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch fallback phys-y12-m7-v09 claims-limits. Re-voice alone. {"scene":"claims-limits","textSha256":"e3095509d30c6ee45794a6f810d8436fdfb86b05e59c7a5fa410607600e6d4ba","audioSha256":"10f839116495c91a727527245bef4734fedd322a3cf6cd7ec88890ac233fae52","edge":{"lead":0.02,"tail":0.4609999999999239,"edges":[0.0669990857062052,0.00008726128680671303],"pass":false},"recognitionEdges":[0,0.6050000000000004],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"wien's","recognised":"veen's","wordIndex":2},{"expected":"wien","recognised":"veen","wordIndex":12},{"expected":"planck","recognised":"plank","wordIndex":39},{"expected":"quantised","recognised":"quantized","wordIndex":40}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":23.425,"characters":355,"charactersPerSecond":15.154749199573105,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v09. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v09 (takes retained). attempt-1: ; feedback-1: ; attempt-2: . Evidence work/google-batch-voice/phys-y12-m7-v09/2026-12-17T08-30-54-194Z/report.json.
+
+Google batch ledger phys-y12-m7-v09 stopped. 9 requests, sizes 2, 1, 1, 1, 1, 1, 1, 1, 1. 3 fallbacks. GOOGLE_TTS_SCENE_HOLDS: wien-law, classical-prediction, packets-fix-curve, claims-limits, feedback-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v09/2026-12-17T08-30-54-194Z/report.json.
+
+phys-y12-m7-v09: held scenes wien-law, classical-prediction, packets-fix-curve, claims-limits, feedback-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v09/2026-12-17T08-30-54-194Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v09/quality-stop-2026-12-17.json.
+
+Google batch fallback phys-y12-m7-v10 threshold. Re-voice alone. {"scene":"threshold","textSha256":"f7e43551745e2893835442f9e0115bd269edeae65b5f964d40953f55aab9508a","audioSha256":"201399c6956272985abe2aa045955e3f780bf714ad7491cbe53f3d5a087318dd","edge":{"lead":0.04,"tail":0.561000000000007,"edges":[0.2193646875867328,0.0005013079250705415],"pass":false},"recognitionEdges":[0,0.02400000000000091],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"keep","wordIndex":50},{"expected":"","recognised":"your","wordIndex":50},{"expected":"","recognised":"eye","wordIndex":50},{"expected":"","recognised":"on","wordIndex":50},{"expected":"","recognised":"your","wordIndex":50},{"expected":"","recognised":"back","wordIndex":50},{"expected":"","recognised":"looks","wordIndex":50}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":false,"seconds":19.364,"characters":283,"charactersPerSecond":14.614749018797768,"rateExempt":false,"insertedWords":7,"trailingInsertedWords":7,"failures":["at least 5 trailing inserted words"]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v10 no-delay. Re-voice alone. {"scene":"no-delay","textSha256":"ef295cdbb17ada0004e9432985289940020e3a945f5584edc3d749178738011e","audioSha256":"bdd4059518befac83cc720ce117bea4db2e98ebb7f4b59d7c5da5d054f092cf3","edge":{"lead":0.526,"tail":0.0199999999999676,"edges":[0.00011440276463614481,0.0037556463388375297],"pass":false},"recognitionEdges":[0,0.1999999999999993],"comparison":{"pass":false,"allowed":[{"expected":"metre","recognised":"meter","wordIndex":37},{"expected":"metres","recognised":"meters","wordIndex":60}],"mismatches":[{"expected":"","recognised":"the","wordIndex":0},{"expected":"wait","recognised":"weight","wordIndex":27},{"expected":"and","recognised":"","wordIndex":38},{"expected":"zinc's","recognised":"zinks","wordIndex":62}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":29.22,"characters":470,"charactersPerSecond":16.084873374401095,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v10. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v10 (takes retained). wave-predictions: ; threshold: ; why-threshold: ; worked-uv: ; memory-aid: ; feedback-1: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v10/2026-12-17T08-36-46-379Z/report.json.
+
+Google batch ledger phys-y12-m7-v10 stopped. 20 requests, sizes 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: no-delay, photons, attempt-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v10/2026-12-17T08-36-46-379Z/report.json.
+
+phys-y12-m7-v10: held scenes no-delay, photons, attempt-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v10/2026-12-17T08-36-46-379Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v10/quality-stop-2026-12-17.json.
+
+Google batch fallback phys-y12-m7-v11 hook. Re-voice alone. {"scene":"hook","textSha256":"8ab743d576946d437893f629b7f9bb8ea0c002fa2369bfff4fcb23bd7915a9e1","audioSha256":"f35a2086b33c2c90232319b4cb49e4861fe0dc12ecd953c4e4f78559b602610f","edge":{"lead":0.06,"tail":0.5009999999999266,"edges":[0.11971236271335953,0.0005751588639313331],"pass":false},"recognitionEdges":[0,0.6950000000000003],"comparison":{"pass":false,"allowed":[{"expected":"millikan","recognised":"milliken","wordIndex":29,"rule":"root ruling, brief 286","technicalTerm":"millikan","editDistance":1}],"mismatches":[{"expected":"his","recognised":"here's","wordIndex":46},{"expected":"","recognised":"function","wordIndex":73}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":32.415,"characters":488,"charactersPerSecond":15.054758599413852,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v11 stopping-voltage. Re-voice alone. {"scene":"stopping-voltage","textSha256":"b9dcdba2238c1468824f498ce8824e9569d8086e4b24446d45f69d5cb7855f9a","audioSha256":"4864801d9c4f1e752ee792216d24e6f5e29b843ac44f6baf91eb5802317e06b7","edge":{"lead":0.342,"tail":-8.526512829121202e-14,"edges":[0.00011182551506510749,0.007953949700563203],"pass":false},"recognitionEdges":[0,0.20900000000000318],"comparison":{"pass":true,"allowed":[{"expected":"photocurrent","recognised":"photo current","wordIndex":47,"rule":"root ruling, brief 286","recognitionClass":"split compound"}],"mismatches":[],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":32.889,"characters":519,"charactersPerSecond":15.780352093405089,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v11. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v11 (takes retained). stopping-voltage: ; straight-line: ; worked-planck: ; worked-intercepts: ; memory-aid: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v11/2026-12-17T08-51-14-043Z/report.json.
+
+Google batch ledger phys-y12-m7-v11 stopped. 21 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 7 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, iv-graph, graph-traps, attempt-1, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v11/2026-12-17T08-51-14-043Z/report.json.
+
+phys-y12-m7-v11: held scenes hook, iv-graph, graph-traps, attempt-1, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v11/2026-12-17T08-51-14-043Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v11/quality-stop-2026-12-17.json.
+
+Google batch fallback phys-y12-m7-v12 hook. Re-voice alone. {"scene":"hook","textSha256":"94935e21902c49cc40e9102420a75f9bca1a6848d7c38a68a06876e460ff218a","audioSha256":"9aed766f0b4e83174ce798b94dd2fff709a1d9860c4fe4460eebf227b5679fdf","edge":{"lead":0.08,"tail":0.4829999999999153,"edges":[0.1011563759416144,0.00028715659962010574],"pass":false},"recognitionEdges":[0,0.6819999999999986],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"but","wordIndex":0},{"expected":"","recognised":"certainties","wordIndex":61}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":28.442,"characters":395,"charactersPerSecond":13.887912242458336,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v12 frames-galilean. Re-voice alone. {"scene":"frames-galilean","textSha256":"0a8f2be2ba83a84dc20cac6009a4a7b380b970b207f0e79927ea4a820e62a50c","audioSha256":"f62a08299582c777b9ef6a4b2a7b53124c30b3037c6d8bce828ceafc4159820b","edge":{"lead":0.506,"tail":0.5829999999999451,"edges":[0.0003362261272463678,0.00016428609873599454],"pass":true},"recognitionEdges":[0,0.6720000000000006],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"km","wordIndex":43},{"expected":"kilometres","recognised":"km","wordIndex":53},{"expected":"kilometres","recognised":"km","wordIndex":62}],"mismatches":[{"expected":"at","recognised":"","wordIndex":51},{"expected":"","recognised":"activity","wordIndex":68}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":29.232,"characters":455,"charactersPerSecond":15.56513409961686,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v12 inertial-frames. Re-voice alone. {"scene":"inertial-frames","textSha256":"20b458c7831682e364e60be0e9b34edb771074e46dfce255db0e6d1ed794e431","audioSha256":"366ab8267b7466456d53d07dccc252612dd8bb5992aa36beb9fdc7b2e31f2732","edge":{"lead":0.606,"tail":0.03999999999996362,"edges":[0.00020660732835717935,0.0021761834301804676],"pass":false},"recognitionEdges":[0,0.1559999999999988],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"an","recognised":"and","wordIndex":4}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":34.436,"characters":517,"charactersPerSecond":15.013358113602044,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v12. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v12 (takes retained). hook: ; frames-galilean: ; inertial-frames: . Evidence work/google-batch-voice/phys-y12-m7-v12/2026-12-17T09-05-53-919Z/report.json.
+
+Google batch ledger phys-y12-m7-v12 stopped. 5 requests, sizes 3, 1, 1, 1, 1. 3 fallbacks. Google speech failure HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 22h49m39s or upgrade your tier at https://aistudio.google.com/rate-limit. Evidence work/google-batch-voice/phys-y12-m7-v12/2026-12-17T09-05-53-919Z/report.json.
+
+Voice continuation, 2026-12-17: Science queue stopped at the request or spending limit. No retry.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-17: 96 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `path-difference`: expected "bright", recognised "right"; lead 0.000 s, tail 0.101 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `derive-dsin`: expected "angled", recognised "angle"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v07**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `line-density`: expected "gratings", recognised "greetings"; lead 0.060 s, tail 0.061 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: lead 0.120 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v08**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `half-or-cos-squared`: expected "malus's", recognised "malice's"; expected "unpolarised", recognised "unpolarized"; expected "unpolarised", recognised "unpolarized"; lead 0.383 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `investigation`: expected "malus's", recognised "malice's"; expected "malus's", recognised "malice's"; lead 0.020 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-1`: expected "unpolarised", recognised "unpolarized"; expected "malus's", recognised "melissa's"; lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "eighteen", recognised "one"; expected "hundreds", recognised "thousand"; expected "", recognised "eight"; expected "", recognised "hundred"; expected "", recognised "s"; lead 0.060 s, tail 0.080 s; number sequence mismatch: {"expected":["eighteen","|","one"],"recognised":["one","thousand","eight","hundred","|","one"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-delay`: expected "wait", recognised "weight"; expected "", recognised "net"; lead 0.141 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `photons`: expected "brighter", recognised "bright"; expected "", recognised "a"; lead 0.040 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: lead 0.325 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "whatever", recognised "whatever's"; expected "is", recognised ""; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `hook`: expected "here's", recognised "his"; lead 0.081 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `iv-graph`: lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `graph-traps`: expected "", recognised "quite"; expected "", recognised "a"; lead 0.183 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-1`: expected "your", recognised ""; expected "hertz", recognised "hz"; expected "hertz", recognised "hz"; lead 0.000 s, tail 0.061 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; expected "", recognised "last"; lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `wien-law`: expected "wien's", recognised "veeen's"; expected "wien's", recognised "veeen's"; lead 0.060 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `classical-prediction`: lead 0.060 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `claims-limits`: expected "wien's", recognised "veen's"; expected "wien", recognised "veen"; expected "planck", recognised "plank"; expected "quantised", recognised "quantized"; lead 0.020 s, tail 0.461 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "", recognised "halls"; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "", recognised "and"; expected "showed", recognised "show"; lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [path-difference: 0 takes left, derive-dsin: 0 takes left]; phys-y12-m7-v07 [line-density: 0 takes left, handoff: 0 takes left]; phys-y12-m7-v08 [half-or-cos-squared: 0 takes left, investigation: 0 takes left, feedback-1: 0 takes left, handoff: 0 takes left]; phys-y12-m7-v10 [no-delay: 3 takes left, photons: 3 takes left, attempt-2: 3 takes left, handoff: 3 takes left]; phys-y12-m7-v11 [hook: 3 takes left, iv-graph: 3 takes left, graph-traps: 3 takes left, attempt-1: 3 takes left, handoff: 3 takes left]; phys-y12-m7-v09 [wien-law: 0 takes left, classical-prediction: 0 takes left, packets-fix-curve: 0 takes left, claims-limits: 3 takes left, feedback-2: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `674148f22710bfa4105b20db8d06465febcba5231d446e16229504f19fe5a61f`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch ledger phys-y12-m7-v07 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v07/2026-12-17T21-55-11-698Z/report.json.
+
+Brief259 P7: phys-y12-m7-v07, 6157 characters, 472.967 s; docs/production/claude-pm/lessons/p-y12-m7-v07/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v07/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-17: 96 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: path-difference. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: path-difference (edge clean-up, brief 282; British/American doubled l).
+
+Held `derive-dsin`: expected "angled", recognised "angle"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v07**
+
+Cleared from saved takes: line-density, handoff. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: line-density (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v07/measured/lesson.json`, SHA256 `4577067d3f91c1e1a2cd3c835153f084f4a056cc6254ac772eabeebfcf7230a9`.
+
+**phys-y12-m7-v08**
+
+Cleared from saved takes: half-or-cos-squared, investigation, feedback-1. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: half-or-cos-squared (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; root ruling, brief 284), investigation (short-lead clean-up, brief 291, listen to onset; root ruling, brief 284), feedback-1 (short-lead clean-up, brief 291, listen to onset; root ruling, brief 284).
+
+Held `handoff`: expected "eighteen", recognised "one"; expected "hundreds", recognised "thousand"; expected "", recognised "eight"; expected "", recognised "hundred"; expected "", recognised "s"; lead 0.060 s, tail 0.080 s; number sequence mismatch: {"expected":["eighteen","|","one"],"recognised":["one","thousand","eight","hundred","|","one"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-delay`: expected "wait", recognised "weight"; lead 0.141 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `photons`: expected "brighter", recognised "bright"; expected "", recognised "a"; lead 0.040 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: lead 0.325 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "whatever", recognised "whatever's"; expected "is", recognised ""; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: hook. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: hook (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending; root ruling, brief 286).
+
+Held `iv-graph`: lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `graph-traps`: expected "", recognised "quite"; expected "", recognised "a"; lead 0.183 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-1`: expected "your", recognised ""; expected "hertz", recognised "hz"; lead 0.000 s, tail 0.061 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; expected "", recognised "last"; lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: wien-law, classical-prediction. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: wien-law (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; root ruling, brief 284), classical-prediction (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; split compound; listed spoken equivalence).
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `claims-limits`: expected "and", recognised "andplanckquantised"; expected "planck", recognised ""; expected "quantised", recognised ""; lead 0.020 s, tail 0.461 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "", recognised "halls"; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "", recognised "right"; lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v08 [handoff: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left, claims-limits: 3 takes left, feedback-2: 3 takes left, handoff: 3 takes left]; phys-y12-m7-v10 [no-delay: 3 takes left, photons: 3 takes left, attempt-2: 3 takes left, handoff: 3 takes left]; phys-y12-m7-v11 [iv-graph: 3 takes left, graph-traps: 3 takes left, attempt-1: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch ledger phys-y12-m7-v08 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v08/2026-12-17T21-57-14-479Z/report.json.
+
+Brief259 P7: phys-y12-m7-v08, 6323 characters, 482.833 s; docs/production/claude-pm/lessons/p-y12-m7-v08/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v08/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-17: 96 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: expected "angled", recognised "angle"; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v08**
+
+Cleared from saved takes: handoff. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: handoff (edge clean-up, brief 282; echo, brief 291).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v08/measured/lesson.json`, SHA256 `91a802f9c5ce7f1cb12d462bec3ac4a4ac99761592c04a6c71644877fc19ddd3`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: claims-limits, handoff. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: claims-limits (short-lead clean-up, brief 291, listen to onset), handoff (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; joined letters).
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "", recognised "halls"; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: no-delay, photons. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: no-delay (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), photons (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; joined letters).
+
+Held `attempt-2`: lead 0.325 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "whatever", recognised "whatever's"; expected "is", recognised ""; lead 0.060 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: attempt-1. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: attempt-1 (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; split compound; listed spoken equivalence; echo, brief 291).
+
+Held `iv-graph`: lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `graph-traps`: expected "", recognised "quite"; expected "", recognised "a"; lead 0.183 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; expected "", recognised "last"; lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left, feedback-2: 3 takes left]; phys-y12-m7-v10 [attempt-2: 3 takes left, handoff: 3 takes left]; phys-y12-m7-v11 [iv-graph: 3 takes left, graph-traps: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-17: 96 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "", recognised "halls"; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: handoff. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `attempt-2`: lead 0.325 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `iv-graph`: lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `graph-traps`: expected "", recognised "quite"; expected "", recognised "a"; lead 0.183 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; expected "", recognised "last"; lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v10 [attempt-2: 3 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left, feedback-2: 3 takes left]; phys-y12-m7-v11 [iv-graph: 3 takes left, graph-traps: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-17)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-17: 96 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `attempt-2`: lead 0.325 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: expected "", recognised "halls"; lead 0.080 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `iv-graph`: lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `graph-traps`: expected "", recognised "quite"; expected "", recognised "a"; lead 0.183 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; expected "", recognised "last"; lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v10 [attempt-2: 3 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left, feedback-2: 3 takes left]; phys-y12-m7-v11 [iv-graph: 3 takes left, graph-traps: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch fallback phys-y12-m7-v02 romer. Re-voice alone. {"scene":"romer","textSha256":"711a564c766688eb6205e6012c3f8dbdaecd95e90fc68abca9e04e4bc0f3a91c","audioSha256":"1ae88998f13ab26d4c9a1e2cf1046ac76ebe9055612d9302e8f871a4898b747c","edge":{"lead":0.602,"tail":0.4620000000001099,"edges":[0.003788675181102297,0.00019949565915553514],"pass":true},"recognitionEdges":[0,0.7729999999999961],"comparison":{"pass":false,"allowed":[{"expected":"but","recognised":"but but","wordIndex":133,"rule":"root ruling, brief 291","echo":"echo, brief 291","echoWord":"but","listeningRequired":true,"numberCheckExclusion":true}],"mismatches":[{"expected":"ole","recognised":"olaruruma","wordIndex":10},{"expected":"romer","recognised":"","wordIndex":11},{"expected":"romer's","recognised":"rumour's","wordIndex":112}],"numbersMatch":true,"pausePresent":true},"cueCount":5,"runOn":{"pass":true,"seconds":52.733,"characters":768,"charactersPerSecond":14.563935296683292,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v02 fizeau. Re-voice alone. {"scene":"fizeau","textSha256":"9e0fe8fc7ad4fb4f32aaf945b3caefa7f27283cfc89b2d0201ee8fe0dd4de015","audioSha256":"343e7d563a14073781131cea60538374e4665ffcf9414a49458443febb69715a","edge":{"lead":0.462,"tail":0.18100000000005423,"edges":[0.00020854686309523083,0.0015657381438807813],"pass":true},"recognitionEdges":[0,0.2950000000000017],"comparison":{"pass":false,"allowed":[{"expected":"fizeau","recognised":"fizzot","wordIndex":8,"rule":"root ruling, brief 286","technicalTerm":"fizeau","editDistance":3},{"expected":"kilometres","recognised":"kilometers","wordIndex":35},{"expected":"metres","recognised":"meters","wordIndex":140}],"mismatches":[{"expected":"","recognised":"facing","wordIndex":87}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":44.455,"characters":753,"charactersPerSecond":16.938477111685977,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v02. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v02 (takes retained). hook: ; foucault: ; time-of-flight: ; attempt-1: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v02/2026-12-18T08-00-17-116Z/report.json.
+
+Google batch ledger phys-y12-m7-v02 stopped. 16 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 4 fallbacks. GOOGLE_TTS_SCENE_HOLDS: romer, fizeau, defined-c, ranging; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v02/2026-12-18T08-00-17-116Z/report.json.
+
+phys-y12-m7-v02: held scenes romer, fizeau, defined-c, ranging. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v02/2026-12-18T08-00-17-116Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v02/quality-stop-2026-12-18.json.
+
+Google batch fallback phys-y12-m7-v03 spectroscope. Re-voice alone. {"scene":"spectroscope","textSha256":"a9daca8c28b4bd9dd20981b5bf0355383c86a542e1e524403e45fa1a61d5a2ce","audioSha256":"8c794fa796a78654ed4454fd901184179d59ccd17566e74d8137e8e3d66b1b5a","edge":{"lead":0.624,"tail":0.5219999999999416,"edges":[0.00014290272112107644,0.00011595675776344806],"pass":true},"recognitionEdges":[0,0.8959999999999972],"comparison":{"pass":false,"allowed":[{"expected":"nanometres","recognised":"nanometers","wordIndex":45}],"mismatches":[{"expected":"","recognised":"map","wordIndex":60}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":25.176,"characters":409,"charactersPerSecond":16.245630759453448,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v03 continuous. Re-voice alone. {"scene":"continuous","textSha256":"8eec3617522cd06b737b008015a263fc50671ef87681925cf13ad0ac08278ebb","audioSha256":"d224e7ba808548cb22ab92b02670e07d7aa66567616c539cd41b1d735a43bede","edge":{"lead":0.523,"tail":0.8209999999999269,"edges":[0.00014691290163465465,0.0023441304868236164],"pass":true},"recognitionEdges":[0,0.9909999999999997],"comparison":{"pass":false,"allowed":[{"expected":"twenty nine hundred","recognised":"two thousand nine hundred","wordIndex":16,"numericRendering":true}],"mismatches":[{"expected":"","recognised":"plant","wordIndex":77}],"numbersMatch":true,"pausePresent":true},"cueCount":3,"runOn":{"pass":true,"seconds":33.711,"characters":570,"charactersPerSecond":16.90842751624099,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v03. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v03 (takes retained). hook: ; emission: ; reflected-sunlight: ; three-rules: ; attempt-1: ; feedback-1: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v03/2026-12-18T08-31-32-215Z/report.json.
+
+Google batch ledger phys-y12-m7-v03 stopped. 23 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 10 fallbacks. GOOGLE_TTS_SCENE_HOLDS: spectroscope, continuous, fingerprints, absorption, investigation, attempt-2, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v03/2026-12-18T08-31-32-215Z/report.json.
+
+phys-y12-m7-v03: held scenes spectroscope, continuous, fingerprints, absorption, investigation, attempt-2, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v03/2026-12-18T08-31-32-215Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v03/quality-stop-2026-12-18.json.
+
+Google batch ledger phys-y12-m7-v10 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v10/2026-12-18T09-18-45-051Z/report.json.
+
+Brief259 P7: phys-y12-m7-v10, 6277 characters, 478.000 s; docs/production/claude-pm/lessons/p-y12-m7-v10/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v10/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 17. Total in quota day 2026-12-18: 56 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "point", recognised "pointer"; expected "are", recognised ""; expected "angled", recognised "angle"; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v10**
+
+Cleared from saved takes: none. Fresh takes passed: attempt-2.
+
+Human listening list for rulings 1 to 3: attempt-2 (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v10/measured/lesson.json`, SHA256 `7cef0e323921719c9194db8f83c5f2fec1600ea86c3a6bc533302e1bcdc096d4`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "matched", recognised "match"; lead 0.060 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `feedback-2`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "planck", recognised "plank"; expected "planck", recognised "plank"; lead 0.120 s, tail 0.163 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: iv-graph.
+
+Human listening list for rulings 1 to 3: iv-graph (split compound).
+
+Held `graph-traps`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "quite"; expected "", recognised "a"; lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "millikan's", recognised "milliken's"; lead 0.080 s, tail 0.101 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: none. Fresh takes passed: fizeau.
+
+Human listening list for rulings 1 to 3: fizeau (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; root ruling, brief 286).
+
+Held `romer`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "ole", recognised "oli"; expected "romer", recognised "roma"; expected "romer's", recognised "roma's"; lead 0.281 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `defined-c`: Fresh request stopped; inspect work/brief291/phys-y12-m7-v02/defined-c/fresh-2/generation.log; expected "eighth", recognised "eight"; expected "", recognised "th"; expected "", recognised "and"; expected "", recognised "fifty"; expected "", recognised "eight"; expected "romer's", recognised "roemers"; expected "fizeau's", recognised "phasores"; lead 0.102 s, tail 0.101 s; number sequence mismatch: {"expected":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"],"recognised":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","fifty","eight"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `ranging`: expected "", recognised "signals"; lead 0.040 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `spectroscope`: expected "", recognised "map". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `continuous`: lead 0.040 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `fingerprints`: expected "a", recognised ""; expected "", recognised "earth"; lead 0.060 s, tail 0.120 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `absorption`: expected "vapour", recognised "vapor"; lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `investigation`: expected "", recognised "after"; expected "", recognised "that"; lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: lead 0.120 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left, feedback-2: 0 takes left]; phys-y12-m7-v11 [graph-traps: 0 takes left, handoff: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 1 takes left, ranging: 3 takes left]; phys-y12-m7-v03 [spectroscope: 3 takes left, continuous: 3 takes left, fingerprints: 3 takes left, absorption: 3 takes left, investigation: 3 takes left, attempt-2: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Voice continuation, 2026-12-18: Science queue stopped; inspect its voice log before retry. Cached takes retained.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 56 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: feedback-2. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: feedback-2 (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending; joined letters).
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `graph-traps`: lead 0.081 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: expected "millikan's", recognised "milliken's"; lead 0.160 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: ranging. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: ranging (short-lead clean-up, brief 291, listen to onset; listed spoken equivalence).
+
+Held `romer`: expected "", recognised "distance"; lead 0.120 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `defined-c`: expected "", recognised "and"; expected "", recognised "billion"; expected "eighth", recognised "eight"; expected "romer's", recognised "roemers"; expected "fizeau's", recognised "physos"; lead 0.041 s, tail 0.081 s; number sequence mismatch: {"expected":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"],"recognised":["one","thousand","nine","hundred","eighty","three","|","one","billion","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: fingerprints, investigation. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: fingerprints (short-lead clean-up, brief 291, listen to onset; echo, brief 291), investigation (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending).
+
+Held `spectroscope`: expected "", recognised "map". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `continuous`: lead 0.040 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `absorption`: lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: lead 0.120 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 1 takes left]; phys-y12-m7-v11 [graph-traps: 0 takes left, handoff: 0 takes left]; phys-y12-m7-v03 [spectroscope: 3 takes left, continuous: 3 takes left, absorption: 3 takes left, attempt-2: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 56 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: expected "matched", recognised "match"; lead 0.080 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `romer`: expected "", recognised "distance"; lead 0.120 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `defined-c`: expected "eighth", recognised "eight"; expected "", recognised "th"; expected "romer's", recognised "romans"; expected "fizeau's", recognised "fizzos"; lead 0.041 s, tail 0.081 s; number sequence mismatch: {"expected":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"],"recognised":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: graph-traps. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `handoff`: lead 0.100 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `spectroscope`: expected "", recognised "map". Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `continuous`: lead 0.040 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `absorption`: lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `handoff`: lead 0.120 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 1 takes left]; phys-y12-m7-v03 [spectroscope: 3 takes left, continuous: 3 takes left, absorption: 3 takes left, attempt-2: 3 takes left, handoff: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 12. Total in quota day 2026-12-18: 68 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "point", recognised "pointer"; expected "are", recognised ""; expected "angled", recognised "angle"; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "matched", recognised "match"; lead 0.060 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "millikan's", recognised "milliken's"; lead 0.080 s, tail 0.101 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `romer`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "ole", recognised "oli"; expected "romer", recognised "roma"; expected "romer's", recognised "roma's"; lead 0.281 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `defined-c`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "billion"; expected "eighth", recognised "eight"; expected "romer's", recognised "rome's"; expected "fizeau's", recognised "fizos"; lead 0.122 s, tail 0.101 s; number sequence mismatch: {"expected":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"],"recognised":["one","thousand","nine","hundred","eighty","three","|","one","billion","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: none. Fresh takes passed: spectroscope, continuous, attempt-2, handoff.
+
+Human listening list for rulings 1 to 3: spectroscope (short-lead clean-up, brief 291, listen to onset), continuous (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), attempt-2 (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Held `absorption`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "vapour", recognised "vapor"; expected "", recognised "too"; lead 0.060 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v03 [absorption: 0 takes left]; phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google remaining normal fallback phys-y12-m7-v12 no-absolute-rest. Re-voice alone; no further quality retry.
+
+Google batch fallback phys-y12-m7-v12 maxwell-aether. Re-voice alone. {"scene":"maxwell-aether","textSha256":"f2e3bae2f36025fc6425237d6f784cd170245370eed6c30c6a40e4b9885b051e","audioSha256":"7ac3929dfcbb8d5b0513ead0564885fa026f4255a7bec2039f653b2078b8a767","edge":{"lead":0.222,"tail":0.6829999999999146,"edges":[0.002466304498605016,0.0015031585341491228],"pass":true},"recognitionEdges":[0,0.8389999999999986],"comparison":{"pass":false,"allowed":[{"expected":"metres","recognised":"meters","wordIndex":30},{"expected":"kilometres","recognised":"kilometers","wordIndex":70}],"mismatches":[{"expected":"travels","recognised":"travel","wordIndex":50},{"expected":"aether","recognised":"ether","wordIndex":57},{"expected":"aether","recognised":"ether","wordIndex":78}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":30.619,"characters":479,"charactersPerSecond":15.643881250204121,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v12 michelson-morley. Re-voice alone. {"scene":"michelson-morley","textSha256":"0ec8616f03ee89ba9a69c1ab3acdebb5bac33de8d7544c8ade2dd4e5377ff31d","audioSha256":"f1f3104017a5b1d42f88c2ef70ada11f86c887de85093d1d9d999976634bd7f8","edge":{"lead":0.442,"tail":0.4629999999999157,"edges":[0.001843710448947421,0.00015320019258470907],"pass":true},"recognitionEdges":[0,0.5559999999999974],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"aether","recognised":"etherwind","wordIndex":39},{"expected":"wind","recognised":"","wordIndex":40},{"expected":"later","recognised":"bladed","wordIndex":91}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":34.096,"characters":553,"charactersPerSecond":16.218911309244486,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v12 null-result-limits. Re-voice alone. {"scene":"null-result-limits","textSha256":"fc4e604cc8086d18be63b190a3c8d9f2aa48e5ac338b2a8166a5b9a243ea789a","audioSha256":"470341636d3011cdfcba4350c79f5faee6a13f67b317493a6c64e2d6ef060eb1","edge":{"lead":0.663,"tail":0.019999999999935625,"edges":[0.0001512853339592949,0.0033599755924832667],"pass":false},"recognitionEdges":[0.4199999999999988,0.25500000000000256],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"still","recognised":"steel","wordIndex":11},{"expected":"aether","recognised":"ether","wordIndex":12},{"expected":"aether","recognised":"ether","wordIndex":43},{"expected":"aether","recognised":"ether","wordIndex":87}],"numbersMatch":true,"pausePresent":true},"cueCount":1,"runOn":{"pass":true,"seconds":28.815,"characters":492,"charactersPerSecond":17.074440395627278,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v12. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v12 (takes retained). why-same-c: ; the-price: ; memory-aid: ; feedback-1: ; feedback-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m7-v12/2026-12-18T10-52-19-737Z/report.json.
+
+Google batch ledger phys-y12-m7-v12 stopped. 23 requests, sizes 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 11 fallbacks. GOOGLE_TTS_SCENE_HOLDS: no-absolute-rest, maxwell-aether, michelson-morley, null-result-limits, postulates, moving-source-test, attempt-1, attempt-2; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v12/2026-12-18T10-52-19-737Z/report.json.
+
+phys-y12-m7-v12: held scenes no-absolute-rest, maxwell-aether, michelson-morley, null-result-limits, postulates, moving-source-test, attempt-1, attempt-2. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v12/2026-12-18T10-52-19-737Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v12/quality-stop-2026-12-18.json.
+
+Google batch fallback phys-y12-m7-v13 pythagoras. Re-voice alone. {"scene":"pythagoras","textSha256":"ad82c26e0ea1f22a30a0ddfe4bf73089ef491181522ace2f1e86aae575523405","audioSha256":"c62a815beface15fba3fea1951fc0ecfbb55d87f2e3833a5f805d1702d8b95ac","edge":{"lead":0.02,"tail":0.4609999999999417,"edges":[0.13514473807057623,0.00012934017839221705],"pass":false},"recognitionEdges":[0,0.03500000000000014],"comparison":{"pass":false,"allowed":[{"expected":"mirrors","recognised":"mirror's","wordIndex":48}],"mismatches":[{"expected":"angled","recognised":"angle","wordIndex":53},{"expected":"all","recognised":"or","wordIndex":62},{"expected":"all","recognised":"or","wordIndex":72},{"expected":"","recognised":"with","wordIndex":74},{"expected":"","recognised":"seven","wordIndex":74}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["two","|","two","|","two","|","two","|","two"],"heardNumbers":["two","|","two","|","two","|","two","|","two","|","seven"]},"cueCount":1,"runOn":{"pass":true,"seconds":26.775,"characters":381,"charactersPerSecond":14.229691876750701,"rateExempt":false,"insertedWords":2,"trailingInsertedWords":2,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v13 worked-muons. Re-voice alone. {"scene":"worked-muons","textSha256":"2b5be5a27281752bf4e6fa23d56e374f9876dd4575840fcc601efd14e6cb58dd","audioSha256":"47d9a746c7c1fc0c014dc3f644e854f9701ccbb815a0b810763f89b7f96c0360","edge":{"lead":0.446,"tail":0.059999999999924114,"edges":[0.00012582334298841868,0.0017482573477519197],"pass":false},"recognitionEdges":[0,0.20000000000000284],"comparison":{"pass":false,"allowed":[{"expected":"kilometres","recognised":"kilometers","wordIndex":62},{"expected":"metres","recognised":"meters","wordIndex":67},{"expected":"kilometre","recognised":"km","wordIndex":71}],"mismatches":[{"expected":"","recognised":"meters","wordIndex":68}],"numbersMatch":true,"pausePresent":true},"cueCount":4,"runOn":{"pass":true,"seconds":34.6,"characters":515,"charactersPerSecond":14.884393063583815,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v13 clocks-accelerators. Re-voice alone. {"scene":"clocks-accelerators","textSha256":"85723b902cdf0ad24b5eed4a23fa63007e2312e846bcffdecf37b576a1fff0db","audioSha256":"1e5a93eb3adb0ab1156f9a464178f794f55a3b722439c4b030daf19472ade13a","edge":{"lead":0.181,"tail":0.5809999999999285,"edges":[0.003072126127411805,0.00015399286040640526],"pass":true},"recognitionEdges":[0,0.7940000000000005],"comparison":{"pass":false,"allowed":[{"expected":"hafele","recognised":"halfala","wordIndex":11,"rule":"root ruling, brief 286","technicalTerm":"hafele","editDistance":3}],"mismatches":[{"expected":"caesium","recognised":"cesium","wordIndex":16}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":31.514,"characters":529,"charactersPerSecond":16.786190264644286,"rateExempt":false,"insertedWords":0,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback phys-y12-m7-v13 worked-trip. Re-voice alone. {"scene":"worked-trip","textSha256":"cd20db03b553d0b495263187cc91fc97bab9e227ea7575e8c5fffa4da321a544","audioSha256":"3d04742c31830e8f4677ff3f8f4c71575c94b24db99c57a72b560aa0e0011e73","edge":{"lead":0.567,"tail":0.5799999999999557,"edges":[0.00021154895436593257,0.00016694549461740524],"pass":true},"recognitionEdges":[0,0.6939999999999991],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"seven","wordIndex":76}],"numbersMatch":false,"pausePresent":true,"expectedNumbers":["one","|","twelve","|","zero","point","eight","|","twelve","|","zero","point","eight","fifteen","|","zero","point","eight","|","one","point","six","seven","|","fifteen","|","one","point","six","seven","nine"],"heardNumbers":["one","|","twelve","|","zero","point","eight","|","twelve","|","zero","point","eight","fifteen","|","zero","point","eight","|","one","point","six","seven","|","fifteen","|","one","point","six","seven","seven","nine"]},"cueCount":2,"runOn":{"pass":true,"seconds":28.814,"characters":438,"charactersPerSecond":15.200943985562574,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v13. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v13 (takes retained). memory-aid: . Evidence work/google-batch-voice/phys-y12-m7-v13/2026-12-18T11-05-09-348Z/report.json.
+
+Google batch ledger phys-y12-m7-v13 stopped. 8 requests, sizes 3, 3, 1, 3, 1, 3, 1, 1. 4 fallbacks. Google speech failure HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 20h44m27s or upgrade your tier at https://aistudio.google.com/rate-limit. Evidence work/google-batch-voice/phys-y12-m7-v13/2026-12-18T11-05-09-348Z/report.json.
+
+phys-y12-m7-v13: held scenes pythagoras, worked-muons, clocks-accelerators. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v13/2026-12-18T11-05-09-348Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v13/quality-stop-2026-12-18.json.
+
+Voice continuation, 2026-12-18: Science queue stopped at the request or spending limit. No retry.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `absorption`: lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `romer`: expected "", recognised "distance"; lead 0.120 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `defined-c`: expected "eighth", recognised "eight"; expected "", recognised "th"; expected "romer's", recognised "romans"; expected "fizeau's", recognised "fizzos"; lead 0.041 s, tail 0.081 s; number sequence mismatch: {"expected":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"],"recognised":["one","thousand","nine","hundred","eighty","three","|","one","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight","|","two","hundred","ninety","nine","million","seven","hundred","ninety","two","thousand","four","hundred","fifty","eight"]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v12**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-absolute-rest`: expected "two", recognised "to"; expected "a", recognised "of"; lead 0.101 s, tail 0.100 s; number sequence mismatch: {"expected":["two"],"recognised":[]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `maxwell-aether`: expected "aether", recognised "ether"; expected "aether", recognised "ether"; lead 0.060 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `michelson-morley`: expected "aether", recognised "ether"; expected "at", recognised "and"; lead 0.181 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `null-result-limits`: expected "", recognised "the"; lead 0.081 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `postulates`: expected "aether", recognised "ether"; lead 0.040 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `moving-source-test`: expected "to", recognised "till"; lead 0.040 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-1`: expected "a", recognised "around"; expected "roundabout", recognised "about"; lead 0.407 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: expected "morley", recognised "mauley"; expected "aether", recognised "ether"; lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v03 [absorption: 0 takes left]; phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, maxwell-aether: 3 takes left, michelson-morley: 3 takes left, null-result-limits: 3 takes left, postulates: 3 takes left, moving-source-test: 3 takes left, attempt-1: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch ledger phys-y12-m7-v03 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v03/2026-12-18T11-17-12-808Z/report.json.
+
+Brief259 P7: phys-y12-m7-v03, 6291 characters, 476.433 s; docs/production/claude-pm/lessons/p-y12-m7-v03/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v03/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v03**
+
+Cleared from saved takes: absorption. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: absorption (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v03/measured/lesson.json`, SHA256 `afbd30b1ff3fe5bfe4b78f1a8004bbd5f28b2f1674a9e811140e3de0a5766cd0`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v02 [romer: 0 takes left, defined-c: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, maxwell-aether: 3 takes left, michelson-morley: 3 takes left, null-result-limits: 3 takes left, postulates: 3 takes left, moving-source-test: 3 takes left, attempt-1: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: romer. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: romer (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; echo, brief 291; possessive stem).
+
+Held `defined-c`: expected "romer's", recognised "roemers"; expected "fizeau's", recognised "physos"; lead 0.041 s, tail 0.081 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v02 [defined-c: 0 takes left]; phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, maxwell-aether: 3 takes left, michelson-morley: 3 takes left, null-result-limits: 3 takes left, postulates: 3 takes left, moving-source-test: 3 takes left, attempt-1: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch ledger phys-y12-m7-v02 all new takes accepted. 0 requests, sizes none. 0 fallbacks.  Evidence work/google-batch-voice/phys-y12-m7-v02/2026-12-18T11-21-02-138Z/report.json.
+
+Brief259 P7: phys-y12-m7-v02, 6129 characters, 458.633 s; docs/production/claude-pm/lessons/p-y12-m7-v02/measured/lesson.json; source/alignment/cues/captions and holds passed. Human listening and built preview pending. work/brief259/physics/P7/phys-y12-m7-v02/hand-in.json.
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v02**
+
+Cleared from saved takes: defined-c. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: defined-c (short-lead clean-up, brief 291, listen to onset).
+
+Complete measured lesson: `docs/production/claude-pm/lessons/p-y12-m7-v02/measured/lesson.json`, SHA256 `53890c8ae72f46caaee1254025a5754d162d6b9cfa82be9c3b3028e208a6ba59`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, maxwell-aether: 3 takes left, michelson-morley: 3 takes left, null-result-limits: 3 takes left, postulates: 3 takes left, moving-source-test: 3 takes left, attempt-1: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v12**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-absolute-rest`: expected "two", recognised "to"; expected "a", recognised "of"; lead 0.101 s, tail 0.100 s; number sequence mismatch: {"expected":["two"],"recognised":[]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `maxwell-aether`: expected "aether", recognised "ether"; expected "aether", recognised "ether"; lead 0.060 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `michelson-morley`: expected "aether", recognised "ether"; lead 0.181 s, tail 0.040 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `null-result-limits`: expected "", recognised "the"; lead 0.081 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `postulates`: expected "aether", recognised "ether"; lead 0.040 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `moving-source-test`: lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-1`: expected "a", recognised "around"; expected "roundabout", recognised "about"; lead 0.143 s, tail 0.081 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: expected "morley", recognised "mauley"; expected "aether", recognised "ether"; lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, maxwell-aether: 3 takes left, michelson-morley: 3 takes left, null-result-limits: 3 takes left, postulates: 3 takes left, moving-source-test: 3 takes left, attempt-1: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-18)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 0. Total in quota day 2026-12-18: 99 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v12**
+
+Cleared from saved takes: maxwell-aether, michelson-morley, postulates, attempt-1. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: maxwell-aether (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending), michelson-morley (edge clean-up, brief 282, short-tail clean-up, brief 298, listen to ending), postulates (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending), attempt-1 (edge clean-up, brief 282; British/American doubled l).
+
+Held `no-absolute-rest`: expected "two", recognised "to"; expected "a", recognised "of"; lead 0.101 s, tail 0.100 s; number sequence mismatch: {"expected":["two"],"recognised":[]}. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `null-result-limits`: expected "", recognised "the"; lead 0.081 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `moving-source-test`: lead 0.040 s, tail 0.060 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: expected "morley", recognised "mauley"; expected "aether", recognised "ether"; lead 0.061 s, tail 0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v13 [pythagoras: 3 takes left, worked-muons: 3 takes left, clocks-accelerators: 3 takes left]; phys-y12-m7-v12 [no-absolute-rest: 3 takes left, null-result-limits: 3 takes left, moving-source-test: 3 takes left, attempt-2: 3 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Root (19 Dec): queued phys-y12-m7-v02 v1; work/release-queue/phys-y12-m7-v02-v1.json. Root sampled playback pass; playlist PLIKCDu_o9jAs position 1 (route order).
+
+Root (19 Dec): queued phys-y12-m7-v03 v2; work/release-queue/phys-y12-m7-v03-v2.json. Root sampled playback pass; playlist PLIKCDu_o9jAs position 2 (route order).
+
+Root (19 Dec): queued phys-y12-m7-v04 v3; work/release-queue/phys-y12-m7-v04-v3.json. Root sampled playback pass; playlist PLIKCDu_o9jAs position 3 (route order).
+
+Root (19 Dec): queued phys-y12-m7-v05 v4; work/release-queue/phys-y12-m7-v05-v4.json. Root sampled playback pass; playlist PLIKCDu_o9jAs position 4 (route order).
+
+
+### Brief 291: Physics saved takes and finish-first repairs (quota day 2026-12-19)
+
+Applied the lead-under-80-ms rule, listed spoken equivalences and one adjacent echo per expected word. Every accepted echo is marked "echo, brief 291". Short leads retain the first-word guard and are marked "short-lead clean-up, brief 291, listen to onset". Wrong numbers, unrelated additions and a second echo still fail. The existing 1 December 2026 P6 run finished before these changes were installed.
+
+Source finding: the previous checker already allowed ordinary edge cleanup from 40 ms under brief 283. Brief 291 now applies its required first-word guard, 150 ms padding and onset listening label to every lead below 80 ms. Recovery counts below are measured results, rather than the estimate in the brief. The previous code is preserved in `work/brief291/before/scripts/lib/google-edge-cleanup.mjs`.
+
+Tests: 146 passed, 0 failed. Full output: `work/brief291/production-tests.txt`. Isolated tests before installation: 124 passed.
+
+Root ruling, brief 293 is installed as well. Its 54 targeted tests are recorded separately in `work/brief293-tests.txt`; installed-code hashes are in `work/brief293/code-files.json`. Historical brief 291 test counts above are preserved.
+
+Requests used by this recovery: 19. Total in quota day 2026-12-19: 19 of 99. Saved takes were rechecked before any fresh request. Existing passing cache hashes remain unchanged. No design edits, commits, renders or publication. Human listening and exact voiced preview remain pending.
+
+**phys-y12-m7-v06**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `derive-dsin`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "point", recognised "pointer"; expected "are", recognised ""; expected "angled", recognised "angle"; lead 0.061 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v09**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `packets-fix-curve`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "matched", recognised "match"; lead 0.060 s, tail 0.080 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v11**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `handoff`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "millikan's", recognised "milliken's"; lead 0.080 s, tail 0.101 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v13**
+
+Cleared from saved takes: none. Fresh takes passed: pythagoras, worked-muons.
+
+Human listening list for rulings 1 to 3: pythagoras (short-lead clean-up, brief 291, listen to onset, short-tail clean-up, brief 298, listen to ending; joined letters), worked-muons (edge clean-up, brief 282).
+
+Held `clocks-accelerators`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "caesium", recognised "czm"; expected "eastward", recognised "eastwood"; expected "westward", recognised "westwood"; expected "compared", recognised "impaired"; lead 0.020 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+**phys-y12-m7-v12**
+
+Cleared from saved takes: none. Fresh takes passed: none.
+
+Human listening list for rulings 1 to 3: none added.
+
+Held `no-absolute-rest`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "a", recognised "of"; lead 0.061 s, tail 0.081 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `null-result-limits`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "", recognised "i've"; expected "aether", recognised "ether"; lead 0.000 s, tail -0.000 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `moving-source-test`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "to", recognised "till"; lead 0.020 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Held `attempt-2`: Three fresh takes under brief 291 still fail. Root listening or rewording is required before another request.; expected "morley", recognised "mourley"; expected "aether", recognised "ether"; lead 0.266 s, tail 0.020 s. Exact saved-take and fresh-take results: `work/brief291/recovery-results.json`.
+
+Next nightly run: recheck held saved takes again, then spend requests on these started lessons from fewest holds to most (up to the remaining part of the 3 fresh takes per held scene): phys-y12-m7-v06 [derive-dsin: 0 takes left]; phys-y12-m7-v09 [packets-fix-curve: 0 takes left]; phys-y12-m7-v11 [handoff: 0 takes left]; phys-y12-m7-v13 [clocks-accelerators: 0 takes left]; phys-y12-m7-v12 [no-absolute-rest: 0 takes left, null-result-limits: 0 takes left, moving-source-test: 0 takes left, attempt-2: 0 takes left]. Scenes that fail all 3 fresh takes stay held for root listening or rewording. New lessons use only the requests left after repairs. The existing nightly dispatcher now enforces this order across started Physics waves.
+
+Code files and SHA256:
+
+- `scripts/lib/google-edge-cleanup.mjs`: `d7588d84dfc129646171cb3585c61b19855c7d3c47d209369cbe28ba1b3089ad`
+- `scripts/lib/google-brief291-rules.mjs`: `5659af1316ffae309aee173319cd48e1269011dbb038f91bcd14b4af6a8c5d22`
+- `scripts/lib/google-finish-first.mjs`: `15c63f9ab2389253904f345512a10cdcc073a6c2e2ce5666001c90ee05495dab`
+- `scripts/lib/google-batch-voice.mjs`: `94cf7b555913c86f451b17b614190bc4e8026567cf557ad58b7179f3ef957691`
+- `scripts/lib/google-take-check.mjs`: `fb0edd9e4a909c4325a411e8466387126286b1c718b7928447852443b483b9df`
+- `scripts/recover-physics-held-scenes.mjs`: `8a7686a227010cb5cf131d938847ff56a908d2acfe2f371de4f3b9575b6016e1`
+- `scripts/voice-physics-recording-wave.mjs`: `dd0dfe09d1882d9c6ea3c805b06f11a015e6160481892f303e58ae93c1b6bc0d`
+- `scripts/report-physics-held-scenes.mjs`: `eb784995ff597de9534511823bf0597ba94d7fb1d3c7f080da821b6c8463a7f9`
+- `scripts/brief291-recogniser.test.mjs`: `052425512fa7ffa20e06d00b774e3bfb1fc61c73bee6fce6038a6b258eee99b3`
+- `scripts/brief291-finish-first.test.mjs`: `0beac4a44ed7a1fe7acbfcf65757d80f5e73b1a0559ff25762eead11d24f8938`
+- `scripts/brief291-saved-take.test.mjs`: `8e7d67ecb40406a226b4089c2729b04f1588f1fab1e519b876bc48209832c335`
+- `scripts/brief283-last-scenes.test.mjs`: `b6efce33c6849f564664a14e250b6cb817aed49ea0b48d402fe537d7ceefa2b7`
+- `docs/production/claude-pm/nightly-voice-order.json`: `bea39889e8b62e0e9f005ee5429f4830a79f9a20921684af850bfc7f01c3860c`
+- `scripts/brief286-p5-holds.test.mjs`: `b7cd200aaf10d5c62681e88eb4a051883b04b1f06cab9e604c0bfb9f626900c2`
+- `scripts/lib/nightly-voice-plan.mjs`: `5369982359e63b61e5b6e74220a76700688e6b006d0eb97afea76ebb18e68dff`
+- `scripts/lib/google-brief293-rules.mjs`: `a9d07a26515f2de5e8c50b116ba26702cf18087d5fb2d2ed0231cc59e0453cbb`
+- `scripts/brief293-recogniser.test.mjs`: `b7a470c7221c6925629af4e0aa8be5d1ae89dd77196fe410bdc2435cf50f93bb`
+- `scripts/report-brief293.mjs`: `4469a4585704d2d92b11a9f3fa664fee4bfe637c80286c582d1cb8d231d94a35`
+- `scripts/nightly-voice-dispatch.mjs`: `9e2c916cebbf81fac29cfb9384f52177348a1d184d7738f7706b4fbb48ea4f07`
+- `scripts/lib/google-stage-failure.mjs`: `c7956583700081720292cf42888d65d0e5d0d5d58000af7e03315f670cdbbb30`
+- `scripts/google-stage-failure.test.mjs`: `981003a4a002ff58647819f48e89fc701c266981cd95f8439dc8c6b999dfd441`
+- `scripts/lib/google-batch-checks.mjs`: `e29d6cd8f055f09f658c57409f7d1472931e846fe9f5a644a1779509ae4ec646`
+- `scripts/google-exponent-sign.test.mjs`: `d634009828ebaee09060ca585fe6584f644c1627506249101730a0873881befd`
+- `scripts/lib/google-brief296-rules.mjs`: `eee4c5c02e154b3cc24cb8cfd3443b246a8a812584d3dfb6825484f3663337f8`
+- `scripts/lib/google-prevoicing-revisions.mjs`: `f93d2a8a54b5a459a96ae31f74bb554b7bbcee93099c380607823f00990d4896`
+- `scripts/brief296-recogniser.test.mjs`: `25cf90c8ff17215f1c495cc7ffede0afdeac8d7f5ffb03670f75714ac4001ba2`
+- `scripts/brief296-priority.test.mjs`: `04e0e42e2bbae9ba7e9609bc1505edbf4d5e6092e7d52a0f35004d2d01ce9424`
+- `scripts/recover-brief296.mjs`: `4c921d73308d52f29ad2ed26108a8337283a8e514119376a308b611249360534`
+- `scripts/prepare-brief296-v11.mjs`: `d1dfc6fe3b1f27241c0d1b59223ee85c690c20b24fc701318c4c256cc8d2bc90`
+- `scripts/voice-brief296-v11.mjs`: `b5b232674a6c4d3c57d37b511a41fbc5b2bb8d54676600a16ade31bb50d5b776`
+- `scripts/handin-brief296.mjs`: `a023e307f91d7557753b16cb85f6801bb1f34e98505a4fc34cb9d4e98853ce09`
+- `scripts/generate-google-audio.mjs`: `53c99572940bbdfcf944400cae5561412979798d03f435b16a8dfc63a797a9a5`
+- `work/brief240/daily-voice-continuation.mjs`: `3338276ccf7c73dbb2f5d3859be225eb060ce1ed0241491bbbed628aeec75482`
+- `scripts/brief298.test.mjs`: `ff42f43b0f5c3825f9e3b4dd409d153ce24f0d2ec09a7c4179ac4d71109e5e3c`
+- `scripts/prepare-brief297.mjs`: `c5386a842a4d1f408b25fc7dd6a459c31ef7c179bc83cde0ee55205224507a25`
+- `scripts/voice-brief297.mjs`: `84c0fa8f2a2fc2b4942ecd43580a9e42cb511d2049ea96c92de5d936a84a75a8`
+- `scripts/lib/physics-dec15-repairs.mjs`: `7d96c9ae485a1a196345beeec8832b40204119822f12c05fc4fc2ba88070a745`
+- `scripts/physics-dec15.test.mjs`: `f707812e1f1972b42149296a79e729de4e33939e84f880bce2eec95b4555fb63`
+- `scripts/prepare-physics-dec15.mjs`: `615ab6f96f6acd8fdc57a341d837a73e95ec06d4c5c23bf847e929fb04028e95`
+- `scripts/google-silent-hold.test.mjs`: `bb3249e89c87828f3d3cac76ec2f76d7d45111fe773b7e75dfb82cd6ebc07a88`
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v13. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v13 (takes retained). attempt-1: ; feedback-1: ; attempt-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m7-v13/2026-12-19T09-09-42-205Z/report.json.
+
+Google batch ledger phys-y12-m7-v13 stopped. 5 requests, sizes 1, 1, 1, 1, 2. 1 fallbacks. GOOGLE_TTS_SCENE_HOLDS: clocks-accelerators, worked-trip; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v13/2026-12-19T09-09-42-205Z/report.json.
+
+phys-y12-m7-v13: held scenes clocks-accelerators, worked-trip. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v13/2026-12-19T09-09-42-205Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v13/quality-stop-2026-12-19.json.
+
+Google batch fallback phys-y12-m7-v14 hook. Re-voice alone. {"scene":"hook","textSha256":"d44ee2fa3bbf2561fb0407d5990e1127fb389eea05a490ca8a50d0c2772947da","audioSha256":"0f93b0a87a16edae0983554b20e28daee5d58509927750a1c09c24fa94249861","edge":{"lead":0.102,"tail":0.4619999999999891,"edges":[0.008218126190262015,0.00023871187607431854],"pass":false},"recognitionEdges":[0,0.6820000000000022],"comparison":{"pass":false,"allowed":[],"mismatches":[{"expected":"","recognised":"but","wordIndex":0},{"expected":"","recognised":"section","wordIndex":81}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":34.642,"characters":550,"charactersPerSecond":15.876681484902718,"rateExempt":true,"insertedWords":2,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v14. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v14 (takes retained). derivation: ; measure-moving-length: ; not-crushed: ; perpendicular: ; worked-ship: ; worked-docking: ; one-effect-per-frame: ; memory-aid: ; feedback-1: ; attempt-2: ; feedback-2: . Evidence work/google-batch-voice/phys-y12-m7-v14/2026-12-19T09-31-42-041Z/report.json.
+
+Google batch ledger phys-y12-m7-v14 stopped. 23 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 8 fallbacks. GOOGLE_TTS_SCENE_HOLDS: hook, muons-own-frame, handoff; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v14/2026-12-19T09-31-42-041Z/report.json.
+
+phys-y12-m7-v14: held scenes hook, muons-own-frame, handoff. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v14/2026-12-19T09-31-42-041Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v14/quality-stop-2026-12-19.json.
+
+Google batch fallback phys-y12-m7-v15 relativistic-momentum. Re-voice alone. {"scene":"relativistic-momentum","textSha256":"14b11a951d21618ac780ad94c0663d6abc2d39c3e918c63a393f14f7bd46477b","audioSha256":"83cb9a95c458638bdd3c22155e2ddfc970a48a1bf7adf2839f95d1e73f6f46c3","edge":{"lead":0.461,"tail":0.12099999999995603,"edges":[0.0001770666157788004,0.00142676103416617],"pass":true},"recognitionEdges":[0,0.4269999999999996],"comparison":{"pass":false,"allowed":[{"expected":"everyday","recognised":"every day","wordIndex":63,"rule":"root ruling, brief 286","recognitionClass":"split compound"},{"expected":"m v","recognised":"mv","wordIndex":72,"rule":"root ruling, brief 286","recognitionClass":"joined letters","acronym":false}],"mismatches":[{"expected":"at","recognised":"and","wordIndex":62},{"expected":"","recognised":"speed","wordIndex":74}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":31.047,"characters":413,"charactersPerSecond":13.302412471414307,"rateExempt":false,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":false,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v15. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v15 (takes retained). hook: ; p-v-graph: ; speed-limit: ; probe-numbers: ; photons: ; invariant-mass: ; worked-proton: ; worked-electron: ; accelerators: ; attempt-1: ; feedback-1: ; attempt-2: ; feedback-2: ; handoff: . Evidence work/google-batch-voice/phys-y12-m7-v15/2026-12-19T10-56-32-174Z/report.json.
+
+Google batch ledger phys-y12-m7-v15 stopped. 22 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 6 fallbacks. GOOGLE_TTS_SCENE_HOLDS: relativistic-momentum; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v15/2026-12-19T10-56-32-174Z/report.json.
+
+phys-y12-m7-v15: held scenes relativistic-momentum. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v15/2026-12-19T10-56-32-174Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v15/quality-stop-2026-12-19.json.
+
+Google batch fallback phys-y12-m7-v16 hook. Re-voice alone. {"scene":"hook","textSha256":"0d140b6fa10c2955121f3f775e72d34e7c0fbece6a6415464416fd684797352f","audioSha256":"1dfee77303dc92b03dbb7faa07c27900231bbb54046d1870de57720a3a8f92eb","edge":{"lead":0.081,"tail":0.5009999999999515,"edges":[0.014908821173680682,0.00014057560556555388],"pass":false},"recognitionEdges":[0,0.8120000000000012],"comparison":{"pass":false,"allowed":[{"expected":"times","recognised":"x","wordIndex":13,"rule":"root ruling, brief 291","listeningRequired":true,"recognitionClass":"listed spoken equivalence","numberCheckExclusion":true},{"expected":"tonnes","recognised":"tons","wordIndex":29},{"expected":"tonnes","recognised":"tons","wordIndex":45}],"mismatches":[{"expected":"","recognised":"so","wordIndex":0}],"numbersMatch":true,"pausePresent":true},"cueCount":2,"runOn":{"pass":true,"seconds":28.492,"characters":413,"charactersPerSecond":14.495296925452758,"rateExempt":true,"insertedWords":1,"trailingInsertedWords":0,"failures":[]},"pass":false,"review":true,"rule":"root ruling, brief 282"}
+
+Google batch fallback rate above 25 percent for phys-y12-m7-v16. Using single requests for the rest of this lesson.
+
+Google recognition review phys-y12-m7-v16 (takes retained). hook: ; worked-sun: ; fusion: ; annihilation: ; worked-annihilation: ; worked-combustion: ; chemistry-conservation: ; memory-aid: ; attempt-2: . Evidence work/google-batch-voice/phys-y12-m7-v16/2026-12-19T12-15-34-461Z/report.json.
+
+Google batch ledger phys-y12-m7-v16 stopped. 20 requests, sizes 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1. 5 fallbacks. GOOGLE_TTS_SCENE_HOLDS: three-scales, attempt-1, feedback-1; remaining scenes processed; no lesson assembled Evidence work/google-batch-voice/phys-y12-m7-v16/2026-12-19T12-15-34-461Z/report.json.
+
+phys-y12-m7-v16: held scenes three-scales, attempt-1, feedback-1. Remaining-scene pass recorded at work/google-batch-voice/phys-y12-m7-v16/2026-12-19T12-15-34-461Z/report.json. Evidence: work/brief259/physics/P7/phys-y12-m7-v16/quality-stop-2026-12-19.json.
+
+Voice continuation, 2026-12-19: Science queue stopped at the request or spending limit. No retry.
+
+## 20 December 2026 | Physics Module 7 saved-take review
+
+Zero speech requests. All 16 held Module 7 scenes (V06, V09, V11 to V16) cleared from saved takes after transcript review with Parakeet TDT 0.6b v2 and Whisper small.en, then the unchanged production checks. Takes saved to the voice cache; no scripts, wording or holds changed. The next scheduled run should clear the holds and assemble all eight lessons. Human listening pending. Evidence: work/release-dec20/accepted.json, rulings.json and approved/.

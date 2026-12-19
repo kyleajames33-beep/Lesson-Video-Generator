@@ -14,7 +14,8 @@ import {LPlate} from '../../physics/light/plates';
 import {HOLDER, RIPPLE, CodedSlide} from '../../physics/light/bench';
 import {ApertureWaves, Barrier, HuygensRow, ShadowHatch} from '../../physics/light/wavefronts';
 import {HandoffBoard as V04Handoff, M7V04FinalFrame, SLIT_BOX, SLIT_BX, SLIT_GAP, SLIT_LAMBDA, V04_END, V04_END_PHASE} from '../phys-y12-m7-v04/s3';
-import {DOOR_SLIP, DOOR_WAVES, HEAD, HEAD_SIZE, RED, SLIT_WAVES, SOUND_L, SWEEP, cap, cue, holdIf} from './common';
+import {DOOR_SLIP, DOOR_WAVES, HEAD, HEAD_SIZE, RED, SLIT_WAVES, SOUND_L, SWEEP, cap, cue} from './common';
+import measured from '../../../../work/release-dec18/review/v05-af0ca0e77fcf.json';
 import {B1, BenchRig, GREY, LIGHT_AMBER, Lbl, NAVY, RED_INK, RED_L, TEAL, bandText, fx, sci} from './parts';
 
 // ---------- 1. hook ----------
@@ -22,7 +23,7 @@ export const S01: React.FC = () => {
 	const id = 'hook';
 	const f = useCurrentFrame();
 	const laser = cue(id, 'Shine a laser through a narrow slit'), side = cue(id, 'either side'), pred = cue(id, 'Make your prediction'), wider = cue(id, 'It gets wider'), more = cap(id, cue(id, 'spreads out more'));
-	const h = holdIf(id);
+	const h = measured.scenes[0].responseHold;
 	if (f < 1) return <M7V04FinalFrame />;
 	const out = 1 - prog(f, laser, 18);
 	const a = f < wider ? SWEEP[0] : kf(f, [[wider, SWEEP[0]], [wider + 20, SWEEP[1]], [wider + 50, SWEEP[1]], [wider + 70, SWEEP[2]]]);
@@ -51,10 +52,9 @@ export const S01: React.FC = () => {
 				
 				<Lbl x={B1.scr} y={612} at={laser} color={INK} size={26} anchor="middle">screen</Lbl>
 				<Lbl x={570} y={645} at={side} color={INK} size={26} anchor="middle">slit (close-up)</Lbl>
-				<Lbl x={1310} y={645} at={side} color={INK} size={26} anchor="middle">screen, face on (schematic)</Lbl>
 				<Lbl x={96} y={855} at={side} color={INK} size={52}>{`slit width ${fx(a, 2)} mm`}</Lbl>
 				<Lbl x={800} y={855} at={side} color={RED_INK} size={52}>{`central band ${bandText(a, RED)}`}</Lbl>
-				<Lbl x={1820} y={612} at={side} color={GREY.ink} size={26} anchor="end">readouts simulated</Lbl>
+				<Lbl x={800} y={916} at={side} color={GREY.ink} size={26}>Screen shown face on · simulated readings</Lbl>
 				<Chip x={96} y={890} at={pred} size={32} w={240} color={INK}>narrower</Chip>
 				<Chip x={360} y={890} at={pred + 6} size={32} w={200} color={INK}>wider</Chip>
 				<HandTag x={1420} y={330} text="narrower slit, wider band" at={more} size={32} color={RED_INK} />
@@ -104,7 +104,8 @@ export const S02: React.FC = () => {
 };
 
 // ---------- 3. every point is a source ----------
-export const HB = {top: 230, bot: 790, n: 11, x0: 380, R: 110};
+// Reserve a full wavelet radius above and below the sources, clear of both labels.
+export const HB = {top: 350, bot: 700, n: 11, x0: 380, R: 110};
 export const HYS = Array.from({length: HB.n}, (_, i) => HB.top + ((HB.bot - HB.top) * i) / (HB.n - 1));
 export const S03: React.FC = () => {
 	const id = 'huygens';
@@ -127,7 +128,7 @@ export const S03: React.FC = () => {
 				<HuygensRow x0={x0} ys={HYS} r={r} color={TEAL.stroke} dots={prog(f, 2, 12)} wavelets={1} envelope={env} hi={f >= nb && f < ahead ? [5, 6] : []} hiColor={INK} pulse={pulse} />
 			</FrameSvg>
 			<Lbl x={HB.x0 - 30} y={200} at={2} color={INK} size={28} anchor="middle">a wavefront</Lbl>
-			<HandTag x={HB.x0 - 40} y={HB.bot + 50} text="every point a source" at={src} size={34} color={TEAL.ink} anchor="middle" />
+			<HandTag x={HB.x0 - 40} y={HB.bot + HB.R + 28} text="every point a source" at={src} size={34} color={TEAL.ink} anchor="middle" />
 			<Lbl x={x0 + HB.R + 20} y={HB.top - 20} at={line} color={TEAL.ink} size={30}>new wavefront</Lbl>
 			<HandTag x={x0 + HB.R + 30} y={(HYS[5] + HYS[6]) / 2} text="neighbours fill in" at={nb + 10} out={ahead} size={34} color={TEAL.ink} />
 			<Chip x={1310} y={200} at={wav} size={30} w={510} color={INK}>wavelet: a small circular wave from one point of a wavefront</Chip>

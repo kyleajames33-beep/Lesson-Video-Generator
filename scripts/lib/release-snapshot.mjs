@@ -3,6 +3,7 @@ import path from 'node:path';
 import {canonical, sha256, publicPath} from './playback-assembly.mjs';
 import {alignmentPathFor} from './caption-timeline.mjs';
 import {lessonTimeline} from '../../src/lesson/timeline.mjs';
+import {explainerCaptionCues} from './explainer-captions.mjs';
 
 function inside(root, value) {
   const file = path.resolve(root, value), relative = path.relative(root, file);
@@ -22,7 +23,10 @@ function walk(dir) {
 export function captureRelease(root, options) {
   const lessonFile = inside(root, options.lessonPath);
   const lesson = JSON.parse(readFileSync(lessonFile, 'utf8'));
-  const timeline = lessonTimeline(lesson);
+  // Explainers play consecutive scenes without a separate intro or overlapping transitions.
+  const timeline = options.timelineMode === 'explainer'
+    ? {...explainerCaptionCues(lesson).timeline, introFrames: 0}
+    : lessonTimeline(lesson);
   const dependencies = new Map();
   const add = (file, role, required = true) => {
     file = inside(root, file);

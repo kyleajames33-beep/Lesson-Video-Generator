@@ -4,8 +4,8 @@
 // valid; prefixes mono to hexa; "monoxide" and "tetroxide" (also tetraoxide); copper(I) oxide red, copper(II) oxide black.
 // Every change is keyed to the frame at which its cue PHRASE is spoken (cueFrame throws if a phrase is missing), never
 // to a fixed frame, so switching the import below to the measured take re-times the whole video.
-// PROVISIONAL TIMING: switch to docs/production/claude-pm/lessons/c-y11-m1-v20/measured/lesson.json when voiced
-import lessonJson from '../../../../work/chem-prebuild/c-y11-m1-v20/lesson.json';
+// Measured narration selected for playback review.
+import lessonJson from '../../../../docs/production/claude-pm/lessons/c-y11-m1-v20/measured/lesson-review.json';
 import {cueFrame} from '../../cues';
 import type {CueScene} from '../../cues';
 import {mkp} from '../chem-y11-m1-v01/common';

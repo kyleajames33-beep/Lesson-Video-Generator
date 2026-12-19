@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "source": {
     "lessonPath": "docs/production/claude-pm/lessons/p-y12-m6-v15/lesson.json",
-    "lessonSha256": "2de3e35e2fcd83a89b8cf58d4b7f3e6f57a159ccd8f7e9ae54c56f272326e845"
+    "lessonSha256": "3b4035d3f4a73776cc819e3429416e19b04334f2e4f71023bb50769d27f8d3d3"
   },
   "progression": {
     "planPath": "docs/production/course-progression-plan-2026-10-09.md",
@@ -120,7 +120,7 @@
       "sceneId": "no-step-up",
       "visualDecision": "new",
       "visualReference": "docs/production/claude-pm/lessons/phys-y12-m6-v15.md#scene-7",
-      "teachingReason": "Here's a surprise. Big generators make electricity at tens of thousands of volts. What if we sent our five hundred megawatts straight from the generator, at twenty five kilovolts? The current would be twenty thousand amps, and I squared R gives eight hundred megawatts. That's more than we're sending. The answer is impossible, and that's the point. You couldn't push that much power down the line at all.",
+      "teachingReason": "Here's a surprise. Big generators make electricity at tens of thousands of volts. What happens if we send our five hundred megawatts straight from the generator, at twenty five kilovolts? The current would be twenty thousand amps, and I squared R gives eight hundred megawatts. That's more than we're sending. The answer is impossible, and that's the point. You couldn't push that much power down the line at all.",
       "narrationCue": "megawatts / all",
       "motionPurpose": "clear change to the graph full-size (a new set-up): the `DataGraph` with points at 250 kV (8.0 MW) and 500 kV (2.0 MW) on the curve, and the generator end of the line at the left (power station plate, tag \"generator: tens of kV\"). On \"twenty five kilovolts\" a third point is sought at 25 kV; the curve shoots off the top of the axes with an arrow, tag \"thought experiment\". On \"megawatts\" `AlignedAlgebra` (44 px) beside it \"I = 500 × 10⁶ / 25 × 10³ = 20 000 A; I²R = 20 000² × 2.0 = 8.0 × 10⁸ W = 800 MW\". On \"That's more than we're sending\" \"800 MW > 500 MW sent\" in red, red hand tag \"impossible\". On \"down the line at all\" a chip (30 px) \"drop along the line would be IR = 40 kV, more than the 25 kV supply\", and the line's warm tint saturates and greys out.",
       "motionRole": "explain",
@@ -307,5 +307,14 @@
       "evidence": null
     }
   },
-  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending."
+  "limitation": "Recording source preparation only. Measured timing, built playback, human listening and release review pending.",
+  "dec15Repair": {
+    "path": "scripts/lib/physics-dec15-repairs.mjs",
+    "sha256": "3dcf201c8c25678990ab4528f29f61000e68b5540942f222503e65b1d3f06144",
+    "changedScenes": [
+      "no-step-up"
+    ],
+    "humanListening": "pending",
+    "speechRequested": false
+  }
 }

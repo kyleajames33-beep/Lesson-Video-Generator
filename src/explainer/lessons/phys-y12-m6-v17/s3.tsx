@@ -54,13 +54,14 @@ export const S12: React.FC = () => {
 	const id = 'feedback-1';
 	const f = useCurrentFrame();
 	const fs = cue(id, 'At full speed, the back emf is V minus I R'), v78 = cue(id, 'seven point eight volts'), jam = cue(id, "Jammed, there's no back emf"), a6 = cue(id, 'six point zero amps'), slip = cue(id, 'The classic slip'), emf = cap(id, cue(id, 'not the back emf'));
-	const back = f < v78 ? 0 : f < jam ? A1.back : 0;
+	const back = f < jam ? A1.back : 0;
 	return (
 		<>
 			<SceneHeading text="Check your answer" at={-40} size={56} />
 			<Shrunk accent={ACCENT} gy={340} givens={<>V = 9.0 V; R = 1.5 Ω; <span style={{color: ORANGE.ink}}>I = 0.80 A (<u>full speed</u>)</span>; <u>jammed</u></>}><Q1 /></Shrunk>
 			<div style={{position: 'absolute', left: 96, top: 440, display: 'flex', flexDirection: 'column', gap: 12, width: 1160}}>
-				<Row at={fs} ageAt={jam} size={44} oldSize={36}><span style={{color: ROSE.ink}}>ε_back = V − IR</span></Row>
+				{f < v78 - 30 ? <Row at={fs} size={40}>At full speed, V = ε_back + IR</Row> : null}
+    <Row at={fs} ageAt={jam} size={44} oldSize={36}><span style={{color: ROSE.ink}}>ε_back = V − IR</span></Row>
 				<Row at={v78 - 30} ageAt={jam} size={46} oldSize={36}>(a) ε_back = 9.0 − 0.80 × 1.5 = <AnswerBox at={v78}><span style={{whiteSpace: 'nowrap'}}>{fx(A1.back, 1)} V</span></AnswerBox></Row>
 				<Row at={jam} size={46}>(b) jammed: ε_back = 0, I = 9.0 / 1.5 = <AnswerBox at={a6}><span style={{whiteSpace: 'nowrap'}}>{fx(A1.jam, 1)} A</span></AnswerBox></Row>
 			</div>
@@ -90,7 +91,8 @@ export const S14: React.FC = () => {
 			</div>
 			<CrossedChip x={96} y={830} at={slip} crossAt={slower} size={32} caption="slower → less back emf → more current">current falls because the motor is slower</CrossedChip>
 			<FrameSvg>
-				<g opacity={prog(f, grown - 30, 14)}>
+				{f < grown - 30 ? <g transform="translate(1200 420)"><LoadPic /></g> : null}
+    <g opacity={prog(f, grown - 30, 14)}>
 					<rect x={1300} y={470} width={540} height={460} rx={16} fill="#fffdf8" stroke="rgba(60,45,20,0.2)" strokeWidth={2.5} />
 					<PBar x={1340} base={base} w={90} h={0.5 * k} color={ORANGE.stroke} label="before" value="VI" size={28} />
 					<PBar x={1450} base={base} w={70} h={0.09 * k} color={HEAT} size={28} />
